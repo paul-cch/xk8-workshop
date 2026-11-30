@@ -1,7 +1,7 @@
 import XCTest
 
 final class Garage: XCTestCase {
-    let workshop = XCUIApplication(bundleIdentifier: "com.paulcouach.xk8workshop")
+    let workshop = XCUIApplication(bundleIdentifier: "com.paulcouach.garage")
     func press(_ names: [String], contains: Bool = false) throws {
         let predicate = contains ? "label CONTAINS[c] %@" : "label ==[c] %@"
         let matches = names.map { NSPredicate(format: predicate, $0) }
@@ -15,6 +15,11 @@ final class Garage: XCTestCase {
     func testGarage() throws {
         continueAfterFailure = false
         workshop.launch()
+        // A fresh install opens on the notice. Nothing behind it can be pressed until it is answered.
+        let understood = workshop.buttons["I understand"]
+        XCTAssertTrue(understood.waitForExistence(timeout: 75), "A fresh install shows the first-launch notice")
+        XCTAssertTrue(workshop.debugDescription.contains("not connected with or endorsed by Jaguar"))
+        understood.tap()
         try press(["Français", "FR"])
         try press(["English", "EN"])
         try press(["Fix it"])
@@ -27,6 +32,7 @@ final class Garage: XCTestCase {
         workshop.terminate()
         workshop.launch()
         try press(["Reprendre"], contains:true)
+        XCTAssertFalse(workshop.buttons["J'ai compris"].exists || understood.exists, "The notice shows once")
         XCTAssertTrue(workshop.staticTexts.containing(NSPredicate(format:"label CONTAINS[c] %@", "Ouverture du remplissage")).firstMatch.exists || workshop.debugDescription.contains("Ouverture du remplissage"))
         try press(["English", "EN"])
         try press(["Previous step"])

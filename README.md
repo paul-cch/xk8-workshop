@@ -65,12 +65,14 @@ finger and open **Fix it → Engine oil and filter**. Start the job, mark the fi
 and reopen it. **Carry on** should open the same step with the first tick saved. **Share PDF** opens the phone’s share sheet with the job card attached.
 Inspection reports and shopping lists use the same action.
 
-The app assets build into `dist-mobile/`. The feedback API's allowed origins are in `worker/_worker.js`.
+The app's name is one value, `APP_NAME` in `src/brand.js`: `npm run mobile:sync` copies it into both projects. The app
+assets build into `dist-mobile/`. The feedback API's allowed origins are in `worker/_worker.js`.
 Mobile feedback delivery needs that version of the worker deployed to the existing Pages project.
 
 ### Check the apps
 
-Both checks drive the installed app with real touches: touch target sizes, French, search, and turning and tapping the car.
+Both checks drive the installed app with real touches: the first-launch notice, touch target sizes, French, search, the
+privacy text, and turning and tapping the car. Each expects a fresh install, so uninstall the app first.
 
 - **Android** — With the debug app open on an emulator or a phone that `adb devices` lists, run
   `node tools/android-trial.mjs`.
@@ -96,7 +98,8 @@ Neither app is in a store yet. Both projects are at version 0.1.0, build 1: rais
   Then `cd android && XK8_UPLOAD_KEYSTORE=~/xk8-upload.jks XK8_UPLOAD_PASSWORD=<password> ./gradlew bundleRelease` writes
   the signed `app/build/outputs/bundle/release/app-release.aab`. Without the two variables the bundle is unsigned.
 - **App Store** — The Xcode project names its development team. Sign in to that Apple account under Xcode > Settings >
-  Accounts, then use Product > Archive and Distribute App. Use your own team for a fork.
+  Accounts, then use Product > Archive and Distribute App. Use your own team for a fork. The listing text, privacy
+  answers and review notes are drafted in [docs/app-store/](docs/app-store/README.md).
 
 ## Docs
 

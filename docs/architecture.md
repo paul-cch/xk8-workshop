@@ -24,6 +24,9 @@ src/state.js              the store and URL hash sync
 src/data.js               data access, variant filtering, search, unit conversion, the TRANSLATABLE list
 src/i18n.js               t() and the number, plural and date helpers
 src/mobile.js             the installed apps' storage, Android Back button and PDF sharing, loaded only in a mobile build
+src/brand.js              the workshop's name. tools/app-name.mjs copies it into the phone projects
+src/pages/                privacy.js and support.js hold the words of the two plain pages, site.js their addresses
+src/ui/pages.js           the privacy text as a dialog, and the notice an app shows on its first launch
 src/sim/kin.js            pure maths, no three.js: crank, pistons, valves, chain, gearing,
                           road speed, suspension travel, steering, roof stroke
 src/car/index.js          every car module in build order
@@ -134,8 +137,22 @@ plugins from it.
 - `shareCard(card)` turns a job card, inspection report or shopping list into a PDF and opens the share sheet, where the
   website prints. Both use `src/ui/print.css`.
 
+Two more things differ in an installed app, both read from `installed`. `firstNotice()` in `src/ui/pages.js` shows the
+disclaimer once, before anything else, and saves the answer as `warned` with the other settings. And the source dialog
+names a copy of a Jaguar manual without linking to it: `isManualCopy()` in `src/data.js` is the rule, a factory or
+reference document held on jagrepair.com or archive.org.
+
 The 3D car, the data and both languages are inside the app, so it works with no signal. Films, outside guides and
 sending feedback need the network.
+
+## Privacy and help pages
+
+`src/pages/privacy.js` and `src/pages/support.js` hold the words as lists of blocks, marked with `N()` so French comes
+from `i18n/fr/` like everything else. They are shown two ways. `tools/pages.mjs` writes four plain files on every
+website build, `privacy.html`, `confidentialite.html`, `support.html` and `assistance.html`, which Cloudflare Pages
+serves without the `.html`. The help page carries a small form that posts to the feedback inbox. And Settings opens the
+privacy text as a dialog, so it can be read in an app with no signal. The privacy text describes what
+`worker/_worker.js` and `src/ui/feedback.js` do, and nothing else may be claimed there.
 
 ## Design rules
 

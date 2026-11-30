@@ -87,6 +87,12 @@ A job keeps the car solid. `pose` thins only `CLEARS` for the part leaving, `src
 
 `src/i18n.js`, `tools/i18n-extract.mjs`, `tools/i18n-check.mjs` and `tools/i18n-sweep.mjs` are the language system: see `docs/i18n.md`. `node tools/fr-flows.mjs` tests the French behaviour and compares every torque in both languages. `node tools/fr-shots.mjs [--out name] [--only phone|landscape|desktop]` screenshots the French page on all three shapes and reports clipped text. Every word on screen goes through `t()`, and every panel that holds text subscribes to `lang`.
 
+`src/brand.js`: `APP_NAME` is the workshop's name. Never write the name in a string: a sentence that needs it takes `{app}`, as in `t('{app} shopping list', {app: APP_NAME})`, so a rename is one edit.
+
+`src/pages/`: `PRIVACY` and `SUPPORT` are `{title, blocks}`, a block being `['h', text]`, `['p', text]`, `['ul', [text]]`, `['a', address, label]` or `['form']`. `site.js` has `SITE`, `pageUrl(name, lang)` and `DISCLAIMER`. `src/ui/pages.js`: `openPrivacy(app)` shows the privacy text as a dialog, and `firstNotice(app)` shows an installed app's first-launch notice until it is answered, saved as `warned`. `tools/pages.mjs`: `writePages(dir, {fr, site, favicon})` writes the four plain pages.
+
+`src/data.js`: `isManualCopy(source)` is true for a factory or reference source held on jagrepair.com or archive.org. `showProvenance()` in `widgets.js` names such a source without a link when `installed`.
+
 ## Traps
 
 - `window.__xk8` is `app` plus `settle(timeout) bench(n) report()`. `settle` waits for stillness, capped at 4 s, because a running engine never stops.

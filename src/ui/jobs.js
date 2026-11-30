@@ -1,6 +1,7 @@
 // Jobs mode, plus what diagnose.js and plan.js share on top of widgets.js: mode root, sections, part chips, print host.
 // A step sets state.job, and pose.js does the lifting and ghosting. The camera does not follow state.job, so this file flies it.
 import {applies, appliesStatus, brakesAreOption, brakesOf, convertTorqueText, data, en, forVariant, formatTorque, jobSteps, jobsFor, partName, provenance, stepFluids, stepTorques, stepWarn} from '../data.js';
+import {APP_NAME} from '../brand.js';
 import {N, andList, dec, fixed, isFrench, plural, pounds, t} from '../i18n.js';
 import {basicsBlock, stepWatch, watchSection} from './tutorials.js';
 import {CONF, DISCLAIMER, badge, bodyName, carYear, h, systemName, torqueBlock as baseTorqueBlock, toast, torqueWarning} from './widgets.js';
@@ -741,7 +742,7 @@ export function jobCard(job, s) {
   const trust = provenance(job, v).scope?.word ?? CONF[job.conf]?.word ?? job.conf;
   const fluidLine = (f) => `${f.spec ?? t('no specification found')}, ${f.capacityL != null ? `${dec(f.capacityL)} L` : t('capacity not found')}`;
   return h('article.ws-card',
-    h('header.ws-card-head', h('div', h('p.ws-card-kicker', t(v.serial ? 'XK8 Workshop job card, {car}, serial {serial}' : 'XK8 Workshop job card, {car}', {car: carLabel(v), serial: v.serial})), h('h1', job.title), h('p', T(job.summary))),
+    h('header.ws-card-head', h('div', h('p.ws-card-kicker', t(v.serial ? '{app} job card, {car}, serial {serial}' : '{app} job card, {car}', {app: APP_NAME, car: carLabel(v), serial: v.serial})), h('h1', job.title), h('p', T(job.summary))),
       h('dl', h('div', h('dt', t('Difficulty')), h('dd', t('{n} of 5', {n: job.difficulty}))), h('div', h('dt', t('Time to do it yourself')), h('dd', t('{time} est.', {time: hoursText(job.hoursDiy)}))), h('div', h('dt', t('Garage book time')), h('dd', t('Not found'))), h('div', h('dt', t('Jacking up')), h('dd', job.liftNeeded ? t('Needed') : t('Not needed'))), h('div', h('dt', t('Source')), h('dd', trust)))),
     h('section.ws-card-safety', h('h2', t('Safety first')), h('ul', job.safety.map((x) => h('li', T(x))))),
     h('p.ws-disclaimer', t(DISCLAIMER)),

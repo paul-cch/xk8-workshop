@@ -8,14 +8,16 @@
 //
 // A key may end in |note. The note tells two senses of one English word apart (Stop|engine, Stop|urgency) and is never shown.
 
+import {APP_NAME} from './brand.js';
+
 export const N = (s) => s;
 
-export const DOC_TITLE = N('XK8 Workshop');
+export const DOC_TITLE = APP_NAME;
 export const DOC_DESC = N('An interactive 3D workshop manual for the Jaguar XK8 and XKR (X100): take the car apart, follow step-by-step jobs, look up torques, chase faults and plan the service.');
 export const LANGS = ['en', 'fr'];
 /** The words in the page itself. tools/build.mjs writes these into the HTML, in French when i18n/fr has them. */
 export const STAGE_LABEL = N('3D model of the car. Arrow keys orbit, plus and minus zoom, Escape clears the selection. The same parts are listed in the panels.');
-export const BOOT_TEXT = {open: N('Opening the workshop'), browser: N('XK8 Workshop needs a current browser: Chrome, Edge or Firefox from 2023, or Safari 16.4 or later.'), unpack: N('The page could not unpack itself. Try reloading.')};
+export const BOOT_TEXT = {open: N('Opening the workshop'), browser: N('{app} needs a current browser: Chrome, Edge or Firefox from 2023, or Safari 16.4 or later.'), unpack: N('The page could not unpack itself. Try reloading.')};
 
 let lang = 'en';
 let dict = null;
@@ -68,7 +70,7 @@ export const fold = (s) => String(s ?? '').toLowerCase().normalize('NFD').replac
 function syncDocument() {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = lang;
-  document.title = t(DOC_TITLE);
+  document.title = DOC_TITLE;
   document.querySelector('meta[name="description"]')?.setAttribute('content', t(DOC_DESC));
 }
 

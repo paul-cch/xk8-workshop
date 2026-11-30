@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds dist/index.html: one self-contained page that opens from file:// and offline, plus the
-// PWA files beside it (manifest, service worker, icons). Prints raw and gzipped sizes.
+// PWA files beside it (manifest, service worker, icons) and the privacy and help pages. Prints raw and gzipped sizes.
 //
 //   node tools/build.mjs             normal build
 //   node tools/build.mjs --mobile    write the assets shipped inside both native apps to dist-mobile/
@@ -19,7 +19,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import zlib from 'node:zlib';
+import {APP_NAME} from '../src/brand.js';
 import {BOOT_TEXT, DOC_DESC, DOC_TITLE, STAGE_LABEL} from '../src/i18n.js';
+import {writePages} from './pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Set(process.argv.slice(2));
@@ -243,7 +245,7 @@ if(/^https?:$/.test(location.protocol)){const l=document.createElement('link');l
 const LOADER = (fr) => `(()=>{
 const el=document.getElementById.bind(document);
 const fr=(()=>{const h=location.hash;if(/[?&]l=en\\b/.test(h))return false;if(/[?&]l=fr\\b/.test(h))return true;try{return JSON.parse(localStorage.getItem('xk8-workshop')).lang==='fr'}catch(e){return false}})();
-const T=${JSON.stringify(Object.fromEntries(Object.entries(BOOT_TEXT).map(([k, en]) => [k, [en, fr[en] ?? en]]))).replace(/</g, '\\u003c')};
+const T=${JSON.stringify(Object.fromEntries(Object.entries(BOOT_TEXT).map(([k, en]) => [k, [en, fr[en] ?? en].map((s) => s.replace('{app}', APP_NAME))]))).replace(/</g, '\\u003c')};
 const say=(k)=>T[k][fr?1:0];
 try{const m=JSON.parse(localStorage.getItem('xk8-workshop')).theme;if(m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}
 if(fr){document.documentElement.lang='fr';document.querySelector('#boot .boot-text').textContent=say('open')}
@@ -276,7 +278,7 @@ ${MOBILE ? '' : '<link rel="apple-touch-icon" href="icon-192.png">'}
 </head>
 <body>
 <div id="app"><canvas id="stage" tabindex="0" aria-label="${STAGE_LABEL}"></canvas><div id="ui"></div><div id="boot" role="status"><div><span class="boot-text">${BOOT_TEXT.open}</span><span class="boot-bar"></span></div></div></div>
-<noscript><p>XK8 Workshop is an interactive 3D page and needs JavaScript.</p></noscript>
+<noscript><p>${APP_NAME} is an interactive 3D page and needs JavaScript.</p></noscript>
 ${MOBILE ? '' : `<script type="text/plain" id="xk8-data">${data}</script>`}
 ${PACK ? `<script type="text/plain" id="xk8-js">${js}</script>` : ''}
 <script>${LOADER(fr)}</script>
@@ -286,7 +288,7 @@ ${MOBILE ? '<script type="module" src="workshop.js"></script>' : PACK ? '' : `<s
 `;
 
 const manifest = () => JSON.stringify({
-  name: TITLE, short_name: 'XK8 Workshop', description: DESC, start_url: './', scope: './', display: 'standalone', orientation: 'any',
+  name: TITLE, short_name: APP_NAME, description: DESC, start_url: './', scope: './', display: 'standalone', orientation: 'any',
   background_color: BG, theme_color: BG,
   icons: [
     {src: 'icon-192.png', sizes: '192x192', type: 'image/png'},
@@ -338,6 +340,8 @@ fs.writeFileSync(path.join(DIST, 'sw.js'), serviceWorker(version));
 fs.writeFileSync(path.join(DIST, 'icon-192.png'), icon(192, false));
 fs.writeFileSync(path.join(DIST, 'icon-512.png'), icon(512, false));
 fs.writeFileSync(path.join(DIST, 'icon-maskable-512.png'), icon(512, true));
+// The privacy and help pages, in both languages, beside the workshop.
+writePages(DIST, {fr, site: SITE, favicon: FAVICON});
 
 // The feedback server goes out with a release and nowhere else. A stale copy from an earlier release build must not stay behind.
 for (const f of ['_worker.js', '_routes.json']) {

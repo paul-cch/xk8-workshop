@@ -153,7 +153,7 @@ async function boot() {
 }
 
 // Store keys that only change words or settings: everything else may need another car's forms, or every form's bounds.
-const QUIET = new Set(['hover', 'notice', 'lang', 'langOffered', 'hinted', 'theme', 'garage']);
+const QUIET = new Set(['hover', 'notice', 'lang', 'langOffered', 'hinted', 'warned', 'theme', 'garage']);
 
 /**
  * Builds the forms of each part that registry.deferWhen() held back: in short turns after the first frame, or all at

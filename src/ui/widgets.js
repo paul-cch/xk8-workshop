@@ -1,6 +1,7 @@
 // Small shared UI parts: an element builder, the provenance badge and its dialog, torque blocks with the loud warning,
 // copy buttons, segmented controls and sliders. Any panel can import these. The shell also puts them on app.ui.
-import {appliesStatus, convertTorqueText, data, en, formatTorque, forVariant, provenance} from '../data.js';
+import {appliesStatus, convertTorqueText, data, en, formatTorque, forVariant, isManualCopy, provenance} from '../data.js';
+import {installed} from '../mobile.js';
 import {N, t} from '../i18n.js';
 
 /** h('button.row.on', {onclick, 'aria-label': 'x'}, 'text', node, [more]). Text goes in as text, never as HTML. */
@@ -44,7 +45,7 @@ export const bodyName = (b) => t(BODY_NAMES[b] ?? b);
 export const carName = (v) => `${v.induction === 'sc' ? 'XKR' : 'XK8'} ${v.engine} ${bodyName(v.body)}`;
 /** The car with its year, in the language's own order: "2001 XK8 4.0 coupe", "XK8 4.0 coupé de 2001". */
 export const carYear = (v) => t('{my} {car}', {my: v.my, car: carName(v)});
-export const DISCLAIMER = N('Unofficial owner resource, not connected with or endorsed by Jaguar. Check anything that matters for safety against a Jaguar source before you rely on it. You work on your car at your own risk.');
+export {DISCLAIMER} from '../pages/site.js';
 export const carLine = (v) => t(v.serial ? '{my} model year, {market}, serial {serial}' : '{my} model year, {market}', {my: v.my, market: t(v.market === 'us' ? 'US' : 'UK'), serial: v.serial});
 /** The short form, for the top bar. */
 export const carTag = (v) => `${v.my}${v.market === 'us' ? ` ${t('US')}` : ''}${v.serial ? ` ${v.serial}` : ''}`;
@@ -107,7 +108,7 @@ export function showProvenance(rec, {title = t('Where this comes from'), file = 
       value && h('p.prov-value', value),
       h('p.prov-conf', [h('span', {class: `prov prov-${level} still`}, (provenance(rec).scope ?? CONF[level]).word), ' ', (provenance(rec).scope ?? CONF[level]).says]),
       extra,
-      sources.length ? h('ul.prov-src', sources.map((s) => h('li', [h('b', s.title), h('span', [s.publisher, s.kind && t(SOURCE_KIND[s.kind] ?? s.kind)].filter(Boolean).join(', ')), s.url && h('a', {href: s.url, target: '_blank', rel: 'noopener noreferrer'}, s.url.replace(/^https?:\/\//, ''))])))
+      sources.length ? h('ul.prov-src', sources.map((s) => h('li', [h('b', s.title), h('span', [s.publisher, s.kind && t(SOURCE_KIND[s.kind] ?? s.kind)].filter(Boolean).join(', ')), s.url && !(installed && isManualCopy(s)) && h('a', {href: s.url, target: '_blank', rel: 'noopener noreferrer'}, s.url.replace(/^https?:\/\//, ''))])))
         : level !== 'estimated' && h('p.prov-note', t('No source is recorded for this figure.')),
       rec.note && h('details.ws-more.prov-research', [h('summary', t('Research notes')), h('p.prov-note', rec.note)]),
     ],

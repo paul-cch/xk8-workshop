@@ -634,6 +634,19 @@ html.touch-nav .seg-lang button { flex: none; }
 
 /* Settings actions match the width of the segmented controls above them. */
 .menu-garage, .menu-feedback { width: 100%; min-height: var(--tap); }
+/* The way to the privacy text sits under them, quiet. */
+.menu-privacy { display: block; min-height: var(--tap); margin-top: 14px; }
+/* The privacy text, and the notice an app shows once: reading width, room between paragraphs. */
+.dlg-page .dlg-body, .dlg-notice .dlg-body { max-width: 36em; line-height: 1.5; }
+.dlg-page p, .dlg-page ul, .dlg-notice p { margin: 0 0 10px; }
+.dlg-page ul { padding-left: 1.2em; list-style: disc; }
+.dlg-page li { margin-bottom: 6px; }
+.dlg-page .lab:first-child { margin-top: 0; }
+.dlg-page a { color: inherit; text-underline-offset: 3px; }
+.dlg-page .link, .dlg-page a { display: inline-flex; align-items: center; min-height: var(--tap); white-space: normal; }
+.page-date { color: var(--ink-3); font-size: .87rem; }
+.notice-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.notice-ok { width: auto; flex: 1; }
 
 /* On a phone a toast at the foot would land on the first screen's choices. */
 html.layout-sheet .toast { top: calc(64px + var(--safe-t)); bottom: auto; }

@@ -1,4 +1,4 @@
-package com.paulcouach.xk8workshop;
+package com.paulcouach.garage;
 
 import com.getcapacitor.BridgeActivity;
 

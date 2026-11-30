@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {APP_NAME} from '../src/brand.js';
 import {SYNONYM_LINES, data, dimensionWords, eachText, initData} from '../src/data.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -133,7 +134,8 @@ function scan(file, tokens, found, dynamic, concatenated, used) {
 
 // What reads like English to the scan but is not reading text.
 const IGNORED = [
-  /^(?:XK8 Workshop|Cmd K|Ctrl K|Brembo|English|Français|0 km\/h|P0340|lb ft|mph|Nm|m\/s|km\/h|SAJJGAED3AR015648|Control|Cannot|Reset)$/,
+  {test: (s) => s === APP_NAME},
+  /^(?:Cmd K|Ctrl K|Brembo|English|Français|0 km\/h|P0340|lb ft|mph|Nm|m\/s|km\/h|SAJJGAED3AR015648|Control|Cannot|Reset)$/,
   /^(?:Mac|iP)$/, /^image\//, /^http/, /^#/, /^\s*$/,
   /^uniform vec3|^float offset|^\(min-width/, // shader and media query text
   /^(?:20 Sepang|cu in|noopener noreferrer|spec specification)$/, // a wheel's name, a unit, a rel value, what search indexes for every fluid

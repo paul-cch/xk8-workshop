@@ -1,7 +1,7 @@
 import XCTest
 
 final class TouchWorkshop: XCTestCase {
-    let workshop = XCUIApplication(bundleIdentifier: "com.paulcouach.xk8workshop")
+    let workshop = XCUIApplication(bundleIdentifier: "com.paulcouach.garage")
     func button(_ label: String) -> XCUIElement {
         workshop.buttons.matching(NSPredicate(format: "label == %@",label)).firstMatch
     }
@@ -13,9 +13,11 @@ final class TouchWorkshop: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         defer { XCUIDevice.shared.orientation = .portrait }
         workshop.launch()
-        if button("Réglages").waitForExistence(timeout:4) { labelled("English").tap() }
         let french = labelled("Français")
         XCTAssertTrue(french.waitForExistence(timeout:75))
+        // On a fresh install the notice is in the way. Garage.swift checks it; here it is only answered.
+        for word in ["I understand", "J'ai compris"] where button(word).exists { button(word).tap() }
+        if button("Réglages").waitForExistence(timeout:4) { labelled("English").tap() }
         for element in [french, labelled("English"), button("Settings"), button("Search everything")] {
             XCTAssertGreaterThanOrEqual(element.frame.width,48)
             XCTAssertGreaterThanOrEqual(element.frame.height,48)
@@ -33,6 +35,10 @@ final class TouchWorkshop: XCTestCase {
         workshop.typeText("P0340")
         let hit=workshop.descendants(matching:.any).matching(NSPredicate(format:"label CONTAINS[c] %@ AND label CONTAINS[c] %@", "P0340", "code")).firstMatch
         XCTAssertTrue(hit.waitForExistence(timeout:12),workshop.debugDescription.suffix(8000).description)
+        close.tap()
+        settings.tap()
+        let privacy=button("Confidentialité");XCTAssertTrue(privacy.waitForExistence(timeout:10));privacy.tap()
+        XCTAssertTrue(labelled("Ce qui reste sur votre appareil").waitForExistence(timeout:10))
         close.tap()
         XCUIDevice.shared.orientation = .landscapeLeft
         let upkeep=button("Entretien");XCTAssertTrue(upkeep.waitForExistence(timeout:12))

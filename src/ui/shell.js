@@ -3,6 +3,7 @@
 // to move between records. Panels own what is inside the dock. What the dock covers is reported to the stage.
 import * as THREE from 'three';
 import {data, partName} from '../data.js';
+import {APP_NAME} from '../brand.js';
 import {N, STAGE_LABEL, t} from '../i18n.js';
 import {MODES} from '../state.js';
 import * as explore from './explore.js';
@@ -11,7 +12,9 @@ import * as jobs from './jobs.js';
 import * as diagnose from './diagnose.js';
 import * as plan from './plan.js';
 import * as feedback from './feedback.js';
+import {installed} from '../mobile.js';
 import {icon, nav} from './jobs.js';
+import {firstNotice, openPrivacy} from './pages.js';
 import {openPicker} from './picker.js';
 import {openSearch, recordBody} from './search.js';
 import {explain} from './terms.js';
@@ -174,7 +177,7 @@ function firstScreen(app) {
   el.paint = () => {
     el.replaceChildren(
       h('p.intro-kick', t('Jaguar XK8 and XKR, {from} to {to}', {from, to})),
-      h('p.intro-title', t('XK8 Workshop')),
+      h('p.intro-title', APP_NAME),
       h('p.intro-lead', t('A working 3D car, with plain help for owners.')),
     );
   };
@@ -354,6 +357,7 @@ export function mount(el, app) {
       h('h3.lab', t('Large text')),
       h('button.btn.menu-garage', {type: 'button', onclick: () => { store.set({garage: !store.get().garage}); d.close(); }}, store.get().garage ? t('Turn large text off') : t('Turn large text on')),
       h('button.btn.menu-feedback', {type: 'button', onclick: () => { d.close(); ui.feedback(); }}, t('Send feedback')),
+      h('button.link.menu-privacy', {type: 'button', onclick: () => { d.close(); openPrivacy(app); }}, t('Privacy')),
     ]});
   }});
   const heading = h('h1.vh');
@@ -409,7 +413,7 @@ export function mount(el, app) {
       panelEl[m].setAttribute('aria-label', t(TITLES[m]));
     }
     searchBtn.setAttribute('aria-label', t('Search everything'));
-    heading.textContent = brandName.textContent = t('XK8 Workshop');
+    heading.textContent = brandName.textContent = APP_NAME;
     brand.title = t('Back to the whole car');
     searchWords.textContent = t('Search everything');
     searchWords.dataset.short = t('Find'); // the narrow top bar shows this one
@@ -831,5 +835,6 @@ export function mount(el, app) {
   paintStep(s);
   if (rail === false && !stepOn) sheet.to(entryHeight(s));
   offerHint();
+  if (installed) firstNotice(app);
   document.fonts?.ready?.then(layout);
 }
