@@ -98,8 +98,18 @@ Neither app is in a store yet. Both projects are at version 0.1.0, build 1: rais
   Then `cd android && XK8_UPLOAD_KEYSTORE=~/xk8-upload.jks XK8_UPLOAD_PASSWORD=<password> ./gradlew bundleRelease` writes
   the signed `app/build/outputs/bundle/release/app-release.aab`. Without the two variables the bundle is unsigned.
 - **App Store** — The Xcode project names its development team. Sign in to that Apple account under Xcode > Settings >
-  Accounts, then use Product > Archive and Distribute App. Use your own team for a fork. The listing text, privacy
-  answers and review notes are drafted in [docs/app-store/](docs/app-store/README.md).
+  Accounts, then use Product > Archive and Distribute App, or these two commands. Use your own team for a fork.
+
+  ```sh
+  xcodebuild archive -project ios/App/App.xcodeproj -scheme App -configuration Release \
+    -destination 'generic/platform=iOS' -archivePath /tmp/Garage.xcarchive -allowProvisioningUpdates
+  xcodebuild -exportArchive -archivePath /tmp/Garage.xcarchive -exportPath /tmp/garage-export \
+    -exportOptionsPlist ios/ExportOptions.plist -allowProvisioningUpdates
+  ```
+
+  The second writes a signed `App.ipa` and uploads nothing. Run both in a Terminal on the Mac's own desktop: over SSH
+  the login keychain is locked and signing fails. The listing text, privacy answers and review notes are drafted in
+  [docs/app-store/](docs/app-store/README.md).
 
 ## Docs
 

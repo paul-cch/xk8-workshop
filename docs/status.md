@@ -25,10 +25,12 @@ origins and refused an unknown one, and `/inbox` loaded.
 Not done yet, and each needs Paul:
 
 - No physical phone has run either app.
-- The Mac has an Apple Development certificate for the team in the Xcode project, but Xcode is not signed in to the
-  account, so it cannot yet build for a real iPhone or sign an archive for the App Store. An unsigned archive builds.
-- Whether that Apple Account is a paid member of the Apple Developer Program could not be checked from here.
 - There is no Google Play upload key and no listing in either store.
+
+Paul joined the Apple Developer Program on 1 December 2026 and signed Xcode in on the Mac. A signed release archive then
+built, and an App Store package was exported from it without uploading: 2.0 MB, version 0.1.0 build 1, signed "Apple
+Distribution" for team `62L3SH9232`. Nothing has been uploaded and no app record exists. The signed package has not run
+on a phone.
 
 ## App Store preparation
 
