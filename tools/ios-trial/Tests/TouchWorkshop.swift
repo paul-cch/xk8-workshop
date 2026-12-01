@@ -13,16 +13,18 @@ final class TouchWorkshop: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         defer { XCUIDevice.shared.orientation = .portrait }
         workshop.launch()
-        let french = labelled("Français")
-        XCTAssertTrue(french.waitForExistence(timeout:75))
+        let gear = workshop.buttons.matching(NSPredicate(format: "label IN %@", ["Settings", "Réglages"])).firstMatch
+        XCTAssertTrue(gear.waitForExistence(timeout:75))
+        let french = labelled("Français") // on a phone the language is the first thing in Settings
         // On a fresh install the notice is in the way. Garage.swift checks it; here it is only answered.
         for word in ["I understand", "J'ai compris"] where button(word).exists { button(word).tap() }
-        if button("Réglages").waitForExistence(timeout:4) { labelled("English").tap() }
-        for element in [french, labelled("English"), button("Settings"), button("Search everything")] {
+        if button("Réglages").waitForExistence(timeout:4) { button("Réglages").tap(); XCTAssertTrue(labelled("English").waitForExistence(timeout:10)); labelled("English").tap() }
+        for element in [button("Settings"), button("Search everything")] {
             XCTAssertGreaterThanOrEqual(element.frame.width,48)
             XCTAssertGreaterThanOrEqual(element.frame.height,48)
         }
-        french.tap()
+        button("Settings").tap()
+        XCTAssertTrue(french.waitForExistence(timeout:10)); french.tap()
         let fix = button("Réparer"); XCTAssertTrue(fix.waitForExistence(timeout:15)); fix.tap()
         let grip=workshop.buttons.matching(NSPredicate(format:"label BEGINSWITH %@", "Hauteur du panneau")).firstMatch
         XCTAssertTrue(grip.waitForExistence(timeout:15))
@@ -48,7 +50,8 @@ final class TouchWorkshop: XCTestCase {
         XCTAssertLessThanOrEqual(button("Réglages").frame.maxX,workshop.frame.width)
         upkeep.tap()
         XCUIDevice.shared.orientation = .portrait
-        labelled("English").tap()
+        button("Réglages").tap()
+        XCTAssertTrue(labelled("English").waitForExistence(timeout:10)); labelled("English").tap()
         button("The car").tap()
         let next=button("Fix it");XCTAssertTrue(next.exists)
     }

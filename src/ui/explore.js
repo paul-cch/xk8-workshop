@@ -57,7 +57,7 @@ export function mount(el, app) {
   function dueRow(s) {
     const due = serviceDue(s.variant);
     const go = () => app.ui.open('page', 'service');
-    if (!due) return h('button.ws-row.ex-due', {type: 'button', onclick: go}, [h('span.ws-row-main', [h('strong', t('Service')), h('span', t('Enter your mileage to see what is due.'))]), icon('right')]);
+    if (!due) return null; // nothing to say yet: Upkeep is where the mileage goes
     const [band, word] = URGENCY[due.status];
     return h('button.ws-row.ex-due', {type: 'button', onclick: go}, [h(`span.ws-urg.ws-urg--${band}`, t(word)), h('span.ws-row-main', [h('strong', due.title), h('span', due.when)]), icon('right')]);
   }
@@ -67,7 +67,8 @@ export function mount(el, app) {
     fill(peek,
       s.chosen && dueRow(s),
       job && h('button.ws-row.ws-row--ink.ex-carry', {type: 'button', onclick: () => store.set({mode: 'jobs', job: {id: job.id, step: job.step}, selected: null, isolate: null})}, [h('span.ws-row-main', [h('strong', t('Carry on: {job}', {job: job.title})), h('span', job.stepTitle ? t('Step {n} of {total}, {title}', {n: job.step + 1, total: job.of, title: job.stepTitle}) : t('Step {n} of {total}', {n: job.step + 1, total: job.of}))]), icon('right')]),
-      h('div.choices', {role: 'group', 'aria-label': t('What do you want to do?')}, CHOICES.map(([what, word]) => h('button.choice', {type: 'button', dataset: {what}, onclick: () => app.ui.begin(what)}, t(word)))),
+      // The four ways in are for a newcomer. Once the car is chosen, the mode bar is the one way to each place.
+      !s.chosen && h('div.choices', {role: 'group', 'aria-label': t('What do you want to do?')}, CHOICES.map(([what, word]) => h('button.choice', {type: 'button', dataset: {what}, onclick: () => app.ui.begin(what)}, t(word)))),
     );
   }
 

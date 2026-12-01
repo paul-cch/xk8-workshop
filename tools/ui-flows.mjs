@@ -798,13 +798,22 @@ await wk.close();
 {
   const phone = {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true};
   const lang = (p) => p.evaluate(() => ({html: document.documentElement.lang, store: window.__xk8.store.get().lang, hash: location.hash, saved: JSON.parse(localStorage.getItem('xk8-workshop') ?? '{}').lang}));
-  const reach = (p) => p.evaluate(() => { const b = document.querySelector('.seg-lang button:last-child'), r = b.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.height; });
+  // On a phone the top bar holds the car, search and the gear. The language is the first thing in Settings.
+  const reach = async (p) => {
+    await p.click('.top-menu');
+    const got = await p.evaluate(() => { const b = document.querySelector('.menu-lang button:last-child'), r = b.getBoundingClientRect(); return {h: r.width > 0 && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.height, first: document.querySelector('.dlg .seg').classList.contains('menu-lang'), bar: document.querySelector('.top .seg-lang').getBoundingClientRect().width + document.querySelector('.top .fb-btn').getBoundingClientRect().width}; });
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(150);
+    return got;
+  };
+  const pick = async (p, which) => { await p.click('.top-menu'); await p.click(`.menu-lang button:${which}-child`); };
   const p = await open(phone);
-  check('EN/FR is on the top bar on a phone, at thumb size', await reach(p) >= 44, await reach(p));
+  let at = await reach(p);
+  check('on a phone the language is first in Settings, at thumb size, and off the top bar with feedback', at.h >= 44 && at.first && at.bar === 0, JSON.stringify(at));
   await p.evaluate(() => { const {store, data} = window.__xk8; store.set({mode: 'jobs', job: {id: data.jobs.items[0].id, step: 1}, selected: null}); });
   await p.waitForTimeout(250);
   const before = await p.evaluate(() => { const s = window.__xk8.store.get(); return `${s.mode} ${s.job.id} ${s.job.step}`; });
-  await p.click('.seg-lang button:last-child');
+  await pick(p, 'last');
   await p.waitForFunction(() => document.documentElement.lang === 'fr');
   let l = await lang(p);
   check('French changes the page without a reload, with the job step kept', before === await p.evaluate(() => { const s = window.__xk8.store.get(); return `${s.mode} ${s.job.id} ${s.job.step}`; }), before);
@@ -813,10 +822,12 @@ await wk.close();
   await p.waitForFunction(() => window.__xk8);
   l = await lang(p);
   check('French survives a reload', l.html === 'fr' && l.store === 'fr', JSON.stringify(l));
-  check('the button shows French on', await p.getAttribute('.seg-lang button:last-child', 'aria-pressed') === 'true');
+  await p.click('.top-menu');
+  check('the button shows French on', await p.getAttribute('.menu-lang button:last-child', 'aria-pressed') === 'true');
+  await p.keyboard.press('Escape');
   await p.evaluate(() => window.__xk8.ui.select('brakes.caliper-front'));
   await p.waitForTimeout(200);
-  await p.click('.seg-lang button:first-child');
+  await pick(p, 'first');
   await p.waitForFunction(() => document.documentElement.lang === 'en');
   l = await lang(p);
   check('English comes back, with the selection kept', !/l=/.test(l.hash) && l.saved === 'en' && await p.evaluate(() => window.__xk8.store.get().selected) === 'brakes.caliper-front', JSON.stringify(l));
@@ -824,7 +835,8 @@ await wk.close();
   await p.context().close();
 
   const side = await open({viewport: {width: 844, height: 390}, deviceScaleFactor: 2, isMobile: true, hasTouch: true});
-  check('EN/FR is on the top bar on its side', await reach(side) >= 30, await reach(side));
+  at = await reach(side);
+  check('on its side the language is in Settings too', at.h >= 30 && at.first, JSON.stringify(at));
   await side.context().close();
 
   // No fr.js at all: a copy of the page on its own.
@@ -863,6 +875,8 @@ await wk.close();
     await p.waitForTimeout(300);
     return {p, ctx, net, queue: () => p.evaluate(() => JSON.parse(localStorage.getItem('xk8-feedback-queue') ?? '[]').length)};
   }
+  /** A phone has no feedback button in its top bar: Send feedback is in Settings. */
+  const openFb = async (p) => { await p.locator('.top-menu').tap(); await p.locator('.menu-feedback').tap(); };
   const STEP = {mode: 'jobs', job: {id: 'brake-pads-front', step: 2}, selected: null};
   const SCREENS = [['Explore', {mode: 'explore', job: null, selected: null}], ['Run', {mode: 'run', job: null}], ['Jobs', {mode: 'jobs', job: null}], ['a step', STEP], ['Diagnose', {mode: 'diagnose', job: null}], ['Plan', {mode: 'plan', job: null}], ['a part', {mode: 'explore', job: null, selected: 'brakes.caliper-front'}]];
   /** On top of whatever is under it, and touching no other control. */
@@ -878,13 +892,18 @@ await wk.close();
   for (const [shape, device] of [['phone', {viewport: {width: 390, height: PHONE_H}, deviceScaleFactor: 2, hasTouch: true, isMobile: true}], ['desktop', {viewport: {width: 1440, height: 900}}]]) {
     const {p, ctx, net} = await fbPage(browser, device, '#/explore?v=4.0-na-coupe-1999');
     const bad = [];
-    for (const [name, patch] of SCREENS) {
+    for (const [name, patch] of shape === 'phone' ? [] : SCREENS) {
       await p.evaluate((x) => window.__xk8.store.set(x), patch);
       await p.waitForTimeout(250);
       const c = await clear(p);
       if (!c.ok) bad.push(`${name}: ${c.detail}`);
     }
-    check(`feedback button is clear of every control on every screen, ${shape}`, !bad.length, bad.join(' | '));
+    if (shape === 'phone') {
+      check('on a phone the top bar has no feedback button', !(await p.locator('.fb-btn').isVisible()));
+      await p.locator('.top-menu').tap();
+      check('and Send feedback is in Settings', await p.locator('.menu-feedback').isVisible());
+      await p.keyboard.press('Escape');
+    } else check(`feedback button is clear of every control on every screen, ${shape}`, !bad.length, bad.join(' | '));
     check(`nothing is sent until someone presses Send, ${shape}`, net.posts.length === 0 && net.other === 0, `${net.posts.length} ${net.other}`);
     await ctx.close();
   }
@@ -892,7 +911,7 @@ await wk.close();
   // the form, on a phone
   {
     const {p, ctx, net, queue} = await fbPage(browser, {viewport: {width: 390, height: PHONE_H}, deviceScaleFactor: 2, hasTouch: true, isMobile: true}, '#/plan?v=4.0-na-coupe-1999');
-    await p.locator('.fb-btn').tap();
+    await openFb(p);
     await p.waitForSelector('.dlg-feedback');
     await p.waitForTimeout(450); // the dialog's rise
     check('the button opens the form with three big choices', await p.locator('.fb-choice').count() === 3 && (await p.locator('.fb-choice').first().boundingBox()).height >= 44);
@@ -917,7 +936,7 @@ await wk.close();
     await p.waitForTimeout(100);
     check('and it closes', await p.locator('.dlg-feedback').count() === 0);
 
-    await p.locator('.fb-btn').tap();
+    await openFb(p);
     await p.locator('.fb-choice', {hasText: 'Thank you'}).tap();
     await p.click('.fb-send');
     await p.waitForSelector('.fb-done');
@@ -961,7 +980,7 @@ await wk.close();
 
     // when it does not go
     const trySend = async (text) => {
-      await p.locator('.fb-btn').tap();
+      await openFb(p);
       await p.locator('.fb-choice', {hasText: 'Something is wrong'}).tap();
       await p.fill('#fb-message', text);
       await p.click('.fb-send');
@@ -1045,8 +1064,6 @@ await wk.close();
   {
     const engine = await webkit.launch();
     const {p, ctx, net, queue} = await fbPage(engine, PHONE, '#/job/brake-pads-front/3?v=4.0-na-coupe-1999');
-    const c = await clear(p);
-    check('WebKit: the button is clear in a step', c.ok, c.detail);
     await p.evaluate(() => document.querySelector('.fb-here').scrollIntoView());
     await p.locator('.fb-here').tap();
     await p.waitForSelector('.dlg-feedback');
@@ -1057,7 +1074,7 @@ await wk.close();
     check('WebKit: it sends', net.posts[0]?.message === 'From WebKit' && net.posts[0].aboutKind === 'step', JSON.stringify(net.posts[0])?.slice(0, 120));
     await p.tap('.fb-done .fb-send');
     net.reply = () => 'abort';
-    await p.locator('.fb-btn').tap();
+    await openFb(p);
     await p.locator('.fb-choice', {hasText: 'I have an idea'}).tap();
     await p.fill('#fb-message', 'Held in WebKit');
     await p.tap('.fb-send');
@@ -1212,7 +1229,7 @@ await wk.close();
   const home = await open({viewport: {width: 1440, height: 900}}, '#/explore?v=4.0-na-coupe-1999');
   await home.evaluate(() => window.__xk8.store.set({linked: null, chosen: true}));
   await home.waitForTimeout(200);
-  check('with no mileage the home asks for it', /Enter your mileage/.test(await home.textContent('.ex-due')));
+  check('with no mileage the home has no service row, and no newcomer choices once the car is chosen', await home.locator('.ex-due, .choice').count() === 0);
   await home.evaluate(() => localStorage.setItem('xk8-workshop-plan', JSON.stringify({miles: 29400, lastMiles: 20100, lastDate: new Date(Date.now() - 300 * 864e5).toISOString().slice(0, 10)})));
   await home.reload();
   await home.waitForFunction(() => window.__xk8, null, {timeout: 120000});

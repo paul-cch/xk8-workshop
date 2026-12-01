@@ -127,6 +127,8 @@ html.garage .ws-tag, html.garage .ws-lik, html.garage .ws-urg, html.garage .vin-
 .top .top-menu, .top .fb-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0 !important; color: var(--ink-2); }
 html.touch-nav .top .top-menu, html.touch-nav .top .fb-btn { width: var(--tap); height: var(--tap); }
 .top .seg-lang { margin: 0 4px; }
+/* A phone's top bar holds three things: the car, search and the gear. Language and feedback are in Settings. */
+html.touch-nav .top .seg-lang, html.touch-nav .top .fb-btn { display: none; }
 .ex-legal { padding: 4px var(--pad) 28px; color: var(--ink-3); }
 .ex-show { padding-top: 12px; }
 
@@ -143,9 +145,8 @@ html.garage .link, html.garage #ui .ws-link { color: #000; text-decoration: unde
 .part-lead { margin: 0 var(--pad) 14px; font-size: 1.02rem; color: var(--ink-2); }
 
 .menu-feedback { display: none; }
+html.touch-nav .menu-feedback { display: block; margin-top: 12px; } /* a phone's top bar has no feedback button */
 @media (max-width: 359px) {
-  html.touch-nav .top .fb-btn { display: none; }
-  .menu-feedback { display: block; margin-top: 12px; }
   html.touch-nav .mode-label { white-space: normal; }
   html.touch-nav.garage .modes .mode { font-size: .74rem; }
 }

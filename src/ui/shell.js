@@ -344,12 +344,18 @@ export function mount(el, app) {
   const searchWords = h('span');
   const searchBtn = h('button.search-btn', {type: 'button', onclick: () => ui.openSearch()}, [icon('search'), searchWords, h('kbd', /Mac|iP/.test(navigator.platform) ? 'Cmd K' : 'Ctrl K')]);
   const carBtn = h('button.car-btn', {type: 'button', onclick: () => ui.openCar()});
-  // Each language names itself, so a reader who cannot read the page can still find their own.
+  // Each language names itself, so a reader who cannot read the page can still find their own. A phone has no room for it
+  // in the top bar: there it is the first thing in Settings, behind the gear, which needs no words.
   const langs = seg({options: [{value: 'en', label: 'EN', aria: 'English'}, {value: 'fr', label: 'FR', aria: 'Français'}], value: store.get().lang, onChange: async (v) => { await app.setLang(v); langs.set(store.get().lang); }, className: 'seg-lang'});
   const spacer = h('div.top-space');
   // Units and large text are set once and left: one quiet button holds them, on every screen.
   const menuBtn = h('button.toggle.top-menu', {type: 'button', onclick: () => {
+    const phone = document.documentElement.classList.contains('touch-nav');
+    const langPick = seg({label: t('Language'), options: [{value: 'en', label: 'English'}, {value: 'fr', label: 'Français'}], value: store.get().lang, onChange: async (v) => { d.close(); await app.setLang(v); }, className: 'seg-wide'});
+    langPick.classList.add('menu-lang');
     const d = dialog({title: t('Settings'), body: [
+      phone && h('h3.lab', t('Language')),
+      phone && langPick,
       h('h3.lab', t('Appearance')),
       seg({label: t('Appearance'), options: [{value: 'auto', label: t('Auto|appearance')}, {value: 'light', label: t('Light|appearance')}, {value: 'dark', label: t('Dark|appearance')}], value: store.get().theme, onChange: (v) => store.set({theme: v}), className: 'seg-wide'}),
       h('h3.lab', t('Tightening units')),

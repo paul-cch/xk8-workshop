@@ -49,7 +49,7 @@ const STATES = [
   ['search', (x) => { x.store.set({mode: 'explore', job: null, selected: null, view: 'hero'}); x.ui.openSearch('oil'); }],
   ['car', (x) => x.ui.openCar()],
   ['settings', () => '.top-menu'],
-  ['feedback', () => '.fb-btn'],
+  ['feedback', (x) => { x.ui.feedback(); }], // the same form from the top bar on a wide screen and from Settings on a phone
 ];
 
 const measure = (allowed) => {

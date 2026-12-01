@@ -586,7 +586,7 @@ function renderStep(app, job, s, i, root) {
     warning,
     text,
     stepTools(job, st),
-    unsized(st) && h('p.ws-small.ws-mute', t('We do not know the socket size for this step. Check it on the car before you start.')),
+    unsized(st) && h('p.ws-small.ws-mute', t('Socket size not on record. Check it on the car first.')),
     st.torque.length > 0 && !torques.length && h('p.ws-none', t('We have no figure for your car. Any number in the text is from another model.')),
     !pinned && blocks,
     stepWatch(app, s, job, st),
