@@ -1,6 +1,7 @@
 # Drives the installed iPhone app with real taps, from a second app that only hosts the tests.
 # Garage: the first-launch notice, an oil-and-filter job that survives a relaunch, in both languages, then the share sheet.
 # TouchWorkshop: 48 pt touch targets, French, search, the privacy text, and the layout in landscape.
+# StoreShots: not a check. It takes the App Store screenshots, and is skipped unless TEST_RUNNER_STORE_SHOTS names a folder.
 #
 # On a Mac, with the app built and freshly installed on a booted simulator (README, "Run it on a phone").
 # Garage expects the notice and starts the job from nothing, so uninstall the app first if it has been used:

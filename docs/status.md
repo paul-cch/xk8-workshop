@@ -26,13 +26,14 @@ Not done yet, and each needs Paul:
 
 - No physical phone has run either app.
 - The Mac has an Apple Development certificate for the team in the Xcode project, but Xcode is not signed in to the
-  account, so it cannot yet build for a real iPhone or archive for the App Store.
+  account, so it cannot yet build for a real iPhone or sign an archive for the App Store. An unsigned archive builds.
+- Whether that Apple Account is a paid member of the Apple Developer Program could not be checked from here.
 - There is no Google Play upload key and no listing in either store.
 
 ## App Store preparation
 
-Done on 30 November 2026, to clear what App Review would reject. Nothing was sent to Apple, and the site was not
-deployed, so none of this is live. The drafts for the listing, and the list of what is Paul's to decide and do, are in
+Done on 30 November 2026, to clear what App Review would reject, and merged and deployed on 1 December. Nothing has been
+sent to Apple. The drafts for the listing, and the list of what is Paul's to decide and do, are in
 [docs/app-store/](app-store/README.md).
 
 - **Privacy and help pages.** A website build now writes `/privacy` and `/support`, and `/confidentialite` and
@@ -83,9 +84,16 @@ trials on the simulator from a fresh install. A release archive for a real iPhon
 unsigned (`xcodebuild archive`, Release, `CODE_SIGNING_ALLOWED=NO`): it compiles, is 5.5 MB, `arm64` only, built with the
 iOS 27.2 SDK, and holds the app's privacy manifest and Capacitor's two. Its version is 0.1.0, build 1.
 
+Deployed on 1 December 2026, after the merge, with a token Paul supplied for it: deployment `65b653d8`. `/privacy`,
+`/confidentialite`, `/support` and `/assistance` answer 200 on https://xk8.paulcouach.com and match the release build
+byte for byte, as do the page, `fr.js`, the service worker and the share card. The worker answers the site's and the
+iPhone app's origins with 204 and a stranger's with 403. No message was sent through the live help form.
+
+The App Store screenshots were taken the same day, in English and French, by `tools/ios-trial/Tests/StoreShots.swift`.
+`docs/app-store/screenshots.md` says how to take them again and where they are.
+
 Still open:
 
-- The pages reach the live site only with a deploy, and Apple needs their addresses to load.
 - Whether outside links leave the app for Safari on an iPhone was not tried. The age rating answer on web access
   depends on it.
 - Hands-free listening is unproven in the iOS web view. The microphone and speech strings are in `Info.plist` for it.

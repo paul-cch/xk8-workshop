@@ -29,25 +29,42 @@ Other rules on the page:
 
 ## Taking them
 
-On the Mac, with the app installed on a booted simulator:
+`tools/ios-trial/Tests/StoreShots.swift` takes them from the installed app with real taps, so they can be taken again
+after any change. On the Mac, with the app built and freshly installed on a booted simulator (the simulator's own
+language left in English):
 
 ```
-xcrun simctl io booted screenshot shot-1.png
+xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 --dataNetwork wifi
+cd tools/ios-trial && xcodegen generate
+TEST_RUNNER_STORE_SHOTS=/tmp/store-shots TEST_RUNNER_STORE_LANG=en xcodebuild test -project GarageTrial.xcodeproj \
+  -scheme GarageTrial -destination 'platform=iOS Simulator,name=<simulator>' -only-testing:GarageTests/StoreShots
 ```
 
-A simulator screenshot is a PNG at the device's full pixel size. If App Store Connect refuses it for an alpha channel,
-flatten it: `sips -s format jpeg shot-1.png --out shot-1.jpg`.
+Uninstall and reinstall the app, then run it again with `TEST_RUNNER_STORE_LANG=fr` for the French set. A run takes
+under two minutes. Without `TEST_RUNNER_STORE_SHOTS` the test is skipped, so the ordinary trial run is unchanged. If a
+label it presses has changed, it stops and writes what was on the screen to `missing.txt` in the same folder.
 
-## A shot list
+Each picture is a PNG at the simulator's full size, with no alpha channel: 1206 x 2622 on the iPhone 17 Pro. For the
+large-display set, run it on an iPhone 17 Pro Max simulator.
 
-Six, in the order a buyer should see them. Guideline 2.3.3 wants the app in use, not a title card.
+## The pictures
 
-1. The first screen: the whole car, with the four ways in.
-2. The car pulled apart, a part selected with its panel open.
-3. The engine running with the block cut open.
-4. A job step: the part lit on the car, the torque, "Step done".
-5. A fault code looked up in "What's wrong".
-6. The service plan for a mileage, in dark mode.
+Seven for each language, numbered in the order a buyer should see them. Guideline 2.3.3 wants the app in use, not a
+title card, and these are the app itself.
 
-Choose a car first, so the top bar shows a real model year. My advice is to add no headline over the pictures that
-names the maker: the car's name in the app's own top bar is the app in use, and a banner is marketing.
+| File | What it shows |
+|---|---|
+| `1-home` | The whole car, with the four ways in |
+| `2-apart` | The car pulled apart, a part chosen with its panel open |
+| `3-engine` | The engine running, cut open, with the four strokes named |
+| `4-job-step` | A step of the oil change: the part lit on the car, the words, Done and Next |
+| `4b-job-torque` | The same step raised to its tightening figure and where it comes from |
+| `5-fault-code` | Fault code P0171: how urgent, and the causes, most likely first |
+| `6-service-plan` | The service plan at 84,000 miles, in dark |
+
+Both sets were taken on 1 December 2026 on the iPhone 17 Pro simulator, from the code as merged that day. They are not
+in the repository. They are in `~/xk8-app-store/screenshots/` on the workstation and `~/Documents/xk8-store-shots/` on
+the Mac. Once a car is chosen, none of the seven shows the app's name, so a rename does not make them stale.
+
+My advice is to add no headline over the pictures that names the maker: the car's name in the app's own top bar is the
+app in use, and a banner is marketing.
