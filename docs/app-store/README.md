@@ -1,6 +1,7 @@
 # App Store submission
 
 Drafts to paste into App Store Connect, and the decisions that are still Paul's. Nothing here has been sent to Apple.
+The website was deployed on 1 December 2026, so the privacy and help addresses in the listing load.
 Apple's rules were read on 30 November 2026; each file names the page it relies on, so check that page again on the day.
 
 | File | What it is for |
@@ -12,7 +13,7 @@ Apple's rules were read on 30 November 2026; each file names the page it relies 
 | [app-privacy.md](app-privacy.md) | The App Privacy answers, matching `PrivacyInfo.xcprivacy` and the privacy page |
 | [age-rating.md](age-rating.md) | The age rating questionnaire, answer by answer |
 | [compliance.md](compliance.md) | Export compliance, the EU trader declaration, content rights, price, devices |
-| [screenshots.md](screenshots.md) | The screenshot sizes Apple asks for today, and a shot list |
+| [screenshots.md](screenshots.md) | The screenshot sizes Apple asks for today, how the pictures are taken, and where they are |
 
 ## Decide before anything is created at Apple
 
@@ -38,10 +39,10 @@ Apple's rules were read on 30 November 2026; each file names the page it relies 
       99 US dollars a year, shown in pounds at that step. It renews each year until cancelled in Settings.
    6. Afterwards, check the team in Xcode against the one the project names (`62L3SH9232`), and change the project if
       they differ.
-2. Ask for a deploy of the website, so `/privacy` and `/support` exist. Apple rejects a listing whose addresses do not load.
-3. Sign Xcode in on the Mac, archive, and upload the build.
-4. Create the app record with the chosen name and the bundle identifier above, paste these drafts, and add screenshots.
-5. Install the TestFlight build on a real iPhone and try it, hands-free included, before pressing Submit. No real phone
+2. Sign Xcode in on the Mac, archive, and upload the build. An unsigned release archive already builds.
+3. Create the app record with the chosen name and the bundle identifier above, paste these drafts, and add the
+   screenshots ([screenshots.md](screenshots.md) says where they are).
+4. Install the TestFlight build on a real iPhone and try it, hands-free included, before pressing Submit. No real phone
    has run the app yet.
 
 ## What a reviewer is most likely to question
