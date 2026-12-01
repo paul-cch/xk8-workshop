@@ -67,8 +67,8 @@ export function mount(el, app) {
     fill(peek,
       s.chosen && dueRow(s),
       job && h('button.ws-row.ws-row--ink.ex-carry', {type: 'button', onclick: () => store.set({mode: 'jobs', job: {id: job.id, step: job.step}, selected: null, isolate: null})}, [h('span.ws-row-main', [h('strong', t('Carry on: {job}', {job: job.title})), h('span', job.stepTitle ? t('Step {n} of {total}, {title}', {n: job.step + 1, total: job.of, title: job.stepTitle}) : t('Step {n} of {total}', {n: job.step + 1, total: job.of}))]), icon('right')]),
-      // The four ways in are for a newcomer. Once the car is chosen, the mode bar is the one way to each place.
-      !s.chosen && h('div.choices', {role: 'group', 'aria-label': t('What do you want to do?')}, CHOICES.map(([what, word]) => h('button.choice', {type: 'button', dataset: {what}, onclick: () => app.ui.begin(what)}, t(word)))),
+      // The four ways in are for a newcomer. Once they have chosen a car or been anywhere else, the mode bar is the one way to each place.
+      !s.chosen && !s.started && h('div.choices', {role: 'group', 'aria-label': t('What do you want to do?')}, CHOICES.map(([what, word]) => h('button.choice', {type: 'button', dataset: {what}, onclick: () => app.ui.begin(what)}, t(word)))),
     );
   }
 
@@ -287,6 +287,7 @@ export function mount(el, app) {
     if (id && (!changed || changed.has('selected') || changed.has('variant') || changed.has('units'))) renderPart(id);
     if (!id && shown) setPrintable(null);
     if (!id) shown = null;
+    if (changed?.has('mode') && get().mode !== 'explore' && !get().started) store.set({started: true}); // they have found the mode bar
     const peekChanged = !changed || changed.has('lastJob') || changed.has('lastStep') || changed.has('chosen') || changed.has('doneSteps') || changed.has('mode');
     if (peekChanged) renderPeek();
     if (changed?.has('selected') || peekChanged) app.ui.sheetChanged?.(); // the peek differs between home, service due, carry on, and a part
