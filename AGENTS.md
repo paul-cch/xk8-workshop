@@ -1,9 +1,10 @@
 # XK8 Workshop
 
-An interactive 3D workshop for the Jaguar XK8 and XKR (X100, 1996 to 2006), live at https://xk8.paulcouach.com. Vanilla ES
-modules and three.js, bundled by esbuild into one self-contained `dist/index.html` that opens from `file://` and offline.
-French loads on demand as `dist/fr.js`. A Cloudflare Pages worker runs a private feedback inbox. The same code ships as
-Android and iPhone apps, wrapped by Capacitor.
+An interactive 3D workshop for the Jaguar XK8 and XKR (X100, 1996 to 2006), live at https://xk8.paulcouach.com. Its
+public name is Cutaway Garage (`src/brand.js`); the repository keeps its first name. Vanilla ES modules and three.js,
+bundled by esbuild into one self-contained `dist/index.html` that opens from `file://` and offline. French loads on
+demand as `dist/fr.js`. A Cloudflare Pages worker runs a private feedback inbox. The same code ships as Android and
+iPhone apps, wrapped by Capacitor.
 
 ## Layout
 

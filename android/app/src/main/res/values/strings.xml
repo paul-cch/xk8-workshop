@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">XK8 Workshop</string>
-    <string name="title_activity_main">XK8 Workshop</string>
+    <string name="app_name">Cutaway Garage</string>
+    <string name="title_activity_main">Cutaway Garage</string>
     <string name="package_name">com.paulcouach.garage</string>
     <string name="custom_url_scheme">com.paulcouach.garage</string>
 </resources>

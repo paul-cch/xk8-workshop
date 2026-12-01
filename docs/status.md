@@ -43,8 +43,10 @@ sent to Apple. The drafts for the listing, and the list of what is Paul's to dec
 - **Manual copies.** In the apps, a source that is a copy of a Jaguar manual or bulletin on jagrepair.com or archive.org
   is named and not linked: 247 source entries, 137 distinct documents. That site's own how-to pages, and forum, vendor
   and official links, are kept. The website still links to all of them.
-- **The name is one value**, `APP_NAME` in `src/brand.js`, copied into both phone projects by `npm run mobile:sync`. It
-  still reads "XK8 Workshop": the store name is not chosen.
+- **The name is one value**, `APP_NAME` in `src/brand.js`, copied into both phone projects by `npm run mobile:sync`.
+  Since 1 December 2026 it is "Cutaway Garage", Paul's choice for the apps and the website. It was "XK8 Workshop".
+  Checked with the new name on the Mac: both iPhone trials, an unsigned release archive, and `npm run test:ui` 8 of 8.
+  The Android app was not rebuilt; only its name string changed.
 - **The bundle identifier is `com.paulcouach.garage`**, on both platforms. It was `com.paulcouach.xk8workshop`.
 - **iPhone project.** iPhone only, `arm64` as the required capability, the export-compliance key set to no, and a
   privacy manifest that declares the feedback form's email address and message.
