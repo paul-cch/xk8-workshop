@@ -75,5 +75,5 @@ It does not reach these, which name the car or the site and are separate decisio
 - Storage keys (`xk8-workshop`, `xk8-workshop-plan`, `xk8-feedback-queue`). Renaming them would lose saved state.
 - `README.md`, `AGENTS.md` and the other docs.
 
-The website is renamed with the apps: Paul chose one name everywhere on 1 December 2026. The site shows the new name
-from its next deploy.
+The website is renamed with the apps: Paul chose one name everywhere on 1 December 2026, and the site was deployed with
+the new name the same day.

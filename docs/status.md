@@ -1,6 +1,6 @@
 # Status
 
-Live at https://xk8.paulcouach.com. The older address, https://xk8-workshop.pages.dev, serves the same site.
+Live at https://xk8.paulcouach.com, under the name Cutaway Garage since 1 December 2026. The older address, https://xk8-workshop.pages.dev, serves the same site.
 
 ## Mobile app trial
 
@@ -90,6 +90,10 @@ Deployed on 1 December 2026, after the merge, with a token Paul supplied for it:
 `/confidentialite`, `/support` and `/assistance` answer 200 on https://xk8.paulcouach.com and match the release build
 byte for byte, as do the page, `fr.js`, the service worker and the share card. The worker answers the site's and the
 iPhone app's origins with 204 and a stranger's with 403. No message was sent through the live help form.
+
+The site was deployed again that afternoon with the new name, deployment `2a1099c7`, when Paul said to: the page, the
+four plain pages, `fr.js`, the service worker, the share card and the manifest match the release build byte for byte, and
+the worker answers as before.
 
 The App Store screenshots were taken the same day, in English and French, by `tools/ios-trial/Tests/StoreShots.swift`.
 `docs/app-store/screenshots.md` says how to take them again and where they are.
