@@ -95,6 +95,7 @@ final class Tour: XCTestCase {
 
         press("Fix it"); stop("fix")
         drag(from: 0.75, to: 0.35); stop("fix-scrolled")
+        drag(from: 0.35, to: 0.75) // back to the top of the list, where the job is in reach
         press("Engine oil and filter", contains: true); stop("job")
         drag(from: 0.75, to: 0.35); stop("job-scrolled")
         drag(from: 0.75, to: 0.35); stop("job-scrolled-more")

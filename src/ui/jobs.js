@@ -86,6 +86,7 @@ export function section(key, title, count, ...kids) {
 }
 
 const openedFolds = new Set();
+export const openFold = (key) => openedFolds.add(key);
 /** The same section, shut until someone opens it: what an expert wants sits one tap behind the plain answer. */
 export function fold(key, title, count, ...kids) {
   return h('details.ws-sec', {open: openedFolds.has(key), ontoggle: (e) => { if (e.target.open) openedFolds.add(key); else openedFolds.delete(key); }},
@@ -472,13 +473,14 @@ const NOT_ORDINARY = new Set(['jump-leads', 'battery-charger', 'piston-retract-t
 function diyAnswer(job, kit, seen) {
   const time = job.hoursDiy;
   const list = needs(job, kit);
+  // The section is named for a screen reader. On the page the card says only what it has to: no question over the answer, no
+  // "Yes" where who it suits already says so, and no label over a sentence that explains itself.
   return h('section.ws-diy', {'aria-label': t('Can I do this myself?')},
-    h('h3', t('Can I do this myself?')),
-    h('p.ws-diy-answer', t(ANSWER[job.diy.answer])),
+    job.diy.answer !== 'yes' && h('p.ws-diy-answer', t(ANSWER[job.diy.answer])),
+    h('p.ws-diy-suits', gloss(job.diy.suits, seen)),
+    time != null && h('p.ws-diy-time', t('About {time} if you have done it before. Allow twice that the first time.', {time: hoursText(time)}), time >= WEEKEND_H && ` ${t('Keep a whole weekend free.')}`, ' ', h('span.ws-mute', t('This is an estimate, not a Jaguar figure.'))),
     h('dl',
-      h('dt', t('Who it suits')), h('dd', gloss(job.diy.suits, seen)),
       list.length > 0 && [h('dt', t('What you need')), h('dd', h('ul.ws-need', list.map((x) => h('li', x))))],
-      time != null && [h('dt', t('How long it really takes')), h('dd', t('About {time} if you have done it before. Allow twice that the first time.', {time: hoursText(time)}), time >= WEEKEND_H && ` ${t('Keep a whole weekend free.')}`, ' ', h('span.ws-mute', t('This is an estimate, not a Jaguar figure.')))],
       h('dt', t('When to stop and call a garage')), h('dd', gloss(job.diy.stop, seen))));
 }
 const WEEKEND_H = 6;
