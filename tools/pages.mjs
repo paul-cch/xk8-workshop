@@ -1,7 +1,7 @@
 // The site's two plain pages, each in English and French: privacy.html and confidentialite.html, support.html and
 // assistance.html. Cloudflare Pages serves them without the .html. tools/build.mjs calls writePages() on every website
 // build; the words are in src/pages/, and the French comes from i18n/fr like the rest. No script runs on the privacy
-// page. The help page has one, which posts its form to the feedback inbox.
+// page. The help page has one, which shows its form and posts it to the feedback inbox.
 import fs from 'node:fs';
 import path from 'node:path';
 import {DOC_TITLE} from '../src/i18n.js';
@@ -40,7 +40,7 @@ button:disabled{opacity:.6}
 /** The form of the help page. Its script holds the few words it may have to say. */
 function form(say) {
   const words = Object.fromEntries(['send', 'sending', 'empty', 'sent', 'failed', 'busy'].map((k) => [k, say(FORM[k])]));
-  return `<form id="write">
+  return `<form id="write" hidden>
 <fieldset><legend>${esc(say(FORM.kind))}</legend>
 ${FORM.kinds.map(([value, label]) => `<label class="choice"><input type="radio" name="kind" value="${value}" required> ${esc(say(label))}</label>`).join('\n')}
 </fieldset>
@@ -53,16 +53,18 @@ ${FORM.kinds.map(([value, label]) => `<label class="choice"><input type="radio" 
 <button type="submit">${esc(words.send)}</button>
 </form>
 <p id="say" role="status"></p>
+<noscript><p>${esc(say(FORM.noscript))}</p></noscript>
 <script>(()=>{
 const T=${JSON.stringify(words).replace(/</g, '\\u003c')};
 const f=document.getElementById('write'),say=document.getElementById('say'),b=f.querySelector('button');
+f.hidden=false;
 f.addEventListener('submit',async(e)=>{
 e.preventDefault();
 const d=new FormData(f),kind=d.get('kind'),message=String(d.get('message')||'').trim();
 if(!message&&kind!=='thanks'){say.textContent=T.empty;f.message.focus();return}
 say.textContent='';b.disabled=true;b.textContent=T.sending;
 let r=null;
-try{r=await fetch('${SITE}/api/feedback',{method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers:{'content-type':'application/json'},body:JSON.stringify({kind,message,contact:String(d.get('contact')||'').trim(),page:'',car:'',aboutKind:'',about:'',website:String(d.get('website')||'')})})}catch(err){}
+try{r=await fetch('${SITE}/api/feedback',{method:'POST',signal:AbortSignal.timeout(20000),mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers:{'content-type':'application/json'},body:JSON.stringify({kind,message,contact:String(d.get('contact')||'').trim(),page:'',car:'',aboutKind:'',about:'',website:String(d.get('website')||'')})})}catch(err){}
 b.disabled=false;b.textContent=T.send;
 if(r&&r.ok){f.hidden=true;say.textContent=T.sent}else say.textContent=r&&r.status===429?T.busy:T.failed;
 });

@@ -23,7 +23,7 @@ function block(app, d, [kind, a, b]) {
 export function openPrivacy(app) {
   const d = dialog({title: t(PRIVACY.title), className: 'dlg-page', body: [
     PRIVACY.blocks.map((x) => block(app, () => d, x)),
-    h('p.page-date', t('Last updated {date}', {date: fmtDate(new Date(PRIVACY.updated))})),
+    h('p.page-date', t('Last updated {date}', {date: fmtDate(new Date(`${PRIVACY.updated}T12:00`))})),
   ]});
   return d;
 }
@@ -33,6 +33,7 @@ export function firstNotice(app) {
   if (store.get().warned) return;
   let again = false; // closing to change language is not an answer
   const langs = seg({options: [{value: 'en', label: 'EN', aria: 'English'}, {value: 'fr', label: 'FR', aria: 'Français'}], value: store.get().lang, className: 'seg-lang', onChange: async (v) => {
+    if (v === store.get().lang) return;
     await app.setLang(v);
     again = true;
     d.close();

@@ -27,8 +27,17 @@ Apple's rules were read on 30 November 2026; each file names the page it relies 
 
 ## Only Paul can do
 
-1. Join the Apple Developer Program as an individual, with the team the Xcode project names (`62L3SH9232`), or change the
-   team in Xcode to the one that joined.
+1. Join the Apple Developer Program as an individual. It cannot be done for him: Apple asks for his own device, a photo
+   of his identity document, his agreement to its licence and a payment from his Apple Account. From Apple's "Enrolling
+   in the app" page, read on 1 December 2026:
+   1. Install Apple's "Apple Developer" app on the iPhone (or the Mac) and open its Account tab.
+   2. Sign in with the Apple Account that will own the app. Two-factor authentication must be on.
+   3. Press Enroll Now. Give the legal name, exactly as on the document: it is shown on the App Store as the seller.
+   4. Photograph a passport or driving licence when asked.
+   5. Choose Individual, agree to the Apple Developer Program License Agreement, and press Subscribe. Apple's price is
+      99 US dollars a year, shown in pounds at that step. It renews each year until cancelled in Settings.
+   6. Afterwards, check the team in Xcode against the one the project names (`62L3SH9232`), and change the project if
+      they differ.
 2. Ask for a deploy of the website, so `/privacy` and `/support` exist. Apple rejects a listing whose addresses do not load.
 3. Sign Xcode in on the Mac, archive, and upload the build.
 4. Create the app record with the chosen name and the bundle identifier above, paste these drafts, and add screenshots.

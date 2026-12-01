@@ -63,6 +63,26 @@ Checked the same day:
   drag and tap. The emulator was online this time, not in airplane mode.
 - The four plain pages were opened in Chromium at phone width, in light and dark.
 
+Reviewed on 1 December 2026 by a second agent that had not written the change. It found one claim on the privacy page
+that went too far, and smaller gaps. All were fixed before the merge:
+
+- The page said the spam tag "cannot be turned back into the address". The tag is keyed with `INBOX_HASH`, so whoever
+  holds that key could test addresses against it. The page now says the tag can be matched to an address only with the
+  server's secret key, and that this is never done.
+- The page now lists the name, VIN, price and notes of a car being inspected among what stays on the device, says a
+  message also waits when the inbox is busy, and gives the reason a message is handled.
+- The App Review notes and the App Privacy answers said the same things as the page again: the privacy-enhanced
+  YouTube player, the phone's own speech service, and film pictures loading from YouTube.
+- The help page's form is hidden until its script runs, so a browser without JavaScript no longer puts the message in
+  the address bar. Its request gives up after 20 seconds.
+- The date under the in-app privacy text no longer shows a day early west of Greenwich. Tapping the language already
+  chosen on the first-launch notice no longer redraws it. `tools/app-name.mjs` survives a double quote in the name.
+
+Checked again on the fixed code, the same day: `npm test` 7 of 7, `npm run test:ui` 8 of 8 on the Mac, and both iPhone
+trials on the simulator from a fresh install. A release archive for a real iPhone was also built for the first time,
+unsigned (`xcodebuild archive`, Release, `CODE_SIGNING_ALLOWED=NO`): it compiles, is 5.5 MB, `arm64` only, built with the
+iOS 27.2 SDK, and holds the app's privacy manifest and Capacitor's two. Its version is 0.1.0, build 1.
+
 Still open:
 
 - The pages reach the live site only with a deploy, and Apple needs their addresses to load.

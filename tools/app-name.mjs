@@ -10,11 +10,12 @@ import {APP_NAME} from '../src/brand.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const xml = (s) => s.replace(/[&<>]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const android = (s) => xml(s).replace(/['"]/g, '\\$&'); // a bare quote in strings.xml is syntax
 const PLACES = [
-  ['capacitor.config.json', /("appName": )"[^"]*"/, (m, key) => `${key}${JSON.stringify(APP_NAME)}`],
+  ['capacitor.config.json', /("appName": )"(?:[^"\\]|\\.)*"/, (m, key) => `${key}${JSON.stringify(APP_NAME)}`],
   ['ios/App/App/Info.plist', /(<key>CFBundleDisplayName<\/key>\s*<string>)[^<]*(<\/string>)/, (m, a, b) => `${a}${xml(APP_NAME)}${b}`],
-  ['android/app/src/main/res/values/strings.xml', /(<string name="app_name">)[^<]*(<\/string>)/, (m, a, b) => `${a}${xml(APP_NAME).replace(/'/g, '\\\'')}${b}`],
-  ['android/app/src/main/res/values/strings.xml', /(<string name="title_activity_main">)[^<]*(<\/string>)/, (m, a, b) => `${a}${xml(APP_NAME).replace(/'/g, '\\\'')}${b}`],
+  ['android/app/src/main/res/values/strings.xml', /(<string name="app_name">)[^<]*(<\/string>)/, (m, a, b) => `${a}${android(APP_NAME)}${b}`],
+  ['android/app/src/main/res/values/strings.xml', /(<string name="title_activity_main">)[^<]*(<\/string>)/, (m, a, b) => `${a}${android(APP_NAME)}${b}`],
 ];
 
 let changed = 0;

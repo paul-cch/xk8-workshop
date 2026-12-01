@@ -18,7 +18,7 @@ The 3D model, all the data and both languages are inside the app. To check:
 2. Tap "Fix it", choose "Engine oil and filter", tap "Start the job".
 3. Tick "Step done", tap "Next step", then close the app from the app switcher.
 4. Open it again. "Carry on" returns to the step you left.
-Only two things need the network: the repair films (YouTube's standard embedded player, shown after a tap) and sending feedback.
+Only three things need the network: the repair films (YouTube's privacy-enhanced embedded player, shown after a tap), links that open other websites, and sending feedback.
 
 WHAT IS NATIVE
 - Saved state (car, settings, job progress) is kept in the phone's own preferences store, not in web storage.
@@ -26,13 +26,13 @@ WHAT IS NATIVE
 - The 3D car is drawn on the device. Nothing is streamed.
 
 MICROPHONE AND SPEECH
-These are asked for only if the user turns on "Hands-free" inside a job. It reads each step aloud and listens for six words (next, back, repeat, torque, done, stop). The app never records or uploads audio.
+These are asked for only if the user turns on "Hands-free" inside a job. It reads each step aloud and listens for six words (next, back, repeat, torque, done, stop). The app itself never records, stores or receives audio: recognition is done by the phone's own speech service.
 
 CONTENT
 The 3D model is built in code for this app. The text is written for this app, in its own words. Each figure shows its source and a confidence level. Where a source is a copy of a manufacturer's document, the app names the document and its number and does not link to the copy. The app uses no logo or badge of any car maker.
 
 PRIVACY
-Settings (the gear) > Privacy shows the full policy inside the app. The only data that leaves the phone is a feedback message the user chooses to send, with an email address if they want a reply.
+Settings (the gear) > Privacy shows the full policy inside the app. The only data the app sends to us is a feedback message the user chooses to send, with an email address if they want a reply. Film pictures and the film player load from YouTube.
 
 CONTACT
 The speech-bubble button in the top bar opens a feedback form. There is also a form at https://xk8.paulcouach.com/support

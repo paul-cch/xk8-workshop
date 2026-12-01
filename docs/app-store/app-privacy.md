@@ -7,12 +7,16 @@ one and change all three. Source: Apple's "App privacy details" page, read 30 No
 
 Checked against `src/ui/feedback.js` and `worker/_worker.js`:
 
-- The only data the app sends anywhere is a feedback message, when the user presses Send. It holds the kind of message,
+- The only data the app sends to its own server is a feedback message, when the user presses Send. It holds the kind of message,
   the text, an email address if the user typed one, the screen they were on, the car they chose and the job step or part
   it is about. The server adds the time.
 - The server keeps the message until Paul deletes it. It does not keep the IP address: an hourly keyed hash of it counts
-  messages for the spam limit and expires an hour after the last message.
-- The car, settings and progress stay on the phone.
+  messages for the spam limit and expires an hour after the last message. The key is the `INBOX_HASH` secret, so the
+  policy says the tag can be matched to an address only with that key, not that it never can.
+- The car, settings and progress stay on the phone, with the name, VIN, price and notes of any car the user inspects.
+- A message that cannot be sent at once waits on the phone, up to 20 of them, and goes when the app is next open and
+  online.
+- Film pictures and the film player load from YouTube, which sees the phone's IP address. See the second judgement call.
 - There are no analytics, no adverts, no third-party SDK that collects data, and no account.
 
 ## The answers
@@ -65,6 +69,7 @@ What each Capacitor package ships, checked after `npm ci` on 30 November 2026:
 | `@capacitor/preferences` 8.0.1 | No | UserDefaults. Covered by the app's own manifest (`CA92.1`) |
 | `@capgo/capacitor-pdf-generator` 8.0.53 | No | none found |
 
-The Xcode project takes Capacitor itself from the binary package `capacitor-swift-pm` 8.6.2, not from `node_modules`, so
-the two manifests were read in the npm copy and not inside the built frameworks. After the first archive, use Xcode's
-"Generate Privacy Report" on it and compare the report with the table above.
+The Xcode project takes Capacitor itself from the binary package `capacitor-swift-pm` 8.6.2, not from `node_modules`.
+An unsigned release archive built on 1 December 2026 holds three manifests: the app's own, and one each inside
+`Capacitor.framework` and `Cordova.framework`. After the first signed archive, use Xcode's "Generate Privacy Report" on
+it and compare the report with the table above.

@@ -11,7 +11,7 @@ export const SUPPORT = {
 
     ['h', N('Common questions')],
     ['ul', [
-      N('It works without a connection. Only the repair films and sending feedback need the internet.'),
+      N('It works without a connection. Only the repair films, links to other sites and sending feedback need the internet.'),
       N('Your car, settings and progress are saved on your device. Nothing needs an account.'),
       N('Change the language with EN and FR in the top bar. Units, appearance and large text are behind the gear.'),
       N('A job card can be printed from the website, or shared as a PDF from the app.'),
@@ -32,6 +32,7 @@ export const FORM = {
   kind: N('What kind of message is this?'),
   message: N('Your message'),
   contact: N('Your email, if you would like a reply (optional)'),
+  noscript: N('This form needs JavaScript, which is switched off in your browser.'),
   note: N('We receive your message and, if you give it, your email address, which is used only to reply.'),
   send: N('Send'),
   sending: N('Sending'),

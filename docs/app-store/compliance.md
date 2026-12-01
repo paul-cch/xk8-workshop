@@ -36,8 +36,9 @@ Answer **Yes, it does**, and that you are permitted:
   instead. Nothing is downloaded or saved (guideline 5.2.3).
 - Figures are facts gathered from the sources each one names, written in the app's own words (`docs/data-contract.md`).
 - Since this change, the app names a copy of a Jaguar manual by title and document number and does not link to it. The
-  website still links. Paul approved the app change on 30 November 2026; the website is a separate choice, and the switch
-  is one condition in `showProvenance()` in `src/ui/widgets.js` (drop `installed &&`).
+  rule also catches the one copy of ZF's gearbox manual. The website still links. Paul approved the app change on
+  30 November 2026; the website is a separate choice, and the switch is one condition in `showProvenance()` in
+  `src/ui/widgets.js` (drop `installed &&`).
 - JagRepair.com's own how-to pages, and all forum, vendor and official links, are kept.
 
 ## Devices

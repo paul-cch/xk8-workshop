@@ -56,7 +56,7 @@ UPKEEP
 The service schedule for your mileage, fluids and capacities, 363 torque figures, a buying inspection and a shopping list.
 
 MADE FOR THE GARAGE
-- Works with no connection. Only the repair films and sending feedback need the internet.
+- Works with no connection. Only the repair films, links to other sites and sending feedback need the internet.
 - Hands-free reads each step aloud, for when your hands are dirty.
 - Large text, dark mode, Nm or lb ft.
 - Share or print a job card as a PDF.
@@ -129,7 +129,7 @@ L'ENTRETIEN
 Le plan d'entretien selon votre kilométrage, les fluides et les capacités, 363 couples de serrage, une inspection avant achat et une liste d'achats.
 
 FAITE POUR LE GARAGE
-- Fonctionne sans connexion. Seuls les vidéos de réparation et l'envoi d'un avis ont besoin d'Internet.
+- Fonctionne sans connexion. Seuls les vidéos de réparation, les liens vers d'autres sites et l'envoi d'un avis ont besoin d'Internet.
 - Le mode mains libres lit chaque étape à voix haute, quand vos mains sont sales.
 - Grand texte, mode sombre, Nm ou lb ft.
 - Partagez ou imprimez une fiche d'intervention en PDF.
