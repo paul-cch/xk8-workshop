@@ -11,7 +11,7 @@
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Recognise spoken commands to move between job steps.</string>
 	<key>CFBundleDisplayName</key>
-        <string>XK8 Workshop</string>
+        <string>Cutaway Garage</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

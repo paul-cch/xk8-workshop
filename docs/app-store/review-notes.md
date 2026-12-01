@@ -4,7 +4,7 @@ Paste into "App Review Information > Notes". The contact name, phone and email i
 shown only to Apple. Sign-in required: **No**.
 
 ```
-[APP NAME] is a 3D workshop guide for car owners. The first car it covers is the Jaguar XK8 and XKR (1996 to 2006).
+Cutaway Garage is a 3D workshop guide for car owners. The first car it covers is the Jaguar XK8 and XKR (1996 to 2006).
 
 NO ACCOUNT
 There is no login and no purchase. Everything is available from the first screen.

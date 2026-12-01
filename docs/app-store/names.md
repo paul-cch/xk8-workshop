@@ -4,6 +4,8 @@ Paul's decision of 30 November 2026: the store app will not be an XK8-only app. 
 cars, with the XK8 and XKR as the first. So the name carries no car maker's or model's name, which also removes the
 likeliest rejection (guidelines 4.1(c) and 5.2.1, another developer's product name in an app name).
 
+**Chosen on 1 December 2026: Cutaway Garage.** Paul picked it from a second batch, below. The website takes the same name.
+
 ## Five candidates
 
 Each was searched on 30 November 2026 in the App Store search API, in the UK, US and French stores (top 30 results each).
@@ -20,8 +22,38 @@ search the UK IPO and EUIPO registers for the name in class 9 (software) and cla
 
 Dropped: "Teardown Garage", because Teardown is a well-known game.
 
-**My pick is Workshop Bay.** A subtitle then carries what it is, for example "3D repair guides for your car" (29
-characters). The limit is 30 characters for each (App Store Connect reference, "App information").
+My pick from these five was Workshop Bay. Paul asked for more.
+
+## A second batch
+
+Searched the same way on 1 December 2026. None has an app with that exact name, or one that starts with it, in the
+three stores. The names with a result in the last column were then searched again for a seller or developer whose name
+contains them, in the UK, US, French, German and Turkish stores.
+
+| Name | Length | Nearest results in the UK store | Note | Seller names |
+|---|---|---|---|---|
+| **Cutaway Garage** | 14 | Toolstation, Garage Matters, Garage Sale Locator | **Chosen.** Says the main trick, seeing inside the car | clean |
+| Garage Atlas | 12 | BIG Garage, My Summer Garage, Atlas Auto AR Visualizer | An atlas of the car | **taken, see below** |
+| Driveway Mechanic | 17 | mechanic games, an AI mechanic app | Says who it is for. A busier field | clean |
+| Part by Part | 12 | fitness and drawing apps | No word for car or garage | clean |
+| Spanner Bay | 11 | unrelated | "Spanner" is a wrench in the US | clean |
+| Glass Garage | 12 | a glass identifier, a garage game | Could be read as about glass | clean |
+| Bench & Bay | 11 | apps about benches | | clean |
+| Wrench Bay, Bay One, Sump & Spanner, Marque Bay, Shed Mechanic, Car Apart, Nut & Bolt Garage | | | Clear, not shortlisted | not searched |
+
+Dropped: "Open Garage" (an app called OpenGarage Web opens garage doors) and "Lift Bay" (search answers with Lyft).
+
+**Garage Atlas was Paul's first choice, and it was withdrawn the same day.** The App Store has a developer whose company
+name is Garage Atlas Tasarım Teknoloji A.Ş., a Turkish firm trading as Atlas Space. It sells four apps, and one, Atlas
+Auto AR Visualizer, shows a car in 3D. The first search compared app names only, so it missed a clash in the seller's
+name. Workshop Bay, Open Bonnet and Torque & Thread from the first batch were searched for seller names too and are clean.
+
+A web search for "Cutaway Garage" on 1 December 2026 found no business, product or app of that name. It has not been
+searched in a trademark register. Before the app record is created, search it at the UK IPO and EUIPO in class 9
+(software) and class 41 (education).
+
+A subtitle carries what the app is, for example "3D repair guides for your car" (29 characters). The limit is 30
+characters for each (App Store Connect reference, "App information").
 
 ## Setting the name
 
@@ -43,6 +75,5 @@ It does not reach these, which name the car or the site and are separate decisio
 - Storage keys (`xk8-workshop`, `xk8-workshop-plan`, `xk8-feedback-queue`). Renaming them would lose saved state.
 - `README.md`, `AGENTS.md` and the other docs.
 
-One choice to make with the name: whether the website is renamed too. Today the site and the apps share the value. If the
-site should stay "XK8 Workshop" while the apps take the garage name, the value has to become two, which is a small change
-in `src/brand.js` (pick by `installed` from `src/mobile.js`).
+The website is renamed with the apps: Paul chose one name everywhere on 1 December 2026. The site shows the new name
+from its next deploy.

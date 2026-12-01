@@ -1,7 +1,7 @@
 # Store listing
 
-Paste into App Store Connect. `[APP NAME]` and `[SUBTITLE]` are placeholders until the name is chosen
-([names.md](names.md)). Limits, from the App Store Connect reference pages "App information" and "Platform version
+Paste into App Store Connect. Paul chose the name, Cutaway Garage, on 1 December 2026 ([names.md](names.md)). The subtitle
+is my pick and is his to change. Limits, from the App Store Connect reference pages "App information" and "Platform version
 information": name 30 characters, subtitle 30, promotional text 170, description 4,000, keywords 100 bytes.
 
 Counts in the text (43 jobs, 363 torque figures, 564 fault codes, 399 parts) are the record counts in `data/` on
@@ -22,9 +22,9 @@ Counts in the text (43 jobs, 363 torque figures, 564 fault codes, 399 parts) are
 
 ## English (U.K.)
 
-**Name:** `[APP NAME]`
+**Name:** `Cutaway Garage` (14)
 
-**Subtitle:** `[SUBTITLE]`. Three that fit: `3D repair guides for your car` (29), `Take your car apart in 3D` (25),
+**Subtitle:** `3D repair guides for your car` (29). Two others that fit: `Take your car apart in 3D` (25),
 `A 3D workshop for home garages` (30).
 
 **Promotional text** (140 characters):
@@ -36,7 +36,7 @@ Take the car apart in 3D, follow each repair step by step, and find the right to
 **Description:**
 
 ```
-[APP NAME] puts a working 3D car on your phone, so you can see how it goes together before you pick up a spanner.
+Cutaway Garage puts a working 3D car on your phone, so you can see how it goes together before you pick up a spanner.
 
 The first car in the garage is the Jaguar XK8 and XKR (X100), built from 1996 to 2006: 4.0 and 4.2, coupe and convertible, with or without the supercharger. Choose yours and everything on screen is cut down to that car.
 
@@ -66,17 +66,17 @@ MADE FOR THE GARAGE
 HOW FAR TO TRUST IT
 Every figure shows where it comes from and how sure it is. A value that could not be found is left blank, never guessed. Check anything that matters for safety against the maker's own documents before you rely on it.
 
-[APP NAME] is an unofficial owner resource. It is not connected with or endorsed by Jaguar. You work on your car at your own risk.
+Cutaway Garage is an unofficial owner resource. It is not connected with or endorsed by Jaguar. You work on your car at your own risk.
 ```
 
 **Keywords** (two sets, each under 100 bytes; pick one):
 
 ```
-xk8,xkr,x100,jaguar,repair,manual,torque,fault codes,obd,service,diy,mechanic,3d,car
+xk8,xkr,x100,jaguar,repair,manual,torque,fault codes,obd,service,diy,mechanic,3d,car,workshop
 ```
 
 ```
-car repair,manual,torque,fault codes,obd,service,diy,mechanic,3d,engine,garage,classic car
+car repair,manual,torque,fault codes,obd,service,diy,mechanic,3d,engine,workshop,classic car
 ```
 
 The first names the car, which is what an owner types. Guideline 2.3.7 asks for "keywords that accurately describe your
@@ -95,9 +95,9 @@ functional URLs", so deploy first.
 
 ## French
 
-**Name:** `[APP NAME]`
+**Name:** `Cutaway Garage` (14)
 
-**Subtitle:** `[SUBTITLE]`. Three that fit: `Votre voiture démontée en 3D` (28), `Guides de réparation en 3D` (26),
+**Subtitle:** `Guides de réparation en 3D` (26). Two others that fit: `Votre voiture démontée en 3D` (28),
 `L'atelier 3D du garage maison` (29).
 
 **Promotional text** (158 characters):
@@ -109,7 +109,7 @@ Démontez la voiture en 3D, suivez chaque réparation étape par étape et trouv
 **Description:**
 
 ```
-[APP NAME] met une voiture 3D qui fonctionne sur votre téléphone, pour voir comment elle est assemblée avant de prendre une clé.
+Cutaway Garage met une voiture 3D qui fonctionne sur votre téléphone, pour voir comment elle est assemblée avant de prendre une clé.
 
 La première voiture du garage est la Jaguar XK8 et XKR (X100), construite de 1996 à 2006 : 4.0 et 4.2, coupé et cabriolet, avec ou sans compresseur. Choisissez la vôtre et tout ce qui s'affiche est limité à cette voiture.
 
@@ -139,7 +139,7 @@ FAITE POUR LE GARAGE
 JUSQU'OÙ S'Y FIER
 Chaque valeur indique d'où elle vient et son degré de certitude. Une valeur introuvable reste vide, jamais devinée. Vérifiez dans les documents du constructeur tout ce qui touche à la sécurité avant de vous y fier.
 
-[APP NAME] est une ressource non officielle de propriétaires, sans lien avec Jaguar et non approuvée par Jaguar. Vous travaillez sur votre voiture à vos risques et périls.
+Cutaway Garage est une ressource non officielle de propriétaires, sans lien avec Jaguar et non approuvée par Jaguar. Vous travaillez sur votre voiture à vos risques et périls.
 ```
 
 **Keywords:**

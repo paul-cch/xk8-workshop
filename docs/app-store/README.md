@@ -15,15 +15,14 @@ Apple's rules were read on 30 November 2026; each file names the page it relies 
 | [compliance.md](compliance.md) | Export compliance, the EU trader declaration, content rights, price, devices |
 | [screenshots.md](screenshots.md) | The screenshot sizes Apple asks for today, how the pictures are taken, and where they are |
 
-## Decide before anything is created at Apple
+## Decided, and still to decide
 
-1. **The name.** `[APP NAME]` and `[SUBTITLE]` are placeholders in every draft here. The name in the code is one value,
-   `APP_NAME` in `src/brand.js`, and it still says "XK8 Workshop" because the live website reads the same value. See
-   [names.md](names.md).
-2. **The bundle identifier.** It is `com.paulcouach.garage` from this change on. Apple fixes it for good when the app
-   record is created, and Google does the same with the first upload. Change it before then or never. See
-   [garage.md](garage.md).
-3. **One car or two at launch.** [garage.md](garage.md) says what a second car would take. My recommendation is to ship the
+1. **The name is Cutaway Garage.** Paul chose it on 1 December 2026, for the apps and the website alike. It is
+   `APP_NAME` in `src/brand.js`. It has not been searched in a trademark register: see [names.md](names.md).
+2. **The bundle identifier is `com.paulcouach.garage`.** Paul confirmed it on 1 December 2026. Apple fixes it for good
+   when the app record is created, and Google does the same with the first upload. See [garage.md](garage.md).
+3. **The subtitle.** The drafts carry my pick, "3D repair guides for your car". It can be changed with any version.
+4. **One car or two at launch.** [garage.md](garage.md) says what a second car would take. My recommendation is to ship the
    garage name with the XK8 and XKR as its first car.
 
 ## Only Paul can do
