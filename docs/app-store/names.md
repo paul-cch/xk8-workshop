@@ -48,9 +48,21 @@ name is Garage Atlas Tasarım Teknoloji A.Ş., a Turkish firm trading as Atlas S
 Auto AR Visualizer, shows a car in 3D. The first search compared app names only, so it missed a clash in the seller's
 name. Workshop Bay, Open Bonnet and Torque & Thread from the first batch were searched for seller names too and are clean.
 
-A web search for "Cutaway Garage" on 1 December 2026 found no business, product or app of that name. It has not been
-searched in a trademark register. Before the app record is created, search it at the UK IPO and EUIPO in class 9
-(software) and class 41 (education).
+A web search for "Cutaway Garage" on 1 December 2026 found no business, product or app of that name.
+
+The same day it was searched in TMview, the joint search of the EUIPO network, which holds the UK, EU, French, US and
+WIPO registers among others. "Cutaway Garage" and "Cutawaygarage" returned nothing. A control search, "Haynes manual",
+returned its two marks, so the search was working. Forty marks contain "cutaway". The nearest to this app:
+
+| Mark | Register | Classes | Status | Why it is noted |
+|---|---|---|---|---|
+| CUTAWAY (4723243) | France | 35, 41, 42 | registered | the one word, in class 41 (education and entertainment) |
+| VIZ CUTAWAY (97598357) | United States | 9 | registered | software class, by a graphics firm |
+| paracutaway (UK00909327941, 009327941) | UK and EU | 9, 15, 16 | registered | software class, a music product |
+
+The rest are for crop chemicals, clothing, drink, guitars and skydiving. "Cutaway" is also the ordinary word for a
+drawing or model with part of the casing removed, which is what the app shows. This is a register search, not legal
+advice, and it does not cover unregistered names.
 
 A subtitle carries what the app is, for example "3D repair guides for your car" (29 characters). The limit is 30
 characters for each (App Store Connect reference, "App information").

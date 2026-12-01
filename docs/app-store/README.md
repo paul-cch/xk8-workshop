@@ -1,6 +1,7 @@
 # App Store submission
 
-Drafts to paste into App Store Connect, and the decisions that are still Paul's. Nothing here has been sent to Apple.
+Drafts to paste into App Store Connect, and the decisions that are still Paul's. No build and no listing has been sent to
+Apple. Paul joined the Apple Developer Program on 1 December 2026, and a signed App Store package built the same day.
 The website was deployed on 1 December 2026, so the privacy and help addresses in the listing load.
 Apple's rules were read on 30 November 2026; each file names the page it relies on, so check that page again on the day.
 
@@ -18,29 +19,33 @@ Apple's rules were read on 30 November 2026; each file names the page it relies 
 ## Decided, and still to decide
 
 1. **The name is Cutaway Garage.** Paul chose it on 1 December 2026, for the apps and the website alike. It is
-   `APP_NAME` in `src/brand.js`. It has not been searched in a trademark register: see [names.md](names.md).
+   `APP_NAME` in `src/brand.js`. A search of the trademark registers the same day found no mark of that name: see [names.md](names.md).
 2. **The bundle identifier is `com.paulcouach.garage`.** Paul confirmed it on 1 December 2026. Apple fixes it for good
    when the app record is created, and Google does the same with the first upload. See [garage.md](garage.md).
 3. **The subtitle.** The drafts carry my pick, "3D repair guides for your car". It can be changed with any version.
 4. **One car or two at launch.** [garage.md](garage.md) says what a second car would take. My recommendation is to ship the
    garage name with the XK8 and XKR as its first car.
+5. **The version number.** The build says 0.1.0. A first store release is usually 1.0.0. It is `MARKETING_VERSION` in
+   the Xcode project, `versionName` in `android/app/build.gradle` and `version` in `package.json`.
 
-## Only Paul can do
+## Done on 1 December 2026
 
-1. Join the Apple Developer Program as an individual. It cannot be done for him: Apple asks for his own device, a photo
-   of his identity document, his agreement to its licence and a payment from his Apple Account. From Apple's "Enrolling
-   in the app" page, read on 1 December 2026:
-   1. Install Apple's "Apple Developer" app on the iPhone (or the Mac) and open its Account tab.
-   2. Sign in with the Apple Account that will own the app. Two-factor authentication must be on.
-   3. Press Enroll Now. Give the legal name, exactly as on the document: it is shown on the App Store as the seller.
-   4. Photograph a passport or driving licence when asked.
-   5. Choose Individual, agree to the Apple Developer Program License Agreement, and press Subscribe. Apple's price is
-      99 US dollars a year, shown in pounds at that step. It renews each year until cancelled in Settings.
-   6. Afterwards, check the team in Xcode against the one the project names (`62L3SH9232`), and change the project if
-      they differ.
-2. Sign Xcode in on the Mac, archive, and upload the build. An unsigned release archive already builds.
-3. Create the app record with the chosen name and the bundle identifier above, paste these drafts, and add the
-   screenshots ([screenshots.md](screenshots.md) says where they are).
+1. Paul joined the Apple Developer Program as an individual and signed Xcode in on the Mac. The team is the one the
+   project names, `62L3SH9232`.
+2. A signed release archive built, and `xcodebuild -exportArchive` wrote an App Store package from it without
+   uploading: `App.ipa`, 2.0 MB, version 0.1.0 build 1, named Cutaway Garage, signed "Apple Distribution" with a
+   cloud-managed certificate and the profile "iOS Team Store Provisioning Profile: com.paulcouach.garage", both valid to
+   1 December 2027. A copy is in `~/Documents/xk8-store-build/` on the Mac. The commands are in the
+   [README](../../README.md#run-it-on-a-phone).
+3. That export registered the identifier `com.paulcouach.garage` on the developer account. No app record exists yet in
+   App Store Connect, so the name is not reserved.
+
+## Still to do, in order
+
+1. Create the app record in App Store Connect with the name and the bundle identifier above. It needs Paul's sign-in
+   on the web, or Xcode's Distribute App window, which offers to create it at the first upload.
+2. Set the version number, archive again and upload the build.
+3. Paste these drafts and add the screenshots ([screenshots.md](screenshots.md) says where they are).
 4. Install the TestFlight build on a real iPhone and try it, hands-free included, before pressing Submit. No real phone
    has run the app yet.
 
