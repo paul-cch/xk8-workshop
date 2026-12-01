@@ -22,6 +22,8 @@ final class Garage: XCTestCase {
         XCTAssertTrue(understood.waitForExistence(timeout: 75), "A fresh install shows the first-launch notice")
         XCTAssertTrue(workshop.debugDescription.contains("not connected with or endorsed by Jaguar"))
         understood.tap()
+        let hint = workshop.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Pinch to zoom")).firstMatch
+        XCTAssertTrue(hint.waitForExistence(timeout: 10), "The hint on moving the car comes once the notice is answered, not behind it")
         try language("Français")
         try language("English")
         try press(["Fix it"])

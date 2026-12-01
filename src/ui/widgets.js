@@ -60,13 +60,15 @@ const uiRoot = () => document.getElementById('ui') ?? document.body;
 /** A modal in the top layer: focus trapped, Escape closes, focus returns. On a phone it comes up from the bottom. */
 export function dialog({title, className = '', body, onClose}) {
   const close = h('button.dlg-close', {type: 'button'}, t('Close'));
-  const panel = h('div.dlg-in', [h('header.dlg-head', [h('h2.dlg-title', title), close]), h('div.dlg-body', body)]);
+  const head = h('h2.dlg-title', {tabindex: '-1'}, title);
+  const panel = h('div.dlg-in', [h('header.dlg-head', [head, close]), h('div.dlg-body', body)]);
   const d = h('dialog.dlg', {class: className, 'aria-label': title}, panel);
   close.addEventListener('click', () => d.close());
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   d.addEventListener('close', () => { d.remove(); onClose?.(); });
   uiRoot().append(d);
   d.showModal();
+  if (matchMedia('(pointer: coarse)').matches) head.focus(); // a finger has no use for a ring round Close: the title takes the focus, and a screen reader says it
   return d;
 }
 

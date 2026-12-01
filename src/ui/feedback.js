@@ -166,7 +166,7 @@ function openForm(app, here) {
     send.textContent = t('Send');
   });
   // A ring round the first choice reads as chosen on a phone, and focus on the box would throw the keyboard up.
-  if (!here && matchMedia('(pointer: coarse)').matches) { const head = d.querySelector('.dlg-title'); head.tabIndex = -1; head.focus(); } else (here ? message : choices[0].querySelector('input')).focus();
+  if (here || !matchMedia('(pointer: coarse)').matches) (here ? message : choices[0].querySelector('input')).focus();
 }
 
 // ---- the button and the link --------------------------------------------------------------------------------------------

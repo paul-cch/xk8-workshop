@@ -50,7 +50,7 @@ export function mount(el, app) {
   const get = () => store.get();
   const open = (...a) => app.ui.open(...a);
 
-  // ---- what shows at the sheet's lowest height: the four ways in, the two things to play with, and a job in hand ----
+  // ---- what shows at the sheet's lowest height: a newcomer's four ways in, the next service, a job in hand. With none of them, the row that opens the car up ----
   const peek = h('div.ex-peek', {dataset: {peek: ''}});
   /** Your car's next service, once Upkeep knows the mileage. Before that, the way to tell it. */
   const URGENCY = {overdue: ['stop', N('Overdue')], due: ['soon', N('Due')], ok: ['safe', N('Later')]};
@@ -91,7 +91,7 @@ export function mount(el, app) {
     filter.addEventListener('input', runFilter);
     const parts = h('details.ws-sec.ex-parts', {open: partsOpen, ontoggle: (e) => { partsOpen = e.target.open; }}, [h('summary', h('span', t('All the parts'))), searchField(filter), flat, tree]);
     home = h('div.ex-home', [
-      h('div.ex-show.blk', {'aria-label': t('Look inside the car'), role: 'group'}, [presets, tools]),
+      h('div.ex-show.blk', {'aria-label': t('Look inside the car'), role: 'group'}, [h('div.ex-presets', {dataset: {peek: ''}}, presets), tools]), // with nothing in hand, the sheet's lowest height stops under this row
       carBlock,
       h('div.blk', parts),
       h('p.ws-disclaimer.ex-legal', t(DISCLAIMER)),
@@ -167,8 +167,6 @@ export function mount(el, app) {
     const more = h('div.weak-list', {hidden: true}, all.slice(3).map((w) => weakRow(w, v, (x) => open('weakspot', x.id))));
     fill(carBlock,
       h('section.blk.ex-car', [
-        h('div.ex-carline', [h('h2.ex-carname', carName(v)), h('button.link', {type: 'button', onclick: () => app.ui.openCar()}, t('Change'))]),
-        h('p.ex-carsub', carLine(v)),
         h('h3.lab', t('Known weak spots')),
         h('div.weak-list', all.slice(0, 3).map((w) => weakRow(w, v, (x) => open('weakspot', x.id)))),
         more,

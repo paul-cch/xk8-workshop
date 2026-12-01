@@ -794,6 +794,34 @@ await wk.close();
   await p.context().close();
 }
 
+// ---- a phone's home: the car, one button for the camera, and a panel with something in it -------------------------------
+{
+  const p = await open({viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true});
+  await p.evaluate(() => window.__xk8.store.set({chosen: true}));
+  await p.waitForTimeout(900);
+  const shown = () => p.evaluate(() => [...document.querySelectorAll('.views > .view')].filter((b) => b.getBoundingClientRect().width > 0).map((b) => b.textContent));
+  const home = await p.evaluate(() => {
+    const row = document.querySelector('.ex-presets').getBoundingClientRect(), bar = document.querySelector('.modes').getBoundingClientRect(), sheet = document.querySelector('.dock').getBoundingClientRect();
+    return {row: row.height >= 44 && row.top >= sheet.top && row.bottom <= bar.top + 1, car: document.querySelector('.ex-home').textContent.includes(document.querySelector('.car-btn b').textContent), top: Math.round(sheet.top), rowBottom: Math.round(row.bottom), bar: Math.round(bar.top)};
+  });
+  check('on a phone the camera views are behind one button', JSON.stringify(await shown()) === '["Views"]', JSON.stringify(await shown()));
+  check('the panel at its lowest shows the row that opens the car up, whole', home.row, JSON.stringify(home));
+  check('the home panel does not repeat the car from the top bar', !home.car);
+  await p.click('.views-open');
+  check('the button opens every view', (await shown()).length >= 8, JSON.stringify(await shown()));
+  await p.locator('.views > .view', {hasText: 'Side'}).click();
+  await p.waitForTimeout(150);
+  check('a view opened this way moves the camera', (await S(p)).view === 'side');
+  await p.click('.mode[data-mode=run]');
+  await p.waitForTimeout(250);
+  check('the views fold away again in another place', JSON.stringify(await shown()) === '["Views"]', JSON.stringify(await shown()));
+  await p.click('.top-menu');
+  check('a dialog on a phone opens with the focus on its title, not a ring round Close', await p.evaluate(() => document.activeElement?.classList.contains('dlg-title') && getComputedStyle(document.activeElement).outlineStyle === 'none'));
+  await p.keyboard.press('Escape');
+  check('no console errors, phone home', !p.errors.length, p.errors[0] ?? '');
+  await p.context().close();
+}
+
 // ---- language ---------------------------------------------------------------------------------------------------------
 {
   const phone = {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true};

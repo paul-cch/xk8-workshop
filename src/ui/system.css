@@ -16,6 +16,8 @@
 
 .filter, .vin-input, .pick-year, #ui .ws-search, #ui .ws-field input, .fb-input { border: 1px solid transparent; border-radius: var(--r); background: var(--fill); }
 .filter:focus, .vin-input:focus, .pick-year:focus, #ui .ws-search:focus, #ui .ws-field input:focus, .fb-input:focus { background: var(--sheet); border-color: var(--line); box-shadow: 0 0 0 3px var(--fill-2); }
+/* A field being typed in shows its caret and the soft ring above. On a phone the hard outline on top of those is one ring too many. */
+html.touch-nav:not(.garage) :is(.filter, .vin-input, .pick-year, .fb-input, .sb-input):focus-visible, html.touch-nav:not(.garage) #ui :is(.ws-search, .ws-field input):focus-visible { outline: none; }
 
 /* Cards: a white surface with a hairline, never a black box. */
 .choice, .ws-diy, #ui .ws-rescue, #ui .tut-go, #ui .ex-due { border: 0; border-radius: var(--r-lg); background: var(--sheet); box-shadow: var(--lift); }
@@ -127,6 +129,13 @@ html.garage .ws-tag, html.garage .ws-lik, html.garage .ws-urg, html.garage .vin-
 .top .top-menu, .top .fb-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0 !important; color: var(--ink-2); }
 html.touch-nav .top .top-menu, html.touch-nav .top .fb-btn { width: var(--tap); height: var(--tap); }
 .top .seg-lang { margin: 0 4px; }
+/* Camera views: all in a row on a wide screen. On a phone one button opens them, so the car is not sharing its space with ten buttons. */
+.views-open { display: none; }
+html.layout-sheet .views-open { display: inline-flex; align-items: center; justify-content: center; color: var(--ink); font-weight: 600; padding: 0 14px; }
+html.layout-sheet .views:not(.open) > .view:not(.views-open) { display: none; }
+html.layout-sheet .views.open > .views-open { position: sticky; left: 0; z-index: 1; padding: 0; font-size: 1.1rem; background: var(--sheet); box-shadow: 0 0 0 3px var(--sheet); } /* Close stays put while the views scroll under it */
+html.layout-sheet .views { border-radius: 999px; }
+html.layout-sheet .views.open, html.layout-sheet .views:has(.part-bar:not([hidden])) { border-radius: calc(var(--r) + 3px); }
 /* A phone's top bar holds three things: the car, search and the gear. Language and feedback are in Settings. */
 html.touch-nav .top .seg-lang, html.touch-nav .top .fb-btn { display: none; }
 .ex-legal { padding: 4px var(--pad) 28px; color: var(--ink-3); }

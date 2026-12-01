@@ -385,6 +385,15 @@ export function mount(el, app) {
     if (orbiting) { userOff = true; setOrbit(false); } else { userOff = false; asleep = false; setOrbit(true); }
   }});
   viewBar.append(orbitBtn);
+  // A phone has no room for ten camera buttons beside the car: one button opens them. system.css shows it on a sheet layout only.
+  const viewsBtn = h('button.view.views-open', {type: 'button', 'aria-expanded': 'false', onclick: () => openViews(!viewBar.classList.contains('open'))});
+  const openViews = (on) => {
+    viewBar.classList.toggle('open', on);
+    viewsBtn.setAttribute('aria-expanded', String(on));
+    viewsBtn.replaceChildren(on ? icon('x') : t('Views'));
+    viewsBtn.setAttribute('aria-label', on ? t('Close the camera views') : t('Camera views'));
+  };
+  viewBar.prepend(viewsBtn);
 
   const skip = h('button.skip', {type: 'button', onclick: () => { store.set({mode: 'explore', selected: null}); requestAnimationFrame(() => { const list = document.getElementById('part-list'); const fold = list?.closest('details'); if (fold) fold.open = true; list?.querySelector('button')?.focus(); }); }});
   const live = h('div.vh', {'aria-live': 'polite'});
@@ -430,6 +439,7 @@ export function mount(el, app) {
     dock.setAttribute('aria-label', t('Panel'));
     viewBar.setAttribute('aria-label', t('Camera views'));
     for (const [name, label] of VIEWS) viewBtn[name].textContent = t(label);
+    openViews(viewBar.classList.contains('open'));
     orbitBtn.textContent = t('Spin');
     skip.textContent = t('Skip to the parts list');
     hots.setAttribute('aria-label', t('Start with what this car is known for'));
@@ -662,6 +672,7 @@ export function mount(el, app) {
   function offerHint() {
     const s = store.get();
     if (s.hinted || app.noGL || s.mode !== 'explore' || s.selected) return;
+    if (installed && !s.warned) return; // the first-launch notice is up: the hint comes once it is answered
     hint.hidden = false;
     if (rail === false && introOn && introEl) { hint.style.top = `${Math.round(introEl.getBoundingClientRect().bottom) + 6}px`; hint.style.bottom = 'auto'; } // between the heading and the car, not across the car
     store.set({hinted: true});
@@ -757,6 +768,7 @@ export function mount(el, app) {
       if (introOn && introEl) { introEl.paint(s.variant); buildHots(); placeHots(); }
       requestAnimationFrame(layout); // longer words can change what the bars need
     }
+    if (ch.has('warned')) offerHint();
     if (ch.has('mode')) {
       for (const m of MODES) modeBtn[m].setAttribute('aria-current', m === s.mode ? 'page' : 'false');
       dockTitle.textContent = t(TITLES[s.mode]);
@@ -772,6 +784,7 @@ export function mount(el, app) {
     if (ch.has('mode') || ch.has('job') || ch.has('linked') || ch.has('variant')) paintBanner(s);
     if (ch.has('notice') && s.notice) { say(s.notice); store.set({notice: null}); }
     if (ch.has('view') || ch.has('job') || ch.has('mode')) paintViews(s);
+    if (ch.has('mode') || (ch.has('selected') && s.selected)) openViews(false); // a new place, or a part to read about: the views fold away
     if (ch.has('view') && s.view && s.view !== 'hero') dismiss();
     if (ch.has('garage')) applyGarage(s.garage, true);
     if (ch.has('theme') || ch.has('garage')) applyTheme();
@@ -789,7 +802,7 @@ export function mount(el, app) {
       paintPicked(s);
     }
     if (ch.has('selected') || ch.has('mode') || ch.has('isolate')) paintPartBar(s);
-  }, ['mode', 'job', 'variant', 'chosen', 'linked', 'notice', 'units', 'view', 'garage', 'selected', 'isolate', 'lang', 'theme']);
+  }, ['mode', 'job', 'variant', 'chosen', 'linked', 'notice', 'units', 'view', 'garage', 'selected', 'isolate', 'lang', 'theme', 'warned']);
 
   // ---- light and dark ----------------------------------------------------------------------------
   const deviceDark = matchMedia('(prefers-color-scheme: dark)');

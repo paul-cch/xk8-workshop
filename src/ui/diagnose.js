@@ -307,7 +307,7 @@ function causeCard(app, f, c, i, v, rerender, seen) {
   return h(`article.ws-cause${out ? '.is-out' : ''}${was ? '.is-it' : ''}`, [
     h('header', [h(`span.ws-lik.ws-lik--${c.likelihood}`, t(LIKELIHOOD[c.likelihood]?.word ?? c.likelihood)), h('h4', c.label)]),
     vinTag(c, v),
-    !out && h('div.ws-test', [h('span.ws-label', t('How to check, and what it means')), h('p', gloss(c.test, seen))]),
+    !out && h('div.ws-test', {'aria-label': t('How to check, and what it means')}, h('p', gloss(c.test, seen))), // the label is for a screen reader: on the page it would repeat under every cause
     !out && causeCodes(c, v).length > 0 && h('div.codes', causeCodes(c, v).slice(0, CODES_SHOWN).map((code) => h('button.code', {type: 'button', title: data.dtc.byCode.get(code)[0].title, onclick: () => open(app, {page: 'code', id: code})}, code))),
     !out && !was && jobsHere(c, v).length > 0 && h('div.ws-list', jobsHere(c, v).map((id) => jobButton(app, id, v))),
     was && h('div.ws-fix', [

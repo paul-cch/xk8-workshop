@@ -137,7 +137,7 @@ function serviceOutput(app, redraw) {
     h('p.ws-small.ws-mute', t('Jaguar gives no interval for these: this is owner and specialist advice. Your car is about {n} years old.', {n: new Date().getFullYear() - v.my})),
     h('ul.ws-tasks', aged.map((r) => h('li', [h('div.ws-row-head', [h('strong', r.title), badge(r, {title: r.title})]), r.tasks.map((x) => h('p.ws-small', x.text)), h('div.ws-chips', [jobLinks(app, r.tasks.flatMap((x) => x.jobs ?? [])), r.tasks.some((x) => /\btow it\b/.test(en(x, 'text'))) && h('button.ws-chip', {type: 'button', onclick: () => app.ui.open('fact', 'fact.towing')}, t('How to tow it'))])]))));
   const noteBlock = notes.length > 0 && section('svcnotes', t('Notes from the schedule'), notes.length, h('ul.ws-tasks', notes.map((r) => h('li', [h('div.ws-row-head', [h('strong', r.title), badge(r, {title: r.title})]), r.tasks.map((x) => h('p.ws-small', x.text))]))));
-  if (M == null) return [h('div.ws-empty', h('p', t('Enter your mileage to see what is due.'))), ref, ageBlock, noteBlock];
+  if (M == null) return [ref, ageBlock, noteBlock]; // the field above asks for the mileage: no sentence repeats it
   const problems = [
     L != null && L > M && t('The last service mileage is above the current mileage.'),
     D && new Date(D) > new Date() && t('The date of the last service is in the future.'),
