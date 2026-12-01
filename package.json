@@ -1,6 +1,6 @@
 {
   "name": "xk8-workshop",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Interactive 3D workshop for the Jaguar XK8/XKR (X100).",

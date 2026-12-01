@@ -12,13 +12,13 @@ Counts in the text (43 jobs, 363 torque figures, 564 fault codes, 399 parts) are
 | Field | Value |
 |---|---|
 | Bundle ID | `com.paulcouach.garage` |
-| SKU | `garage-ios-1` (any value Paul likes, never shown) |
+| SKU | `cutaway-garage`, set when the record was created on 1 December 2026. Never shown, and fixed |
 | Primary language | English (U.K.) |
 | Primary category | Reference ("Apps that assist the user in accessing or retrieving information", which lists how-tos) |
 | Secondary category | Lifestyle, or none |
 | Price | Free, no in-app purchases |
 | Copyright | `2026 Paul Couach` |
-| Version | `0.1.0` in the project today. Set `MARKETING_VERSION` to `1.0.0` for the first release |
+| Version | `1.0.0`, build 1. The record was created with this version |
 
 ## English (U.K.)
 
