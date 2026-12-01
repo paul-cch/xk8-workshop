@@ -86,7 +86,7 @@ privacy text, and turning and tapping the car. Each expects a fresh install, so 
 
 ### Store builds
 
-Neither app is in a store yet. Both projects are at version 0.1.0, build 1: raise `versionCode` and `versionName` in
+Neither app is in a store yet. Both projects are at version 1.0.0, build 1: raise `versionCode` and `versionName` in
 `android/app/build.gradle`, and the version and build in Xcode, for each upload.
 
 - **Google Play** — Make an upload key once and keep it, and its password, outside the repository:
