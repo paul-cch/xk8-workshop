@@ -29,6 +29,70 @@ Not done yet, and each needs Paul:
   account, so it cannot yet build for a real iPhone or archive for the App Store.
 - There is no Google Play upload key and no listing in either store.
 
+## App Store preparation
+
+Done on 30 November 2026, to clear what App Review would reject. Nothing was sent to Apple, and the site was not
+deployed, so none of this is live. The drafts for the listing, and the list of what is Paul's to decide and do, are in
+[docs/app-store/](app-store/README.md).
+
+- **Privacy and help pages.** A website build now writes `/privacy` and `/support`, and `/confidentialite` and
+  `/assistance` in French. The help page has a form that posts to the feedback inbox. Settings has a Privacy link that
+  opens the same text inside the page and the apps.
+- **First launch.** An installed app opens once on a notice with the disclaimer and the language choice.
+- **Manual copies.** In the apps, a source that is a copy of a Jaguar manual or bulletin on jagrepair.com or archive.org
+  is named and not linked: 247 source entries, 137 distinct documents. That site's own how-to pages, and forum, vendor
+  and official links, are kept. The website still links to all of them.
+- **The name is one value**, `APP_NAME` in `src/brand.js`, copied into both phone projects by `npm run mobile:sync`. It
+  still reads "XK8 Workshop": the store name is not chosen.
+- **The bundle identifier is `com.paulcouach.garage`**, on both platforms. It was `com.paulcouach.xk8workshop`.
+- **iPhone project.** iPhone only, `arm64` as the required capability, the export-compliance key set to no, and a
+  privacy manifest that declares the feedback form's email address and message.
+- **Send was unreadable.** The feedback form's Send button had white words on a pale fill in light mode, on the website
+  too. It is ink-filled again.
+
+Checked the same day:
+
+- `npm test`: 7 of 7, with new checks that a stored message holds exactly the fields the privacy page lists, that the
+  help page's form is accepted by the worker, and that the manual-copy rule catches every factory copy on the two hosts.
+- `npm run test:ui` on the Mac: 8 of 8.
+- The iPhone app built for the simulator with Xcode 27.2, and both tests in `tools/ios-trial/` passed on the iPhone 17
+  Pro simulator from a fresh install: the notice, the job that survives a relaunch, the share sheet, touch targets,
+  search, the privacy text in French, landscape.
+- `node tools/android-trial.mjs` passed on the Android 15 emulator from a fresh install of a fresh debug build: the
+  notice, touch targets, French, search and Back, the privacy text, three manual copies named without a link, pinch,
+  drag and tap. The emulator was online this time, not in airplane mode.
+- The four plain pages were opened in Chromium at phone width, in light and dark.
+
+Reviewed on 1 December 2026 by a second agent that had not written the change. It found one claim on the privacy page
+that went too far, and smaller gaps. All were fixed before the merge:
+
+- The page said the spam tag "cannot be turned back into the address". The tag is keyed with `INBOX_HASH`, so whoever
+  holds that key could test addresses against it. The page now says the tag can be matched to an address only with the
+  server's secret key, and that this is never done.
+- The page now lists the name, VIN, price and notes of a car being inspected among what stays on the device, says a
+  message also waits when the inbox is busy, and gives the reason a message is handled.
+- The App Review notes and the App Privacy answers said the same things as the page again: the privacy-enhanced
+  YouTube player, the phone's own speech service, and film pictures loading from YouTube.
+- The help page's form is hidden until its script runs, so a browser without JavaScript no longer puts the message in
+  the address bar. Its request gives up after 20 seconds.
+- The date under the in-app privacy text no longer shows a day early west of Greenwich. Tapping the language already
+  chosen on the first-launch notice no longer redraws it. `tools/app-name.mjs` survives a double quote in the name.
+
+Checked again on the fixed code, the same day: `npm test` 7 of 7, `npm run test:ui` 8 of 8 on the Mac, and both iPhone
+trials on the simulator from a fresh install. A release archive for a real iPhone was also built for the first time,
+unsigned (`xcodebuild archive`, Release, `CODE_SIGNING_ALLOWED=NO`): it compiles, is 5.5 MB, `arm64` only, built with the
+iOS 27.2 SDK, and holds the app's privacy manifest and Capacitor's two. Its version is 0.1.0, build 1.
+
+Still open:
+
+- The pages reach the live site only with a deploy, and Apple needs their addresses to load.
+- Whether outside links leave the app for Safari on an iPhone was not tried. The age rating answer on web access
+  depends on it.
+- Hands-free listening is unproven in the iOS web view. The microphone and speech strings are in `Info.plist` for it.
+- The app has not been opened on an iPad in compatibility mode.
+- The Capacitor frameworks' own privacy manifests were read in the npm copy, not in the built app. Xcode's privacy
+  report on the first archive will show them.
+
 ## Last full check
 
 Run on 2 and 3 November 2026 on an Apple M3. The commands are in `AGENTS.md`.
@@ -53,6 +117,12 @@ Run on 2 and 3 November 2026 on an Apple M3. The commands are in `AGENTS.md`.
 - Physical phones still need a garage trial.
 - `npm run test:ui` wants a Mac. On the Linux box on 20 November 2026, `ui-flows` timed out on a click under software
   rendering, with the Android emulator running beside it.
+- On the Mac, with Node 26 and Playwright 1.58.2, `npx playwright install` downloads Chromium and then stops while
+  unpacking it. On 30 November 2026 the browsers were fetched with `curl` from the addresses that
+  `npx playwright install --dry-run chromium webkit` prints, unzipped into the folders it names, and each folder given
+  an empty `INSTALLATION_COMPLETE` file.
+- The Android emulator on the Linux box needs the `kvm` group, which the user is not in. It also takes minutes to load
+  the car when the machine is busy, and a system "not responding" dialog then swallows the Back key and fails the trial.
 - Offline reload of the website on iPhone is unproven. Offline reload works in Chromium. In WebKit the service worker takes control, but the offline
   reload hit a harness error.
 - Phone boot, emulated: the interface is up at 1.9 s and the first frame drawn at about 2.05 s. The body build is the largest part left, 0.5 s.

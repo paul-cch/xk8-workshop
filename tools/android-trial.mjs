@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// The installed Android app under real touches: 48 px targets, French, search, the Back button, and a pinch, a drag
-// and a tap on the car. Needs the debug app open on one emulator or phone that adb can see (README, "Run it on a phone").
+// The installed Android app under real touches: the first-launch notice, 48 px targets, French, search, the Back button,
+// the privacy text, sources that are named but not linked, and a pinch, a drag and a tap on the car. Needs the debug app open on one emulator or phone that adb can see (README, "Run it on a phone").
 //   node tools/android-trial.mjs
 //   ANDROID_SERIAL=emulator-5554 node tools/android-trial.mjs    when more than one device is attached
 import assert from 'node:assert/strict';
 import {_android} from 'playwright';
 
-const APP = 'com.paulcouach.xk8workshop';
+const APP = 'com.paulcouach.garage';
 const WHEEL = [1.294, 0.33, 0.8]; // the front wheel centre, in car coordinates
 
 const devices = await _android.devices({omitDriverInstall: true});
@@ -35,6 +35,19 @@ try {
   }, WHEEL);
   const camera = () => p.evaluate(() => ({dist: __xk8.rig.pose.dist, selected: __xk8.store.get().selected}));
 
+  // A fresh install opens on the notice. It is answered once and saved with the settings.
+  const notice = p.locator('.dlg-notice');
+  if (await notice.count()) {
+    assert.match(await notice.innerText(), /not connected with or endorsed by Jaguar/);
+    await tap('.notice-ok');
+    await notice.waitFor({state: 'detached'});
+    assert.equal(await p.evaluate(() => __xk8.store.get().warned), true);
+    console.log('ok    the first-launch notice shows and is answered');
+  } else {
+    assert.equal(await p.evaluate(() => __xk8.store.get().warned), true, 'no notice, and none was ever answered');
+    console.log('ok    the first-launch notice was answered on an earlier launch');
+  }
+
   const targets = await p.locator('.top button:visible, .modes button:visible')
     .evaluateAll((bs) => bs.map((b) => [b.getAttribute('aria-label') || b.innerText, b.offsetWidth, b.offsetHeight]));
   assert(targets.every(([, w, h]) => w >= 48 && h >= 48), `a target is under 48 px: ${JSON.stringify(targets)}`);
@@ -58,9 +71,34 @@ try {
   await p.locator('.dlg-search').waitFor({state: 'hidden'});
   console.log('ok    search finds P0340 and Back closes it');
 
+  await tap('.top-menu');
+  await tap('.menu-privacy');
+  await p.locator('.dlg-page').waitFor();
+  assert.match(await p.locator('.dlg-page').innerText(), /Ce qui reste sur votre appareil/);
+  await device.shell('input keyevent KEYCODE_BACK');
+  await p.locator('.dlg-page').waitFor({state: 'hidden'});
+  console.log('ok    Settings opens the privacy text, in French');
+
   await tap('.seg-lang button:first-child');
   await p.waitForFunction(() => document.documentElement.lang === 'en');
   await tap('.mode[data-mode=explore]');
+
+  // A fluid whose figure comes from a copy of a Jaguar manual: the source is named, and its address is not a link.
+  const fluid = await p.evaluate(() => {
+    const f = __xk8.data.fluids;
+    const copy = (k) => /^https?:\/\/(?:www\.)?(?:jagrepair\.com|archive\.org)\//.test(f.sources[k]?.url ?? '') && f.sources[k].kind === 'factory';
+    const rec = f.items.find((r) => (r.src ?? []).some(copy));
+    return {id: rec.id, sources: rec.src.length, copies: rec.src.filter(copy).map((k) => f.sources[k].url)};
+  });
+  await p.evaluate((id) => { __xk8.ui.open('fluid', id); }, fluid.id);
+  await tap('dialog[open] .prov');
+  await p.locator('.dlg-prov .prov-src li').first().waitFor();
+  const named = await p.locator('.dlg-prov .prov-src li').count();
+  const linked = await p.locator('.dlg-prov .prov-src a').evaluateAll((as) => as.map((a) => a.href));
+  assert.equal(named, fluid.sources, 'every source is named');
+  assert(!linked.some((href) => fluid.copies.includes(href)), `a manual copy is linked: ${linked}`);
+  await p.evaluate(() => { for (const d of [...document.querySelectorAll('dialog[open]')].reverse()) d.close(); });
+  console.log(`ok    ${fluid.copies.length} of ${named} sources are manual copies, named without a link`);
 
   // One finger moves while the other stays put. Lifting them must zoom, not pick a part.
   let w = await sideView();

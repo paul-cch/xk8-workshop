@@ -1,6 +1,7 @@
 // Plan mode: service schedule, inspection, upgrades, shopping list, tools, fluids and torques. Everything is cut down to the
 // chosen car, and a missing value is said out loud. Mileage and "have it" ticks live in this file's own localStorage key.
 import {appliesStatus, convertTorqueText, data, decodeVin, en, forVariant, formatTorque, partName} from '../data.js';
+import {APP_NAME} from '../brand.js';
 import {N, both, collate, colon, dec, fmtDate, fold, num, plural, t} from '../i18n.js';
 import {badge, copyText, h, searchField, toast, torquePlain, torqueWarning} from './widgets.js';
 import {gloss} from './terms.js';
@@ -275,7 +276,7 @@ function inspectReport(s0) {
   const none = st.list.filter((i) => !s.checks[i.id]);
   const row = (i) => h('tr', [h('td.ws-card-area', i.area), h('td', [h('strong', i.check), s.checks[i.id] === 'bad' && h('br'), s.checks[i.id] === 'bad' && i.bad]), h('td.ws-card-end', s.checks[i.id] === 'bad' ? (i.cost ? gbp(i.cost.gbp) : t('No price found')) : s.checks[i.id] === 'ok' ? t('OK') : '')]);
   return h('article.ws-card', [
-    h('header.ws-card-head', h('div', [h('p.ws-card-kicker', t('XK8 Workshop inspection report')), h('h1', carLabel(s.variant)), h('p', [fmtDate(new Date()), saved.miles != null ? `, ${miles(saved.miles)}` : ''])])),
+    h('header.ws-card-head', h('div', [h('p.ws-card-kicker', t('{app} inspection report', {app: APP_NAME})), h('h1', carLabel(s.variant)), h('p', [fmtDate(new Date()), saved.miles != null ? `, ${miles(saved.miles)}` : ''])])),
     h('section', [h('h2', t('Summary')), h('p', t('{ok} OK, {bad} bad, {none} not checked, of {total} checks.', {ok: st.ok.length, bad: st.bad.length, none: none.length, total: st.list.length})), h('p', [h('strong', t('Known cost of faults: ')), st.bad.length ? totalText(st) : t('none')])]),
     st.bad.length > 0 && h('section', [h('h2', t('Faults found')), h('table', h('tbody', st.bad.map(row)))]),
     st.ok.length > 0 && h('section', [h('h2', t('Passed')), h('table', h('tbody', st.ok.map(row)))]),
@@ -504,7 +505,7 @@ const haveBox = (key, redraw, label) => h('button.ws-have', {type: 'button', rol
 function shoppingCard(s, list) {
   const v = s.variant;
   return h('article.ws-card', [
-    h('header.ws-card-head', h('div', [h('p.ws-card-kicker', t('XK8 Workshop shopping list')), h('h1', t(v.serial ? '{car}, serial {serial}' : '{car}', {car: carLabel(v), serial: v.serial})), list.jobs.length > 0 && h('p', list.jobs.map((j) => j.title).join(', '))])),
+    h('header.ws-card-head', h('div', [h('p.ws-card-kicker', t('{app} shopping list', {app: APP_NAME})), h('h1', t(v.serial ? '{car}, serial {serial}' : '{car}', {car: carLabel(v), serial: v.serial})), list.jobs.length > 0 && h('p', list.jobs.map((j) => j.title).join(', '))])),
     list.parts.length > 0 && h('section', [h('h2', t('Parts')), h('table', h('tbody', list.parts.map((p) => h('tr', [h('td.ws-card-qty', h('span.ws-card-box')), h('td.ws-card-qty', `${p.qty} x`), h('td', [h('strong', partName(p.id)), h('br'), (() => { const n = numbersFor(data.parts.byId.get(p.id), v); return n.best ? [h('strong', noText(n.best)), n.extras.length > 0 && [h('br'), t('With it: {list}', {list: n.extras.map(noText).join('; ')})], n.alts.length > 0 && [h('br'), t('Or: {list}', {list: n.alts.map(noText).join('; ')})]] : t('No part number found'); })()])]))))]),
     list.fluids.length > 0 && h('section', [h('h2', t('Fluids')), h('ul', list.fluids.map((f) => h('li', fluidText(f.fluid))))]),
     list.consumables.length > 0 && h('section', [h('h2', t('Things you use up')), h('ul', list.consumables.map((c) => h('li', c.text)))]),

@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import * as K from '../src/sim/kin.js';
-import {appliesStatus, carDims, convertTorqueText, data, decodeVin, en, formatTorque, forVariant, initData, jobSteps, modelYearFromSerial, partName, refsFor, search, serialKey, specFor, stepTorques, translateData} from '../src/data.js';
-import {createStore, formatHash, initialState, parseHash} from '../src/state.js';
+import {appliesStatus, carDims, isManualCopy, convertTorqueText, data, decodeVin, en, formatTorque, forVariant, initData, jobSteps, modelYearFromSerial, partName, refsFor, search, serialKey, specFor, stepTorques, translateData} from '../src/data.js';
+import {createStore, formatHash, initialState, parseHash, readSaved} from '../src/state.js';
 import {andList, collate, dec, fmtDate, fold, num, pct, plural, pounds, t, useLanguage} from '../src/i18n.js';
 
 const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol, `${what}: ${a} is not ${b} +/- ${tol}`);
@@ -392,6 +392,28 @@ assert.ok(!discs({engine: '4.2', induction: 'sc', body: 'coupe', my: 2004, marke
   assert.ok(!formatHash(initialState()).includes('l='), 'English keeps its links as they were');
   assert.equal(parseHash(formatHash(s)).lang, 'fr');
   assert.equal(parseHash('#/explore?v=4.0-na-coupe-1999').lang, undefined, 'no l says nothing');
+}
+
+// The apps name a copy of a Jaguar manual without linking to it. The rule is the host and the kind of source together.
+{
+  const all = Object.values(raw).flatMap((d) => Object.values(d.sources ?? {}));
+  const copies = all.filter(isManualCopy);
+  assert.ok(copies.length > 200, 'the data has manual copies to recognise');
+  assert.ok(copies.every((x) => /jagrepair\.com|archive\.org/.test(x.url) && /^(?:factory|reference)$/.test(x.kind)));
+  assert.ok(!all.some((x) => x.kind === 'factory' && /jagrepair\.com|archive\.org/.test(x.url ?? '') && !isManualCopy(x)), 'no factory copy on those hosts is missed');
+  assert.equal(isManualCopy({kind: 'factory', url: 'http://www.jagrepair.com/images/TSB/XK8/303-58.pdf'}), true);
+  assert.equal(isManualCopy({kind: 'factory', url: 'https://archive.org/details/jaguar-xk8-xkr-vehicle-literature'}), true);
+  assert.equal(isManualCopy({kind: 'enthusiast', url: 'http://www.jagrepair.com/ThermostatHousing4XK8.htm'}), false, 'the host\'s own page keeps its link');
+  assert.equal(isManualCopy({kind: 'factory', url: 'https://www.jaguar.com/owners'}), false, 'an official page keeps its link');
+  assert.equal(isManualCopy({kind: 'vendor', url: 'https://notarchive.org.example.com/'}), false);
+  assert.equal(isManualCopy({kind: 'factory'}), false);
+}
+
+// An installed app shows its first notice once: the answer is saved with the other settings.
+{
+  assert.equal(initialState().warned, false);
+  assert.deepEqual(readSaved({warned: true}), {warned: true});
+  assert.deepEqual(readSaved({warned: 'yes'}), {});
 }
 
 console.log('core tests passed');

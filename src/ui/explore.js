@@ -2,6 +2,7 @@
 // the systems tree, one tap behind, which is also the text alternative to the 3D view. A part's panel starts with what it does
 // and why it matters, and the numbers for this car follow.
 import {appliesStatus, data, dimensionRows, forVariant, formatTorque, partName, refsFor, search, urgencyOf} from '../data.js';
+import {APP_NAME} from '../brand.js';
 import {N, dec, pct, plural, t} from '../i18n.js';
 import {headBoltLabels} from './engine-labels.js';
 import {DISCLAIMER, badge, block, carLine, carName, copyButton, fill, h, proneTo, range, rich, searchField, seg, systemName, toggle, torqueBlock} from './widgets.js';
@@ -35,7 +36,7 @@ function partCard(id, s) {
   const v = s.variant, p = data.parts.byId.get(id), refs = refsFor(id, v);
   const tq = (rec) => { const f = formatTorque(rec, s.units); return f.stages.length ? f.stages.join('; ') : f.value != null ? `${f.value} ${f.unit}${f.alt ? ` (${f.alt})` : ''}` : t('Not found'); };
   return h('article.ws-card', [
-    h('header.ws-card-head', h('div', [h('p.ws-card-kicker', t('XK8 Workshop part sheet, {car}, {line}', {car: carName(v), line: carLine(v)})), h('h1', p.name), h('p', p.what)])),
+    h('header.ws-card-head', h('div', [h('p.ws-card-kicker', t('{app} part sheet, {car}, {line}', {app: APP_NAME, car: carName(v), line: carLine(v)})), h('h1', p.name), h('p', p.what)])),
     h('section', [h('h2', t('Part numbers')), refs.partNumbers.length ? h('table', h('tbody', refs.partNumbers.map((n) => h('tr', [h('td', h('strong', n.no)), h('td', n.desc ?? '')])))) : h('p', t('No part number on record for this car.'))]),
     refs.torques.length > 0 && h('section', [h('h2', t('Tightening figures')), h('table.ws-card-tq', h('tbody', refs.torques.map((rec) => h('tr', [h('td', rec.label), h('td', tq(rec))]))))]),
     dimensionRows(p).length > 0 && h('section', [h('h2', t('Sizes and specs')), h('table', h('tbody', dimensionRows(p).map((r) => h('tr', [h('td', r.label), h('td', r.value)]))))]),

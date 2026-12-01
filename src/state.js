@@ -47,6 +47,7 @@ export const initialState = () => ({
   theme: 'auto', // auto follows the device; light or dark is the owner's choice
   hinted: false, // the first-visit hint on moving the car has been shown
   langOffered: false, // a phone set to French has been offered the French page
+  warned: false, // an installed app has shown its first-launch notice
 });
 
 export function createStore(init = initialState()) {
@@ -203,6 +204,7 @@ const SHAPE = {
   theme: (v) => (['auto', 'light', 'dark'].includes(v) ? v : undefined),
   hinted: (v) => (typeof v === 'boolean' ? v : undefined),
   langOffered: (v) => (typeof v === 'boolean' ? v : undefined),
+  warned: (v) => (typeof v === 'boolean' ? v : undefined),
 };
 const SAVED = Object.keys(SHAPE);
 

@@ -1,10 +1,13 @@
 #!/usr/bin/env node
-// Runs worker/_worker.js in node against a fake KV. No network and no Cloudflare. Each check prints PASS or FAIL. Exits 1 on any failure.
+// Runs worker/_worker.js in node against a fake KV, and checks the privacy and help pages against it. No network and no
+// Cloudflare. Each check prints PASS or FAIL. Exits 1 on any failure.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import worker from '../worker/_worker.js';
+import {writePages} from './pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://xk8.paulcouach.com';
@@ -324,6 +327,31 @@ const signIn = async (env, ip = IP) => (await postForm(env, '/inbox', {password:
   const src = fs.readFileSync(path.join(ROOT, 'worker/_worker.js'), 'utf8');
   check('the worker imports nothing, so it can go up as it is', !/^\s*import\s/m.test(src));
   check('no secret in the worker', !src.includes(KEY) && !src.includes(hashOf(KEY)));
+}
+
+// ---- what the privacy page promises, and the help page's form -------------------------------------------------------------
+{
+  // src/pages/privacy.js lists these and no others. A new field here means new words there, and a new date.
+  const env = fresh();
+  await send(env, GOOD);
+  const rec = JSON.parse(env.FEEDBACK.m.get(messages(env)[0]));
+  check('a stored message holds exactly what the privacy page lists', Object.keys(rec).sort().join() === 'about,aboutKind,at,car,contact,kind,message,page', Object.keys(rec).sort().join());
+  const others = [...env.FEEDBACK.m.keys()].filter((k) => !k.startsWith('msg:'));
+  check('beside the message, KV holds only the hourly count', others.length === 1 && others[0].startsWith('rl:'), others.join());
+
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'xk8-pages-'));
+  const written = writePages(out, {fr: JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/fr/ui.json'), 'utf8')), site: `${SITE}/`, favicon: '<svg/>'});
+  check('the build writes the privacy and help pages in both languages', written.sort().join() === 'assistance.html,confidentialite.html,privacy.html,support.html', written.join());
+  const help = fs.readFileSync(path.join(out, 'support.html'), 'utf8');
+  check('the help page posts to the feedback address', help.includes(`fetch('${SITE}/api/feedback'`));
+  const fields = /JSON\.stringify\(\{([^}]*)\}\)\}\)/.exec(help)?.[1].split(',').map((x) => x.split(':')[0].trim()) ?? [];
+  check('its form sends the fields the inbox reads', fields.sort().join() === Object.keys(GOOD).sort().join(), fields.join());
+  const r = await send(fresh(), Object.fromEntries(fields.map((k) => [k, {kind: 'idea', message: 'Could the list be sorted by price?'}[k] ?? ''])));
+  check('a message shaped like the form\'s is taken', r.status === 200, r.status);
+  const fr = fs.readFileSync(path.join(out, 'confidentialite.html'), 'utf8');
+  check('the French privacy page is in French and links to the English one', /<html lang="fr">/.test(fr) && fr.includes('Ce qui reste sur votre appareil') && fr.includes('href="privacy.html"'));
+  check('no page is left with an unfilled placeholder', written.every((f) => !/\{\w+\}/.test(fs.readFileSync(path.join(out, f), 'utf8').replace(/<script>[\s\S]*?<\/script>|<style>[\s\S]*?<\/style>/g, ''))));
+  fs.rmSync(out, {recursive: true});
 }
 
 console.log(fails ? `${fails} failed` : 'all passed');

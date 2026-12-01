@@ -9,7 +9,9 @@ Android and iPhone apps, wrapped by Capacitor.
 
 ```
 src/main.js, state.js, data.js, i18n.js   boot, the store and URL hash, data access, the language system
+src/brand.js                              the workshop's name, in one value
 src/mobile.js                             what only the installed apps do: storage, Android Back, sharing a PDF
+src/pages/    the words of the privacy and help pages, shared by the site and the apps
 src/sim/      pure maths, no three.js: engine, gearing, suspension, steering
 src/car/      the car, built from code, one module per area, plus the part registry
 src/stage/    renderer, camera, picking, and pose.js, the only thing that moves parts
@@ -19,7 +21,7 @@ i18n/         source/: extracted English strings. fr/: their French
 worker/       _worker.js and _routes.json, the feedback server
 android/, ios/   the Capacitor app projects. `capacitor.config.json` names the app and points them at `dist-mobile/`
 tools/        build, tests, browser checks, app trials, screenshots, deploy upload. Each file starts with what it does and how to run it
-docs/         architecture, interfaces, data contract, i18n contract, research, status
+docs/         architecture, interfaces, data contract, i18n contract, research, status, and app-store/ for the store listing
 ```
 
 Start with `docs/architecture.md`, then `docs/interfaces.md` for the module APIs.
@@ -30,12 +32,12 @@ Node 20 or later, then `npm install`. Playwright's Chromium and WebKit are neede
 
 | Command | What it does | Time on an M3 |
 |---|---|---|
-| `npm run build` | writes `dist/` | 2 s |
+| `npm run build` | writes `dist/`: the workshop, and the privacy and help pages in both languages | 2 s |
 | `npm test` | data validator, core, powertrain, chassis and feedback tests, a check that `i18n/source/` is freshly extracted, French check. Stops at the first failure | 2 s |
 | `npm run test:ui` | builds, then real clicks in Chromium and WebKit: UI flows, French flows, sweep, French sweep, iPhone flows, phone check, clipped text | 8 min |
 | `npm run test:jobs` | builds, then steps through every job and sweeps each lifted part. Exits 1 today on 5 known lift crossings, see `docs/status.md` | 12 min |
 | `npm run shots` | builds, then screenshots the default states to `dist-shots/`. Pass options after `--` | 20 s |
-| `npm run mobile:sync` | writes `dist-mobile/` and copies it into `android/` and `ios/`. Node 22 or later | 3 s |
+| `npm run mobile:sync` | copies the name from `src/brand.js` into both projects, writes `dist-mobile/` and copies it into `android/` and `ios/`. Node 22 or later | 3 s |
 | `npm run release` | the build to publish, with a fresh share card, in `/tmp/xk8-rel` | 6 s |
 | `npm run deploy` | release, then publish to Cloudflare Pages. Only when Paul asks, see Deploy | release plus upload |
 
@@ -50,9 +52,11 @@ Run `npm test` before you finish any change. Run `npm run test:ui` after a chang
 
 ## Mobile apps
 
-The apps are the website's code with three differences, all behind `installed` from `src/mobile.js`: saved state goes to
-the phone's preferences store, Android's Back button closes the open dialog or steps back, and a job card leaves as a PDF
-through the share sheet. Anything else belongs in the shared code, so the website gets it too.
+The apps are the website's code with five differences, all behind `installed` from `src/mobile.js`: saved state goes to
+the phone's preferences store, Android's Back button closes the open dialog or steps back, a job card leaves as a PDF
+through the share sheet, a notice on the first launch says what the workshop is not, and a source that is a copy of a
+Jaguar manual is named without a link (`isManualCopy()` in `src/data.js`). Anything else belongs in the shared code, so
+the website gets it too.
 
 - `node tools/build.mjs --mobile` writes plain files to `dist-mobile/`, unpacked, with no service worker. `cap sync`
   copies them into both projects. Those copies are ignored by git, so run `npm run mobile:sync` after a checkout and after
@@ -62,6 +66,11 @@ through the share sheet. Anything else belongs in the shared code, so the websit
   `tools/ios-trial/` on a Mac. Building, signing and store builds are in the README under "Run it on a phone".
 - The feedback worker lists the apps' origins. An app can send feedback only once that worker is deployed.
 - Signing keys never go in the repo. Android reads its upload key from `XK8_UPLOAD_KEYSTORE` and `XK8_UPLOAD_PASSWORD`.
+- The bundle identifier, `com.paulcouach.garage`, cannot change once an app record exists at Apple or Google.
+- The privacy text is `src/pages/privacy.js`. It must stay true to `worker/_worker.js` and `src/ui/feedback.js`, and in
+  step with `ios/App/App/PrivacyInfo.xcprivacy` and `docs/app-store/app-privacy.md`. Change what is collected and all
+  four change, with a new date on the page.
+- The store listing drafts and what is still Paul's to decide are in `docs/app-store/`.
 
 ## Hard rules
 

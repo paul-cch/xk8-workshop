@@ -180,6 +180,11 @@ let provCar = null;
 /** main.js keeps this on the chosen car, so a badge says what a factory source is worth for that car. */
 export const setProvenanceCar = (v) => { provCar = v; };
 
+// Full copies of Jaguar's manuals and bulletins sit on these two hosts. The installed apps name such a source, with its
+// document number, and do not link to it. A host's own pages are another kind of source and keep their link.
+const COPY_HOSTS = /^https?:\/\/(?:[\w-]+\.)*(?:jagrepair\.com|archive\.org)(?:[/:?#]|$)/i;
+export const isManualCopy = (source) => (source?.kind === 'factory' || source?.kind === 'reference') && COPY_HOSTS.test(source.url ?? '');
+
 /**
  * {conf, sources: [{title, url, publisher, kind}], weak, scope}. weak is true below corroborated: the loud-warning test.
  * scope qualifies a factory record for this car, or is null: {word, says}. JTIS stops at MY2004, so its values are assumed
