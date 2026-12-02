@@ -1,11 +1,11 @@
 {
  "ui": {
-  "strings": 1140,
-  "chars": 31907
+  "strings": 1137,
+  "chars": 31825
  },
  "jobs": {
   "strings": 1422,
-  "chars": 126874
+  "chars": 126878
  },
  "parts": {
   "strings": 2943,
@@ -28,11 +28,11 @@
   "chars": 54637
  },
  "terms": {
-  "strings": 134,
-  "chars": 6696
+  "strings": 133,
+  "chars": 6683
  },
  "total": {
-  "strings": 10264,
-  "chars": 578259
+  "strings": 10260,
+  "chars": 578168
  }
 }

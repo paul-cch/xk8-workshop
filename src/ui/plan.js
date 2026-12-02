@@ -542,7 +542,7 @@ function listTab(app, s) {
     vendors.rest.length > 0 && h('details.ws-more', [h('summary', t('{n} more, elsewhere', {n: vendors.rest.length})), h('ul.ws-vendors', vendors.rest.map(vendorRow))]));
   if (empty) {
     return [
-      h('div.ws-empty', [h('p', t('Your list is empty.')), h('p.ws-mute', t('Open a job and tap "Add parts to shopping list", or pick from the service schedule.'))]),
+      h('div.ws-empty', [h('p', t('Your list is empty.')), h('p.ws-mute', t('Open a job and tap "Add to shopping list", or pick from the service schedule.'))]),
       h('button.ws-btn', {type: 'button', onclick: () => app.store.set({mode: 'jobs', job: null})}, t('Browse jobs')),
       list.skipped.length > 0 && callout('warn', t('Not for this car'), h('p', t('On your list but not for a {car}: {jobs}.', {car: carLabel(v), jobs: list.skipped.map((j) => j.title).join(', ')}))),
       buy,

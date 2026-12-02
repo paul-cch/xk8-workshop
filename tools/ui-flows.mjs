@@ -683,7 +683,7 @@ for (const [name, device, opener] of [['iPhone', PHONE, (d) => openWk('', CAR, d
   const jobs = await p.evaluate(() => window.__xk8.data.jobs.items.map((j) => j.id));
   const short = [];
   for (const id of jobs) {
-    const r = await p.evaluate((x) => { window.__xk8.store.set({mode: 'jobs', job: {id: x, step: null}, selected: null}); const b = document.querySelector('.ws-scroll'); const d = b.querySelector('.ws-diy'); if (!d) return window.__xk8.data.jobs.byId.get(x).appliesTo ? 'other car' : 'none'; const head = b.querySelector('.ws-top'); const job = window.__xk8.data.jobs.byId.get(x); return {next: head.nextElementSibling === d || (x === 'flat-battery' && head.nextElementSibling.nextElementSibling === d), labels: [...d.querySelectorAll('dt')].map((t) => t.textContent).join('|'), answer: d.querySelector('.ws-diy-answer')?.textContent ?? '', yes: job.diy.answer === 'yes', who: d.querySelector('.ws-diy-suits')?.textContent === job.diy.suits, time: job.hoursDiy == null || /twice/.test(d.querySelector('.ws-diy-time')?.textContent ?? ''), heads: d.querySelectorAll('h3').length}; }, id);
+    const r = await p.evaluate((x) => { window.__xk8.store.set({mode: 'jobs', job: {id: x, step: null}, selected: null}); const b = document.querySelector('.ws-scroll'); const d = b.querySelector('.ws-diy'); if (!d) return window.__xk8.data.jobs.byId.get(x).appliesTo ? 'other car' : 'none'; const head = b.querySelector('.ws-top'); const job = window.__xk8.data.jobs.byId.get(x); return {next: head.nextElementSibling === d || (x === 'flat-battery' && head.nextElementSibling.nextElementSibling === d), labels: [...d.querySelectorAll('dt')].map((t) => t.textContent).join('|'), answer: d.querySelector('.ws-diy-answer')?.textContent ?? '', yes: job.diy.answer === 'yes', who: d.querySelector('.ws-diy-suits')?.textContent === job.diy.suits, time: job.hoursDiy == null || /the first time/.test(d.querySelector('.ws-diy-time')?.textContent ?? ''), heads: d.querySelectorAll('h3').length}; }, id);
     if (r === 'other car') continue;
     if (r === 'none' || !r.next || r.yes === !!r.answer || !r.who || !r.time || !/When to stop/.test(r.labels) || /Who it suits|How long/.test(r.labels) || r.heads) short.push(id);
   }
@@ -693,7 +693,7 @@ for (const [name, device, opener] of [['iPhone', PHONE, (d) => openWk('', CAR, d
   check('a job for a garage says so', /Best left to a garage/.test(await p.textContent('.ws-diy-answer')) && /press/.test(await p.textContent('.ws-diy')));
   await p.evaluate(() => window.__xk8.store.set({mode: 'jobs', job: {id: 'oil-filter', step: null}}));
   await p.waitForTimeout(150);
-  check('a first job says so in its first line, with no Yes over it, and what it takes', await p.locator('.ws-diy-answer').count() === 0 && /^A good first job/.test(await p.textContent('.ws-diy')) && /Axle stands/.test(await p.textContent('.ws-diy')) && /twice/.test(await p.textContent('.ws-diy')));
+  check('a first job says so in its first line, with no Yes over it, and what it takes', await p.locator('.ws-diy-answer').count() === 0 && /^A good first job/.test(await p.textContent('.ws-diy')) && /Axle stands/.test(await p.textContent('.ws-diy')) && /the first time/.test(await p.textContent('.ws-diy')));
   check('what an expert wants is one tap behind', await p.locator('.ws-sec:not([open]) .ws-parts').count() === 1 && await p.locator('.ws-sec:not([open]) .ws-tools').count() === 1 && await p.locator('.ws-sec:not([open]) .ws-facts').count() === 1);
   await p.evaluate(() => window.__xk8.store.set({job: {id: 'oil-filter', step: 0}}));
   await p.waitForTimeout(200);
@@ -891,6 +891,48 @@ await wk.close();
   await p.fill('[data-fk="svc-date"]', '2019-05-01');
   await p.waitForTimeout(300);
   check('but a regular job that is due keeps its section open', /Other regular jobs:true/.test(await lists()), await lists());
+  // A job's page and its steps.
+  await fakeYouTube(p.context());
+  await p.evaluate((car) => window.__xk8.store.set({...car, mode: 'jobs', job: {id: 'oil-filter', step: null}, selected: null}), CAR);
+  await p.waitForSelector('.tut-sec .tut');
+  await p.waitForTimeout(500);
+  const jobPage = await p.evaluate(() => {
+    const box = (e) => e.getBoundingClientRect();
+    const c = document.querySelector('.tut-sec .tut'), th = box(c.querySelector('.tut-thumb')), ti = box(c.querySelector('.tut-title')), me = box(c.querySelector('.tut-meta'));
+    return {thumb: Math.round(th.width), beside: ti.left >= th.right && ti.top < th.bottom, under: me.top >= ti.bottom - 1 && me.left >= th.right, card: Math.round(box(c).height),
+      time: document.querySelector('.ws-diy-time').textContent, need: [...document.querySelectorAll('.ws-need li')].map((x) => x.textContent),
+      add: document.querySelector('[data-fk=addlist]').textContent.trim(), addWide: Math.round(box(document.querySelector('[data-fk=addlist]')).width),
+      gaps: [...document.querySelectorAll('details.ws-sec')].filter((d) => /could not confirm/.test(d.querySelector('summary').textContent)).map((d) => `${d.open}:${/Socket sizes/.test(d.textContent)}`),
+      rows: [...document.querySelectorAll('.ws-scroll > details.ws-sec:not([open]) + details.ws-sec')].map((d) => Math.round(box(d).top - box(d.previousElementSibling).top)),
+      start: Math.round(box(document.querySelector('[data-fk=start]')).left - box(document.querySelector('.ws-diy')).left),
+      screens: +(document.querySelector('.ws-scroll').scrollHeight / innerHeight).toFixed(2)};
+  });
+  check('a film on a phone is a row: a small picture with its name and channel beside it', jobPage.thumb <= 140 && jobPage.beside && jobPage.under && jobPage.card < 320, JSON.stringify(jobPage));
+  check('a job says how long once, with the first time worked out', jobPage.time === 'About 1 h, or 2 h the first time.', jobPage.time);
+  check('what a job needs names the filter wrench once', jobPage.need.filter((x) => /filter wrench/i.test(x)).length === 1 && jobPage.need.includes('Torque wrench'), jobPage.need.join());
+  check('the button that adds a job\'s parts is short enough to share a row with Share PDF in the app', jobPage.add === 'Add to shopping list' && jobPage.addWide + 132 + 8 <= 343, `${jobPage.add} ${jobPage.addWide}`);
+  check('what the sources could not confirm is a line until opened, and says once that socket sizes are missing', jobPage.gaps.join() === 'false:true', jobPage.gaps.join());
+  check('Start the job lines up with the page', jobPage.start === 0, jobPage.start);
+  check('the oil job\'s page is under 2.8 phone screens: it was 3.3', jobPage.screens < 2.8, jobPage.screens);
+  check('shut sections one after another are rows of a list', jobPage.rows.length > 4 && jobPage.rows.every((x) => x <= 50), jobPage.rows.join());
+  await openJobIn(p, 'throttle-body-clean');
+  await p.waitForTimeout(300);
+  check('a job with a warning of its own about the sources keeps it open', await p.evaluate(() => [...document.querySelectorAll('details.ws-sec')].some((d) => /could not confirm/.test(d.querySelector('summary').textContent) && d.open)));
+  const figures = [];
+  for (let i = 0; i < 7; i++) {
+    await openJobIn(p, 'oil-filter', i);
+    await p.waitForTimeout(200);
+    figures.push(await p.evaluate(() => `${document.querySelectorAll('.ws-scroll .tq').length ? 'f' : '-'}${document.querySelectorAll('.ws-scroll .tq-plain').length}`));
+  }
+  check('what a tightening figure is gets said at the job\'s first one only', figures.filter((x) => x.endsWith('1')).length === 1 && figures.find((x) => x[0] === 'f') === 'f1', figures.join());
+  await openJobIn(p, 'oil-filter', 0);
+  await p.waitForTimeout(400);
+  const stepPage = await p.evaluate(() => ({bars: document.querySelectorAll('.ws-progress, .ws [role=progressbar]').length, count: document.querySelector('.ws-stepcount').textContent, back: document.querySelector('[data-fk=prev]').textContent.trim(),
+    lines: document.querySelectorAll('.ws-steplines li').length, tall: [...document.querySelectorAll('.ws-nextprev > *')].map((b) => Math.round(b.getBoundingClientRect().height)).join(), socket: /Socket size/.test(document.querySelector('.ws-scroll').textContent)}));
+  check('a step says where it is once, as a count with no bar under it', stepPage.bars === 0 && stepPage.count === 'Step 1 of 7', JSON.stringify(stepPage));
+  check('Back says Back on the first step too', stepPage.back === 'Back', stepPage.back);
+  check('the oil job\'s first step reads as five short lines', stepPage.lines === 5, stepPage.lines);
+  check('a phone\'s three step buttons are 60 pt tall, and no step repeats the note on socket sizes', stepPage.tall === '60,60,60' && !stepPage.socket, JSON.stringify(stepPage));
   check('no console errors, phone chrome', !p.errors.length, p.errors[0] ?? '');
   await p.context().close();
 }

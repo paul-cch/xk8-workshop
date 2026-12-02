@@ -146,6 +146,8 @@ html:lang(fr) #ui .ws-nextprev .ws-big:not(.ws-big--go) { flex: 0 1 36%; padding
 .ws-sec > summary::after { content: ''; flex: none; margin-left: auto; width: 7px; height: 7px; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: translateY(-2px) rotate(45deg); transition: transform .15s var(--move); }
 .ws-sec[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
 .ws-sec[open] { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+/* Shut sections one after another are a list: a hairline between rows, not the page's gap. */
+:is(.ws-scroll, .ws-svc-out) > .ws-sec:not([open]) + .ws-sec { margin-top: -14px; }
 .ws-more > summary { display: flex; align-items: center; gap: 7px; min-height: var(--tap); font-size: .87em; font-weight: 600; color: var(--ink-2); cursor: pointer; list-style: none; }
 .ws-more > summary::-webkit-details-marker { display: none; }
 .ws-more > summary::after { content: ''; flex: none; width: 6px; height: 6px; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: translateY(-1px) rotate(45deg); }
@@ -221,10 +223,6 @@ html:lang(fr) #ui .ws-nextprev .ws-big:not(.ws-big--go) { flex: 0 1 36%; padding
 .ws-stephead .ws-back span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 #ui .ws-stephead .ws-stepcount { flex: none; margin: 0; }
 .ws-pin { position: sticky; top: -2px; z-index: 2; background: var(--paper); }
-.ws-progress { position: relative; height: 5px; border-radius: 999px; overflow: hidden; background: var(--line-soft); }
-.ws-progress i { position: relative; z-index: 1; display: block; height: 100%; border-radius: 999px; background: var(--ink); transition: width .25s var(--move); }
-.ws-progress i.ws-progress-pos { position: absolute; inset: 0 auto 0 0; z-index: 0; background: var(--fill-2); }
-.ws-stepcount { margin-top: -6px; }
 .ws-steptitle { font-size: 1.7em; line-height: 1.14; font-weight: 700; letter-spacing: -.02em; }
 .ws-steptext { font-size: 1.3em; line-height: 1.5; }
 html.job-step .ws-scroll .ws-call p { font-size: 1.12em; line-height: 1.45; }
@@ -346,6 +344,11 @@ html.layout-sheet .ws-form > :first-child { grid-column: 1 / -1; }
 .ws-foot--thin { padding-top: 6px; padding-bottom: 6px; }
 html.layout-sheet .ws-foot--thin { padding-bottom: 6px; }
 #ui .ws-foot--thin .ws-big { min-height: 48px; }
+html.layout-sheet .ws-foot--thin { padding-inline: var(--pad); } /* the one button lines up with the page above it */
+/* A phone's step keeps more of its half sheet for the words: the three buttons stay well over a thumb's width, only less tall. */
+html.layout-sheet:not(.garage) #ui .ws-nextprev .ws-big, html.layout-sheet:not(.garage) #ui .ws-nextprev .ws-tick { min-height: 60px; }
+html.layout-sheet:not(.garage) #ui .ws-nextprev .ws-tick { width: 64px; }
+html.layout-sheet:not(.garage) .ws-nextprev .ws-box { width: 26px; height: 26px; }
 .ws-summary { font-size: 1.04em; line-height: 1.42; }
 
 /* Step text with several actions is a numbered list. */
