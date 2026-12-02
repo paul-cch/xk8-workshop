@@ -826,6 +826,75 @@ await wk.close();
   await p.context().close();
 }
 
+// ---- a phone's chrome: nothing across the top, nothing on the first picture, and a page that reads as one sheet when raised ----
+{
+  const phone = {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true};
+  const p = await open(phone);
+  await p.waitForTimeout(900);
+  const first = await p.evaluate(() => ({
+    onPicture: [...document.querySelectorAll('.intro, .hot, .picked')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => e.className),
+    ways: document.querySelectorAll('.choice').length,
+  }));
+  check('a phone\'s first screen has no heading or dots on the picture', first.onPicture.length === 0, first.onPicture.join(' '));
+  check('and still offers the four ways in', first.ways === 4, first.ways);
+  await p.evaluate(() => window.__xk8.store.set({chosen: true}));
+  await p.waitForTimeout(700);
+  const paint = () => p.evaluate(() => {
+    const bg = (e) => getComputedStyle(e).backgroundColor, clear = (c) => /rgba\(.*, 0\)$|transparent/.test(c);
+    const top = document.querySelector('.top'), three = [...top.querySelectorAll('.car-btn, .search-btn, .top-menu')];
+    return {bar: clear(bg(top)), buttons: three.filter((b) => !clear(bg(b))).length, small: three.filter((b) => { const r = b.getBoundingClientRect(); return r.height < 48 || r.width < 48; }).length,
+      same: bg(top) === bg(document.querySelector('.dock-body')), round: parseFloat(getComputedStyle(document.querySelector('.dock')).borderTopLeftRadius), shown: three.map((b) => getComputedStyle(b).visibility === 'visible' ? b.className.match(/car-btn|search-btn|top-menu/)[0] : '').filter(Boolean).sort().join()};
+  });
+  const low = await paint();
+  check('over the car a phone has no bar: the car\'s name, search and the gear float as three buttons', low.bar && low.buttons === 3 && low.small === 0, JSON.stringify(low));
+  await p.click('.mode[data-mode=jobs]');
+  await p.waitForTimeout(600);
+  const full = await paint();
+  check('with the panel at full height the top and the panel are one sheet of paper', full.same && full.buttons === 0 && full.round === 0, JSON.stringify(full));
+  check('the job list has no heading that repeats the lit tab', await p.evaluate(() => document.querySelector('.ws-top--tab').getBoundingClientRect().width <= 1));
+  await p.evaluate(() => window.__xk8.store.set({job: {id: 'oil-filter', step: 0}}));
+  await p.waitForTimeout(600);
+  check('in a step only the gear stays on the picture', (await paint()).shown === 'top-menu', (await paint()).shown);
+  await p.evaluate(() => window.__xk8.store.set({job: null, mode: 'explore'}));
+  await p.waitForTimeout(500);
+  check('and the car and search come back afterwards', (await paint()).shown === 'car-btn,search-btn,top-menu', (await paint()).shown);
+  await p.click('.car-btn');
+  await p.waitForSelector('.pick-foot');
+  const foot = await p.evaluate(() => { const d = document.querySelector('dialog[open]').getBoundingClientRect(), f = document.querySelector('.pick-foot').getBoundingClientRect(); return {gap: Math.round(d.bottom - f.bottom), hint: [...document.querySelectorAll('.pick-form > .pick-hint')].length}; });
+  check('the car chooser\'s button is pinned to the bottom edge, with nothing showing under it', foot.gap <= 1, JSON.stringify(foot));
+  check('where to find the VIN is behind a tap, and one short line stays about the year', foot.hint === 1 && await p.locator('.pick-eg:not([open]) summary', {hasText: 'Where to find it'}).count() === 1, JSON.stringify(foot));
+  await p.keyboard.press('Escape');
+  await p.evaluate(() => window.__xk8.ui.openSearch());
+  await p.waitForSelector('.dlg-search');
+  check('search opens with the box and the suggestions, and no count of the data set', await p.evaluate(() => document.querySelector('.sb-count').getBoundingClientRect().height === 0));
+  await p.keyboard.press('Escape');
+  await p.evaluate(() => window.__xk8.ui.open('fault', 'lean-codes'));
+  await p.waitForTimeout(600);
+  const fault = await p.evaluate(() => {
+    const rows = [...document.querySelectorAll('.ws-cause-actions')].map((r) => new Set([...r.querySelectorAll('button')].map((b) => Math.round(b.getBoundingClientRect().top))).size);
+    const band = document.querySelector('.ws-band');
+    return {rows, said: band.querySelectorAll('strong').length, more: band.querySelectorAll('p').length, word: band.querySelector('.ws-band-word').textContent,
+      causes: document.querySelectorAll('.ws-cause').length, open: [...document.querySelectorAll('.ws-cause')].map((c) => c.open).join()};
+  });
+  check('a fault opens as a list: the likeliest cause open, the rest a line each', fault.causes > 1 && /^true(,false)+$/.test(fault.open), fault.open);
+  await p.locator('.ws-cause:not([open]) > summary').first().click();
+  check('and a tap opens another', await p.locator('.ws-cause[open]').count() === 2);
+  check('a cause\'s buttons sit on one row on a phone', fault.rows.length > 0 && fault.rows.every((n) => n === 1), JSON.stringify(fault.rows));
+  check('the urgency is said once: the coloured word, then what to do', fault.word === 'Stop' ? fault.said === 1 : fault.said === 0 && fault.more > 0, JSON.stringify(fault));
+  await p.click('.mode[data-mode=plan]');
+  await p.waitForSelector('[data-fk="svc-miles"]');
+  const lists = () => p.evaluate(() => [...document.querySelectorAll('.ws-svc-out > details.ws-sec')].map((d) => `${d.querySelector('summary span').textContent}:${d.open}`).join());
+  check('before a mileage is in, the service lists are the page and the advice by age is a line', /All service lists:true/.test(await lists()) && /By age:false/.test(await lists()), await lists());
+  await p.fill('[data-fk="svc-miles"]', '84000');
+  await p.waitForTimeout(300);
+  check('with a mileage in, the page is the next service: what is looked up now and then is a line each', /Other regular jobs:false/.test(await lists()) && /By age:false/.test(await lists()) && /All service lists:false/.test(await lists()), await lists());
+  await p.fill('[data-fk="svc-date"]', '2019-05-01');
+  await p.waitForTimeout(300);
+  check('but a regular job that is due keeps its section open', /Other regular jobs:true/.test(await lists()), await lists());
+  check('no console errors, phone chrome', !p.errors.length, p.errors[0] ?? '');
+  await p.context().close();
+}
+
 // ---- language ---------------------------------------------------------------------------------------------------------
 {
   const phone = {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true};

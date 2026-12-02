@@ -100,7 +100,8 @@ Quiet, like Linear or Apple Notes. Before you add words or a control, check that
 - **Sentence case.** No spaced capitals. Mono only for values a person copies or compares: torques, part numbers, codes.
 - **Soft controls.** Fills from `--fill` and `--fill-2`, corners from `--r-sm`, `--r` and `--r-lg`, hairlines from `--line-soft`. One ink-filled action per view: Next, Start the job, Send. The tokens are at the top of `src/ui/style.css`. Shared shapes and hover states are in `src/ui/system.css`, which loads last.
 - **Settings stay out of the way.** Units and large text live behind the gear in the top bar. Language stays visible on a wide screen. On a phone it is the first thing in Settings, with each language in its own name, and the top bar holds only the car, search and the gear.
-- **The car keeps its space on a phone.** Nothing sits on the picture that is not in use: the camera views open from one Views button, and the panel at its lowest shows the row that opens the car up, never an empty bar.
+- **The car keeps its space on a phone.** Nothing sits on the picture that is not in use: the camera views open from one Views button, and the panel at its lowest shows the row that opens the car up, never an empty bar. There is no bar across the top either: the car's name, search and the gear float as three buttons and join the panel's paper when it is at full height. In a job's step only the gear stays. The first screen has no heading on the picture.
+- **Ink is for the one thing to do next.** A page that can hold several of the same link, such as the jobs on a fault page, gives them the soft fill.
 - **Dark (`html.dark`) is the same scale inverted.** Use the tokens, never a fixed colour, and check a change with the device set to dark. The 3D backdrop and floor shadow follow through `stage.setDark()`.
 - **Large text (`html.garage`) undoes the softness**: black on white, solid outlines. Check it with `npm run shots` after any style change.
 

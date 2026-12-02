@@ -332,12 +332,15 @@ export function carryOn(s) {
   return step < steps.length ? {id: job.id, title: job.title, step, of: steps.length, stepTitle: steps[step].title} : null;
 }
 
-/** How a job fits this car. The list says only what limits the job: a count of hidden steps reads like a warning there. */
-function variantNote(job, v, {list = false} = {}) {
+/**
+ * How a job fits this car. The list says only what limits the job: a count of hidden steps reads like a warning there, and
+ * "4.0 only" says nothing to someone who has told us theirs is a 4.0.
+ */
+function variantNote(job, v, {list = false, known = false} = {}) {
   const steps = jobSteps(job, v);
   const a = appliesText(job.appliesTo);
   const bits = [];
-  if (a) bits.push(t('{what} only.', {what: `${a[0].toUpperCase()}${a.slice(1)}`}));
+  if (a && !(list && known)) bits.push(t('{what} only.', {what: `${a[0].toUpperCase()}${a.slice(1)}`}));
   if (!list && steps.length < job.steps.length) bits.push(t('Steps for other cars are hidden.'));
   const maybe = steps.filter((st) => appliesStatus(st.appliesTo, v) === 'maybe').length;
   if (maybe) bits.push(plural(maybe, '{n} depend on your VIN.|one', '{n} depend on your VIN.'));
@@ -348,7 +351,7 @@ function jobRow(app, job, s, u) {
   const v = s.variant;
   const steps = jobSteps(job, v);
   const done = doneCount(s, job, steps);
-  const note = variantNote(job, v, {list: true});
+  const note = variantNote(job, v, {list: true, known: !!s.chosen});
   return h('button.ws-row.ws-job', {type: 'button', 'data-fk': `job-${job.id}`, onclick: () => openJob(app, job.id)},
     h('span.ws-row-main', h('strong', job.title), job.diy.answer !== 'yes' && job.diy.answer !== 'care' && h('span.ws-job-why', t(ANSWER[job.diy.answer])), note && h('span.ws-job-note', note)),
     h('span.ws-job-meta',
@@ -371,7 +374,7 @@ function renderList(app, s, root) {
   const set = (patch) => { Object.assign(filters, patch); renderList(app, app.store.get(), root); };
   const active = filters.system || filters.diff || filters.time || filters.noLift;
   paintView(root, 'list', [
-    h('header.ws-top', h('h2', t('Fix or service something'))),
+    h('header.ws-top.ws-top--tab', h('h2', t('Fix or service something'))),
     going.length > 0 && h('div.ws-resume', going.map((j) => {
       const st = jobSteps(j, v);
       const i = resumeIndex(s, j, st);

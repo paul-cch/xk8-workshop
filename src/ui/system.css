@@ -46,14 +46,14 @@ html.touch-nav:not(.garage) :is(.filter, .vin-input, .pick-year, .fb-input, .sb-
 /* Immediate touch feedback on every interactive control (replaces stripped tap highlight). */
 .btn, .toggle, #ui .ws-btn, .go, #ui .ws-big, #ui .ws-tick, #ui .ws-ok, #ui .ws-bad, #ui .ws-toggle,
 .chip, .copy, .code, #ui .ws-chip, .choice, #ui .ws-tile, #ui .ws-rescue, #ui .tut-go, #ui .ex-due, #ui .ex-carry,
-.view, .strip-btn, .hot-cap, .dlg-close, .field-clear, .car-btn, .search-btn, .top-menu, .fb-btn {
+.view, .strip-btn, .dlg-close, .field-clear, .car-btn, .search-btn, .top-menu, .fb-btn {
   transition: transform 90ms ease, background-color 110ms ease, opacity 90ms ease;
 }
 .btn:active:not(:disabled), .toggle:active:not(:disabled), #ui .ws-btn:active:not(:disabled),
 .go:active:not(:disabled), #ui .ws-big:active:not(:disabled), #ui .ws-tick:active:not(:disabled),
 #ui .ws-ok:active:not(:disabled), #ui .ws-bad:active:not(:disabled), #ui .ws-toggle:active:not(:disabled),
 .chip:active:not(:disabled), .copy:active:not(:disabled), .code:active:not(:disabled), #ui .ws-chip:active:not(:disabled),
-.strip-btn:active, .hot-cap:active {
+.strip-btn:active {
   transform: scale(.975);
   opacity: .88;
 }
@@ -114,7 +114,7 @@ html.touch-nav.layout-rail.job-step .dock { bottom: 0; }
 html.dark:not(.garage) .dock.is-sheet { box-shadow: 0 -1px 0 var(--line), 0 -12px 36px rgba(0, 0, 0, .48); }
 
 /* ---- large text: black on white, nothing faint ----------------------------------------------------------- */
-html.garage .seg, html.garage .btn, html.garage .toggle, html.garage .chip, html.garage .copy, html.garage .code, html.garage .choice, html.garage #ui .ex-due, html.garage #ui .tut-go, html.garage .hot-cap, html.garage .strip-btn, html.garage #ui .ws-btn, html.garage #ui .ws-big, html.garage #ui .ws-chip, html.garage #ui .ws-tick { box-shadow: inset 0 0 0 1.5px #000; background: #fff; }
+html.garage .seg, html.garage .btn, html.garage .toggle, html.garage .chip, html.garage .copy, html.garage .code, html.garage .choice, html.garage #ui .ex-due, html.garage #ui .tut-go, html.garage .strip-btn, html.garage #ui .ws-btn, html.garage #ui .ws-big, html.garage #ui .ws-chip, html.garage #ui .ws-tick { box-shadow: inset 0 0 0 1.5px #000; background: #fff; }
 html.garage .seg:not(.seg-lang) button[aria-pressed='true'], html.garage .btn[aria-pressed='true'], html.garage .toggle[aria-pressed='true'], html.garage .sb-mine[aria-pressed='true'], html.garage #ui .ws-big--go { background: #000 !important; color: #fff !important; }
 html.garage:not(.touch-nav) .seg-lang button[aria-pressed='true'] { background: #000 !important; color: #fff !important; }
 html.touch-nav.garage .top .seg-lang { box-shadow: none; background: none; }

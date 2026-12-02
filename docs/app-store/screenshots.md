@@ -72,6 +72,6 @@ app in use, and a banner is marketing.
 ## Out of date since 1 December 2026
 
 The fourteen pictures were taken before the phone layout changed (branch `t3/phone-declutter`). They show EN/FR and a
-feedback button in the top bar, the four newcomer cards on the home screen, the row of camera buttons across the car,
-and the car's name repeated in the home panel. Take them again with the run above before submitting, once the layout is
+feedback button in a solid top bar, the four newcomer cards on the home screen, the row of camera buttons across the car,
+and the car's name repeated in the home panel. The top bar is now three floating buttons. Take them again with the run above before submitting, once the layout is
 settled. `1-home` will then show the car, the Views button and the row that opens the car up, not the four ways in.

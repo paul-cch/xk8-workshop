@@ -6,7 +6,7 @@ import {N, both, collate, colon, dec, fmtDate, fold, num, plural, t} from '../i1
 import {badge, copyText, h, searchField, toast, torquePlain, torqueWarning} from './widgets.js';
 import {gloss} from './terms.js';
 import {foldedTutorials} from './tutorials.js';
-import {addParts, appliesText, callout, carLabel, fluidBlock, gbp, hoursText, icon, jobKit, listRefs, modeRoot, money, nav, onList, openJob, openSection, paintView, priceSpan, cardButton, section, setPrintable, showButton, sysName, toggleList, toolRow, torqueBlock, vinTag} from './jobs.js';
+import {addParts, appliesText, callout, carLabel, fluidBlock, gbp, hoursText, fold as shutSection, icon, jobKit, listRefs, modeRoot, money, nav, onList, openFold, openJob, openSection, paintView, priceSpan, cardButton, section, setPrintable, showButton, sysName, toggleList, toolRow, torqueBlock, vinTag} from './jobs.js';
 
 const TABS = [['service', N('Service')], ['inspect', N('Check a car')], ['upgrades', N('Upgrades')], ['list', N('Shopping list')], ['tools', N('Tools')], ['fluids', N('Fluids')], ['torques', N('Tightening figures')]];
 
@@ -132,12 +132,14 @@ function serviceOutput(app, redraw) {
   const v = s.variant;
   const M = saved.miles, D = saved.lastDate || null, L = saved.lastMiles;
   const {sheets, timed, aged, notes} = serviceSets(v);
-  const ref = section('allsheets', t('All service lists'), sheets.length, sheets.map((r) => h('details.ws-more', [h('summary', r.title), sheetTasks(app, r), h('p', badge(r, {title: r.title}))])));
-  const ageBlock = section('age', t('By age'), aged.length,
+  // The answer is the next service. What an owner looks up now and then, the other intervals, the advice by age, the schedule's
+  // notes and every list, is a line each until it is opened. A regular job that is due or overdue keeps its section open.
+  const allSheets = (how) => how('allsheets', t('All service lists'), sheets.length, sheets.map((r) => h('details.ws-more', [h('summary', r.title), sheetTasks(app, r), h('p', badge(r, {title: r.title}))])));
+  const ageBlock = shutSection('age', t('By age'), aged.length,
     h('p.ws-small.ws-mute', t('Jaguar gives no interval for these: this is owner and specialist advice. Your car is about {n} years old.', {n: new Date().getFullYear() - v.my})),
     h('ul.ws-tasks', aged.map((r) => h('li', [h('div.ws-row-head', [h('strong', r.title), badge(r, {title: r.title})]), r.tasks.map((x) => h('p.ws-small', x.text)), h('div.ws-chips', [jobLinks(app, r.tasks.flatMap((x) => x.jobs ?? [])), r.tasks.some((x) => /\btow it\b/.test(en(x, 'text'))) && h('button.ws-chip', {type: 'button', onclick: () => app.ui.open('fact', 'fact.towing')}, t('How to tow it'))])]))));
-  const noteBlock = notes.length > 0 && section('svcnotes', t('Notes from the schedule'), notes.length, h('ul.ws-tasks', notes.map((r) => h('li', [h('div.ws-row-head', [h('strong', r.title), badge(r, {title: r.title})]), r.tasks.map((x) => h('p.ws-small', x.text))]))));
-  if (M == null) return [ref, ageBlock, noteBlock]; // the field above asks for the mileage: no sentence repeats it
+  const noteBlock = notes.length > 0 && shutSection('svcnotes', t('Notes from the schedule'), notes.length, h('ul.ws-tasks', notes.map((r) => h('li', [h('div.ws-row-head', [h('strong', r.title), badge(r, {title: r.title})]), r.tasks.map((x) => h('p.ws-small', x.text))]))));
+  if (M == null) return [allSheets(section), ageBlock, noteBlock]; // the field above asks for the mileage: no sentence repeats it
   const problems = [
     L != null && L > M && t('The last service mileage is above the current mileage.'),
     D && new Date(D) > new Date() && t('The date of the last service is in the future.'),
@@ -167,8 +169,8 @@ function serviceOutput(app, redraw) {
       return soon.length > 0 && h('div.ws-sheet', [h('h3', t('Do at the same time')), h('p.ws-small.ws-mute', t('Due within {miles} of this service. Doing them now saves a second visit.', {miles: miles(ALSO_MILES)})), h('ul.ws-tasks', soon.map(({r, st}) => h('li', [h('span', `${r.title}, ${st.when}`), h('div.ws-chips', jobLinks(app, r.tasks.flatMap((x) => x.jobs ?? [])))]))),
         also.length > 0 && h('button.ws-btn', {type: 'button', onclick: () => { for (const id of also) if (!onList(app.store.get(), 'job', id)) toggleList(app.store, 'job', id); toast(t('{what} added to the shopping list', {what: addWords(also, [])})); }}, [icon('cart'), t('Add {what} to the shopping list', {what: addWords(also, [])})])]);
     })(),
-    section('timed', t('Other regular jobs'), rows.length, h('ul.ws-svc', rows.map(({r}) => timedRow(app, r, M, D, L, redraw, v)))),
-    ageBlock, noteBlock, ref,
+    (rows.some(({st}) => st.status !== 'ok') ? section : shutSection)('timed', t('Other regular jobs'), rows.length, h('ul.ws-svc', rows.map(({r}) => timedRow(app, r, M, D, L, redraw, v)))),
+    ageBlock, noteBlock, allSheets(shutSection),
   ];
 }
 
@@ -186,7 +188,7 @@ function serviceTab(app) {
   date.addEventListener('input', () => { saved.lastDate = date.value; persist(); redraw(); });
   redraw();
   return [
-    h('div.ws-form', [mileField(t('Current mileage'), 'miles', t('e.g. 68000')), h('label.ws-field', [h('span', t('Date of last service')), date]), mileField(t('Mileage at last service (optional)'), 'lastMiles', t('If you know it'))]),
+    h('div.ws-form', [mileField(t('Current mileage'), 'miles', t('e.g. 68000')), h('label.ws-field', [h('span', t('Date of last service')), date]), mileField(t('Mileage at last service'), 'lastMiles', t('If you know it'))]),
     out,
   ];
 }
@@ -697,7 +699,7 @@ function preparePlanItem(item) {
   ui.upBudget = 0;
   if (item.kind === 'inspect') { const a = data.inspect.byId.get(item.id)?.area; if (a) openSection(`insp-${a}`); }
   if (item.kind === 'upgrade' && !data.upgrades.byId.get(item.id)?.costGbp) openSection('up-noprice');
-  if (item.kind === 'service') openSection('timed');
+  if (item.kind === 'service') { openSection('timed'); openFold('timed'); }
 }
 
 export function mount(el, app) {

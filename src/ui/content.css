@@ -43,6 +43,7 @@ html.layout-sheet .ws-foot { padding-bottom: 10px; }
 .ws-foot-note { font-size: .84em; color: var(--ink-2); }
 .ws-top { display: flex; flex-direction: column; gap: 4px; }
 #ui .ws [tabindex='-1']:focus { outline: none; }
+html.layout-sheet .ws-top--tab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* on a phone the lit tab already names the page */
 .ws-top h2 { font-size: 1.62em; line-height: 1.14; font-weight: 700; letter-spacing: -.02em; }
 .ws-empty { padding: 16px 0; color: var(--ink-2); }
 .ws-empty p + p { margin-top: 6px; }
@@ -92,6 +93,7 @@ html.layout-sheet .ws-foot { padding-bottom: 10px; }
 .ws-row-main strong { font-weight: 600; }
 .ws-row-main > span { font-size: .85em; color: var(--ink-2); }
 #ui .ws-row--ink .ws-row-main > span { color: inherit; opacity: .78; }
+#ui .ws-row--soft { margin-top: 1px; padding: 11px 14px; border: 0; border-radius: var(--r-lg); background: var(--fill); }
 .ws-row-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
 .ws-plain li { position: relative; padding-left: 13px; }
 .ws-plain li + li { margin-top: 5px; }
@@ -100,7 +102,7 @@ html.layout-sheet .ws-foot { padding-bottom: 10px; }
 #ui .ws-job { flex-wrap: wrap; align-items: flex-start; }
 .ws-job .ws-row-main { flex: 1 1 190px; }
 .ws-job-note { color: var(--ws-soon) !important; }
-.ws-job-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: 0 0 auto; margin-left: auto; }
+.ws-job-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex: 0 0 auto; max-width: 44%; margin-left: auto; } /* two tags wrap inside it, so the time never drops under the name */
 .ws-job-stat { display: inline-flex; align-items: center; gap: 7px; font: 600 .85rem var(--mono); white-space: nowrap; }
 .ws-job-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
 .ws-pips { display: inline-flex; gap: 2px; flex: none; }
@@ -134,6 +136,7 @@ html:lang(fr) #ui .ws-nextprev .ws-big:not(.ws-big--go) { flex: 0 1 36%; padding
 .ws-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
 #ui .ws-tile { display: flex; flex-direction: column; gap: 1px; min-height: 60px; padding: 9px 11px; border: 0; border-radius: var(--r-lg); background: var(--sheet); box-shadow: var(--lift); text-align: left; line-height: 1.25; }
 .ws-tile strong { font-weight: 600; }
+#ui .ws-tiles--plain .ws-tile { min-height: 48px; justify-content: center; }
 .ws-tile span { font-size: .84em; color: var(--ink-2); }
 
 /* sections --------------------------------------------------------------------- */
@@ -261,8 +264,14 @@ html.job-step .ws-scroll .ws-call p { font-size: 1.12em; line-height: 1.45; }
 .ws-tqlist .ws-head { margin-top: 14px; margin-bottom: 6px; }
 
 /* diagnose --------------------------------------------------------------------------- */
-.ws-cause { display: flex; flex-direction: column; gap: 8px; padding: 11px 0 12px; border-top: 1px solid var(--line); }
-.ws-cause header { display: flex; align-items: flex-start; gap: 8px; }
+.ws-cause { padding: 4px 0; border-top: 1px solid var(--line); }
+.ws-cause[open] { padding-bottom: 12px; }
+.ws-cause > summary { display: flex; align-items: center; gap: 8px; min-height: var(--tap); cursor: pointer; list-style: none; }
+.ws-cause > summary::-webkit-details-marker { display: none; }
+.ws-cause > summary::after { content: ''; flex: none; margin: 0 4px 0 auto; width: 7px; height: 7px; border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2); transform: translateY(-2px) rotate(45deg); }
+.ws-cause[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+.ws-cause > :not(summary) { margin-top: 8px; }
+.ws-cause > summary + * { margin-top: 2px; }
 .ws-cause h4 { font-size: 1.06em; font-weight: 700; line-height: 1.25; }
 .ws-cause.is-out { color: var(--ink-2); }
 .ws-cause.is-out h4 { font-weight: 500; text-decoration: line-through; }

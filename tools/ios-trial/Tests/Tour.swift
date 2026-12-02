@@ -70,8 +70,8 @@ final class Tour: XCTestCase {
 
         press("Run it"); stop("run")
         raise(); stop("run-raised")
+        press("Cut the engine open", wait: 3); stop("run-cut") // before the scroll: it is at the top of the panel
         drag(from: 0.75, to: 0.35); stop("run-scrolled")
-        press("Cut the engine open", wait: 3); stop("run-cut")
 
         press("What's wrong"); stop("wrong")
         drag(from: 0.75, to: 0.35); stop("wrong-scrolled")

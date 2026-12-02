@@ -269,11 +269,6 @@ button.prov::after { content: ''; position: absolute; inset: -12px -4px; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 .hots { position: absolute; inset: 0; z-index: 4; overflow: hidden; }
 .hots.gone { opacity: 0; transition: opacity .2s var(--leave); }
-.hot-cap { display: none; }
-html.layout-sheet .hot-text { display: none; }
-html.layout-sheet .hot-cap { pointer-events: auto; position: absolute; left: 50%; right: auto; transform: translateX(-50%); bottom: calc(62px + var(--safe-b) + var(--sheet-h) + 8px); display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: calc(100vw - 24px); min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--sheet) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--lift); font-size: .85rem; font-weight: 600; }
-.hot-cap span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-decoration: none; }
-.hot-cap-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--sheet); }
 .hot { pointer-events: auto; position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; height: 44px; margin: -22px 0 0 -22px; padding: 0 10px 0 0; border: 0; background: none; will-change: transform; }
 .hot-ring { position: relative; flex: none; width: 44px; height: 44px; }
 .hot-ring::before { content: ''; position: absolute; left: 16px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--sheet); }
@@ -355,6 +350,7 @@ html.layout-sheet .hot-cap { pointer-events: auto; position: absolute; left: 50%
 .sb-input { height: 56px; padding: 0 18px; border: 0; background: var(--sheet); font-size: max(16px, 1.1rem); outline: none !important; cursor: text !important; }
 .sb-mine { align-self: flex-start; margin: 8px 16px; min-height: 36px; padding: 0 12px; font-size: .84rem; font-weight: 560; }
 .sb-count { flex: none; padding: 6px 16px; font: .78rem var(--sans); color: var(--ink-3); }
+.sb-count:empty { display: none; }
 .sb-list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; scroll-padding: 8px; overscroll-behavior: contain; }
 .sb-hint { padding: 8px 10px 6px; font-size: .85rem; font-weight: 600; color: var(--ink-2); }
 .sb-try { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 10px; }
@@ -408,11 +404,25 @@ html.layout-sheet .top .toggle { min-height: 44px; }
 html.layout-sheet .views { left: 8px; right: auto; bottom: calc(62px + var(--safe-b) + min(var(--sheet-h), 52vh) + 8px); flex-wrap: nowrap; overflow-x: auto; overflow-anchor: none; padding: 3px 5px; scrollbar-width: none; pointer-events: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; scroll-padding-inline: 6px; max-width: calc(100vw - 16px); }
 html.layout-sheet .views::-webkit-scrollbar { display: none; }
 html.layout-sheet .view { min-height: 44px; scroll-snap-align: start; }
-html.layout-sheet .intro { left: 16px; right: 16px; top: calc(64px + var(--safe-t)); max-width: none; }
-html.layout-sheet .intro-kick { display: none; }
-html.layout-sheet .intro-title { font-size: clamp(2.2rem, 10.5vw, 3.4rem); margin: 0 0 4px; }
-html.layout-sheet .intro-lead { font-size: .98rem; line-height: 1.3; }
 html.layout-sheet.has-intro .views { display: none; }
+/* A phone's first screen is the car and the four ways in. The name is on the app's icon and the browser's tab, and a part chosen
+   on The car is one tab away, so neither sits on the picture. */
+html.layout-sheet .intro, html.layout-sheet .hots, html.layout-sheet .picked { display: none; }
+/* A phone has no bar across the top. The car's name, search and the gear float on the picture as three soft buttons, the way the
+   map buttons do in Maps. With the panel at full height they sit on the panel's own paper, so the two read as one page. Large
+   text keeps the solid bar. */
+html.layout-sheet:not(.garage) #ui > .top { gap: 8px; padding-inline: 10px; background: none; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: none; transition: background-color .2s var(--move); }
+html.layout-sheet:not(.garage) .top > :is(.car-btn, .search-btn, .top-menu) { pointer-events: auto; height: var(--tap); min-height: var(--tap); border-radius: 999px; background: color-mix(in srgb, var(--sheet) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: var(--lift); }
+html.layout-sheet:not(.garage) .top > :is(.search-btn, .top-menu) { width: var(--tap); min-width: var(--tap); }
+html.layout-sheet:not(.garage) .top > .car-btn { flex: 0 1 auto; margin-right: auto; padding: 2px 30px 2px 16px; }
+html.layout-sheet:not(.garage) .top > .car-btn::after { right: 14px; }
+html.layout-sheet.sheet-full:not(.garage, .in-step) #ui > .top { background: var(--paper); box-shadow: 0 3px 0 var(--paper); } /* the shadow closes the hairline of picture between bar and panel */
+html.layout-sheet.sheet-full:not(.garage, .in-step) .top > :is(.car-btn, .search-btn, .top-menu) { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.layout-sheet.sheet-full:not(.garage, .in-step) .dock.is-sheet { border-radius: 0; box-shadow: none; }
+/* In a step the picture and the step have the screen. Only the gear stays, for large text and units: the car cannot change
+   mid-job, and the step has its own way to look something up. */
+html.in-step:not(.garage) .top > :is(.car-btn, .search-btn) { visibility: hidden; }
+html.in-step.sheet-full:not(.garage) .strip-btn { right: auto; left: 10px; } /* raised, the strip is one line high: See the car moves clear of the gear */
 html.layout-sheet .banner { top: calc(56px + var(--safe-t)); }
 html.layout-sheet .chain-tag { left: 8px; right: 8px; top: calc(56px + var(--safe-t) + 8px); max-width: none; font-size: .9rem; }
 html.layout-sheet .dock-body { background: var(--paper); }
@@ -432,7 +442,6 @@ html.in-step.layout-sheet .ws-foot { padding-bottom: calc(10px + var(--safe-b));
 html.in-step .ws-scroll { padding-top: 2px; gap: 10px; }
 html.layout-rail .strip-btn { display: none; }
 html.layout-sheet .toast { bottom: calc(74px + var(--safe-b)); }
-html.layout-sheet .picked { left: 8px; bottom: calc(62px + var(--safe-b) + min(var(--sheet-h), 52vh) + 64px); }
 html.layout-sheet .dash { padding-top: 0; }
 html.layout-sheet .dash-rpm { font-size: 2.8rem; }
 @media (max-width: 640px) {
@@ -443,6 +452,7 @@ html.layout-sheet .dash-rpm { font-size: 2.8rem; }
   .dlg-search[open] { inset: 0; height: 100dvh; max-height: none; margin: 0; border: 0; }
   .dlg-search .dlg-head { display: flex; padding: calc(4px + var(--safe-t)) 10px 4px 18px; }
   .pick-cols { grid-template-columns: 1fr; gap: 12px; }
+  .pick-foot { bottom: calc(-20px - var(--safe-b)); margin-bottom: calc(-20px - var(--safe-b)); } /* the body's padding is deeper here: without this the button floats a safe area too high and the car's figures show under it */
   .sr { grid-template-columns: 58px 1fr; }
   .sr-tags { grid-column: 2; }
 }
@@ -563,15 +573,13 @@ html.no-gl .choices { grid-template-columns: 1fr 1fr 1fr; }
 .ex-parts[open] { padding-bottom: 8px; }
 .ex-home > .blk:last-child { padding-bottom: 28px; }
 .intro-lead { max-width: 24em; }
-html.layout-sheet .intro-lead { white-space: normal; }
-@media (max-height: 720px) { html.layout-sheet .hot-cap { display: none; } }
 
 /* The first-visit hint: over the studio, under the car on a phone, gone at the first touch. It takes no taps but its own button. */
 .move-hint { position: absolute; z-index: 7; left: 50%; bottom: 62px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(520px, calc(100vw - var(--rail) - 24px)); padding: 4px 12px; background: var(--ink); color: var(--paper); font-size: .93rem; font-weight: 550; line-height: 1.25; pointer-events: none; animation: rise .6s var(--enter) both; }
 #ui > .move-hint { pointer-events: none; }
 .move-hint .link { flex: none; pointer-events: auto; min-height: 40px; color: inherit; }
 html.layout-rail .move-hint { left: calc((100vw - var(--rail)) / 2); }
-html.layout-sheet .move-hint { bottom: calc(62px + var(--safe-b) + var(--sheet-h) + 46px); max-width: calc(100vw - 24px); }
+html.layout-sheet .move-hint { bottom: calc(62px + var(--safe-b) + var(--sheet-h) + 10px); box-sizing: border-box; max-width: calc(100vw - 24px); } /* border-box, or the padding carries it to both edges of the screen */
 
 /* Words that explain themselves. The word stays as it was, in its own colour and weight: only a dotted line shows, so that a warning
    reads the same with or without one. The hit area runs past the word, above and below, and never paints. */
@@ -606,7 +614,6 @@ html.layout-sheet .run-watch { padding-top: 4px; padding-bottom: 8px; }
 html.layout-sheet .run-watch .rng-label { display: none; }
 html.layout-sheet .run-watch .seg { margin-top: 6px; }
 html.layout-sheet.run-how .views { display: none; }
-html.layout-sheet .intro { top: calc(64px + var(--safe-t) + var(--banner-h, 0px)); }
 html:lang(fr) .how-steps li { font-size: .72rem; overflow-wrap: normal; }
 html.garage.layout-sheet .dash-rpm { font-size: 2.6rem; }
 /* The four strokes on the picture. Ink, not the accent: the accent is for the part in work. */
@@ -636,6 +643,7 @@ html.touch-nav .seg-lang button { flex: none; }
 .menu-privacy { display: block; min-height: var(--tap); margin-top: 14px; }
 /* The privacy text, and the notice an app shows once: reading width, room between paragraphs. */
 .dlg-page .dlg-body, .dlg-notice .dlg-body { max-width: 36em; line-height: 1.5; }
+.dlg-notice .dlg-close { display: none; } /* one way out: I understand */
 .dlg-page p, .dlg-page ul, .dlg-notice p { margin: 0 0 10px; }
 .dlg-page ul { padding-left: 1.2em; list-style: disc; }
 .dlg-page li { margin-bottom: 6px; }

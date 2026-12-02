@@ -234,7 +234,7 @@ export function mount(el, app) {
       p.location && block(t('Where it is'), h('p.prose', gloss(p.location, seen))),
       refs.weakspots.length > 0 && block(t('Known weak spot'), refs.weakspots.map((w) => weakDetail(w, v))),
       refs.jobs.length > 0 && block(t('Jobs on this part'), refs.jobs.map((j) => link(j.title, [j.difficulty != null ? t('Difficulty {n} of 5', {n: j.difficulty}) : null, j.hoursDiy != null ? t('{n} h to do yourself', {n: dec(j.hoursDiy)}) : null].filter(Boolean).join(', '), () => open('job', j.id)))),
-      block(t('Part numbers for this car ({n})', {n: refs.partNumbers.length}), refs.partNumbers.length ? partNumbers(refs.partNumbers, v, p) : h('p.empty', t('No part number on record for this car.'))),
+      refs.partNumbers.length ? block(t('Part numbers for this car ({n})', {n: refs.partNumbers.length}), partNumbers(refs.partNumbers, v, p)) : block(null, h('p.empty', t('No part number on record for this car.'))),
       id === 'engine.head-bolts' && refs.torques.find((x) => x.reuse) && h('p.part-wear', [h('b', t('Reuse')), ' ', refs.torques.find((x) => x.reuse).reuse]),
       id === 'engine.head-bolts' && h('button.btn', {type: 'button', onclick: () => { store.set({xray: true}); showNumbers(app, [id], headBoltLabels()); }}, t('Show the tightening order on the car')),
       refs.torques.length > 0 && block(t('Tightening figures for this car ({n})', {n: refs.torques.length}), refs.torques.map((x, i) => torqueBlock(x, s.units, {variant: v, plain: i === 0}))),

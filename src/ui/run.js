@@ -86,7 +86,7 @@ export function mount(el, app) {
   // Everything with words on it. Built once here and once more on each change of language: what a control shows comes from
   // the state, so nothing is lost. The functions below reach these through the lets.
   let chainsBtn, sectionBtn, stateWord, startBtn, rpmNum, rpmBarFill, rpmRed, rpmBarEnd, mphNum, kphNum, pistonNum, gearNum, gearSub, redBadge, fireStrip, dash;
-  let rpm, throttle, speed, gearSeg, steer, bumpF, bumpR, roof, roofBtn, roofRow, coupeNote, opens, steerCentre;
+  let rpm, throttle, speed, gearSeg, steer, bumpF, bumpR, roof, roofBtn, roofRow, opens, steerCentre;
   let sectionRows, timeSeg, soundBtn, crankNum, camNum, steerG, steerL, steerR, travelG, travelF, travelR, instBlock, solvedRows, solved;
   const rpmText = (v) => t('{n} rpm', {n: Math.round(v)});
 
@@ -148,7 +148,6 @@ export function mount(el, app) {
     roof = range({label: t('Hood'), name: 'roof', min: 0, max: 1, step: 0.01, value: 0, format: (v) => (v <= 0 ? t('Up') : v >= 1 ? t('Down') : pct(Math.round(v * 100))), onInput: (v) => { roofDir = 0; merge({roof: v}); }});
     roofBtn = h('button.btn', {type: 'button', onclick: () => { roofDir = sim().roof > 0.5 ? -1 : 1; roofBtn.textContent = roofDir < 0 ? t('Raising') : t('Lowering'); stage.invalidate(); }}, t('Lower the hood'));
     roofRow = h('div.ctl-roof', [roof, roofBtn]);
-    coupeNote = h('p.empty', t('This car is a coupe. Pick a convertible to run the hood.'));
     opens = ['bonnet', 'boot', 'doorL', 'doorR'].map((k) => toggle({label: t({bonnet: 'Bonnet', boot: 'Boot', doorL: 'Left door', doorR: 'Right door'}[k]), onChange: (on) => { store.merge('sim', {open: {...sim().open, [k]: on ? 1 : 0}}); stage.invalidate(); }}));
     steerCentre = h('button.link', {type: 'button', onclick: () => { steer.set(0); merge({steer: 0}); }}, t('Centre'));
 
@@ -181,9 +180,9 @@ export function mount(el, app) {
     el.replaceChildren(
       dash,
       h('div.run-watch', {dataset: {peek: ''}}, [h('div.run-btns', [sectionBtn, chainsBtn]), sectionRows, h('span.rng-label', t('Speed')), timeSeg, soundBtn]),
-      block(t('Drive'), [gearSeg, rpm, throttle, h('p.hint', t('The accelerator works like the pedal: hold it to rev, let go and it returns.')), speed]),
+      block(t('Drive'), [gearSeg, rpm, throttle, speed]),
       block(t('Steering and suspension'), [steer, steerCentre, bumpF, bumpR, solved]),
-      block(t('Roof, doors and bonnet'), [roofRow, coupeNote, h('div.run-btns', opens)]),
+      block(t('Roof, doors and bonnet'), [roofRow, h('div.run-btns', opens)]),
       instBlock,
       block(t('The numbers'), [
         h('dl.facts', h('div.fact', [h('dt', t('Average piston speed')), h('dd', h('span.dash-line', [pistonNum, h('span.dash-unit', 'm/s')]))])),
@@ -250,7 +249,6 @@ export function mount(el, app) {
     rpmRed.hidden = sp.redlineRpm == null;
     redBadge.replaceChildren(...(sp.redlineRpm != null ? [h('span', `${t('{n} redline', {n: sp.redlineRpm})} `), specBadge(sp, 'redlineRpm', t('Redline'))] : [h('span', t('No sourced redline'))]));
     roofRow.hidden = get().variant.body !== 'convertible';
-    coupeNote.hidden = !roofRow.hidden;
   }
 
   /** What changes only with the car. */

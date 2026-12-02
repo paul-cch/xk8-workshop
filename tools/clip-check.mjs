@@ -30,7 +30,6 @@ const ALLOWED = [
   '.car-btn b', '.car-btn span', // the car's name in the top bar: a long name gives way to the controls beside it
   '.sr-sub', // a search result's subtitle: one line under the title, the record itself has the rest
   '.ws-stephead .ws-back span:last-child', // the job's name in a step's back link, beside the step count
-  '.hot-cap span', // the phone's caption under a part's hotspot: one line above the sheet
   '.banner-link .banner-short', // the shared-link banner keeps to one line on a phone
   '.label', // the 3D part labels, capped at 240 px so they do not cover the car
   '.search-btn span', // French: "Rechercher" gives way to the shortcut key in a narrow top bar
