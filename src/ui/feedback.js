@@ -1,5 +1,5 @@
 // The feedback button and its form. A message goes to a private inbox: worker/_worker.js takes it, and docs/status.md says how
-// to read it. The page makes no request until someone presses Send, or until a message saved while offline can go.
+// to read it. The app makes no request until someone presses Send, or until a message saved while offline can go.
 //
 //   mount(app, {top, before, dock})   puts the button in the top bar, and keeps the "Something wrong here?" link in a job step or
 //                                     part panel. Those panels repaint themselves freely, so the link is put back after they do.
@@ -9,7 +9,7 @@ import {N, plural, t} from '../i18n.js';
 import {formatHash, variantCode} from '../state.js';
 import {dialog, h, toast} from './widgets.js';
 
-// Absolute, because a file:// copy of the page has no site of its own to post to.
+// The inbox is on the site that also holds the privacy and help pages.
 const API = 'https://xk8.paulcouach.com/api/feedback';
 const QUEUE_KEY = 'xk8-feedback-queue';
 const QUEUE_MAX = 20;
@@ -129,7 +129,7 @@ function openForm(app, here) {
     h('label.fb-label', {for: 'fb-contact'}, t('Your email, if you would like a reply (optional)')),
     contact,
     h('label.vh', {'aria-hidden': 'true'}, [t('Leave this empty'), trap]),
-    h('p.fb-note', t('We receive your message, the page you were on and which car you chose. Your email is used only to reply. We do not keep your IP address: a scrambled tag that stops spam is wiped within an hour.')),
+    h('p.fb-note', t('We receive your message, the screen you were on and which car you chose. Your email is used only to reply. We do not keep your IP address: a scrambled tag that stops spam is wiped within an hour.')),
     problem,
     send,
   ]);

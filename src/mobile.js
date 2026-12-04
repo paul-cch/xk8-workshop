@@ -1,6 +1,6 @@
-// Only the installed build includes the Capacitor plugins: tools/build.mjs leaves them out of the website, which keeps
-// its browser APIs.
-export const installed = typeof __MOBILE__ !== 'undefined' && __MOBILE__;
+// What the phone does for the workshop, through Capacitor's plugins: the saved state, Android's Back button and the PDF of
+// a job card. In a test browser the same plugins fall back to the browser: the store is localStorage under
+// "CapacitorStorage.", and tools/app.mjs stands in for the PDF plugin.
 
 export async function connectAndroidBack() {
   const {Capacitor} = await import('@capacitor/core');
@@ -15,7 +15,6 @@ export async function connectAndroidBack() {
 }
 
 export async function workshopStorage() {
-  if (!installed) return globalThis.localStorage;
   const {Preferences} = await import('@capacitor/preferences');
   // A reset or a second tick must reach disk after earlier edits, including when the bridge is busy.
   let pending = Promise.resolve();

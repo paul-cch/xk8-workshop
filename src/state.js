@@ -1,4 +1,4 @@
-// The one store, and its sync with the URL hash and localStorage. Pure logic: no three.js, safe in node.
+// The one store, and its sync with the URL hash and the phone's saved state. Pure logic: no three.js, safe in node.
 import {LANGS, t} from './i18n.js';
 
 export const SYSTEMS = ['body', 'roof', 'interior', 'engine', 'induction', 'fuel', 'ignition', 'cooling', 'exhaust', 'transmission', 'driveline', 'front-suspension', 'rear-suspension', 'steering', 'brakes', 'wheels', 'electrical', 'hvac'];
@@ -48,7 +48,7 @@ export const initialState = () => ({
   hinted: false, // the first-visit hint on moving the car has been shown
   langOffered: false, // a phone set to French has been offered the French page
   started: false, // the person has left the first screen once, so the four newcomer choices are not shown again
-  warned: false, // an installed app has shown its first-launch notice
+  warned: false, // the first-launch notice has been answered
 });
 
 export function createStore(init = initialState()) {
@@ -181,7 +181,7 @@ export function connectHash(st, win = window, onLang = null) {
   return st.subscribe(write, ['mode', 'job', 'variant', 'selected', 'view', 'explode', 'xray', 'systems', 'lang']);
 }
 
-// ---- localStorage -----------------------------------------------------------------------------
+// ---- saved state ------------------------------------------------------------------------------
 
 const KEY = 'xk8-workshop';
 const VERSION = 2;
@@ -219,7 +219,7 @@ export function readSaved(saved) {
   return out;
 }
 
-/** Restores saved fields, then saves them whenever they change. Private browsing just loses persistence. */
+/** Restores saved fields, then saves them whenever they change. storage is workshopStorage() from src/mobile.js. */
 export async function connectStorage(st, storage = globalThis.localStorage) {
   if (!storage) return () => {};
   try {
@@ -228,11 +228,11 @@ export async function connectStorage(st, storage = globalThis.localStorage) {
   const own = (s) => (s.linked ? {...s, variant: s.linked.own ?? initialState().variant, chosen: !!s.linked.own} : s);
   return st.subscribe((s) => {
     const keep = own(s);
-    try { storage.setItem(KEY, JSON.stringify({v: VERSION, ...Object.fromEntries(SAVED.map((k) => [k, keep[k]]))})); } catch { /* quota or private mode */ }
+    try { storage.setItem(KEY, JSON.stringify({v: VERSION, ...Object.fromEntries(SAVED.map((k) => [k, keep[k]]))})); } catch { /* a full store loses the save, not the session */ }
   }, [...SAVED, 'linked']);
 }
 
-/** Clears everything this page saves. The boot failure screen offers it. */
+/** Clears everything the app saves. The boot failure screen offers it. */
 export async function clearSaved(storage = globalThis.localStorage) {
   try { await Promise.all([storage.removeItem(KEY), storage.removeItem(`${KEY}-plan`)]); }
   catch { /* reloading must still work when storage is unavailable */ }

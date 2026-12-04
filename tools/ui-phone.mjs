@@ -2,6 +2,7 @@
 // The phone as a person holds it: WebKit, iPhone 14, the 390x664 a page gets in Safari. Prints what fits and writes shots.
 //   node tools/ui-phone.mjs [--out dist-shots/name] [--only first,step,...]
 import {devices, webkit} from 'playwright';
+import {APP, launch, seed as seedState} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -12,9 +13,9 @@ const OUT = path.join(ROOT, arg('out', 'dist-shots/ui-phone'));
 fs.mkdirSync(OUT, {recursive: true});
 const only = arg('only')?.split(',');
 const want = (n) => !only || only.includes(n);
-const page = `file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}`;
+const page = `${APP}index.html`;
 const PHONE = {...devices['iPhone 14'], viewport: {width: 390, height: 664}};
-const browser = await webkit.launch();
+const browser = await launch(webkit);
 let bad = 0;
 
 async function open(hash = '', seed = null, device = PHONE) {
@@ -23,7 +24,7 @@ async function open(hash = '', seed = null, device = PHONE) {
   p.errors = [];
   p.on('pageerror', (e) => p.errors.push(e.message));
   p.on('console', (m) => { if (m.type() === 'error') p.errors.push(m.text()); });
-  if (seed) await p.addInitScript((x) => { if (!localStorage.getItem('xk8-workshop')) localStorage.setItem('xk8-workshop', x); }, JSON.stringify(seed));
+  if (seed) await seedState(p, seed);
   await p.goto(page + hash);
   await p.waitForFunction(() => window.__xk8 || document.querySelector('#boot')?.textContent.includes('did not'), null, {timeout: 120000});
   await p.waitForTimeout(600);

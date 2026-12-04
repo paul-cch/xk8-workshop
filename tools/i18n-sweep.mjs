@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Drives the page in French through every mode, sample jobs, faults, part panels, plans, dialogs and print views, on a phone and
+// Drives the app in French through every mode, sample jobs, faults, part panels, plans, dialogs and PDF cards, on a phone and
 // a desktop. At each stop it walks the DOM text, aria-labels, placeholders and titles and reports anything still in English,
 // with where it was found. Exits 1 if it finds any.
 //
@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
+import {APP, launch, sharedPdf} from './app.mjs';
 import {ENGLISH} from './i18n-words.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -97,7 +98,7 @@ const measurePage = () => {
   return out;
 };
 
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']}, DIST);
 const findings = new Map();
 const layout = new Map();
 let visited = 0;
@@ -123,7 +124,14 @@ async function sweep(name, device) {
   const closeDialogs = () => p.evaluate(() => { for (const d of document.querySelectorAll('dialog[open]')) d.close(); });
   const clickAll = (sel, max = 40) => p.evaluate(([s, m]) => { let n = 0; for (const b of document.querySelectorAll(s)) { if (n++ >= m) break; b.click(); } return n; }, [sel, max]);
   const openDetails = () => p.evaluate(() => { for (const d of document.querySelectorAll('details')) d.open = true; });
-  const printed = async (where) => { await p.evaluate(() => dispatchEvent(new Event('beforeprint'))); await look(`${where}, print`); await p.evaluate(() => { dispatchEvent(new Event('afterprint')); document.getElementById('ws-print')?.replaceChildren(); }); };
+  // The card a view shares as a PDF is read like a screen: its words go into the page for one look.
+  const printed = async (where) => {
+    const html = await sharedPdf(p);
+    if (!html) return;
+    await p.evaluate((x) => { const host = Object.assign(document.createElement('div'), {id: 'shared-pdf'}); host.append(...new DOMParser().parseFromString(x, 'text/html').body.childNodes); document.body.append(host); }, html);
+    await look(`${where}, PDF`);
+    await p.evaluate(() => document.getElementById('shared-pdf').remove());
+  };
   const copied = async (where, sel) => {
     await p.click(sel);
     await p.waitForTimeout(120);
@@ -131,7 +139,7 @@ async function sweep(name, device) {
     for (const line of text.split('\n')) note(`${where}, copied text`, line.trim(), 'clipboard');
   };
 
-  await p.goto(`file://${path.join(DIST, 'index.html')}#/explore?v=4.0-na-coupe-1999&l=fr`);
+  await p.goto(`${APP}index.html#/explore?v=4.0-na-coupe-1999&l=fr`);
   await p.waitForFunction(() => window.__xk8, null, {timeout: 120000});
   await p.evaluate(() => { window.__xk8noRun = true; });
   if (await p.evaluate(() => document.documentElement.lang) !== 'fr') { console.error('The page did not come up in French.'); process.exit(2); }
@@ -326,7 +334,7 @@ async function sweep(name, device) {
   // ---- the switch itself: from English, with work in hand, the page must change whole and keep its place ----
   await p.evaluate(() => { localStorage.clear(); location.hash = '#/explore?v=4.0-na-coupe-1999'; });
   await p.goto('about:blank');
-  await p.goto(`file://${path.join(DIST, 'index.html')}`);
+  await p.goto(`${APP}index.html`);
   await p.waitForFunction(() => window.__xk8, null, {timeout: 120000});
   const held = () => p.evaluate(() => { const s = window.__xk8.store.get(); return JSON.stringify({m: s.mode, j: s.job, s: s.selected, r: s.sim.running, g: s.sim.gear, t: s.sim.timeScale}); });
   // The switch is in the top bar on a wide screen and first in Settings on a phone.

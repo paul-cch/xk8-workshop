@@ -3,7 +3,9 @@
 Drafts to paste into App Store Connect, and the decisions that are still Paul's. On 1 December 2026 Paul joined the Apple
 Developer Program, the app record was created and build 1.0.0 (1) was uploaded. None of the listing text below has been
 entered yet, and nothing has been submitted for review.
-The website was deployed on 1 December 2026, so the privacy and help addresses in the listing load.
+The site was deployed on 1 December 2026, so the privacy and help addresses in the listing load. Since 4 December 2026
+the code holds no web version of the workshop: the next deploy leaves only a home page, those two pages and the
+feedback inbox at that address.
 Apple's rules were read on 30 November 2026; each file names the page it relies on, so check that page again on the day.
 
 | File | What it is for |
@@ -62,6 +64,6 @@ second later. The record was there: the upload that followed found it.
 | 4.1(c) and 5.2.1 another maker's name in the app name | high while the name holds "XK8" | Name to be a car-neutral garage name. The car is named in the description as what the app covers |
 | 5.2.2 third-party content | medium | In the app, a copy of a Jaguar manual is named with its document number and not linked. Films play in YouTube's own player |
 | 2.1 completeness | medium | Simulator trials pass. A real iPhone run is still owed |
-| 4.2 more than a website | low to medium | Works with no connection, saves to the phone, shares a job card as a PDF. Review notes point at each |
+| 4.2 more than a website | low | There is no web version. Works with no connection, saves to the phone, shares a job card as a PDF. Review notes point at each |
 | 1.4 physical harm | low | A notice on first launch, the same words under every job, loud warnings on safety-critical torques |
 | 2.4.1 iPhone apps should run on iPad | low | The first release is iPhone only by choice. It has not been tried in iPad compatibility mode |

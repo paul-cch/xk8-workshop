@@ -74,18 +74,19 @@ characters for each (App Store Connect reference, "App information").
    `Info.plist` (the name under the icon) and Android's `strings.xml`.
 3. Run `npm test` and rebuild.
 
-That one value reaches the top bar, the first screen, the page title, the printed and shared cards, the share card, the
-privacy and help pages, the installable-website manifest and both phone projects.
+That one value reaches the first-launch notice, the shared PDF cards, the site's home, privacy and help pages, and both
+phone projects.
 
 It does not reach these, which name the car or the site and are separate decisions:
 
-- The page description and the share card's second line, which describe the XK8 and XKR (`DOC_DESC` in `src/i18n.js`,
-  `tools/og.mjs`). They are right while there is one car.
-- The website's address, `xk8.paulcouach.com`, and the app's internal address, `xk8-workshop.localhost`. Both are listed
+- The description on the site's home page, which names the XK8 and XKR (`DOC_DESC` in `src/i18n.js`). It is right
+  while there is one car.
+- The site's address, `xk8.paulcouach.com`, and the app's internal address, `xk8-workshop.localhost`. Both are listed
   in the feedback worker, so changing either means a worker deploy first.
 - The heading of the private inbox in `worker/_worker.js`, which only Paul sees.
 - Storage keys (`xk8-workshop`, `xk8-workshop-plan`, `xk8-feedback-queue`). Renaming them would lose saved state.
 - `README.md`, `AGENTS.md` and the other docs.
 
-The website is renamed with the apps: Paul chose one name everywhere on 1 December 2026, and the site was deployed with
-the new name the same day.
+The site carries the same name: Paul chose one name everywhere on 1 December 2026, and the site was deployed with
+the new name the same day. Since 4 December 2026 the code holds no web version of the workshop, only the apps and
+the site's plain pages.

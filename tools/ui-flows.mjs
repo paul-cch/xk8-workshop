@@ -2,20 +2,16 @@
 // Real events on the real page: keyboard, mouse, touch. Each check prints PASS or FAIL. Exits 1 on any failure or console
 // error. Screenshots live in tools/ui-check.mjs; this one proves behaviour.
 import {chromium, devices, webkit} from 'playwright';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {APP, launch, seed as seedState} from './app.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const url = (q = '') => `file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}${q}`;
+const url = (q = '') => `${APP}index.html${q}`;
 let fails = 0;
 const PHONE_H = 664;
 const check = (name, ok, detail = '') => { if (!ok) fails++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail !== '' ? `  [${detail}]` : ''}`); };
 /** Units and large text live in Settings. These open it, use it and leave it closed. */
 const setUnits = async (p, which) => { await p.click('.top-menu'); await p.click(`dialog[open] .seg-wide button:text-is("${which}")`); await p.keyboard.press('Escape'); await p.waitForTimeout(80); };
 const toggleLarge = async (p) => { await p.click('.top-menu'); await p.click('dialog[open] .menu-garage'); };
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 
 async function open(device, q) {
   const ctx = await browser.newContext({...device, permissions: ['clipboard-read', 'clipboard-write']});
@@ -342,7 +338,7 @@ const S = (p) => p.evaluate(() => { const s = window.__xk8.store.get(); return {
 }
 
 // ---- WebKit, the iPhone profile: what Chromium cannot show ----------------------------------------------------------
-const wk = await webkit.launch();
+const wk = await launch(webkit);
 const PHONE = {...devices['iPhone 14'], viewport: {width: 390, height: PHONE_H}};
 const CAR = {variant: {engine: '4.0', induction: 'na', body: 'coupe', my: 1999, market: 'uk'}, chosen: true};
 async function openWk(q, seed, device = PHONE, init = null) {
@@ -352,7 +348,7 @@ async function openWk(q, seed, device = PHONE, init = null) {
   p.on('pageerror', (e) => p.errors.push(e.message));
   p.on('console', (m) => { if (m.type() === 'error') p.errors.push(m.text()); });
   if (init) await p.addInitScript(init);
-  if (seed) await p.addInitScript((x) => { if (!localStorage.getItem('xk8-workshop')) localStorage.setItem('xk8-workshop', x); }, JSON.stringify(seed));
+  if (seed) await seedState(p, seed);
   await p.goto(url(q));
   await p.waitForFunction(() => window.__xk8 || /did not start/.test(document.querySelector('#boot')?.textContent), null, {timeout: 120000});
   await p.waitForTimeout(500);
@@ -410,7 +406,7 @@ async function openWk(q, seed, device = PHONE, init = null) {
 {
   const own = {variant: {engine: '4.0', induction: 'sc', body: 'coupe', my: 2002, market: 'uk', serial: 'A29165'}, chosen: true};
   const p = await openWk('#/explore?v=4.2-na-convertible-2005', own);
-  const saved = () => p.evaluate(() => JSON.parse(localStorage.getItem('xk8-workshop') || '{}').variant?.serial);
+  const saved = () => p.evaluate(() => JSON.parse(localStorage.getItem('CapacitorStorage.xk8-workshop') || '{}').variant?.serial);
   await p.evaluate(() => window.__xk8.store.set({units: 'lbft'})); // forces a save
   check('a shared link does not overwrite your car', await saved() === 'A29165', await saved());
   check('and says so', /not your car/.test(await p.textContent('.banner')), await p.textContent('.banner'));
@@ -580,9 +576,6 @@ const OIL = 'yt-Gr2aMnVEZGQ';
   await off.waitForTimeout(150);
   check('offline, a tap says why instead of opening a dead frame', await off.locator('iframe').count() === 0 && /connection/.test(await off.locator('.toast').last().textContent()));
   await off.context().close();
-
-  const size = fs.statSync(path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')).size;
-  check('the page stays under 1 MB raw', size < 1e6, size);
 }
 // The phone is where the film could cover the buttons, so this runs on WebKit and on Chromium.
 for (const [name, device, opener] of [['iPhone', PHONE, (d) => openWk('', CAR, d)], ['phone', {viewport: {width: 390, height: PHONE_H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true}, (d) => open(d)], ['phone on its side', {viewport: {width: 844, height: 390}, deviceScaleFactor: 2, isMobile: true, hasTouch: true}, (d) => open(d)]]) {
@@ -654,7 +647,7 @@ for (const [name, device, opener] of [['iPhone', PHONE, (d) => openWk('', CAR, d
     check(`${name}: how it works goes to the engine running`, running.mode === 'run' && running.sim.running, running.mode);
     await how.context().close();
     const buy = await press('buy');
-    const onPlan = await buy.evaluate(() => ({mode: window.__xk8.store.get().mode, tab: document.querySelector('.ws-tabs--plan [aria-selected=true]')?.textContent, cand: JSON.parse(localStorage.getItem('xk8-workshop-plan')).candidate}));
+    const onPlan = await buy.evaluate(() => ({mode: window.__xk8.store.get().mode, tab: document.querySelector('.ws-tabs--plan [aria-selected=true]')?.textContent, cand: JSON.parse(localStorage.getItem('CapacitorStorage.xk8-workshop-plan')).candidate}));
     check(`${name}: buying goes to the checklist, kept apart from your own car`, onPlan.mode === 'plan' && /Check a car/.test(onPlan.tab) && !!onPlan.cand && await panelHas(buy, '.ws-check'), JSON.stringify(onPlan));
     await buy.context().close();
   }
@@ -940,7 +933,7 @@ await wk.close();
 // ---- language ---------------------------------------------------------------------------------------------------------
 {
   const phone = {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true};
-  const lang = (p) => p.evaluate(() => ({html: document.documentElement.lang, store: window.__xk8.store.get().lang, hash: location.hash, saved: JSON.parse(localStorage.getItem('xk8-workshop') ?? '{}').lang}));
+  const lang = (p) => p.evaluate(() => ({html: document.documentElement.lang, store: window.__xk8.store.get().lang, hash: location.hash, saved: JSON.parse(localStorage.getItem('CapacitorStorage.xk8-workshop') ?? '{}').lang}));
   // On a phone the top bar holds the car, search and the gear. The language is the first thing in Settings.
   const reach = async (p) => {
     await p.click('.top-menu');
@@ -960,7 +953,7 @@ await wk.close();
   await p.waitForFunction(() => document.documentElement.lang === 'fr');
   let l = await lang(p);
   check('French changes the page without a reload, with the job step kept', before === await p.evaluate(() => { const s = window.__xk8.store.get(); return `${s.mode} ${s.job.id} ${s.job.step}`; }), before);
-  check('French is in the store, the hash and localStorage', l.store === 'fr' && /[?&]l=fr\b/.test(l.hash) && l.saved === 'fr', JSON.stringify(l));
+  check('French is in the store, the hash and the saved state', l.store === 'fr' && /[?&]l=fr\b/.test(l.hash) && l.saved === 'fr', JSON.stringify(l));
   await p.reload();
   await p.waitForFunction(() => window.__xk8);
   l = await lang(p);
@@ -982,12 +975,11 @@ await wk.close();
   check('on its side the language is in Settings too', at.h >= 30 && at.first, JSON.stringify(at));
   await side.context().close();
 
-  // No fr.js at all: a copy of the page on its own.
-  const alone = fs.mkdtempSync(path.join(os.tmpdir(), 'xk8-no-fr-'));
-  fs.copyFileSync(path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html'), path.join(alone, 'index.html'));
+  // The French file cannot be read.
   const ctx = await browser.newContext({viewport: {width: 1280, height: 800}});
+  await ctx.route(/\/fr\.js/, (r) => r.abort());
   const q = await ctx.newPage();
-  await q.goto(`file://${path.join(alone, 'index.html')}`);
+  await q.goto(url());
   await q.waitForFunction(() => window.__xk8, null, {timeout: 120000});
   await q.click('.seg-lang button:last-child');
   await q.waitForTimeout(400);
@@ -995,22 +987,21 @@ await wk.close();
   check('French that cannot load stays in English and says so', l.html === 'en' && l.store === 'en' && /could not be loaded/.test(await q.locator('.toast').textContent()), await q.locator('.toast').textContent());
   check('the button goes back to EN', await q.getAttribute('.seg-lang button:first-child', 'aria-pressed') === 'true');
   await ctx.close();
-  fs.rmSync(alone, {recursive: true});
 }
 
 // ---- feedback, with the network mocked. tools/test-feedback.mjs tests the server ------------------------------------------
 {
   const API = 'https://xk8.paulcouach.com/api/feedback';
   const SEED = {variant: {engine: '4.0', induction: 'na', body: 'coupe', my: 1999, market: 'uk'}, chosen: true};
-  const answer = (status, body = {ok: status < 300}) => ({status, headers: {'access-control-allow-origin': 'null', 'content-type': 'application/json'}, body: JSON.stringify(body)});
+  const answer = (status, body = {ok: status < 300}) => ({status, headers: {'access-control-allow-origin': APP.slice(0, -1), 'content-type': 'application/json'}, body: JSON.stringify(body)});
   /** A page behind a mock. net.reply is what the next post gets; net.posts is what has arrived. */
   async function fbPage(engine, device, q = '') {
     const ctx = await engine.newContext(device);
     const net = {posts: [], other: 0, reply: () => answer(200)};
     await ctx.route(API, (r) => { if (r.request().method() === 'POST') net.posts.push(r.request().postDataJSON()); const x = net.reply(); return x === 'abort' ? r.abort() : r.fulfill(x); });
-    await ctx.addInitScript((x) => { if (!localStorage.getItem('xk8-workshop')) localStorage.setItem('xk8-workshop', x); }, JSON.stringify(SEED));
+    await seedState(ctx, SEED);
     const p = await ctx.newPage();
-    p.on('request', (r) => { if (/^https?:/.test(r.url()) && r.url() !== API) net.other++; });
+    p.on('request', (r) => { if (/^https?:/.test(r.url()) && r.url() !== API && !r.url().startsWith(APP)) net.other++; }); // the app's own files are on the phone
     p.errors = [];
     p.on('pageerror', (e) => p.errors.push(e.message)); // a mocked 500 logs to the console by design, so only real exceptions count here
     await p.goto(url(q));
@@ -1062,7 +1053,7 @@ await wk.close();
     check('every target in the form is at least 44 px', !shown.tall.length, shown.tall.join());
     check('the honeypot cannot be seen or tabbed to', shown.trap);
     check('Send is in view without scrolling', shown.sendOn);
-    check('it says what is sent', /your message, the page you were on and which car/.test(await p.textContent('.fb-note')) && /do not keep your IP address/.test(await p.textContent('.fb-note')));
+    check('it says what is sent', /your message, the screen you were on and which car/.test(await p.textContent('.fb-note')) && /do not keep your IP address/.test(await p.textContent('.fb-note')));
     await p.click('.fb-send');
     check('Send without a choice asks for one, and sends nothing', /Choose one/.test(await p.textContent('.fb-problem')) && net.posts.length === 0);
     await p.locator('.fb-choice', {hasText: 'I have an idea'}).tap();
@@ -1205,7 +1196,7 @@ await wk.close();
 
   // the iPhone profile
   {
-    const engine = await webkit.launch();
+    const engine = await launch(webkit);
     const {p, ctx, net, queue} = await fbPage(engine, PHONE, '#/job/brake-pads-front/3?v=4.0-na-coupe-1999');
     await p.evaluate(() => document.querySelector('.fb-here').scrollIntoView());
     await p.locator('.fb-here').tap();
@@ -1227,10 +1218,6 @@ await wk.close();
     await engine.close();
   }
 
-  const sw = fs.readFileSync(path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'sw.js'), 'utf8');
-  const rule = /\/(\^\\\/\(\?:api.*?)\/\.test\(u\.pathname\)/.exec(sw)?.[1];
-  const leaves = new RegExp(rule);
-  check('the service worker leaves /api and /inbox alone', !!rule && ['/api/feedback', '/inbox', '/inbox/', '/inbox/delete'].every((x) => leaves.test(x)) && !['/', '/fr.js', '/inboxes'].some((x) => leaves.test(x)), rule);
 }
 
 // ---- what a beginner test found ---------------------------------------------------------------
@@ -1355,6 +1342,19 @@ await wk.close();
 
 // ---- dark, the car's next service, hands-free ----------------------------------------------------------------------------------
 {
+  {
+    // The saved settings are in the phone's store, which the loading screen cannot read: it has its own copy of two of them.
+    const ctx = await browser.newContext({viewport: {width: 390, height: PHONE_H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true});
+    await seedState(ctx, {lang: 'fr', theme: 'dark'});
+    const first = await ctx.newPage();
+    await first.goto(url());
+    await first.waitForFunction(() => window.__xk8, null, {timeout: 120000});
+    await ctx.route(/\/workshop\.js/, (r) => r.abort()); // the loading screen alone, as it is before the code runs
+    await first.reload();
+    const cover = await first.evaluate(() => ({lang: document.documentElement.lang, dark: document.documentElement.classList.contains('dark'), says: document.querySelector('#boot .boot-text').textContent}));
+    check('the loading screen is already in the saved language and look', cover.lang === 'fr' && cover.dark && /atelier/.test(cover.says), JSON.stringify(cover));
+    await ctx.close();
+  }
   const dark = await open({viewport: {width: 1440, height: 900}, colorScheme: 'dark'}, '#/explore?v=4.0-na-coupe-1999');
   check('a device set to dark gets the dark page from the first frame', await dark.evaluate(() => document.documentElement.classList.contains('dark')));
   const ink = () => dark.evaluate(() => getComputedStyle(document.querySelector('.dock')).backgroundColor);
@@ -1373,7 +1373,7 @@ await wk.close();
   await home.evaluate(() => window.__xk8.store.set({linked: null, chosen: true}));
   await home.waitForTimeout(200);
   check('with no mileage the home has no service row, and no newcomer choices once the car is chosen', await home.locator('.ex-due, .choice').count() === 0);
-  await home.evaluate(() => localStorage.setItem('xk8-workshop-plan', JSON.stringify({miles: 29400, lastMiles: 20100, lastDate: new Date(Date.now() - 300 * 864e5).toISOString().slice(0, 10)})));
+  await home.evaluate(() => localStorage.setItem('CapacitorStorage.xk8-workshop-plan', JSON.stringify({miles: 29400, lastMiles: 20100, lastDate: new Date(Date.now() - 300 * 864e5).toISOString().slice(0, 10)})));
   await home.reload();
   await home.waitForFunction(() => window.__xk8, null, {timeout: 120000});
   await home.waitForTimeout(300);

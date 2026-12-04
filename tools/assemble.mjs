@@ -7,6 +7,7 @@
 //   node tools/assemble.mjs --variants 2    first and last only
 //   node tools/assemble.mjs --no-shots
 import {chromium} from 'playwright';
+import {APP, launch} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -22,13 +23,13 @@ if (arg('variants') === '2') list = [list[0], list[list.length - 1]];
 if (arg('variants') === '4') list = [list[1], list[3], list[10], list[11]];
 const VIEWS = {hero: {view: 'hero'}, side: {view: 'side'}, underside: {view: 'underside'}, bay: {view: 'engine-bay'}, explode: {view: 'hero', explode: 1}};
 
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 const ctx = await browser.newContext({viewport: {width: 1440, height: 900}, deviceScaleFactor: 1, reducedMotion: 'reduce'});
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
-await page.goto(`file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}?tier=high`);
+await page.goto(`${APP}index.html?tier=high`);
 await page.waitForFunction(() => window.__xk8, null, {timeout: 120000});
 await page.addScriptTag({path: path.join(ROOT, 'tools/ray-scene.js')});
 await page.addStyleTag({content: '.intro,.hots,.hot,.move-hint{display:none!important}'}); // the first-run card covers the frame

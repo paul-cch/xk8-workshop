@@ -5,15 +5,16 @@
 //
 //   node tools/build.mjs && node tools/lift-solve.mjs && node tools/build.mjs
 import {chromium} from 'playwright';
+import {APP, launch} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 const page = await browser.newPage({viewport: {width: 640, height: 400}});
 page.on('pageerror', (e) => console.log('pageerror', e.message));
-await page.goto(`file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}?tier=min`);
+await page.goto(`${APP}index.html?tier=min`);
 await page.waitForFunction(() => window.__xk8, null, {timeout: 120000});
 await page.addScriptTag({path: path.join(ROOT, 'tools/ray-scene.js')});
 

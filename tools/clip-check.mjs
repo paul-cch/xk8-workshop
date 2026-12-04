@@ -12,13 +12,11 @@
 // Both "clipped" and "ellipsis" are confirmed against where the text is laid out, so an icon or a shadow does not count.
 // Written after view buttons were cut off on a phone: a min-width rule beat flex's automatic minimum, and every test passed.
 import {chromium} from 'playwright';
-import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {APP, launch, seed} from './app.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
 const LANGS = arg('lang', 'en,fr').split(',');
-const page = `file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}`;
+const page = `${APP}index.html`;
 const VIEWPORTS = {
   phone: {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, hasTouch: true, isMobile: true},
   desktop: {viewport: {width: 1440, height: 900}},
@@ -102,7 +100,7 @@ const measure = (allowed) => {
   return out;
 };
 
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 const found = new Map(); // one line per element and kind, with every state it showed in
 let visits = 0, errors = 0;
 const note = (label, list) => {
@@ -128,7 +126,7 @@ for (const [vp, device] of Object.entries(VIEWPORTS)) for (const lang of LANGS) 
   const ctx = await browser.newContext(device);
   const p = await ctx.newPage();
   p.on('pageerror', (e) => { errors++; console.log(`${vp} ${lang} pageerror: ${e.message}`); });
-  await p.addInitScript((seed) => { if (!localStorage.getItem('xk8-workshop')) localStorage.setItem('xk8-workshop', seed); }, JSON.stringify(CAR));
+  await seed(p, CAR);
   await p.goto(page);
   await p.waitForFunction(() => window.__xk8, null, {timeout: 120000});
   if (lang !== 'en') await p.evaluate((l) => window.__xk8.setLang(l), lang);

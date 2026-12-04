@@ -7,7 +7,7 @@ import {basicsBlock, stepWatch, watchSection} from './tutorials.js';
 import {CONF, DISCLAIMER, badge, bodyName, carYear, h, systemName, torqueBlock as baseTorqueBlock, toast, torqueWarning} from './widgets.js';
 import {gloss} from './terms.js';
 import {handsFree} from './handsfree.js';
-import {installed, shareCard} from '../mobile.js';
+import {shareCard} from '../mobile.js';
 
 // ---- icons -----------------------------------------------------------------------------------
 
@@ -18,7 +18,6 @@ const ICON = {
   left: '<path d="m14.5 5-7 7 7 7"/>',
   right: '<path d="m9.5 5 7 7-7 7"/>',
   share: '<path d="M12 15V3m-4 4 4-4 4 4M6 11H4v10h16V11h-2"/>',
-  print: '<path d="M7 9V3.5h10V9M7 17H4V9.5h16V17h-3"/><path d="M7 14h10v6.5H7z"/>',
   cart: '<path d="M3 4.5h2.5L8 16h10l2-8.5H6.5"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="16.5" cy="19.5" r="1.2"/>',
   car: '<path d="M3 16.5v-3.5l2.4-1.2L7.6 7.5h8.8l2.2 4.3L21 13v3.5"/><path d="M3 16.5h2M9 16.5h6M19 16.5h2"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/>',
   x: '<path d="m6 6 12 12M18 6 6 18"/>',
@@ -228,27 +227,14 @@ export function paintView(root, key, body, foot) {
 let printable = null;
 export const setPrintable = (fn) => { printable = fn; };
 const clearPrintable = () => { printable = null; };
-function printHost() {
-  let host = document.getElementById('ws-print');
-  if (!host) { host = h('div.ws-print', {id: 'ws-print'}); document.body.append(host); }
-  return host;
-}
-function fillPrint() {
-  if (!printable) return false;
-  printHost().replaceChildren(printable());
-  document.documentElement.classList.add('ws-printing');
-  return true;
-}
-addEventListener('beforeprint', fillPrint); // Ctrl+P gets the same card as the button
-addEventListener('afterprint', () => document.documentElement.classList.remove('ws-printing'));
-export function cardButton(label, selector = 'button.ws-btn') {
+/** The button that sends the open card (a job, the inspection report, the shopping list) to the share sheet as a PDF. */
+export function cardButton(selector = 'button.ws-btn') {
   const output = async () => {
     if (!printable) return;
-    if (!installed) { fillPrint(); window.print(); return; }
     try { await shareCard(printable()); }
     catch { toast(t('The PDF could not be shared.')); }
   };
-  return h(selector, {type: 'button', onclick: output}, icon(installed ? 'share' : 'print'), installed ? t('Share PDF') : label);
+  return h(selector, {type: 'button', 'data-fk': 'pdf', onclick: output}, icon('share'), t('Share PDF'));
 }
 
 // ---- shopping list refs ----------------------------------------------------------------------------
@@ -453,7 +439,7 @@ function jobHeader(app, job, s) {
   const added = onList(s, 'job', job.id);
   return h('div.ws-actions',
     h('button.ws-btn', {type: 'button', 'data-fk': 'addlist', 'aria-pressed': String(added), onclick: () => { toggleList(app.store, 'job', job.id); toast(added ? t('Taken off the shopping list') : t('Parts added to the shopping list')); }}, icon(added ? 'check' : 'cart'), added ? t('On shopping list') : t('Add to shopping list')),
-    cardButton(t('Print job card')));
+    cardButton());
 }
 
 const SAFETY_SHOWN = 3;
@@ -608,7 +594,7 @@ function renderStep(app, job, s, i, root) {
     // What comes off or goes back, unless it is the part already shown above as the one being worked on.
     st.remove.some((id) => !st.focus.includes(id)) && h('p.ws-small', h('strong', t('Comes off: ')), st.remove.map(partName).join(', ')),
     st.install.some((id) => !st.focus.includes(id)) && h('p.ws-small', h('strong', t('Goes back: ')), st.install.map(partName).join(', ')),
-    h('div.ws-actions', h('button.ws-btn.ws-btn--quiet.ws-handsfree', {type: 'button', 'aria-pressed': String(handsFree.on), 'data-fk': 'handsfree', onclick: () => handsFree.toggle()}, icon('mic'), t('Hands-free')), h('button.ws-btn.ws-btn--quiet', {type: 'button', onclick: () => app.ui.openSearch()}, t('Look something up')), cardButton(t('Print job card'), 'button.ws-btn.ws-btn--quiet')),
+    h('div.ws-actions', h('button.ws-btn.ws-btn--quiet.ws-handsfree', {type: 'button', 'aria-pressed': String(handsFree.on), 'data-fk': 'handsfree', onclick: () => handsFree.toggle()}, icon('mic'), t('Hands-free')), h('button.ws-btn.ws-btn--quiet', {type: 'button', onclick: () => app.ui.openSearch()}, t('Look something up')), cardButton('button.ws-btn.ws-btn--quiet')),
   ];
   const last = i === steps.length - 1;
   const foot = h('div.ws-foot', {dataset: {peek: ''}}, h('div.ws-nextprev',

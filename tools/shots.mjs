@@ -9,6 +9,7 @@
 //
 // Output is dist-shots/<viewport>-<state>.png plus report.json. Read the PNGs: a passing run proves nothing about looks.
 import {chromium} from 'playwright';
+import {APP, launch} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -55,10 +56,8 @@ for (const n of names) if (!STATES[n]) throw new Error(`unknown state ${n}: ${Ob
 const out = path.join(ROOT, arg('out', 'dist-shots'));
 fs.mkdirSync(out, {recursive: true});
 const tier = arg('tier', vpArg === 'phone' || vpArg === 'tablet' ? null : 'high');
-const page = path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html');
-if (!fs.existsSync(page)) throw new Error('dist/index.html is missing: run node tools/build.mjs');
 
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 const context = await browser.newContext(device);
 const p = await context.newPage();
 const errors = [];
@@ -66,7 +65,7 @@ p.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
 p.on('console', (m) => { if (m.type() === 'error' || (m.type() === 'warning' && /THREE\.|WebGL/.test(m.text()))) errors.push(`${m.type()}: ${m.text()}`); });
 
 const t0 = Date.now();
-await p.goto(`file://${page}${tier ? `?tier=${tier}` : ''}`);
+await p.goto(`${APP}index.html${tier ? `?tier=${tier}` : ''}`);
 await p.waitForFunction(() => window.__xk8 || document.querySelector('#boot')?.textContent.startsWith('The workshop did not'), null, {timeout: 120000});
 const booted = await p.evaluate(() => !!window.__xk8);
 if (!booted) throw new Error(await p.evaluate(() => document.querySelector('#boot').textContent));

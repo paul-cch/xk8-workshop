@@ -409,7 +409,7 @@ assert.ok(!discs({engine: '4.2', induction: 'sc', body: 'coupe', my: 2004, marke
   assert.equal(isManualCopy({kind: 'factory'}), false);
 }
 
-// An installed app shows its first notice once: the answer is saved with the other settings.
+// The app shows its first notice once: the answer is saved with the other settings.
 {
   assert.equal(initialState().warned, false);
   assert.deepEqual(readSaved({warned: true}), {warned: true});

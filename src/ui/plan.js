@@ -359,8 +359,8 @@ function inspectTab(app, s0) {
       return section(`insp-${a}`, a, t('{n} of {total}', {n: inArea.filter((i) => s.checks[i.id]).length, total: inArea.length}), shown.map((i) => checkCard(app, i, s)));
     }),
     h('div.ws-actions', [
-      cardButton(t('Print report')),
-      h('button.ws-btn', {type: 'button', onclick: async () => toast(await copyText(reportText(app.store.get())) ? t('Report copied') : t('This browser blocked the copy'))}, [icon('copy'), t('Copy report')]),
+      cardButton(),
+      h('button.ws-btn', {type: 'button', onclick: async () => toast(await copyText(reportText(app.store.get())) ? t('Report copied') : t('The copy did not work'))}, [icon('copy'), t('Copy report')]),
       (st.ok.length + st.bad.length) > 0 && h('button.ws-btn.ws-btn--quiet', {type: 'button', onclick: clear}, t('Clear')),
     ]),
   ];
@@ -560,8 +560,8 @@ function listTab(app, s) {
     ]),
     h('p.ws-small.ws-mute', priced.length ? plural(priced.length, 'Covers {n} upgrade. We have no prices for parts: ask your supplier.', 'Covers {n} upgrades. We have no prices for parts: ask your supplier.') : t('We have no prices for parts: ask your supplier.')),
     h('div.ws-actions', [
-      h('button.ws-btn', {type: 'button', onclick: async () => toast(await copyText(listText(app.store.get(), shopping(app.store.get()))) ? t('List copied') : t('This browser blocked the copy'))}, [icon('copy'), t('Copy list')]),
-      cardButton(t('Print list')),
+      h('button.ws-btn', {type: 'button', onclick: async () => toast(await copyText(listText(app.store.get(), shopping(app.store.get()))) ? t('List copied') : t('The copy did not work'))}, [icon('copy'), t('Copy list')]),
+      cardButton(),
     ]),
     list.skipped.length > 0 && callout('warn', t('Not for this car'), h('p', t('Left out because they do not fit a {car}: {jobs}.', {car: carLabel(v), jobs: list.skipped.map((j) => j.title).join(', ')}))),
     list.jobs.length > 0 && section('listjobs', t('Chosen jobs'), list.jobs.length, h('ul.ws-picked', list.jobs.map((j) => h('li', [h('button.ws-link', {type: 'button', onclick: () => openJob(app, j.id)}, j.title), h('span.ws-mute', hoursText(j.hoursDiy)), h('button.ws-x', {type: 'button', 'aria-label': t('Take {what} off the list', {what: j.title}), onclick: () => refsOff('job', j.id)}, icon('x'))])))),

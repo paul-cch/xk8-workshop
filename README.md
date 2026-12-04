@@ -1,16 +1,15 @@
-# XK8 Workshop
+# Cutaway Garage
 
-An interactive 3D workshop for the Jaguar XK8 and XKR (X100, 1996 to 2006), for owners working on the real car.
-
-**https://xk8.paulcouach.com**
+A 3D workshop app for the Jaguar XK8 and XKR (X100, 1996 to 2006), for owners working on the real car. It runs on iPhone
+and Android. The repository keeps its first name, `xk8-workshop`.
 
 [![The car turning, coming apart and showing a part](docs/media/tour.gif)](docs/media/tour.mp4)
 
 *The full 26-second tour, with the engine cut open and a repair step: [docs/media/tour.mp4](docs/media/tour.mp4)*
 
 Take the car apart in 3D, watch the engine run, and follow 43 repair jobs step by step with the torques, parts and tools for
-your exact car. It also covers fault finding, servicing and buying checks. It is one page, made for a phone beside the car,
-in English or French.
+your exact car. It also covers fault finding, servicing and buying checks. It is made for a phone beside the car, in
+English or French, and works without a connection.
 
 | | |
 |---|---|
@@ -31,29 +30,22 @@ are weaker, and missing values stay blank rather than guessed. The gaps are in
 [docs/research-summary.md](docs/research-summary.md). No mechanic has read the plain-language advice, no French reader has
 read the French, and the linked films were chosen from their titles and captions, not watched. If you find a wrong value, please open an issue with your source.
 
-## Run it locally
+## Build it
 
-Needs Node 20 or later.
-
-```
-npm install
-npm run build
-```
-
-Then open `dist/index.html`. It needs no server. `npm test` runs the fast checks. The rest of the commands are in
-[AGENTS.md](AGENTS.md).
-
-## Run it on a phone
-
-The Android and iOS apps include the 3D car, workshop data, English and French. Videos, external guides and sending
-feedback use the network. The installed app saves your car, service mileage and job progress on the device.
-
-Use Node 22 or later for Capacitor. From the repository root, run this after checkout and after changes to the workshop.
+Needs Node 22 or later. From the repository root, run this after a checkout and after any change to the workshop:
 
 ```sh
 npm ci
 npm run mobile:sync
 ```
+
+It builds the app's files into `dist/` and copies them into the Android and iPhone projects. `npm test` runs the fast
+checks. The rest of the commands are in [AGENTS.md](AGENTS.md).
+
+## Run it on a phone
+
+The apps carry the 3D car, the workshop data, English and French. Films, links to other sites and sending feedback use
+the network. Your car, service mileage and job progress are saved on the phone.
 
 - **Android** — Open `android/` in Android Studio and run **app** on a device or emulator. With JDK 21 and the Android SDK
   configured, `cd android && ./gradlew assembleDebug` builds `app/build/outputs/apk/debug/app-debug.apk`.
@@ -65,9 +57,13 @@ finger and open **Fix it → Engine oil and filter**. Start the job, mark the fi
 and reopen it. **Carry on** should open the same step with the first tick saved. **Share PDF** opens the phone’s share sheet with the job card attached.
 Inspection reports and shopping lists use the same action.
 
-The app's name is one value, `APP_NAME` in `src/brand.js`: `npm run mobile:sync` copies it into both projects. The app
-assets build into `dist-mobile/`. The feedback API's allowed origins are in `worker/_worker.js`.
-Mobile feedback delivery needs that version of the worker deployed to the existing Pages project.
+The app's name is one value, `APP_NAME` in `src/brand.js`: `npm run mobile:sync` copies it into both projects.
+
+### The site behind the apps
+
+There is no web version of the workshop. A small site at https://xk8.paulcouach.com holds what the apps and the stores
+need online: the privacy and help pages, and the feedback inbox (`worker/_worker.js`, which lists the apps' origins).
+`npm run site` builds it into `dist-site/`, and `npm run deploy` publishes it.
 
 ### Check the apps
 
@@ -86,8 +82,8 @@ privacy text, and turning and tapping the car. Each expects a fresh install, so 
 
 ### Store builds
 
-Neither app is in a store yet. Both projects are at version 1.0.0, build 1: raise `versionCode` and `versionName` in
-`android/app/build.gradle`, and the version and build in Xcode, for each upload.
+Neither app is in a store yet. The iPhone app is on TestFlight. For each upload, raise `versionCode` and `versionName`
+in `android/app/build.gradle`, and the build number in Xcode.
 
 - **Google Play** — Make an upload key once and keep it, and its password, outside the repository:
 

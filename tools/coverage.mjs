@@ -9,6 +9,7 @@
 // "covered" for a job step means: modelled, or registry.resolve() finds a modelled neighbour through connectsTo.
 // A part that resolves only through a fallback is reported separately: focus works, but it cannot lift.
 import {chromium} from 'playwright';
+import {APP, launch} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -17,11 +18,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const flag = (n) => process.argv.includes(`--${n}`);
 const parts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/parts.json'), 'utf8')).items;
 const jobs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/jobs.json'), 'utf8')).items;
-const page = path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html');
 
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 const p = await browser.newPage({viewport: {width: 640, height: 400}});
-await p.goto(`file://${page}?tier=min`);
+await p.goto(`${APP}index.html?tier=min`);
 await p.waitForFunction(() => window.__xk8, null, {timeout: 120000});
 const reg = await p.evaluate(() => {
   const x = window.__xk8;

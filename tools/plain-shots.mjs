@@ -3,6 +3,7 @@
 // language work changed. Read the PNGs: exit 0 only means no page errors.
 //   node tools/plain-shots.mjs [--out dist-shots/name] [--only first,job] [--fr] [--phone-only] [--desk-only]
 import {chromium, devices, webkit} from 'playwright';
+import {APP, launch, seed as seedState} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -14,7 +15,7 @@ const OUT = path.join(ROOT, arg('out', 'dist-shots/plain'));
 fs.mkdirSync(OUT, {recursive: true});
 const only = arg('only')?.split(',');
 const want = (n) => !only || only.includes(n);
-const page = `file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}`;
+const page = `${APP}index.html`;
 const FR = has('fr');
 const CAR = {variant: {engine: '4.0', induction: 'na', body: 'coupe', my: 1999, market: 'uk'}, chosen: true, ...(FR ? {lang: 'fr'} : {})};
 let bad = 0;
@@ -25,7 +26,7 @@ async function shape(name, browser, device) {
     const p = await ctx.newPage();
     p.errors = [];
     p.on('pageerror', (e) => p.errors.push(e.message));
-    if (seed) await p.addInitScript((x) => { if (!localStorage.getItem('xk8-workshop')) localStorage.setItem('xk8-workshop', x); }, JSON.stringify(seed));
+    if (seed) await seedState(p, seed);
     await p.goto(page + hash);
     await p.waitForFunction(() => window.__xk8, null, {timeout: 120000});
     await p.waitForTimeout(1200);
@@ -99,12 +100,12 @@ async function shape(name, browser, device) {
 }
 
 if (!has('desk-only')) {
-  const wk = await webkit.launch();
+  const wk = await launch(webkit);
   await shape('phone', wk, {...devices['iPhone 14'], viewport: {width: 390, height: 844}});
   await wk.close();
 }
 if (!has('phone-only')) {
-  const cr = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+  const cr = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
   await shape('desk', cr, {viewport: {width: 1440, height: 900}});
   await cr.close();
 }

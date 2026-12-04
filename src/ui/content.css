@@ -320,9 +320,6 @@ html.layout-sheet .ws-form > :first-child { grid-column: 1 / -1; }
 .ws-pn-more { margin-top: 3px; }
 .ws-list-sum { margin-bottom: -6px; grid-template-columns: repeat(3, 1fr); }
 
-/* print ---------------------------------------------------------------------------------- */
-.ws-print { display: none; }
-
 /* Hover only where a pointer really hovers: on touch it sticks after a tap. */
 @media (hover: hover) {
   #ui .ws-btn:hover { box-shadow: inset 0 0 0 1px var(--ink); }
