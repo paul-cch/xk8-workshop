@@ -4,7 +4,7 @@
 //   t(english, vars)      a string, with {name} placeholders. Falls back to English.
 //   N(english)            marks a string in a table for extraction and returns it. Translate it with t() where it is shown.
 //   plural(n, one, other, vars)   picks the form, and fills {n}. French treats 0 and 1 as singular.
-//   num pct dec pounds fmtDate    numbers and dates for the active language.
+//   num pct dec pounds fmtDate    numbers and dates for the active language. dayOf and today read and write a saved day.
 //
 // A key may end in |note. The note tells two senses of one English word apart (Stop|engine, Stop|urgency) and is never shown.
 
@@ -60,6 +60,10 @@ export const pct = (n) => (lang === 'fr' ? `${n}${NARROW}%` : `${n}%`);
 /** Prices stay in pounds. French writes the sign after the number. */
 export const pounds = (n) => (lang === 'fr' ? `${num(Math.round(n))}${NARROW}£` : `£${num(Math.round(n))}`);
 export const fmtDate = (d) => new Intl.DateTimeFormat(LOCALE[lang], {day: 'numeric', month: 'short', year: 'numeric'}).format(d);
+/** A saved day, 'YYYY-MM-DD', as noon on that day where the phone is. Parsed bare it is midnight in London: the day before in New York. */
+export const dayOf = (iso) => new Date(`${iso}T12:00`);
+/** Today as 'YYYY-MM-DD', by the phone's own calendar. */
+export const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
 /** Sorts names in the reader's alphabet: é goes with e. */
 export const collate = (a, b) => (lang === 'fr' ? a.localeCompare(b, 'fr') : a.localeCompare(b));
 

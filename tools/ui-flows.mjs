@@ -1343,6 +1343,30 @@ await wk.close();
 // ---- dark, the car's next service, hands-free ----------------------------------------------------------------------------------
 {
   {
+    // A saved day is a day on the phone's calendar. Read as a moment in London it was the day before in Los Angeles.
+    const ctx = await browser.newContext({viewport: {width: 390, height: PHONE_H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true, timezoneId: 'America/Los_Angeles'});
+    await seedState(ctx, CAR);
+    const plan = (m) => ctx.addInitScript((x) => { if (location.protocol === 'https:') localStorage.setItem('CapacitorStorage.xk8-workshop-plan', x); }, JSON.stringify({miles: m, lastMiles: 50000, lastDate: '2026-05-01'}));
+    await plan(52000);
+    const far = await ctx.newPage();
+    await far.goto(url('#/plan?v=4.0-na-coupe-1999'));
+    await far.waitForSelector('[data-fk="svc-miles"]', {timeout: 120000});
+    const due = await far.evaluate(() => document.querySelector('#ui').innerText.split('\n').find((l) => /^In 8,000 miles/.test(l)));
+    check('west of London, the next service is due on the day a year after the last, not the day before', /by 1 May 2027/.test(due ?? ''), due);
+    await far.evaluate(() => { for (const d of document.querySelectorAll('.ws-svc-out details')) d.open = true; [...document.querySelectorAll('button.ws-chip')].find((x) => x.textContent === 'Done today').click(); });
+    await far.waitForTimeout(300);
+    const done = await far.evaluate(() => ({line: [...document.querySelectorAll('.ws-small')].map((x) => x.textContent).find((x) => /^Recorded done/.test(x)), today: new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}).format(new Date())}));
+    check('Done today records the phone\'s day', !!done.line && done.line.includes(`on ${done.today}.`), JSON.stringify(done));
+    await far.close();
+    await plan(60000);
+    const at = await ctx.newPage();
+    await at.goto(url('#/plan?v=4.0-na-coupe-1999'));
+    await at.waitForSelector('[data-fk="svc-miles"]', {timeout: 120000});
+    const now = await at.evaluate(() => document.querySelector('#ui').innerText.split('\n').find((l) => /^Was due at/.test(l)));
+    check('a service due this very mile is 0 miles over, not -0', /, 0 miles ago/.test(now ?? '') && !/-0/.test(await at.evaluate(() => document.querySelector('#ui').innerText)), now);
+    await ctx.close();
+  }
+  {
     // The saved settings are in the phone's store, which the loading screen cannot read: it has its own copy of two of them.
     const ctx = await browser.newContext({viewport: {width: 390, height: PHONE_H}, deviceScaleFactor: 2, isMobile: true, hasTouch: true});
     await seedState(ctx, {lang: 'fr', theme: 'dark'});
