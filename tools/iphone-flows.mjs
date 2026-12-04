@@ -3,6 +3,7 @@
 // Exits 1 on a failed check or a console error. WebKit on a Mac is not an iPhone: its GPU and memory limits are the Mac's.
 //   node tools/iphone-flows.mjs [--out dist-shots/name]
 import {devices, webkit} from 'playwright';
+import {APP, launch} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,9 +12,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = path.join(ROOT, arg('out', 'dist-shots/iphone'));
 fs.mkdirSync(OUT, {recursive: true});
-const page = `file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}`;
+const page = `${APP}index.html`;
 
-const browser = await webkit.launch();
+const browser = await launch(webkit);
 const ctx = await browser.newContext({...devices['iPhone 14'], viewport: {width: 390, height: 664}});
 const p = await ctx.newPage();
 const errors = [];

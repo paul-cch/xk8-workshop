@@ -1,13 +1,15 @@
-// Publishes a release to the Cloudflare Pages project xk8-workshop in one go: it gets an upload token, uploads the static
-// files, then creates the deployment with _worker.js and _routes.json attached as multipart fields, and prints its URL.
-//   CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... node tools/deploy.mjs     runs npm run release, then deploys its folder
-//   ... node tools/deploy.mjs <folder>                                          deploys a folder already built with --release
+// Publishes the site (tools/site.mjs: the home, privacy and help pages and the feedback server) to the Cloudflare Pages
+// project xk8-workshop in one go: it gets an upload token, uploads the pages, then creates the deployment with _worker.js
+// and _routes.json attached as multipart fields, and prints its URL.
+//   CLOUDFLARE_API_TOKEN=... CLOUDFLARE_ACCOUNT_ID=... node tools/deploy.mjs     builds the site, then deploys it
+//   ... node tools/deploy.mjs <folder>                                          deploys a folder tools/site.mjs already wrote
 //   node tools/deploy.mjs [<folder>] --dry-run                                  builds the requests, prints the manifest and
 //                                                                               field sizes, and sends nothing. No token needed
 // The token needs Account > Cloudflare Pages > Edit. Exits 2 when the token or the account id is missing.
 // Without a token on the machine, docs/status.md says what Executor's Cloudflare tools can still do.
 import {spawnSync} from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {SERVER, assetFiles, manifestOf, uploadAssets} from './deploy-pages.mjs';
@@ -29,21 +31,20 @@ Add --dry-run to see what would be sent without them. With no token on this mach
   process.exit(2);
 }
 
-// With no folder named, build the release first, into the folder npm run release writes.
+// With no folder named, build the site first, into a folder of its own.
 let dir;
 if (named) dir = path.resolve(named);
 else {
-  const release = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).scripts.release;
-  dir = /DIST_DIR=(\S+)/.exec(release)?.[1];
-  if (!dir) { console.error('package.json release script sets no DIST_DIR.'); process.exit(1); }
-  const run = spawnSync('npm', ['run', 'release'], {cwd: ROOT, stdio: 'inherit'});
-  if (run.status !== 0) { console.error('npm run release failed: nothing deployed.'); process.exit(1); }
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'xk8-site-'));
+  const run = spawnSync(process.execPath, [path.join(ROOT, 'tools/site.mjs'), dir], {cwd: ROOT, stdio: 'inherit'});
+  if (run.status !== 0) { console.error('tools/site.mjs failed: nothing deployed.'); process.exit(1); }
 }
 
-// A deployment without the server files switches the feedback server off, so refuse rather than publish half a release.
-const missing = ['index.html', ...SERVER].filter((f) => !fs.existsSync(path.join(dir, f)));
-if (missing.length) {
-  console.error(`${dir} has no ${missing.join(' or ')}. Build it with npm run release, which adds the server files.`);
+// A deployment without the server files switches the feedback server off, so refuse rather than publish half a site.
+// And a folder with the workshop in it is the apps' build, not the site.
+const missing = ['index.html', 'privacy.html', 'support.html', ...SERVER].filter((f) => !fs.existsSync(path.join(dir, f)));
+if (missing.length || fs.existsSync(path.join(dir, 'workshop.js'))) {
+  console.error(missing.length ? `${dir} has no ${missing.join(' or ')}. Build it with node tools/site.mjs.` : `${dir} holds the apps' files. The site is built by node tools/site.mjs.`);
   process.exit(1);
 }
 

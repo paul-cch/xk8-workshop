@@ -70,14 +70,16 @@ const signIn = async (env, ip = IP) => (await postForm(env, '/inbox', {password:
   check('the message carries no hash of the client', !raw.includes(tag.slice(3)) && !raw.includes(tag.slice(3, 19)));
   check('the message has no expiry', env.FEEDBACK.ttl.get(keys[0]) === undefined);
 
-  const n = await send(env, {...GOOD, message: 'from a file copy'}, {origin: 'null'});
-  check('a file:// copy (Origin null) is taken', n.status === 200 && n.headers.get('access-control-allow-origin') === 'null', n.headers.get('access-control-allow-origin'));
+  const n = await send(env, {...GOOD, message: 'from the iPhone app'}, {origin: 'capacitor://xk8-workshop.localhost'});
+  check('a message from the iPhone app is taken', n.status === 200 && n.headers.get('access-control-allow-origin') === 'capacitor://xk8-workshop.localhost', n.headers.get('access-control-allow-origin'));
+  const copy = await send(fresh(), {...GOOD, message: 'from a page saved to disk'}, {origin: 'null'});
+  check('a page with no origin is refused', copy.status === 403, copy.status);
   const thanks = await send(env, {kind: 'thanks'});
   check('a thank you needs no words', thanks.status === 200);
 }
 {
   const env = fresh();
-  for (const [name, origin, want] of [['live origin', SITE, 204], ['the older Pages address', 'https://xk8-workshop.pages.dev', 204], ['file:// origin', 'null', 204],
+  for (const [name, origin, want] of [['site', SITE, 204], ['Pages address', 'https://xk8-workshop.pages.dev', 204],
     ['iOS app', 'capacitor://xk8-workshop.localhost', 204], ['Android app', 'https://xk8-workshop.localhost', 204]]) {
     const r = await call(env, '/api/feedback', {method: 'OPTIONS', headers: {origin, 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type'}});
     check(`preflight from the ${name}`, r.status === want && r.headers.get('access-control-allow-origin') === origin && /content-type/.test(r.headers.get('access-control-allow-headers')) && /POST/.test(r.headers.get('access-control-allow-methods')), r.status);
@@ -340,8 +342,10 @@ const signIn = async (env, ip = IP) => (await postForm(env, '/inbox', {password:
   check('beside the message, KV holds only the hourly count', others.length === 1 && others[0].startsWith('rl:'), others.join());
 
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'xk8-pages-'));
-  const written = writePages(out, {fr: JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/fr/ui.json'), 'utf8')), site: `${SITE}/`, favicon: '<svg/>'});
-  check('the build writes the privacy and help pages in both languages', written.sort().join() === 'assistance.html,confidentialite.html,privacy.html,support.html', written.join());
+  const written = writePages(out, JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/fr/ui.json'), 'utf8')));
+  check('the site has a home, a privacy and a help page in both languages', written.sort().join() === 'accueil.html,assistance.html,confidentialite.html,index.html,privacy.html,support.html', written.join());
+  const home = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  check('the home page links to help and privacy, and not to a workshop', home.includes('href="support.html"') && home.includes('href="privacy.html"') && !/workshop\.js|<canvas/.test(home));
   const help = fs.readFileSync(path.join(out, 'support.html'), 'utf8');
   check('the help page posts to the feedback address', help.includes(`fetch('${SITE}/api/feedback'`));
   const fields = /JSON\.stringify\(\{([^}]*)\}\)\}\)/.exec(help)?.[1].split(',').map((x) => x.split(':')[0].trim()) ?? [];

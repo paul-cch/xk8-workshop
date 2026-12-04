@@ -4,7 +4,7 @@
 //   t(english, vars)      a string, with {name} placeholders. Falls back to English.
 //   N(english)            marks a string in a table for extraction and returns it. Translate it with t() where it is shown.
 //   plural(n, one, other, vars)   picks the form, and fills {n}. French treats 0 and 1 as singular.
-//   num pct dec pounds fmtDate    numbers and dates for the active language.
+//   num pct dec pounds fmtDate    numbers and dates for the active language. dayOf and today read and write a saved day.
 //
 // A key may end in |note. The note tells two senses of one English word apart (Stop|engine, Stop|urgency) and is never shown.
 
@@ -15,9 +15,9 @@ export const N = (s) => s;
 export const DOC_TITLE = APP_NAME;
 export const DOC_DESC = N('An interactive 3D workshop manual for the Jaguar XK8 and XKR (X100): take the car apart, follow step-by-step jobs, look up torques, chase faults and plan the service.');
 export const LANGS = ['en', 'fr'];
-/** The words in the page itself. tools/build.mjs writes these into the HTML, in French when i18n/fr has them. */
+/** The words in index.html itself. tools/build.mjs writes these in, in French when i18n/fr has them. */
 export const STAGE_LABEL = N('3D model of the car. Arrow keys orbit, plus and minus zoom, Escape clears the selection. The same parts are listed in the panels.');
-export const BOOT_TEXT = {open: N('Opening the workshop'), browser: N('{app} needs a current browser: Chrome, Edge or Firefox from 2023, or Safari 16.4 or later.'), unpack: N('The page could not unpack itself. Try reloading.')};
+export const BOOT_TEXT = {open: N('Opening the workshop'), unpack: N('The workshop\'s data could not be read.')};
 
 let lang = 'en';
 let dict = null;
@@ -60,18 +60,21 @@ export const pct = (n) => (lang === 'fr' ? `${n}${NARROW}%` : `${n}%`);
 /** Prices stay in pounds. French writes the sign after the number. */
 export const pounds = (n) => (lang === 'fr' ? `${num(Math.round(n))}${NARROW}£` : `£${num(Math.round(n))}`);
 export const fmtDate = (d) => new Intl.DateTimeFormat(LOCALE[lang], {day: 'numeric', month: 'short', year: 'numeric'}).format(d);
+/** A saved day, 'YYYY-MM-DD', as noon on that day where the phone is. Parsed bare it is midnight in London: the day before in New York. */
+export const dayOf = (iso) => new Date(`${iso}T12:00`);
+/** Today as 'YYYY-MM-DD', by the phone's own calendar. */
+export const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
 /** Sorts names in the reader's alphabet: é goes with e. */
 export const collate = (a, b) => (lang === 'fr' ? a.localeCompare(b, 'fr') : a.localeCompare(b));
 
 /** Lower case with accents gone, so écrou, ecrou and ECROU are one word to search. */
 export const fold = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
 
-/** Sets <html lang>, the title and the description. Harmless in node. */
+/** Sets <html lang> and the title. Harmless in node. */
 function syncDocument() {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = lang;
   document.title = DOC_TITLE;
-  document.querySelector('meta[name="description"]')?.setAttribute('content', t(DOC_DESC));
 }
 
 /** Makes a language active. Only French needs the dictionary. Everything that renders follows from store.lang. */
@@ -81,7 +84,7 @@ export function useLanguage(next, dictionary = dict) {
   syncDocument();
 }
 
-// fr.js is built by tools/build.mjs and sets window.__xk8fr. A script tag, because fetch fails from file://.
+// fr.js is built by tools/build.mjs and sets window.__xk8fr.
 // eslint-disable-next-line no-undef
 const FR_FILE = `fr.js${typeof __FR_VERSION__ === 'string' ? `?v=${__FR_VERSION__}` : ''}`;
 let loading = null;

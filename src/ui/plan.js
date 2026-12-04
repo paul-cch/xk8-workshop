@@ -2,7 +2,7 @@
 // chosen car, and a missing value is said out loud. Mileage and "have it" ticks live in this file's own localStorage key.
 import {appliesStatus, convertTorqueText, data, decodeVin, en, forVariant, formatTorque, partName} from '../data.js';
 import {APP_NAME} from '../brand.js';
-import {N, both, collate, colon, dec, fmtDate, fold, num, plural, t} from '../i18n.js';
+import {N, both, collate, colon, dayOf, dec, fmtDate, fold, num, plural, t, today} from '../i18n.js';
 import {badge, copyText, h, searchField, toast, torquePlain, torqueWarning} from './widgets.js';
 import {gloss} from './terms.js';
 import {foldedTutorials} from './tutorials.js';
@@ -30,10 +30,9 @@ const persist = () => { try { planStorage.setItem(KEY, JSON.stringify(saved)); }
 
 const ui = {candOpen: false, upBudget: 0, upCat: '', upCheap: false, tqQ: '', tqSys: '', tqAll: false, flAll: false, toolsAll: false, inspectShow: 'all'};
 
-const miles = (n) => plural(Math.round(n), '{n} miles|one', '{n} miles', {n: num(Math.round(n))});
-const isoToday = () => new Date().toISOString().slice(0, 10);
-const addMonths = (iso, m) => { const d = new Date(iso); d.setMonth(d.getMonth() + m); return d; };
-const monthsSince = (iso, now = new Date()) => { const d = new Date(iso); return (now.getFullYear() - d.getFullYear()) * 12 + now.getMonth() - d.getMonth() + (now.getDate() - d.getDate()) / 30; };
+const miles = (n) => { const r = Math.round(n) || 0; return plural(r, '{n} miles|one', '{n} miles', {n: num(r)}); }; // || 0: a service due this very mile is 0 over, not "-0"
+const addMonths = (iso, m) => { const d = dayOf(iso); d.setMonth(d.getMonth() + m); return d; };
+const monthsSince = (iso, now = new Date()) => { const d = dayOf(iso); return (now.getFullYear() - d.getFullYear()) * 12 + now.getMonth() - d.getMonth() + (now.getDate() - d.getDate()) / 30; };
 const months = (n) => plural(Math.round(n), '{n} month', '{n} months');
 
 // ---- service schedule -----------------------------------------------------------------------------------------
@@ -113,8 +112,8 @@ function timedRow(app, r, M, D, L, redraw, v) {
   return h('li.ws-svc-row', {'data-rec': r.id}, [
     h('div.ws-svc-head', [statusTag(st.status), h('div.ws-row-main', [h('strong', r.title), h('span.ws-mute', st.when || t('Enter a date of last service to work this out')), !st.mark && h('span.ws-small.ws-mute', r.intervalMiles != null && r.intervalMonths == null ? t('Assumes it was done when last due.') : t('Assumes it was done at the last service.'))]), badge(r, {title: r.title})]),
     vinTag(r, v),
-    st.mark && h('p.ws-small', t('Recorded done at {miles} on {date}.', {miles: miles(st.mark.miles), date: fmtDate(new Date(st.mark.date))})),
-    h('div.ws-chips', [jobLinks(app, jobs), h('button.ws-chip', {type: 'button', 'aria-pressed': String(!!st.mark), onclick: () => { if (st.mark) delete saved.done[r.id]; else saved.done[r.id] = {miles: M, date: isoToday()}; persist(); redraw(); }}, st.mark ? t('Clear record') : t('Done today'))]),
+    st.mark && h('p.ws-small', t('Recorded done at {miles} on {date}.', {miles: miles(st.mark.miles), date: fmtDate(dayOf(st.mark.date))})),
+    h('div.ws-chips', [jobLinks(app, jobs), h('button.ws-chip', {type: 'button', 'aria-pressed': String(!!st.mark), onclick: () => { if (st.mark) delete saved.done[r.id]; else saved.done[r.id] = {miles: M, date: today()}; persist(); redraw(); }}, st.mark ? t('Clear record') : t('Done today'))]),
   ]);
 }
 
@@ -142,7 +141,7 @@ function serviceOutput(app, redraw) {
   if (M == null) return [allSheets(section), ageBlock, noteBlock]; // the field above asks for the mileage: no sentence repeats it
   const problems = [
     L != null && L > M && t('The last service mileage is above the current mileage.'),
-    D && new Date(D) > new Date() && t('The date of the last service is in the future.'),
+    D && D > today() && t('The date of the last service is in the future.'),
   ].filter(Boolean);
   const n = nextSheet(M, D, L, sheets);
   const lines = {
@@ -162,7 +161,7 @@ function serviceOutput(app, redraw) {
     n.assumed && callout('tip', t('Past the last list'), h('p', t('The lists we read stop at {miles}, so this is the {sheet}, assuming the pattern repeats. No Jaguar document we read confirms that.', {miles: miles(sheets[sheets.length - 1].intervalMiles), sheet: n.sheet.title}))),
     h('div.ws-sheet', [h('div.ws-row-head', [h('h3', n.sheet.title), badge(n.sheet, {title: n.sheet.title})]), sheetTasks(app, n.sheet),
       (jobs.length > 0 || loose.length > 0) && h('button.ws-btn', {type: 'button', onclick: () => { for (const id of jobs) if (!onList(app.store.get(), 'job', id)) toggleList(app.store, 'job', id); addParts(app.store, loose); toast(t('{what} added to the shopping list', {what: addWords(jobs, loose)})); }}, [icon('cart'), t('Add {what} to the shopping list', {what: addWords(jobs, loose)})]),
-      h('button.ws-btn', {type: 'button', onclick: () => { saved.lastMiles = M; saved.lastDate = isoToday(); persist(); renderPlan(app); toast(t('Service recorded for today')); }}, [icon('check'), t('I did this service today')])]),
+      h('button.ws-btn', {type: 'button', onclick: () => { saved.lastMiles = M; saved.lastDate = today(); persist(); renderPlan(app); toast(t('Service recorded for today')); }}, [icon('check'), t('I did this service today')])]),
     (() => {
       const soon = rows.filter(({r, st}) => st.status !== 'overdue' && r.intervalMiles != null && soonInMiles(st));
       const also = [...new Set(soon.flatMap(({r}) => forVariant(r.tasks, v).flatMap((x) => x.jobs ?? [])))].filter((id) => data.jobs.byId.has(id) && !jobs.includes(id));
@@ -183,7 +182,7 @@ function serviceTab(app) {
     i.addEventListener('input', () => { const n = parseInt(i.value, 10); saved[key] = Number.isFinite(n) && n >= 0 ? n : null; persist(); redraw(); });
     return h('label.ws-field', [h('span', label), i]);
   };
-  const date = h('input', {type: 'date', max: isoToday(), 'data-fk': 'svc-date'});
+  const date = h('input', {type: 'date', max: today(), 'data-fk': 'svc-date'});
   date.value = saved.lastDate || '';
   date.addEventListener('input', () => { saved.lastDate = date.value; persist(); redraw(); });
   redraw();
@@ -359,8 +358,8 @@ function inspectTab(app, s0) {
       return section(`insp-${a}`, a, t('{n} of {total}', {n: inArea.filter((i) => s.checks[i.id]).length, total: inArea.length}), shown.map((i) => checkCard(app, i, s)));
     }),
     h('div.ws-actions', [
-      cardButton(t('Print report')),
-      h('button.ws-btn', {type: 'button', onclick: async () => toast(await copyText(reportText(app.store.get())) ? t('Report copied') : t('This browser blocked the copy'))}, [icon('copy'), t('Copy report')]),
+      cardButton(),
+      h('button.ws-btn', {type: 'button', onclick: async () => toast(await copyText(reportText(app.store.get())) ? t('Report copied') : t('The copy did not work'))}, [icon('copy'), t('Copy report')]),
       (st.ok.length + st.bad.length) > 0 && h('button.ws-btn.ws-btn--quiet', {type: 'button', onclick: clear}, t('Clear')),
     ]),
   ];
@@ -560,8 +559,8 @@ function listTab(app, s) {
     ]),
     h('p.ws-small.ws-mute', priced.length ? plural(priced.length, 'Covers {n} upgrade. We have no prices for parts: ask your supplier.', 'Covers {n} upgrades. We have no prices for parts: ask your supplier.') : t('We have no prices for parts: ask your supplier.')),
     h('div.ws-actions', [
-      h('button.ws-btn', {type: 'button', onclick: async () => toast(await copyText(listText(app.store.get(), shopping(app.store.get()))) ? t('List copied') : t('This browser blocked the copy'))}, [icon('copy'), t('Copy list')]),
-      cardButton(t('Print list')),
+      h('button.ws-btn', {type: 'button', onclick: async () => toast(await copyText(listText(app.store.get(), shopping(app.store.get()))) ? t('List copied') : t('The copy did not work'))}, [icon('copy'), t('Copy list')]),
+      cardButton(),
     ]),
     list.skipped.length > 0 && callout('warn', t('Not for this car'), h('p', t('Left out because they do not fit a {car}: {jobs}.', {car: carLabel(v), jobs: list.skipped.map((j) => j.title).join(', ')}))),
     list.jobs.length > 0 && section('listjobs', t('Chosen jobs'), list.jobs.length, h('ul.ws-picked', list.jobs.map((j) => h('li', [h('button.ws-link', {type: 'button', onclick: () => openJob(app, j.id)}, j.title), h('span.ws-mute', hoursText(j.hoursDiy)), h('button.ws-x', {type: 'button', 'aria-label': t('Take {what} off the list', {what: j.title}), onclick: () => refsOff('job', j.id)}, icon('x'))])))),

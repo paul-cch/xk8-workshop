@@ -1,9 +1,9 @@
 # XK8 Workshop architecture
 
-One self-contained HTML page, in the teardown method: real numbers from one source, one
-input drives the machine, geometry from code, nothing keyframed by hand. Vanilla ES
-modules, three.js 0.186.1, esbuild. No framework. `node tools/build.mjs` writes
-`dist/index.html`, which opens from `file://` and offline.
+A phone app in the teardown method: real numbers from one source, one input drives the
+machine, geometry from code, nothing keyframed by hand. Vanilla ES modules, three.js
+0.186.1, esbuild. No framework. `node tools/build.mjs` writes `dist/`, and Capacitor wraps
+it as the Android and iPhone apps. Everything it needs is inside the app.
 
 ## Coordinates
 
@@ -72,9 +72,9 @@ coverage. Each `src/car/*.js` exports `build(ctx)`, and `update(sim)` for anythi
   explode: 0..1,
   selected: partId | null,
   job: {id, step} | null,
-  doneSteps: {[jobId]: [stepIndex]},     // localStorage
-  checks: {[inspectId]: 'ok' | 'bad'},   // localStorage
-  list: [itemRef],                       // shopping list, localStorage
+  doneSteps: {[jobId]: [stepIndex]},     // saved on the phone
+  checks: {[inspectId]: 'ok' | 'bad'},   // saved on the phone
+  list: [itemRef],                       // shopping list, saved on the phone
   sim: {running, rpm, throttle, gear, speedMph, steer, bumpF, bumpR, roof},
   view: 'hero' | named view | null,
 }
@@ -108,7 +108,7 @@ The audience is an owner who has never held a torque wrench. The first screen is
   through. Each step flies the camera in, lifts the parts off, shows the torque in your units,
   and offers the film at that moment where one is recorded. On a phone the film sits over the car,
   and Next moves it to the new step's moment where one is recorded. Next only moves on: the Done box
-  records a step. Steps persist and print as a job card. Hands-free (`src/ui/handsfree.js`) reads each step aloud, keeps the screen awake and, where the browser
+  records a step. Steps persist, and a job shares as a PDF card. Hands-free (`src/ui/handsfree.js`) reads each step aloud, keeps the screen awake and, where the phone
   can listen, moves on at a spoken next, back, repeat, torque, done or stop, in English or French.
 - **Diagnose**: six plain symptoms, or words or a fault code in the box. A complaint in ordinary words
   reaches the likely faults through the `SAYS` table in `diagnose.js`, in both languages, and jobs that may
@@ -122,37 +122,46 @@ garage mode (large type, high contrast, keeps the screen awake where supported),
 badge on every number (From Jaguar, Several sources agree, One source, Owners say) with the source one tap
 away, workshop words in running text that explain themselves on a tap, a loud warning when a safety-critical value is below `corroborated`.
 
-## Mobile apps
+## The apps
 
-Capacitor wraps the same page in an Android and an iPhone app. `node tools/build.mjs --mobile` sets `__MOBILE__` and
-writes `dist-mobile/`: `index.html`, `workshop.js`, `workshop.json` and `fr.js` as plain files, because an app has no
-download to shrink and no cache to manage. The website build leaves `__MOBILE__` false, so esbuild drops the Capacitor
-plugins from it.
+The workshop is an Android and an iPhone app: Capacitor wraps the files in `dist/`. `node tools/build.mjs` writes them
+as plain files, `index.html` (the look and a small loader), `workshop.js`, `workshop.json`, `fr.js` and `licenses.txt`,
+because an app has no download to shrink and no cache to manage. There is no web version and no second code path for a
+browser.
 
 `src/mobile.js` is the only module that knows about the app shell, and the rest of the code asks it three things:
 
-- `workshopStorage()` gives the store the phone's preferences store in place of `localStorage`, which a phone may clear.
-  Writes queue, so a tick always lands after the edit before it.
-- `connectAndroidBack()` makes Back close the open dialog, then step back through the page's history, then leave the app.
-- `shareCard(card)` turns a job card, inspection report or shopping list into a PDF and opens the share sheet, where the
-  website prints. Both use `src/ui/print.css`.
+- `workshopStorage()` gives the store the phone's preferences store, not the web view's `localStorage`, which a phone
+  may clear. Writes queue, so a tick always lands after the edit before it.
+- `connectAndroidBack()` makes Back close the open dialog, then step back through the app's history, then leave the app.
+- `shareCard(card)` turns a job card, inspection report or shopping list into a PDF and opens the share sheet. The
+  card's look is `src/ui/print.css`.
 
-Two more things differ in an installed app, both read from `installed`. `firstNotice()` in `src/ui/pages.js` shows the
-disclaimer once, before anything else, and saves the answer as `warned` with the other settings. And the source dialog
-names a copy of a Jaguar manual without linking to it: `isManualCopy()` in `src/data.js` is the rule, a factory or
-reference document held on jagrepair.com or archive.org.
+`firstNotice()` in `src/ui/pages.js` shows the disclaimer once, before anything else, and saves the answer as `warned`
+with the other settings. The source dialog names a copy of a Jaguar manual without linking to it: `isManualCopy()` in
+`src/data.js` is the rule, a factory or reference document held on jagrepair.com or archive.org.
+
+The loading screen shows before the phone's store can be read. So `src/main.js` keeps a copy of the language and the
+look in the web view's `localStorage` under `xk8-boot`, and the loader in `index.html` reads it: a French reader gets a
+French loading screen, and a dark one stays dark. Losing that copy costs one English or light first second.
 
 The 3D car, the data and both languages are inside the app, so it works with no signal. Films, outside guides and
 sending feedback need the network.
 
-## Privacy and help pages
+The browser checks in `tools/` open the same `dist/` files in Playwright at the Android app's address, through
+`tools/app.mjs`. Capacitor's plugins fall back to the browser there, and a stand-in for the PDF plugin keeps the card it
+is handed, so a check can read what the phone would have made a PDF of.
+
+## The site behind the apps
 
 `src/pages/privacy.js` and `src/pages/support.js` hold the words as lists of blocks, marked with `N()` so French comes
-from `i18n/fr/` like everything else. They are shown two ways. `tools/pages.mjs` writes four plain files on every
-website build, `privacy.html`, `confidentialite.html`, `support.html` and `assistance.html`, which Cloudflare Pages
-serves without the `.html`. The help page carries a small form that posts to the feedback inbox. And Settings opens the
-privacy text as a dialog, so it can be read in an app with no signal. The privacy text describes what
-`worker/_worker.js` and `src/ui/feedback.js` do, and nothing else may be claimed there.
+from `i18n/fr/` like everything else. Settings opens the privacy text as a dialog, so it can be read with no signal.
+`tools/site.mjs` writes the site into `dist-site/`: through `tools/pages.mjs`, a home page and the privacy and help pages
+in both languages (`index.html`, `accueil.html`, `privacy.html`, `confidentialite.html`, `support.html`,
+`assistance.html`), which Cloudflare Pages serves without the `.html`, and the feedback server from `worker/`. The help
+page carries a small form that posts to the feedback inbox. The stores' listings point at the privacy and help
+addresses. The privacy text describes what `worker/_worker.js` and `src/ui/feedback.js` do, and nothing else may be
+claimed there.
 
 ## Design rules
 
@@ -166,12 +175,11 @@ From the teardown skill, which applies here.
 - Test on an integrated GPU. Tiers cover pixel ratio, AO, MSAA and shadow size. Start
   light on touch devices. Warm shaders with `warm.js` (MIT, from the teardown kit, keep
   the credit).
-- Page under 1 MB raw if possible. Measure it. The page, its data and the car need nothing from outside. Tutorials are the one
+- The app, its data and the car need nothing from outside. Tutorials are the one
   exception, on demand only: thumbnails load from `i.ytimg.com` when a job, or a fault, weak spot or part panel that has
   tutorials, is opened, lazily and with no referrer. A film loads from `www.youtube-nocookie.com` only after a tap. The Jobs
   list and anything folded fetch nothing until opened. Written guides are plain links. Offline, a thumbnail is a plain panel
-  with a play button and a tap says why no film can play. From `file://` YouTube refuses the embed (its error 153), and the
-  player's Open on YouTube link still works.
+  with a play button and a tap says why no film can play.
 - Each part gets real geometry built from its dimensions. Fix a collision with a number.
 - Roughness at least 0.45 on big metal surfaces, envMapIntensity about 0.5. Paint is the
   exception and gets a clearcoat.

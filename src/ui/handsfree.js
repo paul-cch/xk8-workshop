@@ -71,7 +71,7 @@ export const handsFree = {
       keepAwake(true);
       listen();
       if (current) { readKey = current.key; say(current.text); }
-      toast(Listener ? t('Hands-free on. Say next, back, repeat, torque or done. Your browser\'s speech service hears what you say.') : t('Hands-free on. This browser cannot listen, so each step is read aloud.'));
+      toast(Listener ? t('Hands-free on. Say next, back, repeat, torque or done. Your phone\'s speech service hears what you say.') : t('Hands-free on. This phone cannot listen, so each step is read aloud.'));
     } else {
       keepAwake(false);
       listener?.abort();

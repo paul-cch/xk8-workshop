@@ -1,4 +1,4 @@
-// The privacy text as a dialog, opened from Settings, and the notice an installed app shows the first time it opens.
+// The privacy text as a dialog, opened from Settings, and the notice the app shows the first time it opens.
 // The words are in src/pages/, shared with the site's /privacy page.
 //
 //   openPrivacy(app)    the privacy text, in the reader's language. It works offline

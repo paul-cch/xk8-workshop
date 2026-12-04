@@ -59,7 +59,7 @@ MADE FOR THE GARAGE
 - Works with no connection. Only the repair films, links to other sites and sending feedback need the internet.
 - Hands-free reads each step aloud, for when your hands are dirty.
 - Large text, dark mode, Nm or lb ft.
-- Share or print a job card as a PDF.
+- Share a job card as a PDF.
 - English and French.
 - No account, no adverts, no tracking.
 
@@ -132,7 +132,7 @@ FAITE POUR LE GARAGE
 - Fonctionne sans connexion. Seuls les vidéos de réparation, les liens vers d'autres sites et l'envoi d'un avis ont besoin d'Internet.
 - Le mode mains libres lit chaque étape à voix haute, quand vos mains sont sales.
 - Grand texte, mode sombre, Nm ou lb ft.
-- Partagez ou imprimez une fiche d'intervention en PDF.
+- Partagez une fiche d'intervention en PDF.
 - En français et en anglais.
 - Sans compte, sans publicité, sans suivi.
 

@@ -71,11 +71,11 @@ Commands are state: `store.set({view: 'side'})` moves the camera, `{selected: id
 
 Unmodelled part: `registry.resolve(id)` gives `{id, exact}`, the nearest modelled neighbour by `connectsTo`. Focus and labels use it; lifts never do. Say so in the UI when `exact` is false.
 
-## Jobs, release and the newer UI
+## Jobs and the newer UI
 
 A job keeps the car solid. `pose` thins only `CLEARS` for the part leaving, `src/stage/tunnel.js` thins what is on the sightline to the work, and `applyPose(result, registry, state, dt, sight)` applies it. Rerun `lift-solve` after moving parts that jobs remove. `pose(state, clock, ctx, raw)`: raw skips CLEARS, for the solver. `flyToPart` also takes `context`, metres of car kept in frame.
 
-`SITE_URL=https://your.site/path/ node tools/build.mjs --release` is the build to publish: absolute share tags, `og:url`, canonical, a fresh `og.png`. It stops without `SITE_URL`. Other builds carry `dist/og.png` over. `app.noGL` is true when no WebGL context can be made: stage, rig and pick are stand-ins from `main.js`, Run is hidden, and the car is still built so "modelled" stays true. `src/ui/engine-labels.js` holds `headBoltLabels` and `cylinderLabels` for `showNumbers`, which now leaves `selected` alone. A record's `research` field is for the data files and is dropped from the page.
+`app.noGL` is true when no WebGL context can be made: stage, rig and pick are stand-ins from `main.js`, Run is hidden, and the car is still built so "modelled" stays true. `src/ui/engine-labels.js` holds `headBoltLabels` and `cylinderLabels` for `showNumbers`, which now leaves `selected` alone. A record's `research` field is for the data files and is dropped from the app.
 
 `src/ui/tutorials.js` draws films and guides: `watchSection(app, s, job)`, `stepWatch(app, s, job, step)`, `tutorialList(app, s, kind, id)`, `foldedTutorials(app, s, kind, id, summary)`, `basicsBlock(app, s, repaint)`, each null when there is nothing to show, and `closePlayer()`. There is one player. On a wide screen it is prepended to the mode's `.ws`, or to `.panel` in Explore, outside what `paintView` replaces, so a repaint cannot restart a film and Next and Back stay on screen. On a phone it goes in `#ui` over the car as `.tut-over`, and the sheet is measured to sit under it. A new step moves it to that step's recorded second, if the film has one. It closes itself on a change of mode, job, language or, in Explore, part. Diagnose changes page without touching the store, so it calls `closePlayer()` itself. Styles are in `src/ui/tutorials.css`.
 
