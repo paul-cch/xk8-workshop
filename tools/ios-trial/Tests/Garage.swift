@@ -12,6 +12,8 @@ final class Garage: XCTestCase {
         }
         element.tap()
     }
+    // On a phone the language is the first thing in Settings.
+    func language(_ name: String) throws { try press(["Settings", "Réglages"]); try press([name]) }
     func testGarage() throws {
         continueAfterFailure = false
         workshop.launch()
@@ -20,21 +22,23 @@ final class Garage: XCTestCase {
         XCTAssertTrue(understood.waitForExistence(timeout: 75), "A fresh install shows the first-launch notice")
         XCTAssertTrue(workshop.debugDescription.contains("not connected with or endorsed by Jaguar"))
         understood.tap()
-        try press(["Français", "FR"])
-        try press(["English", "EN"])
+        let hint = workshop.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Pinch to zoom")).firstMatch
+        XCTAssertTrue(hint.waitForExistence(timeout: 10), "The hint on moving the car comes once the notice is answered, not behind it")
+        try language("Français")
+        try language("English")
         try press(["Fix it"])
         try press(["Engine oil and filter"], contains: true)
         try press(["Start the job"])
         let done = workshop.descendants(matching:.any).matching(NSPredicate(format:"label == %@", "Step done")).firstMatch
         XCTAssertTrue(done.waitForExistence(timeout:20)); done.tap()
         try press(["Next step"])
-        try press(["Français", "FR"])
+        try language("Français")
         workshop.terminate()
         workshop.launch()
         try press(["Reprendre"], contains:true)
         XCTAssertFalse(workshop.buttons["J'ai compris"].exists || understood.exists, "The notice shows once")
         XCTAssertTrue(workshop.staticTexts.containing(NSPredicate(format:"label CONTAINS[c] %@", "Ouverture du remplissage")).firstMatch.exists || workshop.debugDescription.contains("Ouverture du remplissage"))
-        try press(["English", "EN"])
+        try language("English")
         try press(["Previous step"])
         XCTAssertEqual(done.value as? String, "1")
         try press(["Next step"])

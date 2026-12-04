@@ -46,6 +46,7 @@ export function createCameraRig({stage, registry, store, dims}) {
   let flight = null;
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const scratch = new THREE.Box3();
+  const scratchV = new THREE.Vector3();
   const point = new THREE.Vector3(), target = new THREE.Vector3();
 
   const axes = (az, el) => {
@@ -68,6 +69,30 @@ export function createCameraRig({stage, registry, store, dims}) {
     const toDistance = H / (2 * Math.tan(rad(stage.camera.fov / 2)));
     const need = Math.max(span(right) / (freeW * fill), span(up) / (freeH * fill)) * toDistance;
     return need + span(back) * 0.25; // the box has depth: its near face is closer than its centre
+  }
+
+  /**
+   * The nearest distance from which the whole car stays inside the free area all the way round at this height. The fit above
+   * is rough about depth, which is fine for a still view, but on a slow turn the near corner of the car leaves a narrow screen.
+   */
+  function turnDistance(el = cur.el) {
+    const v = views.hero;
+    const half = new THREE.Vector3(...v.box[1]).sub(new THREE.Vector3(...v.box[0])).multiplyScalar(0.5);
+    const {w, h: H} = stage.size;
+    const {top, right: ir, bottom, left} = stage.insets;
+    const fill = Math.min(v.fill, 0.92); // the bumpers and exhausts reach a little past the box the views are framed on
+    const halfW = (Math.max(40, w - left - ir) * fill) / 2, halfH = (Math.max(40, H - top - bottom) * fill) / 2;
+    const k = H / (2 * Math.tan(rad(stage.camera.fov / 2)));
+    let need = 0;
+    for (let az = 0; az < 360; az += 15) {
+      const {back, right, up} = axes(az, el);
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+        const p = scratchV.set(sx * half.x, sy * half.y, sz * half.z);
+        const depth = p.dot(back); // towards the camera: a near corner looks bigger
+        need = Math.max(need, (k * Math.abs(p.dot(right))) / halfW + depth, (k * Math.abs(p.dot(up))) / halfH + depth);
+      }
+    }
+    return clamp(need, DIST_MIN, DIST_MAX);
   }
 
   function fly(to, seconds = FLIGHT_S) {
@@ -243,7 +268,7 @@ export function createCameraRig({stage, registry, store, dims}) {
   stage.onFit(() => { const v = store.get().view; if (v) setView(v, {seconds: 0.25}); });
 
   return {
-    views, update, setView, flyToPart, fly,
+    views, update, setView, flyToPart, fly, turnDistance,
     /** Adds or replaces a named view: a module's own close-up. def is {az, el, box: [min, max], fill, open}. */
     addView(name, def) { views[name] = def; },
     /** The current pose of the rig: {az, el, dist, x, y, z}. */

@@ -68,3 +68,10 @@ the Mac. Once a car is chosen, none of the seven shows the app's name, so a rena
 
 My advice is to add no headline over the pictures that names the maker: the car's name in the app's own top bar is the
 app in use, and a banner is marketing.
+
+## Out of date since 1 December 2026
+
+The fourteen pictures were taken before the phone layout changed (branch `t3/phone-declutter`). They show EN/FR and a
+feedback button in a solid top bar, the four newcomer cards on the home screen, the row of camera buttons across the car,
+and the car's name repeated in the home panel. The top bar is now three floating buttons. Take them again with the run above before submitting, once the layout is
+settled. `1-home` will then show the car, the Views button and the row that opens the car up, not the four ways in.

@@ -41,7 +41,6 @@ const SEE_IT_M = 2.5; // far enough that the car around a buried part still read
 const STRIP_SHARE = 0.25, STRIP_MIN = 120; // in a step on a phone the text comes first and the car keeps this much of the screen
 const VIEW_ROW = 50; // the camera buttons above the sheet: the car is framed clear of them
 const SHORT_H = 520; // a phone on its side, as in the max-height rule in style.css
-const CAPTION_ROW = 40; // the first screen's weak spot line, in the same place
 const HERO_FILL = {rail: 0.98, sheet: 1}; // a phone is narrow: the car takes the width, not 84 percent of it
 const GEAR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const TYPED = '.ws-search, .filter, .ws-field input'; // the keyboard covers the half sheet, so typing raises it
@@ -73,6 +72,7 @@ function createSheet(dock, grip, body, {onSnap}) {
   sheet.to = (name) => {
     sheet.snap = name;
     sheet.moved = true;
+    document.documentElement.classList.toggle('sheet-full', name === 'full'); // style.css joins the top controls to a full panel
     sheet.say();
     const next = sheet[name];
     const growing = next > sheet.h;
@@ -344,12 +344,18 @@ export function mount(el, app) {
   const searchWords = h('span');
   const searchBtn = h('button.search-btn', {type: 'button', onclick: () => ui.openSearch()}, [icon('search'), searchWords, h('kbd', /Mac|iP/.test(navigator.platform) ? 'Cmd K' : 'Ctrl K')]);
   const carBtn = h('button.car-btn', {type: 'button', onclick: () => ui.openCar()});
-  // Each language names itself, so a reader who cannot read the page can still find their own.
+  // Each language names itself, so a reader who cannot read the page can still find their own. A phone has no room for it
+  // in the top bar: there it is the first thing in Settings, behind the gear, which needs no words.
   const langs = seg({options: [{value: 'en', label: 'EN', aria: 'English'}, {value: 'fr', label: 'FR', aria: 'Français'}], value: store.get().lang, onChange: async (v) => { await app.setLang(v); langs.set(store.get().lang); }, className: 'seg-lang'});
   const spacer = h('div.top-space');
   // Units and large text are set once and left: one quiet button holds them, on every screen.
   const menuBtn = h('button.toggle.top-menu', {type: 'button', onclick: () => {
+    const phone = document.documentElement.classList.contains('touch-nav');
+    const langPick = seg({label: t('Language'), options: [{value: 'en', label: 'English'}, {value: 'fr', label: 'Français'}], value: store.get().lang, onChange: async (v) => { d.close(); await app.setLang(v); }, className: 'seg-wide'});
+    langPick.classList.add('menu-lang');
     const d = dialog({title: t('Settings'), body: [
+      phone && h('h3.lab', t('Language')),
+      phone && langPick,
       h('h3.lab', t('Appearance')),
       seg({label: t('Appearance'), options: [{value: 'auto', label: t('Auto|appearance')}, {value: 'light', label: t('Light|appearance')}, {value: 'dark', label: t('Dark|appearance')}], value: store.get().theme, onChange: (v) => store.set({theme: v}), className: 'seg-wide'}),
       h('h3.lab', t('Tightening units')),
@@ -379,6 +385,15 @@ export function mount(el, app) {
     if (orbiting) { userOff = true; setOrbit(false); } else { userOff = false; asleep = false; setOrbit(true); }
   }});
   viewBar.append(orbitBtn);
+  // A phone has no room for ten camera buttons beside the car: one button opens them. system.css shows it on a sheet layout only.
+  const viewsBtn = h('button.view.views-open', {type: 'button', 'aria-expanded': 'false', onclick: () => openViews(!viewBar.classList.contains('open'))});
+  const openViews = (on) => {
+    viewBar.classList.toggle('open', on);
+    viewsBtn.setAttribute('aria-expanded', String(on));
+    viewsBtn.replaceChildren(on ? icon('x') : t('Views'));
+    viewsBtn.setAttribute('aria-label', on ? t('Close the camera views') : t('Camera views'));
+  };
+  viewBar.prepend(viewsBtn);
 
   const skip = h('button.skip', {type: 'button', onclick: () => { store.set({mode: 'explore', selected: null}); requestAnimationFrame(() => { const list = document.getElementById('part-list'); const fold = list?.closest('details'); if (fold) fold.open = true; list?.querySelector('button')?.focus(); }); }});
   const live = h('div.vh', {'aria-live': 'polite'});
@@ -424,6 +439,7 @@ export function mount(el, app) {
     dock.setAttribute('aria-label', t('Panel'));
     viewBar.setAttribute('aria-label', t('Camera views'));
     for (const [name, label] of VIEWS) viewBtn[name].textContent = t(label);
+    openViews(viewBar.classList.contains('open'));
     orbitBtn.textContent = t('Spin');
     skip.textContent = t('Skip to the parts list');
     hots.setAttribute('aria-label', t('Start with what this car is known for'));
@@ -464,7 +480,7 @@ export function mount(el, app) {
     }
     // On a phone the heading sits above the car, not on it, and the camera buttons sit below it.
     const intro = introOn && introEl ? introEl.offsetHeight + 12 : 0;
-    const row = introOn ? (el.querySelector('.hot-cap')?.offsetHeight ? CAPTION_ROW : 0) : stepOn || store.get().garage || root.classList.contains('run-how') ? 0 : VIEW_ROW;
+    const row = introOn || stepOn || store.get().garage || root.classList.contains('run-how') ? 0 : VIEW_ROW;
     stage.setInsets({top: above + intro + overlay(), right: 0, bottom: Math.min(sheet.h, sheet.half) + modes.offsetHeight + row, left: 0});
   };
   const sheetFor = () => {
@@ -598,8 +614,7 @@ export function mount(el, app) {
   function buildHots() {
     hots.replaceChildren();
     spots.length = 0;
-    if (!introOn) return;
-    let first = null;
+    if (!introOn || rail === false) return; // a phone's first screen is the car and the four ways in: no heading on the picture, no dots
     const v = store.get().variant;
     const seen = new Set();
     for (const w of proneTo(v)) {
@@ -619,11 +634,8 @@ export function mount(el, app) {
         node: h('button.hot', {type: 'button', 'aria-label': t('{what}: open it', {what: w.title}), onclick: () => ui.open('weakspot', w.id)}, [h('i.hot-ring'), h('span.hot-text', w.title)]),
       });
       hots.append(spots[spots.length - 1].node);
-      first ??= w;
       if (spots.length >= HOT_SPOTS) break;
     }
-    // A phone has no room for a label beside the dot: it would lie across the car. The words sit under the car instead.
-    if (first) hots.append(h('button.hot-cap', {type: 'button', onclick: () => ui.open('weakspot', first.id)}, [h('i.hot-cap-dot'), h('span', t('Known weak spot: {what}', {what: first.title}))]));
   }
   function placeHots() {
     const {w, h: H} = stage.size, {top: above, right: r, bottom: b} = stage.insets;
@@ -656,8 +668,9 @@ export function mount(el, app) {
   function offerHint() {
     const s = store.get();
     if (s.hinted || app.noGL || s.mode !== 'explore' || s.selected) return;
+    if (installed && !s.warned) return; // the first-launch notice is up: the hint comes once it is answered
     hint.hidden = false;
-    if (rail === false && introOn && introEl) { hint.style.top = `${Math.round(introEl.getBoundingClientRect().bottom) + 6}px`; hint.style.bottom = 'auto'; } // between the heading and the car, not across the car
+    if (rail === false && introOn && introEl?.offsetHeight) { hint.style.top = `${Math.round(introEl.getBoundingClientRect().bottom) + 6}px`; hint.style.bottom = 'auto'; } // between the heading and the car, not across the car
     store.set({hinted: true});
     hintTimer = setTimeout(hideHint, HINT_S * 1000);
   }
@@ -671,12 +684,13 @@ export function mount(el, app) {
     setTimeout(() => { introEl?.remove(); introEl = null; hots.replaceChildren(); spots.length = 0; }, 400);
   }
 
-  let orbiting = false, userOff = false, asleep = false, orbitFrom = 0;
+  let orbiting = false, userOff = false, asleep = false, orbitFrom = 0, orbitDist = 0;
   let lastInput = -1e9;
   function setOrbit(on) {
     if (orbiting === on) return;
     orbiting = on;
     orbitFrom = performance.now();
+    orbitDist = on && store.get().view === 'hero' ? rig.turnDistance() : 0; // from the whole-car view the turn backs off until the car fits side on; a view someone set themselves keeps its distance
     orbitBtn.setAttribute('aria-pressed', on);
     stage.invalidate();
   }
@@ -701,7 +715,10 @@ export function mount(el, app) {
   }, 500);
 
   stage.onFrame((dt) => {
-    if (orbiting) rig.fly({az: rig.pose.az + ORBIT_DEG_S * dt}, 0);
+    if (orbiting) {
+      const {az, dist} = rig.pose;
+      rig.fly({az: az + ORBIT_DEG_S * dt, dist: orbitDist ? dist + (orbitDist - dist) * (1 - Math.exp(-dt * 1.5)) : dist}, 0);
+    }
     if (spots.length) placeHots();
     return orbiting;
   });
@@ -751,6 +768,7 @@ export function mount(el, app) {
       if (introOn && introEl) { introEl.paint(s.variant); buildHots(); placeHots(); }
       requestAnimationFrame(layout); // longer words can change what the bars need
     }
+    if (ch.has('warned')) offerHint();
     if (ch.has('mode')) {
       for (const m of MODES) modeBtn[m].setAttribute('aria-current', m === s.mode ? 'page' : 'false');
       dockTitle.textContent = t(TITLES[s.mode]);
@@ -766,6 +784,7 @@ export function mount(el, app) {
     if (ch.has('mode') || ch.has('job') || ch.has('linked') || ch.has('variant')) paintBanner(s);
     if (ch.has('notice') && s.notice) { say(s.notice); store.set({notice: null}); }
     if (ch.has('view') || ch.has('job') || ch.has('mode')) paintViews(s);
+    if (ch.has('mode') || (ch.has('selected') && s.selected)) openViews(false); // a new place, or a part to read about: the views fold away
     if (ch.has('view') && s.view && s.view !== 'hero') dismiss();
     if (ch.has('garage')) applyGarage(s.garage, true);
     if (ch.has('theme') || ch.has('garage')) applyTheme();
@@ -783,7 +802,7 @@ export function mount(el, app) {
       paintPicked(s);
     }
     if (ch.has('selected') || ch.has('mode') || ch.has('isolate')) paintPartBar(s);
-  }, ['mode', 'job', 'variant', 'chosen', 'linked', 'notice', 'units', 'view', 'garage', 'selected', 'isolate', 'lang', 'theme']);
+  }, ['mode', 'job', 'variant', 'chosen', 'linked', 'notice', 'units', 'view', 'garage', 'selected', 'isolate', 'lang', 'theme', 'warned']);
 
   // ---- light and dark ----------------------------------------------------------------------------
   const deviceDark = matchMedia('(prefers-color-scheme: dark)');

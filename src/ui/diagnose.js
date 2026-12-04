@@ -18,7 +18,11 @@ const CODE = /^[pbcu][\s-]*[0-9a-f]{1,4}$/i;
 const JUST_DIGITS = /^\d{3,4}$/;
 
 const urgencyTag = (u) => h(`span.ws-urg.ws-urg--${u}`, t(URGENCY[u].word));
-const urgencyBand = (u, ...rest) => h(`div.ws-band.ws-band--${u}`, {role: u === 'stop' ? 'alert' : null}, [h('span.ws-band-word', t(URGENCY[u].word)), h('div', [h('strong', t(URGENCY[u].title)), rest])]);
+/** The coloured word says how urgent, so "Fix it soon." under "Soon" goes unsaid once there is something to add. Stop keeps both. */
+const urgencyBand = (u, ...rest) => {
+  const more = rest.flat(Infinity).filter(Boolean);
+  return h(`div.ws-band.ws-band--${u}`, {role: u === 'stop' ? 'alert' : null}, [h('span.ws-band-word', t(URGENCY[u].word)), h('div', [(u === 'stop' || !more.length) && h('strong', t(URGENCY[u].title)), more])]);
+};
 
 // Where a person is in Diagnose. Kept here so it survives a trip to a job and back.
 const route = {stack: [{page: 'home'}], q: '', browse: 'system'};
@@ -202,7 +206,8 @@ function browseSystems(app, v) {
   const count = (sys) => faults.filter((f) => f.system === sys).length;
   const codeCount = (sys) => codes.filter((c) => data.dtc.byCode.get(c).some((d) => d.system === sys)).length;
   const systems = Object.keys(sysNamesInOrder()).filter((x) => count(x) || codeCount(x)).sort((a, b) => count(b) - count(a));
-  return h('div.ws-tiles', systems.map((x) => h('button.ws-tile', {type: 'button', onclick: () => open(app, {page: 'system', id: x})}, [h('strong', sysName(x)), h('span', [plural(count(x), '{n} fault', '{n} faults'), codeCount(x) ? `, ${plural(codeCount(x), '{n} codes|one', '{n} codes')}` : ''])])));
+  // A tile is the name of a part of the car. How many faults and codes sit behind it does not help anyone choose, so the order carries it: most faults first.
+  return h('div.ws-tiles.ws-tiles--plain', systems.map((x) => h('button.ws-tile', {type: 'button', onclick: () => open(app, {page: 'system', id: x})}, h('strong', sysName(x)))));
 }
 const sysNamesInOrder = () => Object.fromEntries([...data.faults.items, ...data.dtc.items].map((f) => [f.system, 1]));
 
@@ -243,7 +248,7 @@ function renderHome(app, s, root) {
   paintBrowse();
   redraw();
   paintView(root, 'home', [
-    h('header.ws-top', [h('h2', t('What\'s wrong?'))]),
+    h('header.ws-top.ws-top--tab', [h('h2', t('What\'s wrong?'))]),
     field, chips, box, h('div.ws-pin-row', {hidden: route.q.trim().length > 0}, flatBattery(app)), browse,
   ]);
 }
@@ -254,7 +259,7 @@ function jobButton(app, id, v) {
   const job = data.jobs.byId.get(id);
   if (!job) return null;
   const fits = appliesStatus(job.appliesTo, v) !== 'no';
-  return h('button.ws-row.ws-row--ink', {type: 'button', disabled: !fits, onclick: () => openJob(app, id)}, [
+  return h('button.ws-row.ws-row--soft', {type: 'button', disabled: !fits, onclick: () => openJob(app, id)}, [ // soft, not ink: a fault page can hold several, and ink is for the one thing to do next
     h('span.ws-row-main', [h('strong', fits ? t('Job: {title}', {title: job.title}) : t('{title} is not written for this car', {title: job.title})), h('span', t('{time} estimated, difficulty {n} of 5', {time: hoursText(job.hoursDiy), n: job.difficulty}))]),
     fits && icon('right'),
   ]);
@@ -299,15 +304,21 @@ function stakes(app, f, v, seen) {
 /** "Read the codes" is no help on its own. */
 const readCodes = (app) => h('button.ws-row', {type: 'button', onclick: () => app.ui.lesson('fault-codes')}, [h('span.ws-row-main', [h('strong', t('How to read the codes')), h('span', t('With a code reader, or at any garage'))]), icon('right')]);
 
-function causeCard(app, f, c, i, v, rerender, seen) {
+const causeOpen = new Map(); // "fault:index" -> opened or shut by the reader
+
+/**
+ * One cause. The page opens as a list a person can take in at a glance: the likeliest cause is open, and the rest are a line
+ * each, their name and how likely, until they are tapped.
+ */
+function causeCard(app, f, c, i, v, rerender, seen, lead) {
   const key = `${f.id}:${i}`;
   const out = ruledOut.has(key);
   const was = solved.get(f.id) === i;
   const parts = c.parts ?? [];
-  return h(`article.ws-cause${out ? '.is-out' : ''}${was ? '.is-it' : ''}`, [
-    h('header', [h(`span.ws-lik.ws-lik--${c.likelihood}`, t(LIKELIHOOD[c.likelihood]?.word ?? c.likelihood)), h('h4', c.label)]),
+  return h(`details.ws-cause${out ? '.is-out' : ''}${was ? '.is-it' : ''}`, {open: causeOpen.get(key) ?? (was || (lead && !out)), ontoggle: (e) => causeOpen.set(key, e.target.open)}, [
+    h('summary', [h(`span.ws-lik.ws-lik--${c.likelihood}`, t(LIKELIHOOD[c.likelihood]?.word ?? c.likelihood)), h('h4', c.label)]),
     vinTag(c, v),
-    !out && h('div.ws-test', [h('span.ws-label', t('How to check, and what it means')), h('p', gloss(c.test, seen))]),
+    !out && h('div.ws-test', {'aria-label': t('How to check, and what it means')}, h('p', gloss(c.test, seen))), // the label is for a screen reader: on the page it would repeat under every cause
     !out && causeCodes(c, v).length > 0 && h('div.codes', causeCodes(c, v).slice(0, CODES_SHOWN).map((code) => h('button.code', {type: 'button', title: data.dtc.byCode.get(code)[0].title, onclick: () => open(app, {page: 'code', id: code})}, code))),
     !out && !was && jobsHere(c, v).length > 0 && h('div.ws-list', jobsHere(c, v).map((id) => jobButton(app, id, v))),
     was && h('div.ws-fix', [
@@ -317,9 +328,9 @@ function causeCard(app, f, c, i, v, rerender, seen) {
     ]),
     !out && parts.length > 0 && h('p.ws-small', [h('strong', t('Parts: ')), parts.map(partName).join(', ')]),
     h('div.ws-cause-actions', [
-      parts.length > 0 && !out && showButton(app, parts),
+      parts.length > 0 && !out && showButton(app, parts, t('Show|on the car')), // the parts are named on the line above, and three buttons must fit one row on a phone
       !out && h('button.ws-btn', {type: 'button', 'aria-pressed': String(was), onclick: () => { if (was) solved.delete(f.id); else solved.set(f.id, i); rerender(); }}, was ? t('Not it after all') : t('That was it')),
-      !was && h('button.ws-btn.ws-btn--quiet', {type: 'button', 'aria-pressed': String(out), onclick: () => { if (out) ruledOut.delete(key); else ruledOut.add(key); rerender(); }}, out ? t('Bring it back') : t('Not this')),
+      !was && h('button.ws-btn.ws-btn--quiet', {type: 'button', 'aria-pressed': String(out), onclick: () => { if (out) ruledOut.delete(key); else ruledOut.add(key); causeOpen.set(key, out); rerender(); }}, out ? t('Bring it back') : t('Not this')), // ruled out, it folds to its struck-through name
     ]),
   ]);
 }
@@ -341,7 +352,7 @@ function renderFault(app, s, root, id) {
     (f.weakspots ?? []).filter((id) => appliesStatus(data.weakspots.byId.get(id)?.appliesTo, v) !== 'no').map((id) => [h('h3.ws-head', t('Known weak spot')), h('div.ws-list', weakRow(app, data.weakspots.byId.get(id)))]),
     f.first?.length > 0 && [h('h3.ws-head', t('Do this first')), h('ol.ws-plain', f.first.map((x) => h('li', gloss(x, seen)))), en(f, 'first').some((x) => /\bcodes?\b/i.test(x)) && readCodes(app)],
     h('h3.ws-head', t('Causes, most likely first')),
-    order.length ? order.map(({c, i}) => causeCard(app, f, c, i, v, rerender, seen)) : h('p.ws-none', t('We have no cause listed for this car.')),
+    order.length ? order.map(({c, i}, n) => causeCard(app, f, c, i, v, rerender, seen, n === 0)) : h('p.ws-none', t('We have no cause listed for this car.')),
     fit.length < f.causes.length && h('p.ws-foot-note', plural(f.causes.length - fit.length, '{n} more cause applies to other cars and is left out.', '{n} more causes apply to other cars and are left out.')),
     watchBlock(app, s, 'faults', id),
   ]);

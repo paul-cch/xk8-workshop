@@ -56,3 +56,4 @@ input.fb-input { height: 48px; }
 html.garage.layout-rail .brand { display: none; }
 html.garage.layout-rail .search-btn { flex: 0 1 110px; width: auto; min-width: 44px; padding: 0 6px; }
 html.garage.layout-rail .mode { padding: 0 7px; font-size: .9rem; }
+.ex-part > .fb-here { margin: -16px var(--pad) 16px; } /* the part page has no padding of its own */

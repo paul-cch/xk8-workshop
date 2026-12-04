@@ -83,11 +83,11 @@ await p.waitForTimeout(400);
 // Switching mid-job keeps the step.
 const a = await st(p);
 const enStep = await p.evaluate(() => document.querySelector('.ws-stepcount')?.textContent);
-const enTitle = await p.evaluate(() => document.querySelector('.panel h2, .ws-step h2, .ws-steptitle')?.textContent);
+const enTitle = await p.evaluate(() => document.querySelector('.ws-steptitle')?.textContent);
 await pressLang(p, 'FR');
 const b = await st(p);
 const frStep = await p.evaluate(() => document.querySelector('.ws-stepcount')?.textContent);
-const frTitle = await p.evaluate(() => document.querySelector('.panel h2, .ws-step h2, .ws-steptitle')?.textContent);
+const frTitle = await p.evaluate(() => document.querySelector('.ws-steptitle')?.textContent);
 check('switching mid-job keeps the step', a.job.step === 7 && b.job.step === 7 && b.job.id === a.job.id, `${enStep} -> ${frStep}`);
 check('the step itself turned French', enStep !== frStep && enTitle !== frTitle, `${enTitle} -> ${frTitle}`);
 check('the address gains l=fr', (await p.url()).includes('l=fr'));

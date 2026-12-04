@@ -50,14 +50,14 @@ export function mount(el, app) {
   const get = () => store.get();
   const open = (...a) => app.ui.open(...a);
 
-  // ---- what shows at the sheet's lowest height: the four ways in, the two things to play with, and a job in hand ----
+  // ---- what shows at the sheet's lowest height: a newcomer's four ways in, the next service, a job in hand. With none of them, the row that opens the car up ----
   const peek = h('div.ex-peek', {dataset: {peek: ''}});
   /** Your car's next service, once Upkeep knows the mileage. Before that, the way to tell it. */
   const URGENCY = {overdue: ['stop', N('Overdue')], due: ['soon', N('Due')], ok: ['safe', N('Later')]};
   function dueRow(s) {
     const due = serviceDue(s.variant);
     const go = () => app.ui.open('page', 'service');
-    if (!due) return h('button.ws-row.ex-due', {type: 'button', onclick: go}, [h('span.ws-row-main', [h('strong', t('Service')), h('span', t('Enter your mileage to see what is due.'))]), icon('right')]);
+    if (!due) return null; // nothing to say yet: Upkeep is where the mileage goes
     const [band, word] = URGENCY[due.status];
     return h('button.ws-row.ex-due', {type: 'button', onclick: go}, [h(`span.ws-urg.ws-urg--${band}`, t(word)), h('span.ws-row-main', [h('strong', due.title), h('span', due.when)]), icon('right')]);
   }
@@ -67,7 +67,8 @@ export function mount(el, app) {
     fill(peek,
       s.chosen && dueRow(s),
       job && h('button.ws-row.ws-row--ink.ex-carry', {type: 'button', onclick: () => store.set({mode: 'jobs', job: {id: job.id, step: job.step}, selected: null, isolate: null})}, [h('span.ws-row-main', [h('strong', t('Carry on: {job}', {job: job.title})), h('span', job.stepTitle ? t('Step {n} of {total}, {title}', {n: job.step + 1, total: job.of, title: job.stepTitle}) : t('Step {n} of {total}', {n: job.step + 1, total: job.of}))]), icon('right')]),
-      h('div.choices', {role: 'group', 'aria-label': t('What do you want to do?')}, CHOICES.map(([what, word]) => h('button.choice', {type: 'button', dataset: {what}, onclick: () => app.ui.begin(what)}, t(word)))),
+      // The four ways in are for a newcomer. Once they have chosen a car or been anywhere else, the mode bar is the one way to each place.
+      !s.chosen && !s.started && h('div.choices', {role: 'group', 'aria-label': t('What do you want to do?')}, CHOICES.map(([what, word]) => h('button.choice', {type: 'button', dataset: {what}, onclick: () => app.ui.begin(what)}, t(word)))),
     );
   }
 
@@ -90,7 +91,7 @@ export function mount(el, app) {
     filter.addEventListener('input', runFilter);
     const parts = h('details.ws-sec.ex-parts', {open: partsOpen, ontoggle: (e) => { partsOpen = e.target.open; }}, [h('summary', h('span', t('All the parts'))), searchField(filter), flat, tree]);
     home = h('div.ex-home', [
-      h('div.ex-show.blk', {'aria-label': t('Look inside the car'), role: 'group'}, [presets, tools]),
+      h('div.ex-show.blk', {'aria-label': t('Look inside the car'), role: 'group'}, [h('div.ex-presets', {dataset: {peek: ''}}, presets), tools]), // with nothing in hand, the sheet's lowest height stops under this row
       carBlock,
       h('div.blk', parts),
       h('p.ws-disclaimer.ex-legal', t(DISCLAIMER)),
@@ -166,8 +167,6 @@ export function mount(el, app) {
     const more = h('div.weak-list', {hidden: true}, all.slice(3).map((w) => weakRow(w, v, (x) => open('weakspot', x.id))));
     fill(carBlock,
       h('section.blk.ex-car', [
-        h('div.ex-carline', [h('h2.ex-carname', carName(v)), h('button.link', {type: 'button', onclick: () => app.ui.openCar()}, t('Change'))]),
-        h('p.ex-carsub', carLine(v)),
         h('h3.lab', t('Known weak spots')),
         h('div.weak-list', all.slice(0, 3).map((w) => weakRow(w, v, (x) => open('weakspot', x.id)))),
         more,
@@ -235,7 +234,7 @@ export function mount(el, app) {
       p.location && block(t('Where it is'), h('p.prose', gloss(p.location, seen))),
       refs.weakspots.length > 0 && block(t('Known weak spot'), refs.weakspots.map((w) => weakDetail(w, v))),
       refs.jobs.length > 0 && block(t('Jobs on this part'), refs.jobs.map((j) => link(j.title, [j.difficulty != null ? t('Difficulty {n} of 5', {n: j.difficulty}) : null, j.hoursDiy != null ? t('{n} h to do yourself', {n: dec(j.hoursDiy)}) : null].filter(Boolean).join(', '), () => open('job', j.id)))),
-      block(t('Part numbers for this car ({n})', {n: refs.partNumbers.length}), refs.partNumbers.length ? partNumbers(refs.partNumbers, v, p) : h('p.empty', t('No part number on record for this car.'))),
+      refs.partNumbers.length ? block(t('Part numbers for this car ({n})', {n: refs.partNumbers.length}), partNumbers(refs.partNumbers, v, p)) : block(null, h('p.empty', t('No part number on record for this car.'))),
       id === 'engine.head-bolts' && refs.torques.find((x) => x.reuse) && h('p.part-wear', [h('b', t('Reuse')), ' ', refs.torques.find((x) => x.reuse).reuse]),
       id === 'engine.head-bolts' && h('button.btn', {type: 'button', onclick: () => { store.set({xray: true}); showNumbers(app, [id], headBoltLabels()); }}, t('Show the tightening order on the car')),
       refs.torques.length > 0 && block(t('Tightening figures for this car ({n})', {n: refs.torques.length}), refs.torques.map((x, i) => torqueBlock(x, s.units, {variant: v, plain: i === 0}))),
@@ -286,6 +285,7 @@ export function mount(el, app) {
     if (id && (!changed || changed.has('selected') || changed.has('variant') || changed.has('units'))) renderPart(id);
     if (!id && shown) setPrintable(null);
     if (!id) shown = null;
+    if (changed?.has('mode') && get().mode !== 'explore' && !get().started) store.set({started: true}); // they have found the mode bar
     const peekChanged = !changed || changed.has('lastJob') || changed.has('lastStep') || changed.has('chosen') || changed.has('doneSteps') || changed.has('mode');
     if (peekChanged) renderPeek();
     if (changed?.has('selected') || peekChanged) app.ui.sheetChanged?.(); // the peek differs between home, service due, carry on, and a part

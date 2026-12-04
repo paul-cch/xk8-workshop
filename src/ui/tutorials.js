@@ -3,7 +3,7 @@
 // the panel's scroller, outside what panels repaint, so a repaint cannot restart a film and Next and Back stay on screen.
 import {BASICS, convertTorqueText, data, jobSteps, stepTutorial, tutorialsFor} from '../data.js';
 import {N, getLang, isFrench, plural, t} from '../i18n.js';
-import {callout, icon, openJob, openSection, section} from './jobs.js';
+import {callout, fold as shutSection, icon, openFold, openJob} from './jobs.js';
 import {gloss} from './terms.js';
 import {h, toast} from './widgets.js';
 
@@ -11,7 +11,7 @@ const JOB_SHOWN = 2; // the rest wait behind a tap, so their thumbnails do too
 const PANEL_SHOWN = 1;
 const ALLOW = ['autoplay', 'encrypted-media', 'picture-in-picture', 'fullscreen'].join('; ');
 
-const FIT = {exact: N('Filmed on an XK8'), 'same-engine': N('Same engine, different Jaguar'), general: N('Same job, different car')};
+const FIT = {'same-engine': N('Same engine, different Jaguar'), general: N('Same job, different car')}; // a film on an XK8 is what you would assume, so it has no word
 const LANGUAGE = {en: N('In English'), fr: N('In French')};
 
 const isVideo = (r) => r.kind === 'video';
@@ -22,7 +22,7 @@ const embedUrl = (r, at) => `https://www.youtube-nocookie.com/embed/${videoId(r)
 const thumbUrl = (r) => `https://i.ytimg.com/vi/${videoId(r)}/hqdefault.jpg`;
 const away = (href) => ({href, target: '_blank', rel: 'noopener noreferrer'});
 
-const fitWord = (r) => (r.fit === 'exact' && !isVideo(r) ? t('Written for an XK8') : t(FIT[r.fit]));
+const fitWord = (r) => t(FIT[r.fit]);
 const clock = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 function length(sec) {
   const n = Math.max(1, Math.round(sec / 60));
@@ -91,11 +91,15 @@ function play(app, r, at, from) {
 
 // ---- cards --------------------------------------------------------------------------------------------------------------------
 
-const tags = (r) => h('div.tut-tags', [
-  !isVideo(r) && h('span.ws-tag', r.kind === 'forum' ? t('Forum thread') : t('Written guide')),
-  h('span.ws-tag.tut-fit', fitWord(r)),
-  h(`span.ws-tag.tut-fit${r.lang === getLang() ? '' : '.ws-tag--ink'}`, t(LANGUAGE[r.lang])),
-]);
+// Only what differs from what you would assume is said: a film for another car, or in another language.
+const tags = (r) => {
+  const said = [
+    !isVideo(r) && h('span.ws-tag', r.kind === 'forum' ? t('Forum thread') : t('Written guide')),
+    r.fit !== 'exact' && h('span.ws-tag.tut-fit', fitWord(r)),
+    r.lang !== getLang() && h('span.ws-tag.tut-fit.ws-tag--ink', t(LANGUAGE[r.lang])),
+  ].filter(Boolean);
+  return said.length ? h('div.tut-tags', said) : null;
+};
 const caution = (r, s) => r.caution && callout('warn', t('Be careful'), h('p', convertTorqueText(r.caution, s.units)));
 
 function thumb(app, r) {
@@ -186,14 +190,14 @@ export function foldedTutorials(app, s, kind, id, summary) {
 let topic = null;
 
 /** Opens one topic, for a search result that sends someone here. */
-export function showBasics(id) { topic = id; openSection('basics'); }
+export function showBasics(id) { topic = id; openFold('basics'); }
 
-/** The top of Jobs: topics as plain tiles, so the list fetches nothing until a topic is opened. */
+/** The top of Jobs, shut until asked for so the list of jobs starts near the top: topics as plain tiles, so nothing is fetched until a topic is opened. */
 export function basicsBlock(app, s, repaint) {
   const topics = BASICS.map((x) => ({...x, list: tutorialsFor('basics', x.id, s.variant)})).filter((x) => x.list.length);
   if (!topics.length) return null;
   const open = topics.find((x) => x.id === topic);
-  return section('basics', t('Learn the basics'), null,
+  return shutSection('basics', t('Learn the basics'), null,
     h('div.ws-tiles.tut-topics', topics.map((x) => h('button.ws-tile', {type: 'button', 'aria-pressed': String(x === open), 'data-fk': `basics-${x.id}`, onclick: () => { topic = x === open ? null : x.id; repaint(); }}, [h('strong', t(x.word)), h('span', plural(x.list.length, '{n} to watch or read|one', '{n} to watch or read'))]))),
     open && h('div.tut-sec', [
       h('p.tut-lead', gloss(t(open.lead))),

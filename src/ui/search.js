@@ -1,6 +1,6 @@
 // One search box over everything: parts, torques, jobs, faults, codes, upgrades and the rest. Cmd-K on a desktop.
 // A combobox over a list: arrow keys move, Enter opens, and every row goes somewhere and moves the view.
-import {codeIn, data, forVariant, formatTorque, nearCodes, search} from '../data.js';
+import {codeIn, data, formatTorque, nearCodes, search} from '../data.js';
 import {N, dec, plural, t} from '../i18n.js';
 import {icon, rawPounds} from './jobs.js';
 import {carName, dialog, h, searchField, torqueWarning} from './widgets.js';
@@ -53,10 +53,8 @@ export function openSearch(app, initial = '') {
   };
 
   function suggestions() {
-    const v = store.get().variant;
     list.replaceChildren(h('p.sb-hint', t('Try')), h('div.sb-try', TRY.map((word) => h('button.chip', {type: 'button', onclick: () => { input.value = t(word); field.sync(); run(); input.focus(); }}, t(word)))));
-    const n = (d2) => forVariant(d2.items, v).length;
-    count.textContent = t('{parts} parts, {torques} torques, {jobs} jobs and {faults} faults on this car.', {parts: n(data.parts), torques: n(data.torques), jobs: n(data.jobs), faults: n(data.faults)});
+    count.textContent = '';
   }
 
   function run() {

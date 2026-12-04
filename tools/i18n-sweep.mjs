@@ -329,15 +329,17 @@ async function sweep(name, device) {
   await p.goto(`file://${path.join(DIST, 'index.html')}`);
   await p.waitForFunction(() => window.__xk8, null, {timeout: 120000});
   const held = () => p.evaluate(() => { const s = window.__xk8.store.get(); return JSON.stringify({m: s.mode, j: s.job, s: s.selected, r: s.sim.running, g: s.sim.gear, t: s.sim.timeScale}); });
+  // The switch is in the top bar on a wide screen and first in Settings on a phone.
+  const setLang = async (which) => { if (await p.locator('.top .seg-lang').isVisible()) await p.click(`.seg-lang button:${which}-child`); else { await p.click('.top-menu'); await p.click(`.menu-lang button:${which}-child`); } };
   const flip = async (where) => {
     const before = await held();
-    await p.click('.seg-lang button:last-child');
+    await setLang('last');
     await p.waitForFunction(() => document.documentElement.lang === 'fr');
     await p.waitForTimeout(160);
     await look(`switched to French on ${where}`);
     const after = await held();
     if (before !== after) note(`switched to French on ${where}`, `lost its place: ${before} became ${after}`, 'state');
-    await p.click('.seg-lang button:first-child');
+    await setLang('first');
     await p.waitForFunction(() => document.documentElement.lang === 'en');
     await p.waitForTimeout(80);
   };

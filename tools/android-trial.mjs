@@ -53,7 +53,8 @@ try {
   assert(targets.every(([, w, h]) => w >= 48 && h >= 48), `a target is under 48 px: ${JSON.stringify(targets)}`);
   console.log(`ok    ${targets.length} top-bar and mode targets are 48 px or more`);
 
-  await tap('.seg-lang button:last-child');
+  await tap('.top-menu'); // on a phone the language is the first thing in Settings
+  await tap('.menu-lang button:last-child');
   await p.waitForFunction(() => document.documentElement.lang === 'fr');
   await tap('.mode[data-mode=jobs]');
   await p.waitForFunction(() => __xk8.store.get().mode === 'jobs');
@@ -79,7 +80,8 @@ try {
   await p.locator('.dlg-page').waitFor({state: 'hidden'});
   console.log('ok    Settings opens the privacy text, in French');
 
-  await tap('.seg-lang button:first-child');
+  await tap('.top-menu');
+  await tap('.menu-lang button:first-child');
   await p.waitForFunction(() => document.documentElement.lang === 'en');
   await tap('.mode[data-mode=explore]');
 

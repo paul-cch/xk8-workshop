@@ -86,6 +86,7 @@ export function section(key, title, count, ...kids) {
 }
 
 const openedFolds = new Set();
+export const openFold = (key) => openedFolds.add(key);
 /** The same section, shut until someone opens it: what an expert wants sits one tap behind the plain answer. */
 export function fold(key, title, count, ...kids) {
   return h('details.ws-sec', {open: openedFolds.has(key), ontoggle: (e) => { if (e.target.open) openedFolds.add(key); else openedFolds.delete(key); }},
@@ -331,12 +332,15 @@ export function carryOn(s) {
   return step < steps.length ? {id: job.id, title: job.title, step, of: steps.length, stepTitle: steps[step].title} : null;
 }
 
-/** How a job fits this car. The list says only what limits the job: a count of hidden steps reads like a warning there. */
-function variantNote(job, v, {list = false} = {}) {
+/**
+ * How a job fits this car. The list says only what limits the job: a count of hidden steps reads like a warning there, and
+ * "4.0 only" says nothing to someone who has told us theirs is a 4.0.
+ */
+function variantNote(job, v, {list = false, known = false} = {}) {
   const steps = jobSteps(job, v);
   const a = appliesText(job.appliesTo);
   const bits = [];
-  if (a) bits.push(t('{what} only.', {what: `${a[0].toUpperCase()}${a.slice(1)}`}));
+  if (a && !(list && known)) bits.push(t('{what} only.', {what: `${a[0].toUpperCase()}${a.slice(1)}`}));
   if (!list && steps.length < job.steps.length) bits.push(t('Steps for other cars are hidden.'));
   const maybe = steps.filter((st) => appliesStatus(st.appliesTo, v) === 'maybe').length;
   if (maybe) bits.push(plural(maybe, '{n} depend on your VIN.|one', '{n} depend on your VIN.'));
@@ -347,7 +351,7 @@ function jobRow(app, job, s, u) {
   const v = s.variant;
   const steps = jobSteps(job, v);
   const done = doneCount(s, job, steps);
-  const note = variantNote(job, v, {list: true});
+  const note = variantNote(job, v, {list: true, known: !!s.chosen});
   return h('button.ws-row.ws-job', {type: 'button', 'data-fk': `job-${job.id}`, onclick: () => openJob(app, job.id)},
     h('span.ws-row-main', h('strong', job.title), job.diy.answer !== 'yes' && job.diy.answer !== 'care' && h('span.ws-job-why', t(ANSWER[job.diy.answer])), note && h('span.ws-job-note', note)),
     h('span.ws-job-meta',
@@ -370,7 +374,7 @@ function renderList(app, s, root) {
   const set = (patch) => { Object.assign(filters, patch); renderList(app, app.store.get(), root); };
   const active = filters.system || filters.diff || filters.time || filters.noLift;
   paintView(root, 'list', [
-    h('header.ws-top', h('h2', t('Fix or service something'))),
+    h('header.ws-top.ws-top--tab', h('h2', t('Fix or service something'))),
     going.length > 0 && h('div.ws-resume', going.map((j) => {
       const st = jobSteps(j, v);
       const i = resumeIndex(s, j, st);
@@ -413,6 +417,8 @@ function jobGaps(job, v) {
   if (BREMBO_JOBS.has(job.id) && brakesAreOption(v)) out.push(t(BREMBO)); // only where Brembo was an option on this car
   if (job.liftNeeded) out.push(t('The Vehicle Care book says not to use jacking equipment under the front cross member, without saying which one. Jaguar\'s workshop text puts the jack on the body crossmember and forbids the aluminium suspension crossbeam, so that is the one to keep off. The Jacking page has the detail.'));
   if (job.conf === 'factory' && v.engine === '4.0') out.push(t('Factory steps come from the 4.2 manual unless a step says otherwise. Fittings on your 4.0 may differ.'));
+  // Said once for the job: nearly half of all steps turn a fastener whose size no source gives.
+  if (jobSteps(job, v).some(unsized)) out.push(t('Socket sizes are not on record for every step. Check them on the car before you start.'));
   return out;
 }
 
@@ -446,7 +452,7 @@ function brakeChoice(app, job, v) {
 function jobHeader(app, job, s) {
   const added = onList(s, 'job', job.id);
   return h('div.ws-actions',
-    h('button.ws-btn', {type: 'button', 'data-fk': 'addlist', 'aria-pressed': String(added), onclick: () => { toggleList(app.store, 'job', job.id); toast(added ? t('Taken off the shopping list') : t('Parts added to the shopping list')); }}, icon(added ? 'check' : 'cart'), added ? t('On shopping list') : t('Add parts to shopping list')),
+    h('button.ws-btn', {type: 'button', 'data-fk': 'addlist', 'aria-pressed': String(added), onclick: () => { toggleList(app.store, 'job', job.id); toast(added ? t('Taken off the shopping list') : t('Parts added to the shopping list')); }}, icon(added ? 'check' : 'cart'), added ? t('On shopping list') : t('Add to shopping list')),
     cardButton(t('Print job card')));
 }
 
@@ -455,11 +461,14 @@ const SAFETY_SHOWN = 3;
 /** What the job needs, in a list a beginner can read. The hand tools are one line, and the full list is one tap below. */
 function needs(job, kit) {
   const names = (kind) => kit.tools.filter((x) => x.kind === kind).map((x) => x.name);
-  const special = [...names('special'), ...names('diagnostic')];
-  const own = kit.tools.filter((x) => NOT_ORDINARY.has(x.id)).map((x) => x.name);
+  const mine = kit.tools.filter((x) => NOT_ORDINARY.has(x.id));
+  const own = mine.map((x) => x.name);
+  // A factory tool whose hand-tool stand-in is already named is the same need said twice: "Strap oil filter wrench" covers "Oil filter wrench".
+  const named = (x) => mine.some((m) => en(m, 'name').toLowerCase().includes(en(x, 'name').toLowerCase()));
+  const special = [...kit.tools.filter((x) => x.kind === 'special' && !named(x)).map((x) => x.name), ...names('diagnostic')];
   const out = [...own, ...(job.needs ?? [])];
   if (kit.tools.some((x) => x.kind === 'hand' && !NOT_ORDINARY.has(x.id) && !x.id.startsWith('torque-wrench'))) out.push(t('Ordinary hand tools'));
-  if (job.tools.some((id) => id.startsWith('torque-wrench'))) out.push(t('A torque wrench'));
+  if (job.tools.some((id) => id.startsWith('torque-wrench'))) out.push(t('Torque wrench'));
   out.push(...names('lift'));
   out.push(...special.slice(0, NEEDS_NAMED), special.length > NEEDS_NAMED && plural(special.length - NEEDS_NAMED, 'and {n} more special tool', 'and {n} more special tools'));
   return out.filter(Boolean);
@@ -472,13 +481,14 @@ const NOT_ORDINARY = new Set(['jump-leads', 'battery-charger', 'piston-retract-t
 function diyAnswer(job, kit, seen) {
   const time = job.hoursDiy;
   const list = needs(job, kit);
+  // The section is named for a screen reader. On the page the card says only what it has to: no question over the answer, no
+  // "Yes" where who it suits already says so, and no label over a sentence that explains itself.
   return h('section.ws-diy', {'aria-label': t('Can I do this myself?')},
-    h('h3', t('Can I do this myself?')),
-    h('p.ws-diy-answer', t(ANSWER[job.diy.answer])),
+    job.diy.answer !== 'yes' && h('p.ws-diy-answer', t(ANSWER[job.diy.answer])),
+    h('p.ws-diy-suits', gloss(job.diy.suits, seen)),
+    time != null && h('p.ws-diy-time', t('About {time}, or {double} the first time.', {time: hoursText(time), double: hoursText(time * 2)}), time >= WEEKEND_H && ` ${t('Keep a whole weekend free.')}`),
     h('dl',
-      h('dt', t('Who it suits')), h('dd', gloss(job.diy.suits, seen)),
       list.length > 0 && [h('dt', t('What you need')), h('dd', h('ul.ws-need', list.map((x) => h('li', x))))],
-      time != null && [h('dt', t('How long it really takes')), h('dd', t('About {time} if you have done it before. Allow twice that the first time.', {time: hoursText(time)}), time >= WEEKEND_H && ` ${t('Keep a whole weekend free.')}`, ' ', h('span.ws-mute', t('This is an estimate, not a Jaguar figure.')))],
       h('dt', t('When to stop and call a garage')), h('dd', gloss(job.diy.stop, seen))));
 }
 const WEEKEND_H = 6;
@@ -534,7 +544,8 @@ function renderOverview(app, job, s, root) {
         h('div', h('dt', t('Special tools')), h('dd', job.specialTools ? t('Needed') : t('None'))),
         h('div', h('dt', t('Source')), h('dd', badge(job, {title: job.title})))),
       h('p.ws-small.ws-mute', t('Why it is on the list: {why}', {why: usageLine(u) || t('not called for by the schedule or fault lists')}))),
-    gaps.length > 0 && section('gaps', t('What the sources could not confirm'), gaps.length, h('ul.ws-plain.ws-small', gaps.map((g) => h('li', g)))),
+    // Open only where the job has a warning of its own about its sources.
+    gaps.length > 0 && (NEEDS[job.id] ? section : fold)('gaps', t('What the sources could not confirm'), gaps.length, h('ul.ws-plain.ws-small', gaps.map((g) => h('li', g)))),
     h('p.ws-disclaimer', t(DISCLAIMER)),
     done > 0 && h('button.ws-btn.ws-btn--quiet', {type: 'button', onclick: () => { const st = store.get(); const n = {...st.doneSteps}, l = {...st.lastStep}; delete n[job.id]; delete l[job.id]; store.set({doneSteps: n, lastStep: l, lastJob: st.lastJob === job.id ? null : st.lastJob}); }}, t('Clear the ticks on this job')),
   ];
@@ -569,8 +580,8 @@ function renderStep(app, job, s, i, root) {
   const fluids = stepFluids(st, v);
   const done = doneFor(s, job).has(job.steps.indexOf(st));
   const missing = st.focus.map((want) => ({want, ...app.registry.resolve(want)})).filter((r) => !r.exact);
-  const count = doneCount(s, job, steps);
-  const blocks = torques.map((rec, n) => torqueBlock(rec, s.units, v, {plain: n === 0}));
+  const firstFigure = steps.findIndex((x) => stepTorques(x, v).length > 0) === i; // what a figure is gets said at the job's first one
+  const blocks = torques.map((rec, n) => torqueBlock(rec, s.units, v, {plain: n === 0 && firstFigure}));
   const pinned = s.garage && blocks.length === 1; // the one figure that has to read at arm's length stays in view
   const seen = new Set(); // the text marks a word first, so the warning carries as few underlines as it can
   const text = stepText(T(st.text), seen);
@@ -579,14 +590,12 @@ function renderStep(app, job, s, i, root) {
   const warning = stepWarn(st, v) && stepWarning(T(stepWarn(st, v)), seen);
   const body = [
     h('div.ws-stephead', h('button.ws-back', {type: 'button', onclick: () => go(app, job, null)}, icon('left'), h('span', job.title)), h('p.ws-stepcount', {'aria-live': 'polite'}, t('Step {n} of {total}', {n: i + 1, total: steps.length}))),
-    h('div.ws-progress', {role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': steps.length, 'aria-valuenow': count}, h('i.ws-progress-pos', {style: `width:${((i + 1) / steps.length) * 100}%`}), h('i', {style: `width:${(count / steps.length) * 100}%`})),
     pinned && h('div.ws-pin', blocks),
     h('h2.ws-steptitle', st.title),
     vinTag(st, v),
     warning,
     text,
     stepTools(job, st),
-    unsized(st) && h('p.ws-small.ws-mute', t('We do not know the socket size for this step. Check it on the car before you start.')),
     st.torque.length > 0 && !torques.length && h('p.ws-none', t('We have no figure for your car. Any number in the text is from another model.')),
     !pinned && blocks,
     stepWatch(app, s, job, st),
@@ -604,7 +613,7 @@ function renderStep(app, job, s, i, root) {
   const last = i === steps.length - 1;
   const foot = h('div.ws-foot', {dataset: {peek: ''}}, h('div.ws-nextprev',
     h('button.ws-tick', {type: 'button', role: 'checkbox', 'aria-checked': String(done), 'aria-label': t('Step done'), 'data-fk': 'tick', onclick: () => stepDoneToggle(app, job, st)}, [h('span.ws-box', done ? icon('check') : null), h('span', t('Done'))]),
-    h('button.ws-big', {type: 'button', 'data-fk': 'prev', 'aria-label': i === 0 ? t('Back to the job overview') : t('Previous step'), onclick: () => go(app, job, i === 0 ? null : i - 1)}, [icon('left'), i === 0 ? t('Job|back') : t('Back')]),
+    h('button.ws-big', {type: 'button', 'data-fk': 'prev', 'aria-label': i === 0 ? t('Back to the job overview') : t('Previous step'), onclick: () => go(app, job, i === 0 ? null : i - 1)}, [icon('left'), t('Back')]),
     h('button.ws-big.ws-big--go', {type: 'button', 'data-fk': 'next', 'aria-label': last ? t('Check it worked') : t('Next step'), onclick: () => go(app, job, i + 1)}, [last ? t('Finish') : t('Next'), icon('right')])));
   setPrintable(() => jobCard(job, s));
   paintView(root, `step-${job.id}-${i}`, body, foot);

@@ -42,5 +42,5 @@ export function firstNotice(app) {
   const d = dialog({title: t('Before you start'), className: 'dlg-notice', body: [h('p', t(DISCLAIMER)), h('div.notice-row', [langs, ok])], onClose: () => {
     if (again) firstNotice(app); else store.set({warned: true});
   }});
-  ok.focus();
+  if (!matchMedia('(pointer: coarse)').matches) ok.focus();
 }

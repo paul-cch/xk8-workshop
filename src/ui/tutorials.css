@@ -15,6 +15,17 @@
 .tut-tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .tut-fit { white-space: normal; }
 #ui .tut-body .ws-btn { align-self: flex-start; color: var(--ink); text-decoration: none; }
+/* On a phone a film is a row: a small picture beside its name, with the caution and what it shows under them. Two full-width
+   pictures took more than a screen of a job's page. The picture's column is as wide as the picture, so it closes while the film plays. */
+html.layout-sheet .tut:not(.tut--guide) { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+html.layout-sheet #ui .tut:not(.tut--guide) > .tut-thumb { grid-column: 1; grid-row: 1 / span 2; width: 132px; margin: 12px 0 0 12px; border-radius: var(--r-sm); }
+html.layout-sheet .tut:not(.tut--guide) > .tut-body { display: contents; }
+html.layout-sheet .tut:not(.tut--guide) .tut-body > * { grid-column: 1 / -1; margin: 8px 12px 0; }
+html.layout-sheet .tut:not(.tut--guide) .tut-body > :last-child { margin-bottom: 12px; }
+html.layout-sheet .tut:not(.tut--guide) .tut-body > .tut-title { grid-column: 2; grid-row: 1; margin-top: 12px; font-size: .95rem; }
+html.layout-sheet .tut:not(.tut--guide) .tut-body > .tut-meta { grid-column: 2; grid-row: 2; margin-top: 3px; }
+html.layout-sheet .tut:not(.tut--guide) .tut-play { width: 40px; height: 40px; margin: -20px 0 0 -20px; font-size: 22px; }
+html.layout-sheet .tut:not(.tut--guide) .tut-note { font-size: .7rem; padding: 2px 5px; }
 
 /* The player sits above the scroller and gives way before the foot does: at the sheet's lowest height only the buttons show.
    A zero basis keeps a long page from squeezing it. */

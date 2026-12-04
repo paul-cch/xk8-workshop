@@ -16,6 +16,8 @@
 
 .filter, .vin-input, .pick-year, #ui .ws-search, #ui .ws-field input, .fb-input { border: 1px solid transparent; border-radius: var(--r); background: var(--fill); }
 .filter:focus, .vin-input:focus, .pick-year:focus, #ui .ws-search:focus, #ui .ws-field input:focus, .fb-input:focus { background: var(--sheet); border-color: var(--line); box-shadow: 0 0 0 3px var(--fill-2); }
+/* A field being typed in shows its caret and the soft ring above. On a phone the hard outline on top of those is one ring too many. */
+html.touch-nav:not(.garage) :is(.filter, .vin-input, .pick-year, .fb-input, .sb-input):focus-visible, html.touch-nav:not(.garage) #ui :is(.ws-search, .ws-field input):focus-visible { outline: none; }
 
 /* Cards: a white surface with a hairline, never a black box. */
 .choice, .ws-diy, #ui .ws-rescue, #ui .tut-go, #ui .ex-due { border: 0; border-radius: var(--r-lg); background: var(--sheet); box-shadow: var(--lift); }
@@ -44,14 +46,14 @@
 /* Immediate touch feedback on every interactive control (replaces stripped tap highlight). */
 .btn, .toggle, #ui .ws-btn, .go, #ui .ws-big, #ui .ws-tick, #ui .ws-ok, #ui .ws-bad, #ui .ws-toggle,
 .chip, .copy, .code, #ui .ws-chip, .choice, #ui .ws-tile, #ui .ws-rescue, #ui .tut-go, #ui .ex-due, #ui .ex-carry,
-.view, .strip-btn, .hot-cap, .dlg-close, .field-clear, .car-btn, .search-btn, .top-menu, .fb-btn {
+.view, .strip-btn, .dlg-close, .field-clear, .car-btn, .search-btn, .top-menu, .fb-btn {
   transition: transform 90ms ease, background-color 110ms ease, opacity 90ms ease;
 }
 .btn:active:not(:disabled), .toggle:active:not(:disabled), #ui .ws-btn:active:not(:disabled),
 .go:active:not(:disabled), #ui .ws-big:active:not(:disabled), #ui .ws-tick:active:not(:disabled),
 #ui .ws-ok:active:not(:disabled), #ui .ws-bad:active:not(:disabled), #ui .ws-toggle:active:not(:disabled),
 .chip:active:not(:disabled), .copy:active:not(:disabled), .code:active:not(:disabled), #ui .ws-chip:active:not(:disabled),
-.strip-btn:active, .hot-cap:active {
+.strip-btn:active {
   transform: scale(.975);
   opacity: .88;
 }
@@ -112,7 +114,7 @@ html.touch-nav.layout-rail.job-step .dock { bottom: 0; }
 html.dark:not(.garage) .dock.is-sheet { box-shadow: 0 -1px 0 var(--line), 0 -12px 36px rgba(0, 0, 0, .48); }
 
 /* ---- large text: black on white, nothing faint ----------------------------------------------------------- */
-html.garage .seg, html.garage .btn, html.garage .toggle, html.garage .chip, html.garage .copy, html.garage .code, html.garage .choice, html.garage #ui .ex-due, html.garage #ui .tut-go, html.garage .hot-cap, html.garage .strip-btn, html.garage #ui .ws-btn, html.garage #ui .ws-big, html.garage #ui .ws-chip, html.garage #ui .ws-tick { box-shadow: inset 0 0 0 1.5px #000; background: #fff; }
+html.garage .seg, html.garage .btn, html.garage .toggle, html.garage .chip, html.garage .copy, html.garage .code, html.garage .choice, html.garage #ui .ex-due, html.garage #ui .tut-go, html.garage .strip-btn, html.garage #ui .ws-btn, html.garage #ui .ws-big, html.garage #ui .ws-chip, html.garage #ui .ws-tick { box-shadow: inset 0 0 0 1.5px #000; background: #fff; }
 html.garage .seg:not(.seg-lang) button[aria-pressed='true'], html.garage .btn[aria-pressed='true'], html.garage .toggle[aria-pressed='true'], html.garage .sb-mine[aria-pressed='true'], html.garage #ui .ws-big--go { background: #000 !important; color: #fff !important; }
 html.garage:not(.touch-nav) .seg-lang button[aria-pressed='true'] { background: #000 !important; color: #fff !important; }
 html.touch-nav.garage .top .seg-lang { box-shadow: none; background: none; }
@@ -127,6 +129,15 @@ html.garage .ws-tag, html.garage .ws-lik, html.garage .ws-urg, html.garage .vin-
 .top .top-menu, .top .fb-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0 !important; color: var(--ink-2); }
 html.touch-nav .top .top-menu, html.touch-nav .top .fb-btn { width: var(--tap); height: var(--tap); }
 .top .seg-lang { margin: 0 4px; }
+/* Camera views: all in a row on a wide screen. On a phone one button opens them, so the car is not sharing its space with ten buttons. */
+.views-open { display: none; }
+html.layout-sheet .views-open { display: inline-flex; align-items: center; justify-content: center; color: var(--ink); font-weight: 600; padding: 0 14px; }
+html.layout-sheet .views:not(.open) > .view:not(.views-open) { display: none; }
+html.layout-sheet .views.open > .views-open { position: sticky; left: 0; z-index: 1; padding: 0; font-size: 1.1rem; background: var(--sheet); box-shadow: 0 0 0 3px var(--sheet); } /* Close stays put while the views scroll under it */
+html.layout-sheet .views { border-radius: 999px; }
+html.layout-sheet .views.open, html.layout-sheet .views:has(.part-bar:not([hidden])) { border-radius: calc(var(--r) + 3px); }
+/* A phone's top bar holds three things: the car, search and the gear. Language and feedback are in Settings. */
+html.touch-nav .top .seg-lang, html.touch-nav .top .fb-btn { display: none; }
 .ex-legal { padding: 4px var(--pad) 28px; color: var(--ink-3); }
 .ex-show { padding-top: 12px; }
 
@@ -143,9 +154,8 @@ html.garage .link, html.garage #ui .ws-link { color: #000; text-decoration: unde
 .part-lead { margin: 0 var(--pad) 14px; font-size: 1.02rem; color: var(--ink-2); }
 
 .menu-feedback { display: none; }
+html.touch-nav .menu-feedback { display: block; margin-top: 12px; } /* a phone's top bar has no feedback button */
 @media (max-width: 359px) {
-  html.touch-nav .top .fb-btn { display: none; }
-  .menu-feedback { display: block; margin-top: 12px; }
   html.touch-nav .mode-label { white-space: normal; }
   html.touch-nav.garage .modes .mode { font-size: .74rem; }
 }

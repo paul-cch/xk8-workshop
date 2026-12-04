@@ -451,6 +451,10 @@ const OIL = 'yt-Gr2aMnVEZGQ';
   const ctx = p.context();
   const asked = await fakeYouTube(ctx);
   await openJobIn(p, null);
+  await p.waitForSelector('.tut-topics .ws-tile', {state: 'attached'});
+  const basics = p.locator('details.ws-sec', {has: p.locator('.tut-topics')});
+  check('Learn the basics is one shut row, so the list of jobs starts near the top', !(await basics.evaluate((d) => d.open)) && await p.evaluate(() => document.querySelector('.ws-list').getBoundingClientRect().top < innerHeight * 0.5));
+  await basics.locator('summary').click();
   await p.waitForSelector('.tut-topics .ws-tile');
   await p.waitForTimeout(200);
   check('Jobs has a Learn the basics collection, with the topics asked for', await p.evaluate(() => { const w = [...document.querySelectorAll('.tut-topics strong')].map((x) => x.textContent); return ['Jacking up safely', 'Using a torque wrench', 'Reading fault codes'].every((x) => w.includes(x)); }));
@@ -465,7 +469,7 @@ const OIL = 'yt-Gr2aMnVEZGQ';
   await p.waitForTimeout(300);
   const sec = await p.evaluate(() => { const n = document.querySelector('.tut-sec'), c = n.querySelector('.tut'); return {after: n.previousElementSibling?.className, head: n.querySelector('h3').textContent, text: c.textContent, img: c.querySelector('img').getAttribute('src'), lazy: c.querySelector('img').getAttribute('loading')}; });
   check('Watch it being done comes straight after the safety block', /ws-safety/.test(sec.after) && sec.head === 'Watch it being done', sec.after);
-  check('a card has title, channel, length, language and fit in plain words', /Oil and Filter EP39/.test(sec.text) && /Modurol, 8 min/.test(sec.text) && /In English/.test(sec.text) && /Filmed on an XK8/.test(sec.text), sec.text.slice(0, 120));
+  check('a card has title, channel and length, and no tag for a film in your language on this car', /Oil and Filter EP39/.test(sec.text) && /Modurol, 8 min/.test(sec.text) && !/In English/.test(sec.text) && !/Filmed on an XK8/.test(sec.text), sec.text.slice(0, 120));
   check('a caution is on the card', /Be careful/.test(await p.locator('.tut').first().textContent()) && await p.locator('.tut .ws-call--warn').first().isVisible());
   check('thumbnails come from i.ytimg.com, lazily', /^https:\/\/i\.ytimg\.com\/vi\/Gr2aMnVEZGQ\//.test(sec.img) && sec.lazy === 'lazy' && asked.thumbs > 0, sec.img);
   check('no film loads before a tap', asked.frames === 0 && await p.locator('iframe').count() === 0, asked.frames);
@@ -615,8 +619,8 @@ for (const [name, device, opener] of [['iPhone', PHONE, (d) => openWk('', CAR, d
   await p.waitForFunction(() => document.documentElement.lang === 'fr');
   await openJobIn(p, 'brake-pads-front');
   await p.waitForSelector('.tut');
-  const first = await p.evaluate(() => { const c = document.querySelector('.tut'), r = window.__xk8.data.tutorials.byId.get(c.dataset.tut); return {lang: r.lang, tag: c.querySelector('.tut-tags').textContent}; });
-  check('in French a French video comes first, and says so', first.lang === 'fr' && /En français/.test(first.tag), JSON.stringify(first));
+  const first = await p.evaluate(() => { const c = document.querySelector('.tut'), r = window.__xk8.data.tutorials.byId.get(c.dataset.tut); return {lang: r.lang, tag: c.querySelector('.tut-tags')?.textContent ?? ''}; });
+  check('in French a French video comes first, with no language tag', first.lang === 'fr' && !/En français|En anglais/.test(first.tag), JSON.stringify(first));
   check('in French an English video is labelled as English', /En anglais/.test(await p.locator('.tut').nth(1).locator('.tut-tags').textContent()), await p.locator('.tut').nth(1).locator('.tut-tags').textContent());
   check('in French the section heading is French', await p.textContent('.tut-head') !== 'Watch it being done', await p.textContent('.tut-head'));
   check('no console errors, French tutorials', !p.errors.length, p.errors.slice(0, 3).join(' | '));
@@ -679,17 +683,17 @@ for (const [name, device, opener] of [['iPhone', PHONE, (d) => openWk('', CAR, d
   const jobs = await p.evaluate(() => window.__xk8.data.jobs.items.map((j) => j.id));
   const short = [];
   for (const id of jobs) {
-    const r = await p.evaluate((x) => { window.__xk8.store.set({mode: 'jobs', job: {id: x, step: null}, selected: null}); const b = document.querySelector('.ws-scroll'); const d = b.querySelector('.ws-diy'); if (!d) return window.__xk8.data.jobs.byId.get(x).appliesTo ? 'other car' : 'none'; const head = b.querySelector('.ws-top'); return {next: head.nextElementSibling === d || (x === 'flat-battery' && head.nextElementSibling.nextElementSibling === d), labels: [...d.querySelectorAll('dt')].map((t) => t.textContent).join('|'), answer: d.querySelector('.ws-diy-answer').textContent}; }, id);
+    const r = await p.evaluate((x) => { window.__xk8.store.set({mode: 'jobs', job: {id: x, step: null}, selected: null}); const b = document.querySelector('.ws-scroll'); const d = b.querySelector('.ws-diy'); if (!d) return window.__xk8.data.jobs.byId.get(x).appliesTo ? 'other car' : 'none'; const head = b.querySelector('.ws-top'); const job = window.__xk8.data.jobs.byId.get(x); return {next: head.nextElementSibling === d || (x === 'flat-battery' && head.nextElementSibling.nextElementSibling === d), labels: [...d.querySelectorAll('dt')].map((t) => t.textContent).join('|'), answer: d.querySelector('.ws-diy-answer')?.textContent ?? '', yes: job.diy.answer === 'yes', who: d.querySelector('.ws-diy-suits')?.textContent === job.diy.suits, time: job.hoursDiy == null || /the first time/.test(d.querySelector('.ws-diy-time')?.textContent ?? ''), heads: d.querySelectorAll('h3').length}; }, id);
     if (r === 'other car') continue;
-    if (r === 'none' || !r.next || !r.answer || !/Who it suits/.test(r.labels) || !/When to stop/.test(r.labels) || !/How long it really takes/.test(r.labels)) short.push(id);
+    if (r === 'none' || !r.next || r.yes === !!r.answer || !r.who || !r.time || !/When to stop/.test(r.labels) || /Who it suits|How long/.test(r.labels) || r.heads) short.push(id);
   }
-  check('every job leads with Can I do this myself?, with who, how long and when to stop', !short.length, short.slice(0, 4).join());
+  check('every job leads with who it suits, how long and when to stop, with a verdict only where it is not a plain yes, and no label over a sentence', !short.length, short.slice(0, 4).join());
   await p.evaluate(() => window.__xk8.store.set({mode: 'jobs', job: {id: 'wheel-bearing-front', step: null}}));
   await p.waitForTimeout(150);
   check('a job for a garage says so', /Best left to a garage/.test(await p.textContent('.ws-diy-answer')) && /press/.test(await p.textContent('.ws-diy')));
   await p.evaluate(() => window.__xk8.store.set({mode: 'jobs', job: {id: 'oil-filter', step: null}}));
   await p.waitForTimeout(150);
-  check('a first job says yes, and what it takes', /^Yes$/.test(await p.textContent('.ws-diy-answer')) && /Axle stands/.test(await p.textContent('.ws-diy')) && /twice/.test(await p.textContent('.ws-diy')));
+  check('a first job says so in its first line, with no Yes over it, and what it takes', await p.locator('.ws-diy-answer').count() === 0 && /^A good first job/.test(await p.textContent('.ws-diy')) && /Axle stands/.test(await p.textContent('.ws-diy')) && /the first time/.test(await p.textContent('.ws-diy')));
   check('what an expert wants is one tap behind', await p.locator('.ws-sec:not([open]) .ws-parts').count() === 1 && await p.locator('.ws-sec:not([open]) .ws-tools').count() === 1 && await p.locator('.ws-sec:not([open]) .ws-facts').count() === 1);
   await p.evaluate(() => window.__xk8.store.set({job: {id: 'oil-filter', step: 0}}));
   await p.waitForTimeout(200);
@@ -794,17 +798,165 @@ await wk.close();
   await p.context().close();
 }
 
+// ---- a phone's home: the car, one button for the camera, and a panel with something in it -------------------------------
+{
+  const p = await open({viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true});
+  await p.evaluate(() => window.__xk8.store.set({chosen: true}));
+  await p.waitForTimeout(900);
+  const shown = () => p.evaluate(() => [...document.querySelectorAll('.views > .view')].filter((b) => b.getBoundingClientRect().width > 0).map((b) => b.textContent));
+  const home = await p.evaluate(() => {
+    const row = document.querySelector('.ex-presets').getBoundingClientRect(), bar = document.querySelector('.modes').getBoundingClientRect(), sheet = document.querySelector('.dock').getBoundingClientRect();
+    return {row: row.height >= 44 && row.top >= sheet.top && row.bottom <= bar.top + 1, car: document.querySelector('.ex-home').textContent.includes(document.querySelector('.car-btn b').textContent), top: Math.round(sheet.top), rowBottom: Math.round(row.bottom), bar: Math.round(bar.top)};
+  });
+  check('on a phone the camera views are behind one button', JSON.stringify(await shown()) === '["Views"]', JSON.stringify(await shown()));
+  check('the panel at its lowest shows the row that opens the car up, whole', home.row, JSON.stringify(home));
+  check('the home panel does not repeat the car from the top bar', !home.car);
+  await p.click('.views-open');
+  check('the button opens every view', (await shown()).length >= 8, JSON.stringify(await shown()));
+  await p.locator('.views > .view', {hasText: 'Side'}).click();
+  await p.waitForTimeout(150);
+  check('a view opened this way moves the camera', (await S(p)).view === 'side');
+  await p.click('.mode[data-mode=run]');
+  await p.waitForTimeout(250);
+  check('the views fold away again in another place', JSON.stringify(await shown()) === '["Views"]', JSON.stringify(await shown()));
+  await p.click('.top-menu');
+  check('a dialog on a phone opens with the focus on its title, not a ring round Close', await p.evaluate(() => document.activeElement?.classList.contains('dlg-title') && getComputedStyle(document.activeElement).outlineStyle === 'none'));
+  await p.keyboard.press('Escape');
+  check('no console errors, phone home', !p.errors.length, p.errors[0] ?? '');
+  await p.context().close();
+}
+
+// ---- a phone's chrome: nothing across the top, nothing on the first picture, and a page that reads as one sheet when raised ----
+{
+  const phone = {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true};
+  const p = await open(phone);
+  await p.waitForTimeout(900);
+  const first = await p.evaluate(() => ({
+    onPicture: [...document.querySelectorAll('.intro, .hot, .picked')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => e.className),
+    ways: document.querySelectorAll('.choice').length,
+  }));
+  check('a phone\'s first screen has no heading or dots on the picture', first.onPicture.length === 0, first.onPicture.join(' '));
+  check('and still offers the four ways in', first.ways === 4, first.ways);
+  await p.evaluate(() => window.__xk8.store.set({chosen: true}));
+  await p.waitForTimeout(700);
+  const paint = () => p.evaluate(() => {
+    const bg = (e) => getComputedStyle(e).backgroundColor, clear = (c) => /rgba\(.*, 0\)$|transparent/.test(c);
+    const top = document.querySelector('.top'), three = [...top.querySelectorAll('.car-btn, .search-btn, .top-menu')];
+    return {bar: clear(bg(top)), buttons: three.filter((b) => !clear(bg(b))).length, small: three.filter((b) => { const r = b.getBoundingClientRect(); return r.height < 48 || r.width < 48; }).length,
+      same: bg(top) === bg(document.querySelector('.dock-body')), round: parseFloat(getComputedStyle(document.querySelector('.dock')).borderTopLeftRadius), shown: three.map((b) => getComputedStyle(b).visibility === 'visible' ? b.className.match(/car-btn|search-btn|top-menu/)[0] : '').filter(Boolean).sort().join()};
+  });
+  const low = await paint();
+  check('over the car a phone has no bar: the car\'s name, search and the gear float as three buttons', low.bar && low.buttons === 3 && low.small === 0, JSON.stringify(low));
+  await p.click('.mode[data-mode=jobs]');
+  await p.waitForTimeout(600);
+  const full = await paint();
+  check('with the panel at full height the top and the panel are one sheet of paper', full.same && full.buttons === 0 && full.round === 0, JSON.stringify(full));
+  check('the job list has no heading that repeats the lit tab', await p.evaluate(() => document.querySelector('.ws-top--tab').getBoundingClientRect().width <= 1));
+  await p.evaluate(() => window.__xk8.store.set({job: {id: 'oil-filter', step: 0}}));
+  await p.waitForTimeout(600);
+  check('in a step only the gear stays on the picture', (await paint()).shown === 'top-menu', (await paint()).shown);
+  await p.evaluate(() => window.__xk8.store.set({job: null, mode: 'explore'}));
+  await p.waitForTimeout(500);
+  check('and the car and search come back afterwards', (await paint()).shown === 'car-btn,search-btn,top-menu', (await paint()).shown);
+  await p.click('.car-btn');
+  await p.waitForSelector('.pick-foot');
+  const foot = await p.evaluate(() => { const d = document.querySelector('dialog[open]').getBoundingClientRect(), f = document.querySelector('.pick-foot').getBoundingClientRect(); return {gap: Math.round(d.bottom - f.bottom), hint: [...document.querySelectorAll('.pick-form > .pick-hint')].length}; });
+  check('the car chooser\'s button is pinned to the bottom edge, with nothing showing under it', foot.gap <= 1, JSON.stringify(foot));
+  check('where to find the VIN is behind a tap, and one short line stays about the year', foot.hint === 1 && await p.locator('.pick-eg:not([open]) summary', {hasText: 'Where to find it'}).count() === 1, JSON.stringify(foot));
+  await p.keyboard.press('Escape');
+  await p.evaluate(() => window.__xk8.ui.openSearch());
+  await p.waitForSelector('.dlg-search');
+  check('search opens with the box and the suggestions, and no count of the data set', await p.evaluate(() => document.querySelector('.sb-count').getBoundingClientRect().height === 0));
+  await p.keyboard.press('Escape');
+  await p.evaluate(() => window.__xk8.ui.open('fault', 'lean-codes'));
+  await p.waitForTimeout(600);
+  const fault = await p.evaluate(() => {
+    const rows = [...document.querySelectorAll('.ws-cause-actions')].map((r) => new Set([...r.querySelectorAll('button')].map((b) => Math.round(b.getBoundingClientRect().top))).size);
+    const band = document.querySelector('.ws-band');
+    return {rows, said: band.querySelectorAll('strong').length, more: band.querySelectorAll('p').length, word: band.querySelector('.ws-band-word').textContent,
+      causes: document.querySelectorAll('.ws-cause').length, open: [...document.querySelectorAll('.ws-cause')].map((c) => c.open).join()};
+  });
+  check('a fault opens as a list: the likeliest cause open, the rest a line each', fault.causes > 1 && /^true(,false)+$/.test(fault.open), fault.open);
+  await p.locator('.ws-cause:not([open]) > summary').first().click();
+  check('and a tap opens another', await p.locator('.ws-cause[open]').count() === 2);
+  check('a cause\'s buttons sit on one row on a phone', fault.rows.length > 0 && fault.rows.every((n) => n === 1), JSON.stringify(fault.rows));
+  check('the urgency is said once: the coloured word, then what to do', fault.word === 'Stop' ? fault.said === 1 : fault.said === 0 && fault.more > 0, JSON.stringify(fault));
+  await p.click('.mode[data-mode=plan]');
+  await p.waitForSelector('[data-fk="svc-miles"]');
+  const lists = () => p.evaluate(() => [...document.querySelectorAll('.ws-svc-out > details.ws-sec')].map((d) => `${d.querySelector('summary span').textContent}:${d.open}`).join());
+  check('before a mileage is in, the service lists are the page and the advice by age is a line', /All service lists:true/.test(await lists()) && /By age:false/.test(await lists()), await lists());
+  await p.fill('[data-fk="svc-miles"]', '84000');
+  await p.waitForTimeout(300);
+  check('with a mileage in, the page is the next service: what is looked up now and then is a line each', /Other regular jobs:false/.test(await lists()) && /By age:false/.test(await lists()) && /All service lists:false/.test(await lists()), await lists());
+  await p.fill('[data-fk="svc-date"]', '2019-05-01');
+  await p.waitForTimeout(300);
+  check('but a regular job that is due keeps its section open', /Other regular jobs:true/.test(await lists()), await lists());
+  // A job's page and its steps.
+  await fakeYouTube(p.context());
+  await p.evaluate((car) => window.__xk8.store.set({...car, mode: 'jobs', job: {id: 'oil-filter', step: null}, selected: null}), CAR);
+  await p.waitForSelector('.tut-sec .tut');
+  await p.waitForTimeout(500);
+  const jobPage = await p.evaluate(() => {
+    const box = (e) => e.getBoundingClientRect();
+    const c = document.querySelector('.tut-sec .tut'), th = box(c.querySelector('.tut-thumb')), ti = box(c.querySelector('.tut-title')), me = box(c.querySelector('.tut-meta'));
+    return {thumb: Math.round(th.width), beside: ti.left >= th.right && ti.top < th.bottom, under: me.top >= ti.bottom - 1 && me.left >= th.right, card: Math.round(box(c).height),
+      time: document.querySelector('.ws-diy-time').textContent, need: [...document.querySelectorAll('.ws-need li')].map((x) => x.textContent),
+      add: document.querySelector('[data-fk=addlist]').textContent.trim(), addWide: Math.round(box(document.querySelector('[data-fk=addlist]')).width),
+      gaps: [...document.querySelectorAll('details.ws-sec')].filter((d) => /could not confirm/.test(d.querySelector('summary').textContent)).map((d) => `${d.open}:${/Socket sizes/.test(d.textContent)}`),
+      rows: [...document.querySelectorAll('.ws-scroll > details.ws-sec:not([open]) + details.ws-sec')].map((d) => Math.round(box(d).top - box(d.previousElementSibling).top)),
+      start: Math.round(box(document.querySelector('[data-fk=start]')).left - box(document.querySelector('.ws-diy')).left),
+      screens: +(document.querySelector('.ws-scroll').scrollHeight / innerHeight).toFixed(2)};
+  });
+  check('a film on a phone is a row: a small picture with its name and channel beside it', jobPage.thumb <= 140 && jobPage.beside && jobPage.under && jobPage.card < 320, JSON.stringify(jobPage));
+  check('a job says how long once, with the first time worked out', jobPage.time === 'About 1 h, or 2 h the first time.', jobPage.time);
+  check('what a job needs names the filter wrench once', jobPage.need.filter((x) => /filter wrench/i.test(x)).length === 1 && jobPage.need.includes('Torque wrench'), jobPage.need.join());
+  check('the button that adds a job\'s parts is short enough to share a row with Share PDF in the app', jobPage.add === 'Add to shopping list' && jobPage.addWide + 132 + 8 <= 343, `${jobPage.add} ${jobPage.addWide}`);
+  check('what the sources could not confirm is a line until opened, and says once that socket sizes are missing', jobPage.gaps.join() === 'false:true', jobPage.gaps.join());
+  check('Start the job lines up with the page', jobPage.start === 0, jobPage.start);
+  check('the oil job\'s page is under 2.8 phone screens: it was 3.3', jobPage.screens < 2.8, jobPage.screens);
+  check('shut sections one after another are rows of a list', jobPage.rows.length > 4 && jobPage.rows.every((x) => x <= 50), jobPage.rows.join());
+  await openJobIn(p, 'throttle-body-clean');
+  await p.waitForTimeout(300);
+  check('a job with a warning of its own about the sources keeps it open', await p.evaluate(() => [...document.querySelectorAll('details.ws-sec')].some((d) => /could not confirm/.test(d.querySelector('summary').textContent) && d.open)));
+  const figures = [];
+  for (let i = 0; i < 7; i++) {
+    await openJobIn(p, 'oil-filter', i);
+    await p.waitForTimeout(200);
+    figures.push(await p.evaluate(() => `${document.querySelectorAll('.ws-scroll .tq').length ? 'f' : '-'}${document.querySelectorAll('.ws-scroll .tq-plain').length}`));
+  }
+  check('what a tightening figure is gets said at the job\'s first one only', figures.filter((x) => x.endsWith('1')).length === 1 && figures.find((x) => x[0] === 'f') === 'f1', figures.join());
+  await openJobIn(p, 'oil-filter', 0);
+  await p.waitForTimeout(400);
+  const stepPage = await p.evaluate(() => ({bars: document.querySelectorAll('.ws-progress, .ws [role=progressbar]').length, count: document.querySelector('.ws-stepcount').textContent, back: document.querySelector('[data-fk=prev]').textContent.trim(),
+    lines: document.querySelectorAll('.ws-steplines li').length, tall: [...document.querySelectorAll('.ws-nextprev > *')].map((b) => Math.round(b.getBoundingClientRect().height)).join(), socket: /Socket size/.test(document.querySelector('.ws-scroll').textContent)}));
+  check('a step says where it is once, as a count with no bar under it', stepPage.bars === 0 && stepPage.count === 'Step 1 of 7', JSON.stringify(stepPage));
+  check('Back says Back on the first step too', stepPage.back === 'Back', stepPage.back);
+  check('the oil job\'s first step reads as five short lines', stepPage.lines === 5, stepPage.lines);
+  check('a phone\'s three step buttons are 60 pt tall, and no step repeats the note on socket sizes', stepPage.tall === '60,60,60' && !stepPage.socket, JSON.stringify(stepPage));
+  check('no console errors, phone chrome', !p.errors.length, p.errors[0] ?? '');
+  await p.context().close();
+}
+
 // ---- language ---------------------------------------------------------------------------------------------------------
 {
   const phone = {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true};
   const lang = (p) => p.evaluate(() => ({html: document.documentElement.lang, store: window.__xk8.store.get().lang, hash: location.hash, saved: JSON.parse(localStorage.getItem('xk8-workshop') ?? '{}').lang}));
-  const reach = (p) => p.evaluate(() => { const b = document.querySelector('.seg-lang button:last-child'), r = b.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.height; });
+  // On a phone the top bar holds the car, search and the gear. The language is the first thing in Settings.
+  const reach = async (p) => {
+    await p.click('.top-menu');
+    const got = await p.evaluate(() => { const b = document.querySelector('.menu-lang button:last-child'), r = b.getBoundingClientRect(); return {h: r.width > 0 && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.height, first: document.querySelector('.dlg .seg').classList.contains('menu-lang'), bar: document.querySelector('.top .seg-lang').getBoundingClientRect().width + document.querySelector('.top .fb-btn').getBoundingClientRect().width}; });
+    await p.keyboard.press('Escape');
+    await p.waitForTimeout(150);
+    return got;
+  };
+  const pick = async (p, which) => { await p.click('.top-menu'); await p.click(`.menu-lang button:${which}-child`); };
   const p = await open(phone);
-  check('EN/FR is on the top bar on a phone, at thumb size', await reach(p) >= 44, await reach(p));
+  let at = await reach(p);
+  check('on a phone the language is first in Settings, at thumb size, and off the top bar with feedback', at.h >= 44 && at.first && at.bar === 0, JSON.stringify(at));
   await p.evaluate(() => { const {store, data} = window.__xk8; store.set({mode: 'jobs', job: {id: data.jobs.items[0].id, step: 1}, selected: null}); });
   await p.waitForTimeout(250);
   const before = await p.evaluate(() => { const s = window.__xk8.store.get(); return `${s.mode} ${s.job.id} ${s.job.step}`; });
-  await p.click('.seg-lang button:last-child');
+  await pick(p, 'last');
   await p.waitForFunction(() => document.documentElement.lang === 'fr');
   let l = await lang(p);
   check('French changes the page without a reload, with the job step kept', before === await p.evaluate(() => { const s = window.__xk8.store.get(); return `${s.mode} ${s.job.id} ${s.job.step}`; }), before);
@@ -813,10 +965,12 @@ await wk.close();
   await p.waitForFunction(() => window.__xk8);
   l = await lang(p);
   check('French survives a reload', l.html === 'fr' && l.store === 'fr', JSON.stringify(l));
-  check('the button shows French on', await p.getAttribute('.seg-lang button:last-child', 'aria-pressed') === 'true');
+  await p.click('.top-menu');
+  check('the button shows French on', await p.getAttribute('.menu-lang button:last-child', 'aria-pressed') === 'true');
+  await p.keyboard.press('Escape');
   await p.evaluate(() => window.__xk8.ui.select('brakes.caliper-front'));
   await p.waitForTimeout(200);
-  await p.click('.seg-lang button:first-child');
+  await pick(p, 'first');
   await p.waitForFunction(() => document.documentElement.lang === 'en');
   l = await lang(p);
   check('English comes back, with the selection kept', !/l=/.test(l.hash) && l.saved === 'en' && await p.evaluate(() => window.__xk8.store.get().selected) === 'brakes.caliper-front', JSON.stringify(l));
@@ -824,7 +978,8 @@ await wk.close();
   await p.context().close();
 
   const side = await open({viewport: {width: 844, height: 390}, deviceScaleFactor: 2, isMobile: true, hasTouch: true});
-  check('EN/FR is on the top bar on its side', await reach(side) >= 30, await reach(side));
+  at = await reach(side);
+  check('on its side the language is in Settings too', at.h >= 30 && at.first, JSON.stringify(at));
   await side.context().close();
 
   // No fr.js at all: a copy of the page on its own.
@@ -863,6 +1018,8 @@ await wk.close();
     await p.waitForTimeout(300);
     return {p, ctx, net, queue: () => p.evaluate(() => JSON.parse(localStorage.getItem('xk8-feedback-queue') ?? '[]').length)};
   }
+  /** A phone has no feedback button in its top bar: Send feedback is in Settings. */
+  const openFb = async (p) => { await p.locator('.top-menu').tap(); await p.locator('.menu-feedback').tap(); };
   const STEP = {mode: 'jobs', job: {id: 'brake-pads-front', step: 2}, selected: null};
   const SCREENS = [['Explore', {mode: 'explore', job: null, selected: null}], ['Run', {mode: 'run', job: null}], ['Jobs', {mode: 'jobs', job: null}], ['a step', STEP], ['Diagnose', {mode: 'diagnose', job: null}], ['Plan', {mode: 'plan', job: null}], ['a part', {mode: 'explore', job: null, selected: 'brakes.caliper-front'}]];
   /** On top of whatever is under it, and touching no other control. */
@@ -878,13 +1035,18 @@ await wk.close();
   for (const [shape, device] of [['phone', {viewport: {width: 390, height: PHONE_H}, deviceScaleFactor: 2, hasTouch: true, isMobile: true}], ['desktop', {viewport: {width: 1440, height: 900}}]]) {
     const {p, ctx, net} = await fbPage(browser, device, '#/explore?v=4.0-na-coupe-1999');
     const bad = [];
-    for (const [name, patch] of SCREENS) {
+    for (const [name, patch] of shape === 'phone' ? [] : SCREENS) {
       await p.evaluate((x) => window.__xk8.store.set(x), patch);
       await p.waitForTimeout(250);
       const c = await clear(p);
       if (!c.ok) bad.push(`${name}: ${c.detail}`);
     }
-    check(`feedback button is clear of every control on every screen, ${shape}`, !bad.length, bad.join(' | '));
+    if (shape === 'phone') {
+      check('on a phone the top bar has no feedback button', !(await p.locator('.fb-btn').isVisible()));
+      await p.locator('.top-menu').tap();
+      check('and Send feedback is in Settings', await p.locator('.menu-feedback').isVisible());
+      await p.keyboard.press('Escape');
+    } else check(`feedback button is clear of every control on every screen, ${shape}`, !bad.length, bad.join(' | '));
     check(`nothing is sent until someone presses Send, ${shape}`, net.posts.length === 0 && net.other === 0, `${net.posts.length} ${net.other}`);
     await ctx.close();
   }
@@ -892,7 +1054,7 @@ await wk.close();
   // the form, on a phone
   {
     const {p, ctx, net, queue} = await fbPage(browser, {viewport: {width: 390, height: PHONE_H}, deviceScaleFactor: 2, hasTouch: true, isMobile: true}, '#/plan?v=4.0-na-coupe-1999');
-    await p.locator('.fb-btn').tap();
+    await openFb(p);
     await p.waitForSelector('.dlg-feedback');
     await p.waitForTimeout(450); // the dialog's rise
     check('the button opens the form with three big choices', await p.locator('.fb-choice').count() === 3 && (await p.locator('.fb-choice').first().boundingBox()).height >= 44);
@@ -917,7 +1079,7 @@ await wk.close();
     await p.waitForTimeout(100);
     check('and it closes', await p.locator('.dlg-feedback').count() === 0);
 
-    await p.locator('.fb-btn').tap();
+    await openFb(p);
     await p.locator('.fb-choice', {hasText: 'Thank you'}).tap();
     await p.click('.fb-send');
     await p.waitForSelector('.fb-done');
@@ -961,7 +1123,7 @@ await wk.close();
 
     // when it does not go
     const trySend = async (text) => {
-      await p.locator('.fb-btn').tap();
+      await openFb(p);
       await p.locator('.fb-choice', {hasText: 'Something is wrong'}).tap();
       await p.fill('#fb-message', text);
       await p.click('.fb-send');
@@ -1045,8 +1207,6 @@ await wk.close();
   {
     const engine = await webkit.launch();
     const {p, ctx, net, queue} = await fbPage(engine, PHONE, '#/job/brake-pads-front/3?v=4.0-na-coupe-1999');
-    const c = await clear(p);
-    check('WebKit: the button is clear in a step', c.ok, c.detail);
     await p.evaluate(() => document.querySelector('.fb-here').scrollIntoView());
     await p.locator('.fb-here').tap();
     await p.waitForSelector('.dlg-feedback');
@@ -1057,7 +1217,7 @@ await wk.close();
     check('WebKit: it sends', net.posts[0]?.message === 'From WebKit' && net.posts[0].aboutKind === 'step', JSON.stringify(net.posts[0])?.slice(0, 120));
     await p.tap('.fb-done .fb-send');
     net.reply = () => 'abort';
-    await p.locator('.fb-btn').tap();
+    await openFb(p);
     await p.locator('.fb-choice', {hasText: 'I have an idea'}).tap();
     await p.fill('#fb-message', 'Held in WebKit');
     await p.tap('.fb-send');
@@ -1212,7 +1372,7 @@ await wk.close();
   const home = await open({viewport: {width: 1440, height: 900}}, '#/explore?v=4.0-na-coupe-1999');
   await home.evaluate(() => window.__xk8.store.set({linked: null, chosen: true}));
   await home.waitForTimeout(200);
-  check('with no mileage the home asks for it', /Enter your mileage/.test(await home.textContent('.ex-due')));
+  check('with no mileage the home has no service row, and no newcomer choices once the car is chosen', await home.locator('.ex-due, .choice').count() === 0);
   await home.evaluate(() => localStorage.setItem('xk8-workshop-plan', JSON.stringify({miles: 29400, lastMiles: 20100, lastDate: new Date(Date.now() - 300 * 864e5).toISOString().slice(0, 10)})));
   await home.reload();
   await home.waitForFunction(() => window.__xk8, null, {timeout: 120000});
