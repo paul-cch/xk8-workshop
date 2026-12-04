@@ -74,8 +74,9 @@ const css = fs.readFileSync(path.join(ROOT, 'src/stage/stage.css'), 'utf8');
 const html = `<!doctype html><meta charset="utf-8"><title>powertrain harness</title><style>${css}html,body{margin:0;height:100%;background:#eceef0}#app{position:fixed;inset:0}#stage{width:100%;height:100%;display:block}</style><div id="app"><canvas id="stage"></canvas><div id="ui"></div><div id="boot"></div></div><script>window.__xk8boot={data:Promise.resolve(${JSON.stringify(JSON.stringify(all)).replace(/<\//g, '<\\/')})}</script><script type="module">${res.outputFiles[0].text.replace(/<\/script/g, '<\\/script')}</script>`;
 fs.mkdirSync(OUT, {recursive: true});
 const PAGE = names.some((n) => SHOTS[n].page);
-const page = PAGE ? `${APP}index.html?tier=high` : `file://${path.join(OUT, 'powertrain.html')}`;
-if (!PAGE) fs.writeFileSync(page, html);
+const own = path.join(OUT, 'powertrain.html');
+if (!PAGE) fs.writeFileSync(own, html);
+const page = PAGE ? `${APP}index.html?tier=high` : `file://${own}`;
 
 const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 const p = await (await browser.newContext({viewport: {width: 1280, height: 860}})).newPage();
