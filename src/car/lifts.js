@@ -123,7 +123,7 @@ export const CLEARS = {
   'cooling.octopus-hose': ["cooling.heater-hoses","electrical.wiper-motor","fuel.accelerator-cable","hvac.cabin-filter","induction.egr-valve","induction.outlet-elbow"],
   'cooling.radiator': ["body.cruciform-brace","cooling.bottom-hose","cooling.radiator-oring-set","cooling.radiator-top-panel","cooling.top-hose","engine.oil-filter","front-suspension.crossbeam","front-suspension.subframe-bush","hvac.compressor","induction.air-box-cover","induction.air-cleaner","induction.sc-coolant-pipe"],
   'cooling.radiator-drain-plug': ["cooling.radiator"],
-  'cooling.radiator-top-panel': ["body.shell","induction.air-box-cover"],
+  'cooling.radiator-top-panel': ["body.bonnet","body.shell","induction.air-box-cover"],
   'cooling.tee-piece': ["engine.engine-cover","induction.induction-elbow","induction.outlet-elbow","induction.throttle-body"],
   'cooling.thermostat': ["cooling.bypass-hose","cooling.crossover-pipe","cooling.thermostat-housing","cooling.thermostat-oring","engine.engine-cover","fuel.fuel-rail","induction.inlet-manifold","induction.sc-coolant-pipe","induction.supercharger","induction.throttle-body"],
   'cooling.thermostat-housing': ["cooling.bypass-hose","cooling.coolant-temp-sensor","cooling.crossover-pipe","cooling.thermostat","cooling.thermostat-housing-seal","cooling.top-hose","cooling.water-pump","fuel.fuel-rail","induction.inlet-manifold","induction.sc-coolant-pipe","induction.supercharger","induction.throttle-body","induction.throttle-body-gasket"],
