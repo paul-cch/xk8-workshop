@@ -42,7 +42,7 @@ else {
 
 // A deployment without the server files switches the feedback server off, so refuse rather than publish half a site.
 // And a folder with the workshop in it is the apps' build, not the site.
-const missing = ['index.html', 'privacy.html', 'support.html', ...SERVER].filter((f) => !fs.existsSync(path.join(dir, f)));
+const missing = ['index.html', 'privacy.html', 'support.html', 'sw.js', ...SERVER].filter((f) => !fs.existsSync(path.join(dir, f)));
 if (missing.length || fs.existsSync(path.join(dir, 'workshop.js'))) {
   console.error(missing.length ? `${dir} has no ${missing.join(' or ')}. Build it with node tools/site.mjs.` : `${dir} holds the apps' files. The site is built by node tools/site.mjs.`);
   process.exit(1);

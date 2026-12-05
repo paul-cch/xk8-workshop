@@ -1,6 +1,6 @@
 # Status
 
-Cutaway Garage is an iPhone and Android app. The iPhone app is on TestFlight, builds 1.0.0 (1) to (6). Neither app is in
+Cutaway Garage is an iPhone and Android app. The iPhone app is on TestFlight, builds 1.0.0 (1) to (7). Neither app is in
 a store yet.
 
 ## App only, since 4 December 2026
@@ -10,9 +10,15 @@ the single-file page, its service worker, manifest, icons and share card, printi
 code that told an app from a website. `npm run build` writes only the files the apps carry. What is left online is the
 site behind the apps: a home page, the privacy and help pages, and the feedback inbox, built by `npm run site`.
 
-Nothing was deployed with this change. Until the next deploy, https://xk8.paulcouach.com still serves the last web
-version of the workshop, deployment `2a1099c7` of 1 December. The next deploy replaces it with the home, privacy and
-help pages, and the feedback server stops taking messages from a copy of the old page saved to disk.
+The site went live on 5 December 2026, deployment `f0d26ecf`, when Paul said to: https://xk8.paulcouach.com now serves
+the home, privacy and help pages, and the feedback server no longer takes messages from a copy of the old page saved to
+disk. TestFlight build 1.0.0 (7) was archived from the same code that day.
+
+The site also carries a `sw.js`. The old web workshop kept itself in the browser's cache through a service worker and
+answered from that cache first, so a browser that had visited would have gone on showing the old workshop at the home
+address. This `sw.js` takes that worker's place, empties the cache, removes itself and loads the page again. Tried in
+Chromium against a copy of the old site: the old workshop shows once more, then the home page, with no worker and no
+cache left. Keep it in the site: `tools/deploy.mjs` refuses a folder without it.
 
 The sections below this one are a record of earlier work. Where they speak of the website, the page or a release build,
 they describe what existed then.

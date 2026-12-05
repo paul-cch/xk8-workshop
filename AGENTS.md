@@ -39,7 +39,7 @@ Node 22 or later, then `npm install`. Playwright's Chromium and WebKit are neede
 | `npm run test:jobs` | builds, then steps through every job and sweeps each lifted part. Exits 1 today on 5 known lift crossings, see `docs/status.md` | 12 min |
 | `npm run shots` | builds, then screenshots the default states to `dist-shots/`. Pass options after `--` | 20 s |
 | `npm run mobile:sync` | copies the name from `src/brand.js` into both projects, builds `dist/` and copies it into `android/` and `ios/` | 3 s |
-| `npm run site` | writes `dist-site/`: the home, privacy and help pages in both languages, and the feedback server | 1 s |
+| `npm run site` | writes `dist-site/`: the home, privacy and help pages in both languages, the feedback server, and the `sw.js` that clears the old web workshop out of a browser that visited it | 1 s |
 | `npm run deploy` | builds the site, then publishes it to Cloudflare Pages. Only when Paul asks, see Deploy | a few seconds |
 
 There is no dev server, and `dist/index.html` does not open from a file. To look at a change, use `npm run shots` or a
@@ -135,8 +135,8 @@ CLOUDFLARE_API_TOKEN=<token> CLOUDFLARE_ACCOUNT_ID=<account> npm run deploy
 `tools/deploy.mjs` runs `tools/site.mjs` into a folder of its own, gets an upload token, uploads the pages, then creates
 the deployment on branch `main` with `_worker.js` and `_routes.json` attached as multipart fields, and prints its URL. The
 API token needs Account > Cloudflare Pages > Edit. Without the two variables it says what it needs and exits 2. It refuses a
-folder that lacks `_worker.js` or `_routes.json`, because a deployment without them switches the feedback server off, and
-a folder that holds the apps' files.
+folder that lacks `_worker.js` or `_routes.json`, because a deployment without them switches the feedback server off, a
+folder without `sw.js`, and a folder that holds the apps' files.
 
 - `npm run deploy -- --dry-run` builds the site and prints the manifest and the size of each field, and sends nothing.
 - `node tools/deploy.mjs <folder>` deploys a folder `tools/site.mjs` already wrote.
