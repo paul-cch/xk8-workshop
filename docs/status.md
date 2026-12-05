@@ -1,6 +1,6 @@
 # Status
 
-Cutaway Garage is an iPhone and Android app. The iPhone app is on TestFlight, builds 1.0.0 (1) to (7). Neither app is in
+Cutaway Garage is an iPhone and Android app. The iPhone app is on TestFlight, builds 1.0.0 (1) to (8). Neither app is in
 a store yet.
 
 ## App only, since 4 December 2026
