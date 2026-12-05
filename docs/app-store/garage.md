@@ -33,7 +33,7 @@ Not changed, because nothing permanent hangs on them and each has a cost:
 | Thing | Where | Cost of changing |
 |---|---|---|
 | The app's internal address, `xk8-workshop.localhost` | `capacitor.config.json`, and the allowed origins in `worker/_worker.js` | The worker must be deployed with the new address first, or app feedback is refused |
-| The website, `xk8.paulcouach.com` | DNS, the Cloudflare Pages project `xk8-workshop`, `SITE` in `src/pages/site.js`, the feedback address in `src/ui/feedback.js` | A new address needs the worker, the store listing and old links to follow |
+| The site behind the apps, `xk8.paulcouach.com` | DNS, the Cloudflare Pages project `xk8-workshop`, `SITE` in `src/pages/site.js`, the feedback address in `src/ui/feedback.js` | A new address needs the worker and the store listing to follow, and apps already installed keep posting to the old one |
 | Storage keys `xk8-workshop`, `xk8-workshop-plan`, `xk8-feedback-queue` | `src/state.js`, `src/ui/plan.js`, `src/ui/feedback.js` | Renaming loses what people have saved |
 | `XK8_UPLOAD_KEYSTORE`, `XK8_UPLOAD_PASSWORD` | `android/app/build.gradle` | None, only names |
 | The test hook `window.__xk8` | `src/main.js`, every tool in `tools/` | None for users. It is in 28 files |
@@ -52,15 +52,16 @@ Measured on 30 November 2026.
 | The store and links, `src/state.js` | 237 lines | The car in a link is `v=4.0-na-coupe-1999`. The pattern, the default car and the saved-value check are written for these engines and bodies |
 | The words, `i18n/` | 10,270 strings | 649 name the car or the maker. Nearly all the rest are this car's data. About 1,100 are interface text |
 | The feedback worker | 368 lines | One function turns the car code into words for the inbox. The rest is general |
-| The page | 950 KB of a 1 MB limit | One car nearly fills it. A second cannot ride in the same page |
+| The app's files, `dist/` | 4.3 MB: code 1.15 MB, data 1.66 MB, French 1.37 MB | No size limit applies inside an app. The limit of 1 MB went with the web version on 4 December 2026 |
 
 ## The smallest "car as a pack" change
 
 1. **Give a car a folder.** `cars/x100/` holding what is now `data/`, `src/car/`, and that car's description of its own
    variants: the choices, the code in a link, the default, the name to show. Everything outside the folder asks the
    pack instead of knowing.
-2. **Load a pack on demand.** The page keeps the stage, the interface and the list of cars. A car's model and data
-   arrive as their own file when it is chosen, the way French does today. This is what the 1 MB limit forces.
+2. **Load a pack on demand.** The app keeps the stage, the interface and the list of cars. A car's model and data
+   are their own files inside the app, read when the car is chosen, the way French is today, so a phone parses only
+   the car on show.
 3. **Put the car in the link and in what is saved.** `#/x100/explore?v=...`, with old links read as the X100. Saved
    progress is kept per car.
 4. **Move the forty or so mentions** in `src/ui/`, `src/data.js` and the worker behind the pack.

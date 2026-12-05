@@ -1,15 +1,19 @@
-// The site's two plain pages, each in English and French: privacy.html and confidentialite.html, support.html and
-// assistance.html. Cloudflare Pages serves them without the .html. tools/build.mjs calls writePages() on every website
-// build; the words are in src/pages/, and the French comes from i18n/fr like the rest. No script runs on the privacy
-// page. The help page has one, which shows its form and posts it to the feedback inbox.
+// The site's three plain pages, each in English and French: a home page (index.html, accueil.html), privacy.html and
+// confidentialite.html, support.html and assistance.html. Cloudflare Pages serves them without the .html.
+// tools/site.mjs calls writePages(); the words are in src/pages/, and the French comes from i18n/fr like the rest. Only
+// the help page runs a script, which shows its form and posts it to the feedback inbox.
 import fs from 'node:fs';
 import path from 'node:path';
-import {DOC_TITLE} from '../src/i18n.js';
+import {DOC_DESC, DOC_TITLE} from '../src/i18n.js';
 import {PRIVACY} from '../src/pages/privacy.js';
-import {PATHS, SITE} from '../src/pages/site.js';
+import {DISCLAIMER, PATHS, SITE} from '../src/pages/site.js';
 import {FORM, SUPPORT} from '../src/pages/support.js';
 
-const PAGES = {privacy: PRIVACY, support: SUPPORT};
+// The home page says what the workshop is and where its two other pages are. It gains the links to the stores once the
+// apps are in them.
+const HOME = {title: null, blocks: [['p', DOC_DESC], ['a', '/support', SUPPORT.title], ['a', '/privacy', PRIVACY.title], ['p', DISCLAIMER]]};
+const PAGES = {home: HOME, privacy: PRIVACY, support: SUPPORT};
+const FAVICON = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' rx='6' fill='#eceef0'/><circle cx='16' cy='16' r='8.5' fill='none' stroke='#14342b' stroke-width='5' stroke-dasharray='3 1.45'/><circle cx='16' cy='16' r='2.6' fill='#f2570b'/></svg>";
 const MAX = {message: 2000, contact: 200}; // as in worker/_worker.js
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', '\'': '&#39;'}[c]));
 const file = (name, lang) => `${PATHS[name][lang]}.html`;
@@ -79,25 +83,28 @@ function block(lang, say, [kind, a, b]) {
   return a.startsWith('/') ? `<p><a href="${file(a.slice(1), lang)}">${esc(say(b))}</a></p>` : `<p><a href="${esc(a)}" rel="noopener noreferrer">${esc(say(b))}</a></p>`;
 }
 
-function page(name, lang, {fr, site, favicon}) {
+function page(name, lang, fr) {
   const bare = (s) => (s.includes('|') ? s.slice(0, s.indexOf('|')) : s);
   const say = (s, vars = {app: DOC_TITLE}) => ((lang === 'fr' ? fr[s] : null) ?? bare(s)).replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
   const p = PAGES[name], other = lang === 'fr' ? 'en' : 'fr';
   const date = p.updated && new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(p.updated));
-  const address = (l) => `${site}${PATHS[name][l]}`;
+  const address = (l) => `${SITE}/${name === 'home' && l === 'en' ? '' : PATHS[name][l]}`;
   return `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<title>${esc(say(p.title))} · ${esc(DOC_TITLE)}</title>
+<title>${p.title ? `${esc(say(p.title))} · ` : ''}${esc(DOC_TITLE)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-${site ? `<link rel="canonical" href="${address(lang)}">\n<link rel="alternate" hreflang="${lang}" href="${address(lang)}">\n<link rel="alternate" hreflang="${other}" href="${address(other)}">\n` : ''}<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(favicon)}">
+<link rel="canonical" href="${address(lang)}">
+<link rel="alternate" hreflang="${lang}" href="${address(lang)}">
+<link rel="alternate" hreflang="${other}" href="${address(other)}">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(FAVICON)}">
 <style>${CSS}</style>
 </head>
 <body>
-<header><a class="brand" href="index.html">${esc(DOC_TITLE)}</a><a href="${file(name, other)}" lang="${other}" hreflang="${other}">${other === 'fr' ? 'Français' : 'English'}</a></header>
+<header><a class="brand" href="${file('home', lang)}">${esc(DOC_TITLE)}</a><a href="${file(name, other)}" lang="${other}" hreflang="${other}">${other === 'fr' ? 'Français' : 'English'}</a></header>
 <main>
-<h1>${esc(say(p.title))}</h1>
+<h1>${esc(p.title ? say(p.title) : DOC_TITLE)}</h1>
 ${p.blocks.map((x) => block(lang, say, x)).join('\n')}
 ${date ? `<p class="soft">${esc(say('Last updated {date}', {date}))}</p>` : ''}
 </main>
@@ -106,11 +113,11 @@ ${date ? `<p class="soft">${esc(say('Last updated {date}', {date}))}</p>` : ''}
 `;
 }
 
-/** Writes the four pages into dir and returns their names. fr is the {english: french} table of the build. */
-export function writePages(dir, opts) {
+/** Writes the six pages into dir and returns their names. fr is the {english: french} table: french() in tools/french.mjs. */
+export function writePages(dir, fr) {
   const written = [];
   for (const name of Object.keys(PAGES)) for (const lang of ['en', 'fr']) {
-    fs.writeFileSync(path.join(dir, file(name, lang)), page(name, lang, opts));
+    fs.writeFileSync(path.join(dir, file(name, lang)), page(name, lang, fr));
     written.push(file(name, lang));
   }
   return written;

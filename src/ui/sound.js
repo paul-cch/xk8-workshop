@@ -3,7 +3,7 @@
 // separate pipes are the burble. Sound only: every number here is a by-ear estimate and none of it is shown as a fact.
 //
 // A short loop of a few engine cycles is rendered in advance at three engine speeds, then played back at the rate that
-// matches the live rpm, so nothing here needs a worklet and it works from file://. It runs in an OfflineAudioContext too.
+// matches the live rpm, so nothing here needs a worklet. It runs in an OfflineAudioContext too.
 import {firingTable} from '../sim/kin.js';
 
 /** Engine speeds the pulse loops are rendered at. Between them the layers crossfade. */

@@ -12,7 +12,6 @@ import * as jobs from './jobs.js';
 import * as diagnose from './diagnose.js';
 import * as plan from './plan.js';
 import * as feedback from './feedback.js';
-import {installed} from '../mobile.js';
 import {icon, nav} from './jobs.js';
 import {firstNotice, openPrivacy} from './pages.js';
 import {openPicker} from './picker.js';
@@ -584,7 +583,7 @@ export function mount(el, app) {
   /** What sits under the top bar: a car from someone else's link, and the way back to a job in hand. */
   function paintBanner(s) {
     const rows = [];
-    if (app.noGL) rows.push(h('div.banner-row', h('span.banner-text', t('The 3D view is not available in this browser. Every torque, job, fault and part number still works.'))));
+    if (app.noGL) rows.push(h('div.banner-row', h('span.banner-text', t('The 3D view is not available on this phone. Every torque, job, fault and part number still works.'))));
     if (s.linked) {
       const own = s.linked.own;
       const car = carYear(s.variant);
@@ -668,7 +667,7 @@ export function mount(el, app) {
   function offerHint() {
     const s = store.get();
     if (s.hinted || app.noGL || s.mode !== 'explore' || s.selected) return;
-    if (installed && !s.warned) return; // the first-launch notice is up: the hint comes once it is answered
+    if (!s.warned) return; // the first-launch notice is up: the hint comes once it is answered
     hint.hidden = false;
     if (rail === false && introOn && introEl?.offsetHeight) { hint.style.top = `${Math.round(introEl.getBoundingClientRect().bottom) + 6}px`; hint.style.bottom = 'auto'; } // between the heading and the car, not across the car
     store.set({hinted: true});
@@ -818,7 +817,7 @@ export function mount(el, app) {
     root.classList.toggle('garage', on);
     if (say) {
       const awake = await keepAwake(on);
-      if (on) toast(awake ? t('Large text on. The screen stays on.') : t('Large text on. This browser cannot keep the screen on: turn off auto-lock.'));
+      if (on) toast(awake ? t('Large text on. The screen stays on.') : t('Large text on. This phone cannot keep the screen on: turn off auto-lock.'));
     } else if (on) keepAwake(true);
     requestAnimationFrame(layout);
   }
@@ -854,6 +853,6 @@ export function mount(el, app) {
   paintStep(s);
   if (rail === false && !stepOn) sheet.to(entryHeight(s));
   offerHint();
-  if (installed) firstNotice(app);
+  firstNotice(app);
   document.fonts?.ready?.then(layout);
 }

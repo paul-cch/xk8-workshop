@@ -7,11 +7,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright';
+import {APP, launch} from './app.mjs';
 import {convertTorqueText, data, formatTorque, initData, translateData} from '../src/data.js';
 import {useLanguage} from '../src/i18n.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const url = (hash) => `file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}${hash}`;
+const url = (hash) => `${APP}index.html${hash}`;
 const GROUPS = ['ui', 'jobs', 'parts', 'dtc', 'reference', 'advice', 'terms'];
 const dict = Object.assign({}, ...GROUPS.map((g) => JSON.parse(fs.readFileSync(path.join(ROOT, `i18n/fr/${g}.json`)))));
 let fails = 0;
@@ -52,7 +53,7 @@ useLanguage('en', null);
 translateData((x) => x);
 
 // ---- the page ---------------------------------------------------------------------------------
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 const errors = [];
 const open = async (ctx, hash) => {
   const p = await ctx.newPage();

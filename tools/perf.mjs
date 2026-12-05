@@ -5,20 +5,20 @@
 // Phone tier: 390 x 844, touch, 3x, tier low as a touch device boots, with the CPU throttled 4x through CDP. That is an
 // emulation of a mid phone's CPU on this GPU. It is not a phone: GPU fill rate is still the M3's.
 import {chromium} from 'playwright';
+import {APP, DIST, launch} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FILE = path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html');
 const PROFILES = {
   desktop: {device: {viewport: {width: 1440, height: 900}, deviceScaleFactor: 2}, throttle: 1, query: ''},
   laptop: {device: {viewport: {width: 1280, height: 720}, deviceScaleFactor: 2}, throttle: 1, query: ''},
   phone: {device: {viewport: {width: 390, height: 844}, deviceScaleFactor: 3, hasTouch: true, isMobile: true}, throttle: 4, query: ''},
 };
 const only = process.argv[2];
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
-const out = {size: fs.statSync(FILE).size};
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const out = {size: fs.statSync(path.join(DIST, 'workshop.js')).size}; // the code both apps carry
 
 async function measure(name, p) {
   const ctx = await browser.newContext(p.device);
@@ -29,7 +29,7 @@ async function measure(name, p) {
   const cdp = await ctx.newCDPSession(page);
   if (p.throttle > 1) await cdp.send('Emulation.setCPUThrottlingRate', {rate: p.throttle});
   const t0 = Date.now();
-  await page.goto(`file://${FILE}${p.query}`);
+  await page.goto(`${APP}index.html${p.query}`);
   // Interactive: the interface is up and the loading cover is going. Whole: every form of every part is built, the moment
   // window.__xk8 appears. The other cars' forms finish after the first frame, so the two differ by that.
   await page.waitForFunction(() => document.querySelector('#boot.gone') || (!document.querySelector('#boot') && window.__xk8), null, {timeout: 120000, polling: 16});

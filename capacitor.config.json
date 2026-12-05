@@ -1,7 +1,7 @@
 {
   "appId": "com.paulcouach.garage",
   "appName": "Cutaway Garage",
-  "webDir": "dist-mobile",
+  "webDir": "dist",
   "backgroundColor": "#eceef0",
   "server": {
     "hostname": "xk8-workshop.localhost"

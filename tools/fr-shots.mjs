@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // The page in French on the three shapes that matter: iPhone portrait and landscape in WebKit, and a desktop in Chromium. One
-// screenshot of each main screen, plus print views, under dist-shots/<out>/. Exit 0 proves nothing: read the PNGs.
+// screenshot of each main screen, plus the PDF cards, under dist-shots/<out>/. Exit 0 proves nothing: read the PNGs.
 //   node tools/fr-shots.mjs [--out final-owner/shots] [--only phone|landscape|desktop] [--states first,explore]
 import {chromium, devices, webkit} from 'playwright';
+import {APP, launch, sharedPdf} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,7 +12,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = path.join(ROOT, 'dist-shots', arg('out', 'fr-shots'));
 fs.mkdirSync(OUT, {recursive: true});
-const page = `file://${path.join(ROOT, 'dist/index.html')}#/explore?v=4.2-sc-coupe-2004&l=fr`;
+const page = `${APP}index.html#/explore?v=4.2-sc-coupe-2004&l=fr`;
 const SHAPES = {
   phone: {engine: webkit, ctx: {...devices['iPhone 14'], viewport: {width: 390, height: 844}}},
   landscape: {engine: webkit, ctx: {...devices['iPhone 14'], viewport: {width: 844, height: 390}}},
@@ -47,7 +48,7 @@ const clipped = () => {
 
 for (const [name, shape] of Object.entries(SHAPES)) {
   if (only && only !== name) continue;
-  const browser = await shape.engine.launch(shape.launch);
+  const browser = await launch(shape.engine, shape.launch);
   const ctx = await browser.newContext(shape.ctx);
   const p = await ctx.newPage();
   p.on('pageerror', (e) => console.log(`${name} pageerror: ${e.message}`));
@@ -87,25 +88,24 @@ for (const [name, shape] of Object.entries(SHAPES)) {
   await shot('plan-torques');
   await p.click('[data-fk="tab-upgrades"]').catch(() => {});
   await shot('plan-upgrades');
-  if (name === 'desktop') { // print views: what the page lays out for paper
+  if (name === 'desktop') { // the cards the app shares as PDFs
+    const card = await p.context().newPage();
+    const pdf = async (file) => {
+      const html = await sharedPdf(p);
+      if (!html) { console.log(`no card for ${file}`); return; }
+      await card.setContent(html);
+      await card.pdf({path: path.join(OUT, `${file}.pdf`), format: 'A4'});
+      await card.screenshot({path: path.join(OUT, `${file}.png`), fullPage: true});
+    };
     await set({mode: 'jobs', job: {id: 'brake-pads-front', step: null}});
     await p.waitForTimeout(500);
-    await p.evaluate(() => dispatchEvent(new Event('beforeprint')));
-    await p.emulateMedia({media: 'print'});
-    await p.pdf({path: path.join(OUT, 'print-job.pdf'), format: 'A4'});
-    await p.screenshot({path: path.join(OUT, 'print-job.png'), fullPage: true});
-    await p.emulateMedia({media: 'screen'});
-    await p.evaluate(() => { dispatchEvent(new Event('afterprint')); document.getElementById('ws-print')?.replaceChildren(); });
+    await pdf('pdf-job');
     await p.click('[data-fk="addlist"]');
     await set({mode: 'plan', job: null});
-    for (const [tab, file] of [['inspect', 'print-inspection'], ['list', 'print-list']]) {
+    for (const [tab, file] of [['inspect', 'pdf-inspection'], ['list', 'pdf-list']]) {
       await p.click(`[data-fk="tab-${tab}"]`).catch((e) => console.log(`no tab ${tab}: ${e.message.split('\n')[0]}`));
       await p.waitForTimeout(400);
-      await p.evaluate(() => dispatchEvent(new Event('beforeprint')));
-      await p.emulateMedia({media: 'print'});
-      await p.pdf({path: path.join(OUT, `${file}.pdf`), format: 'A4'});
-      await p.emulateMedia({media: 'screen'});
-      await p.evaluate(() => { dispatchEvent(new Event('afterprint')); document.getElementById('ws-print')?.replaceChildren(); });
+      await pdf(file);
     }
   }
   await browser.close();

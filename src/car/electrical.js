@@ -66,6 +66,7 @@ export function build(ctx) {
     return registry.add(id, g, opts);
   };
   const dim = (id) => data.parts.byId.get(id)?.dimensions ?? {};
+  addMaterial('capBlue', new THREE.MeshStandardMaterial({color: '#2c9fe2', roughness: 0.38, envMapIntensity: 0.8})); // the washer filler's cap
   addMaterial('redBoot', new THREE.MeshStandardMaterial({color: '#5e2422', roughness: 0.75})); // road dirt on a battery lead: a bright red line under the car drew the eye
 
   // Battery: right of the boot floor, its sizes from the data. Height is not in data: DIN 88 Ah group 49, est. from sng-p028.

@@ -1,7 +1,6 @@
 // Small shared UI parts: an element builder, the provenance badge and its dialog, torque blocks with the loud warning,
 // copy buttons, segmented controls and sliders. Any panel can import these. The shell also puts them on app.ui.
 import {appliesStatus, convertTorqueText, data, en, formatTorque, forVariant, isManualCopy, provenance} from '../data.js';
-import {installed} from '../mobile.js';
 import {N, t} from '../i18n.js';
 
 /** h('button.row.on', {onclick, 'aria-label': 'x'}, 'text', node, [more]). Text goes in as text, never as HTML. */
@@ -110,7 +109,7 @@ export function showProvenance(rec, {title = t('Where this comes from'), file = 
       value && h('p.prov-value', value),
       h('p.prov-conf', [h('span', {class: `prov prov-${level} still`}, (provenance(rec).scope ?? CONF[level]).word), ' ', (provenance(rec).scope ?? CONF[level]).says]),
       extra,
-      sources.length ? h('ul.prov-src', sources.map((s) => h('li', [h('b', s.title), h('span', [s.publisher, s.kind && t(SOURCE_KIND[s.kind] ?? s.kind)].filter(Boolean).join(', ')), s.url && !(installed && isManualCopy(s)) && h('a', {href: s.url, target: '_blank', rel: 'noopener noreferrer'}, s.url.replace(/^https?:\/\//, ''))])))
+      sources.length ? h('ul.prov-src', sources.map((s) => h('li', [h('b', s.title), h('span', [s.publisher, s.kind && t(SOURCE_KIND[s.kind] ?? s.kind)].filter(Boolean).join(', ')), s.url && !isManualCopy(s) && h('a', {href: s.url, target: '_blank', rel: 'noopener noreferrer'}, s.url.replace(/^https?:\/\//, ''))])))
         : level !== 'estimated' && h('p.prov-note', t('No source is recorded for this figure.')),
       rec.note && h('details.ws-more.prov-research', [h('summary', t('Research notes')), h('p.prov-note', rec.note)]),
     ],
@@ -201,7 +200,7 @@ export function copyButton(text, name = text) {
     const ok = await copyText(text);
     b.textContent = ok ? t('Copied') : t('Failed');
     b.classList.toggle('done', ok);
-    toast(ok ? t('Copied {name}', {name}) : t('This browser blocked the copy'));
+    toast(ok ? t('Copied {name}', {name}) : t('The copy did not work'));
     setTimeout(() => { b.textContent = t('Copy'); b.classList.remove('done'); }, 1400);
   });
   return b;

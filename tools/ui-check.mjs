@@ -2,6 +2,7 @@
 // Drives the real page at the four target viewports and writes screenshots of the frame, Explore and Run to
 // dist-shots/ui/. Exits 1 on any console error. Use with: node tools/ui-check.mjs [--vp phone,tablet] [--only first,part]
 import {chromium} from 'playwright';
+import {APP, launch} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -21,7 +22,7 @@ const pickVps = arg('vp') ?? Object.keys(VPS);
 const only = arg('only');
 const want = (n) => !only || only.includes(n);
 
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 let bad = 0;
 for (const name of pickVps) {
   const ctx = await browser.newContext({...VPS[name], permissions: ['clipboard-read', 'clipboard-write']});
@@ -29,7 +30,7 @@ for (const name of pickVps) {
   const errors = [];
   p.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   p.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
-  await p.goto(`file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}`);
+  await p.goto(`${APP}index.html`);
   await p.waitForFunction(() => window.__xk8 || document.querySelector('#boot')?.textContent.startsWith('The workshop did not'), null, {timeout: 120000});
   const shot = async (n) => { await p.evaluate(() => window.__xk8.settle(1500)); await p.screenshot({path: path.join(OUT, `${name}-${n}.png`)}); console.log(`${name}-${n}`); };
   const set = (patch) => p.evaluate((x) => window.__xk8.store.set(x), patch);

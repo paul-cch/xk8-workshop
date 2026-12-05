@@ -1,6 +1,27 @@
 # Status
 
-Live at https://xk8.paulcouach.com, under the name Cutaway Garage since 1 December 2026. The older address, https://xk8-workshop.pages.dev, serves the same site.
+Cutaway Garage is an iPhone and Android app. The iPhone app is on TestFlight, builds 1.0.0 (1) to (7). Neither app is in
+a store yet.
+
+## App only, since 4 December 2026
+
+Paul asked for the repository to be the app and not a website. The web version of the workshop is gone from the code:
+the single-file page, its service worker, manifest, icons and share card, printing from a browser, and the branch in the
+code that told an app from a website. `npm run build` writes only the files the apps carry. What is left online is the
+site behind the apps: a home page, the privacy and help pages, and the feedback inbox, built by `npm run site`.
+
+The site went live on 5 December 2026, deployment `f0d26ecf`, when Paul said to: https://xk8.paulcouach.com now serves
+the home, privacy and help pages, and the feedback server no longer takes messages from a copy of the old page saved to
+disk. TestFlight build 1.0.0 (7) was archived from the same code that day.
+
+The site also carries a `sw.js`. The old web workshop kept itself in the browser's cache through a service worker and
+answered from that cache first, so a browser that had visited would have gone on showing the old workshop at the home
+address. This `sw.js` takes that worker's place, empties the cache, removes itself and loads the page again. Tried in
+Chromium against a copy of the old site: the old workshop shows once more, then the home page, with no worker and no
+cache left. Keep it in the site: `tools/deploy.mjs` refuses a folder without it.
+
+The sections below this one are a record of earlier work. Where they speak of the website, the page or a release build,
+they describe what existed then.
 
 ## Mobile app trial
 
@@ -124,7 +145,7 @@ Run on 2 and 3 November 2026 on an Apple M3. The commands are in `AGENTS.md`.
 | Job walk, desktop | 86 runs of 43 jobs, 819 steps, 0 issues |
 | Job walk, phone | 10 runs of 5 jobs, 103 steps, 0 issues |
 | Assembly, all variants | 0 console errors |
-| Page size | 974 KB raw, 696 KB gzipped, inside the 1 MB budget. `dist/fr.js` 1.36 MB raw, 431 KB gzipped |
+| Size inside the apps | `workshop.js` 1.15 MB, `workshop.json` 1.66 MB, `fr.js` 1.37 MB, `index.html` 93 KB |
 | Phone tier, emulated | interactive 1.9 s, whole car 2.4 s, 60 fps |
 
 `tools/job-walk.mjs` still exits 1 because of the lift crossings below.
@@ -140,8 +161,6 @@ Run on 2 and 3 November 2026 on an Apple M3. The commands are in `AGENTS.md`.
   an empty `INSTALLATION_COMPLETE` file.
 - The Android emulator on the Linux box needs the `kvm` group, which the user is not in. It also takes minutes to load
   the car when the machine is busy, and a system "not responding" dialog then swallows the Back key and fails the trial.
-- Offline reload of the website on iPhone is unproven. Offline reload works in Chromium. In WebKit the service worker takes control, but the offline
-  reload hit a harness error.
 - Phone boot, emulated: the interface is up at 1.9 s and the first frame drawn at about 2.05 s. The body build is the largest part left, 0.5 s.
 - Lift paths cross a solid part: coil and intake pipe through the cam cover, drive belt through the tensioner, vertical link
   through the ball joint, radiator top panel through the bonnet. 366 more pairs pass through ghosted parts.
@@ -211,21 +230,21 @@ mocked.
 
 ## Publishing
 
+What is published is the site behind the apps, never the workshop.
+
 ```
-CLOUDFLARE_API_TOKEN=<token> CLOUDFLARE_ACCOUNT_ID=<account> npm run deploy    # release, upload, deployment
+CLOUDFLARE_API_TOKEN=<token> CLOUDFLARE_ACCOUNT_ID=<account> npm run deploy    # site, upload, deployment
 npm run deploy -- --dry-run                                                  # what would be sent, with no token
 ```
 
-`tools/deploy.mjs` builds the release into `/tmp/xk8-rel`, gets an upload token from
-`GET /accounts/{account_id}/pages/projects/xk8-workshop/upload-token`, uploads the static files with the functions in
+`tools/deploy.mjs` builds the site with `tools/site.mjs`, gets an upload token from
+`GET /accounts/{account_id}/pages/projects/xk8-workshop/upload-token`, uploads the pages with the functions in
 `tools/deploy-pages.mjs`, then sends `POST /accounts/{account_id}/pages/projects/xk8-workshop/deployments` as multipart with
 `manifest`, `branch=main`, `_worker.js` and `_routes.json`, and prints the deployment URL. The API token needs Account >
 Cloudflare Pages > Edit. Without the two variables it exits 2. Pass a folder, `node tools/deploy.mjs <folder>`, to deploy a
-release already built.
+site already built.
 
-The release build draws the share card in Chromium on the Metal backend, so it needs a Mac. On Linux `tools/og.mjs` times
-out and nothing is deployed. From Linux, build the release on the Mac, copy the folder back and pass it to
-`tools/deploy.mjs`. The deployment of 21 November 2026 went out that way.
+The site builds on any machine: it no longer draws a share card, which needed a Mac.
 
 With no token on the machine, Executor's Cloudflare tools can still create a deployment, but since 20 November 2026 they
 no longer give the upload token, so they cannot upload new files. That leaves one thing they can do: put a new
@@ -236,9 +255,9 @@ A new page needs the token.
 
 The feedback server needs more:
 
-- The Pages project needs a KV namespace bound as `FEEDBACK` and a secret `INBOX_HASH`. Without them the page keeps messages
+- The Pages project needs a KV namespace bound as `FEEDBACK` and a secret `INBOX_HASH`. Without them the app keeps messages
   on the person's device and retries, and `/inbox` says it is not set up.
-- A release build puts `_worker.js` and `_routes.json` in the output folder. They are not static files, and
+- `tools/site.mjs` puts `_worker.js` and `_routes.json` in the output folder. They are not static files, and
   `tools/deploy-pages.mjs` leaves them out of the upload and the manifest. They go in the deployment request as multipart
   fields named `_worker.js` and `_routes.json`. A deployment without them switches the feedback server off, so
   `tools/deploy.mjs` refuses a folder that lacks either.

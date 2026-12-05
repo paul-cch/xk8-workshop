@@ -15,7 +15,7 @@ import {createStage} from './stage/stage.js';
 import {createTunnel} from './stage/tunnel.js';
 import {mount} from './ui/shell.js';
 import {loadPlan} from './ui/plan.js';
-import {connectAndroidBack, installed, workshopStorage} from './mobile.js';
+import {connectAndroidBack, workshopStorage} from './mobile.js';
 
 let storage;
 
@@ -33,7 +33,7 @@ async function setLang(next) {
   if (turn !== langTurn) return; // a later press won
   const lang = ok ? next : 'en';
   if (lang !== getLang()) { useLanguage(lang); translateData(); }
-  store.set({lang, ...(ok ? null : {notice: t('French could not be loaded, so the page stays in English.')})});
+  store.set({lang, ...(ok ? null : {notice: t('French could not be loaded, so the app stays in English.')})});
 }
 
 /** A real context, not just the constructor: the constructor exists on machines that cannot create one. */
@@ -60,12 +60,16 @@ async function boot() {
   setDetail(matchMedia('(pointer: coarse)').matches ? 0.6 : 1);
   // The body surface is sampled in workers from here, while the data loads and the rest of the car builds.
   const surfaces = startSurfaces(globalThis.__xk8SurfaceWorker);
-  if (installed) await connectAndroidBack();
+  await connectAndroidBack();
   await loadData();
   mark('data');
   registry.setData(data.parts);
   storage = await workshopStorage();
   await Promise.all([connectStorage(store, storage), loadPlan(storage)]);
+  // The loading screen comes up before the phone's store can be read, so it reads these two from here: see LOADER in tools/build.mjs.
+  const forLoader = (s) => { try { localStorage.setItem('xk8-boot', JSON.stringify({lang: s.lang, theme: s.theme})); } catch { /* the next launch opens in English, in the device's look */ } };
+  forLoader(store.get());
+  store.subscribe(forLoader, ['lang', 'theme']);
   const wanted = parseHash(location.hash).lang ?? store.get().lang;
   connectHash(store, window, setLang);
   await setLang(wanted);
@@ -232,7 +236,7 @@ boot().catch((e) => {
   const reset = document.createElement('button');
   reset.type = 'button';
   reset.className = 'boot-reset';
-  reset.textContent = t('Reset saved data and reload');
+  reset.textContent = t('Reset saved data and restart');
   reset.addEventListener('click', async () => { await clearSaved(storage); location.hash = ''; location.reload(); });
   const words = document.createElement('p');
   words.textContent = t('The workshop did not start: {why}', {why: e.message});

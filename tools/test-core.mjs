@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import * as K from '../src/sim/kin.js';
 import {appliesStatus, carDims, isManualCopy, convertTorqueText, data, decodeVin, en, formatTorque, forVariant, initData, jobSteps, modelYearFromSerial, partName, refsFor, search, serialKey, specFor, stepTorques, translateData} from '../src/data.js';
 import {createStore, formatHash, initialState, parseHash, readSaved} from '../src/state.js';
-import {andList, collate, dec, fmtDate, fold, num, pct, plural, pounds, t, useLanguage} from '../src/i18n.js';
+import {andList, collate, dayOf, dec, fmtDate, fold, num, pct, plural, pounds, t, today, useLanguage} from '../src/i18n.js';
 
 const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol, `${what}: ${a} is not ${b} +/- ${tol}`);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -356,7 +356,9 @@ assert.ok(!discs({engine: '4.2', induction: 'sc', body: 'coupe', my: 2004, marke
   assert.equal(dec(3.57), '3,57');
   assert.equal(dec('88-102'), '88-102');
   assert.equal(pounds(1200), '1\u202f200\u202f£');
-  assert.match(fmtDate(new Date('2026-11-02')), /^2 nov\.? 2026$/);
+  assert.match(fmtDate(dayOf('2026-11-02')), /^2 nov\.? 2026$/); // the saved day, whatever the phone's time zone
+  assert.match(today(), /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(dayOf(today()).getDate(), new Date().getDate(), 'today is the phone\'s day, not London\'s');
   assert.ok(collate('Écrou', 'Vis') < 0, 'é sorts with e');
   assert.equal(fold('Écrou de ROUE'), 'ecrou de roue');
 
@@ -409,7 +411,7 @@ assert.ok(!discs({engine: '4.2', induction: 'sc', body: 'coupe', my: 2004, marke
   assert.equal(isManualCopy({kind: 'factory'}), false);
 }
 
-// An installed app shows its first notice once: the answer is saved with the other settings.
+// The app shows its first notice once: the answer is saved with the other settings.
 {
   assert.equal(initialState().warned, false);
   assert.deepEqual(readSaved({warned: true}), {warned: true});

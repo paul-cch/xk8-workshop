@@ -1,7 +1,7 @@
 // The private feedback inbox: Cloudflare Pages advanced mode, deployed as-is with no bundling and no imports.
 // _routes.json sends only /api/* and /inbox here, so every other request stays static and costs nothing.
 //
-//   POST /api/feedback    from the live page and from a file:// copy (whose Origin is the string "null")
+//   POST /api/feedback    from the two apps, and from the form on the site's help page
 //   GET  /inbox           the login page, or the messages once signed in
 //   POST /inbox           sign in
 //   POST /inbox/delete    delete one message
@@ -20,9 +20,9 @@
 // The client hash is HMAC(INBOX_HASH, scope + hour + address). It changes every hour, so it cannot follow anyone from one hour
 // to the next, and without INBOX_HASH it cannot be checked against a guessed address. It never goes in a message.
 
-// The address people use, the Pages address it grew from, whose old pages may still be open, and a file:// copy.
-const ORIGINS = new Set(['https://xk8.paulcouach.com', 'https://xk8-workshop.pages.dev', 'null',
-  'capacitor://xk8-workshop.localhost', 'https://xk8-workshop.localhost']);
+// The iPhone app, the Android app, and the site, whose help page has a form: its own address and the Pages address under it.
+const ORIGINS = new Set(['capacitor://xk8-workshop.localhost', 'https://xk8-workshop.localhost',
+  'https://xk8.paulcouach.com', 'https://xk8-workshop.pages.dev']);
 const KINDS = new Map([['wrong', 'Something is wrong'], ['idea', 'An idea'], ['thanks', 'Thank you']]);
 const ABOUT = new Map([['step', 'Job step'], ['part', 'Part']]);
 const MAX = {message: 2000, contact: 200, page: 500, car: 60, about: 300};

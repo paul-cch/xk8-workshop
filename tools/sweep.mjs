@@ -1,14 +1,12 @@
 #!/usr/bin/env node
 // Every mode on every kind of car, desktop and phone: no console error. Coupe and convertible, 4.0 and 4.2, NA and SC.
 import {chromium} from 'playwright';
-import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {APP, launch} from './app.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CARS = [];
 for (const body of ['coupe', 'convertible']) for (const engine of ['4.0', '4.2']) for (const induction of ['na', 'sc']) CARS.push({engine, induction, body, my: engine === '4.0' ? 2001 : 2004, market: 'uk'});
 const MODES = ['explore', 'run', 'jobs', 'diagnose', 'plan'];
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 let bad = 0, visits = 0;
 for (const [name, device] of [['desktop', {viewport: {width: 1440, height: 900}}], ['phone', {viewport: {width: 390, height: 664}, deviceScaleFactor: 2, hasTouch: true, isMobile: true}]]) {
   const ctx = await browser.newContext(device);
@@ -16,7 +14,7 @@ for (const [name, device] of [['desktop', {viewport: {width: 1440, height: 900}}
   const errors = [];
   p.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   p.on('console', (m) => { if (m.type() === 'error' || (m.type() === 'warning' && /THREE\.|WebGL/.test(m.text()))) errors.push(`${m.type()}: ${m.text()}`); });
-  await p.goto(`file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}`);
+  await p.goto(`${APP}index.html`);
   await p.waitForFunction(() => window.__xk8, null, {timeout: 120000});
   for (const car of CARS) for (const mode of MODES) {
     const before = errors.length;

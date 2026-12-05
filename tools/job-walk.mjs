@@ -11,6 +11,7 @@
 // Each removed part is swept along its lift vector against every part still on the car: rays from its own vertices
 // must not cross another part. Writes dist-shots/job-walk.json. Exits 1 on any failure.
 import {chromium} from 'playwright';
+import {APP, launch} from './app.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -134,14 +135,14 @@ async function setup(page) {
 const ok = (l) => l.ok && l.inside && l.span >= 20;
 
 // ---- run ------------------------------------------------------------------------------------------------------
-const browser = await chromium.launch({args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 const device = flag('phone') ? {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, hasTouch: true, isMobile: true} : {viewport: {width: 1440, height: 900}, deviceScaleFactor: 1};
 const ctx = await browser.newContext({...device, reducedMotion: 'reduce'});
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
-await page.goto(`file://${path.join(process.env.DIST_DIR ? path.resolve(process.env.DIST_DIR) : path.join(ROOT, 'dist'), 'index.html')}?tier=low`);
+await page.goto(`${APP}index.html?tier=low`);
 await page.waitForFunction(() => window.__xk8, null, {timeout: 120000});
 await setup(page);
 

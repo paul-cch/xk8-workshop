@@ -731,7 +731,6 @@ export function build(ctx) {
     grain(materials.bonnetFelt, {tiles: 9, amount: 0.6, mottle: 0.2});
     addMaterial('blackTrim', grain(std('#242528', 0.58), {tiles: 11, amount: 0.3}));
     addMaterial('capRed', std('#c9221c', 0.4));
-    addMaterial('capBlue', std('#2c9fe2', 0.38));
     addMaterial('beltMark', std('#303236', 0.8));
     addMaterial('coreBlack', std('#121315', 0.7, 0.2));
   }
