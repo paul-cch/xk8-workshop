@@ -28,14 +28,17 @@ numbers in the store consoles before signing. This audit did not access either c
 | Catalogue | 397 of 399 catalogue parts are modelled, including all 139 parts referenced by job steps. The listing covers 43 jobs and 363 torque figures. |
 | Browser layout | With drawing disabled for layout diagnostics, 52 screens had no clipped text and 290 French stops had no English strings flagged or page errors. Rendered checks covered part picking, the mobile sheet, the boot badge, the oil job and both torque units. |
 | Native files | The five offline assets matched byte for byte in both synced projects. The iOS app, privacy and export plists parsed. Xcode is still required to compile and sign the candidate. |
-| Android | Release AAB and debug APK built. Bundletool validated the unsigned bundle. The merged release manifest, APK debug signature and offline assets were verified. Android lint reported 0 errors and 13 warnings about launcher icons, unused resources and the Gradle version. |
+| Android | Release AAB and debug APK built. Bundletool validated the unsigned bundle. The merged release manifest, APK debug signature and offline assets were verified. Android lint reported 0 errors and 14 warnings about launcher icons, unused resources and available Gradle and AppCompat updates. |
 | Network | npm audit reported zero known vulnerabilities. Both privacy and both support pages matched the live site. Feedback and video tests used fixtures. No live feedback was sent. |
 
 **Graphics checks remain open.** On this Linux host, the full Chromium suite timed out on a units click under
 software rendering. Switching units both ways passed separately with WebGL in WebKit. The iPhone browser profile
-opened every mode, missed the animation threshold under load and passed on a quieter rerun. Chromium screenshot runs
+missed the animation threshold under load. The final WebKit run passed all 12 checks, including animation at 9 frames in 1.5 seconds. Chromium screenshot runs
 reported software driver warnings. A new screenshot test checks the visible drain plug above the job panel, since the
-model can still respond to taps when the image is missing. Run both rendered suites on a machine with GPU acceleration. Geometry and desktop browser checks
+model can still respond to taps when the image is missing. The final composited screenshot passed with 671
+highlighted pixels. Separate diagnostic checks with drawing disabled cannot test the GPU picker. A delayed tap in
+rendered Chromium selected the wheel centre cap and raised the sheet. The job page also has a regression check for
+the shopping list and PDF actions fitting side by side. Run both rendered suites on a machine with GPU acceleration. Geometry and desktop browser checks
 cannot establish how a phone performs in a garage.
 
 ## Reproduce the checks
