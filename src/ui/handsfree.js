@@ -16,10 +16,11 @@ const COMMANDS = [ // the first that matches wins, so stop and back come before 
   ['next', /\b(next|suivant[e]?|apr[èe]s|continue[rz]?)\b/i],
   ['repeat', /\b(repeat|again|say again|r[ée]p[èe]te[rz]?|encore)\b/i],
   ['torque', /\b(torque|tighten|couple|serrage)\b/i],
-  ['done', /\b(done|finished|fait|termin[ée]|fini)\b/i],
+  ['done', /\b(done|finished|fait|termin[ée]|fini)(?![\p{L}\p{N}_])/iu],
 ];
 
-let on = false, listener = null, lock = null, actions = {}, readKey = null, speaking = false;
+let on = false, listener = null, lock = null, actions = {}, readKey = null;
+let readOnly = false, utterance = null, retry = null;
 let current = null; // {key, text}: the step on screen, read as soon as hands-free comes on
 
 const voiceLang = () => (getLang() === 'fr' ? 'fr-FR' : 'en-GB');
@@ -29,37 +30,67 @@ const spoken = (text) => text.replace(/\bNm\b/g, t('newton metres|spoken')).repl
 
 function say(text) {
   if (!('speechSynthesis' in window) || !text) return;
+  utterance = null; // cancel may finish the previous step synchronously, or well after the next starts
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(spoken(text));
+  utterance = u;
   u.lang = voiceLang();
   u.rate = 0.95;
   // The microphone would hear the voice: it rests while the phone talks.
-  u.onstart = () => { speaking = true; listener?.abort(); };
-  u.onend = u.onerror = () => { speaking = false; listen(); };
+  u.onstart = () => { if (utterance === u) stopListening(); };
+  u.onend = u.onerror = () => { if (utterance === u) { utterance = null; listen(); } };
   speechSynthesis.speak(u);
 }
 
+function stopListening() {
+  clearTimeout(retry);
+  const old = listener;
+  listener = null; // late results and the end event must not run a command or restart the microphone
+  old?.abort();
+}
+
+function unavailable(denied) {
+  readOnly = true; // retry only if the user switches hands-free on again
+  listener = null;
+  toast(denied ? t('The microphone is blocked, so each step is read aloud instead.') : t('Hands-free on. This phone cannot listen, so each step is read aloud.'));
+}
+
 function listen() {
-  if (!on || !Listener || speaking) return;
-  if (!listener) {
-    listener = new Listener();
-    listener.continuous = true;
-    listener.interimResults = false;
-    listener.onresult = (e) => {
+  if (!on || !Listener || listener || readOnly || document.hidden || utterance) return;
+  try {
+    const mic = new Listener();
+    listener = mic;
+    mic.lang = voiceLang();
+    mic.continuous = true;
+    mic.interimResults = false;
+    mic.onresult = (e) => {
+      if (listener !== mic || document.hidden || utterance) return;
       const heard = e.results[e.results.length - 1]?.[0]?.transcript ?? '';
       const hit = COMMANDS.find(([, re]) => re.test(heard));
       if (hit) actions[hit[0]]?.();
     };
-    listener.onend = () => { if (on && !speaking) setTimeout(listen, 250); }; // Chrome stops after a silence: start again
-    listener.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { listener = null; toast(t('The microphone is blocked, so each step is read aloud instead.')); } };
+    mic.onend = () => {
+      if (listener !== mic) return;
+      listener = null;
+      retry = setTimeout(listen, 250); // Chrome stops after a silence
+    };
+    mic.onerror = ({error}) => {
+      if (listener !== mic || error === 'no-speech' || error === 'aborted') return;
+      unavailable(error === 'not-allowed' || error === 'service-not-allowed');
+    };
+    mic.start();
+  } catch {
+    unavailable(false);
   }
-  listener.lang = voiceLang();
-  try { listener.start(); } catch { /* already listening */ }
 }
 
 async function keepAwake(want) {
   if (!want) { lock?.release().catch(() => {}); lock = null; return; }
-  try { lock = await navigator.wakeLock?.request('screen'); } catch { lock = null; }
+  try {
+    const next = await navigator.wakeLock?.request('screen');
+    if (!on || document.hidden || (lock && !lock.released)) await next?.release();
+    else lock = next;
+  } catch { /* the phone may deny the request in low power mode */ }
 }
 
 export const handsFree = {
@@ -68,14 +99,15 @@ export const handsFree = {
     on = next;
     readKey = null;
     if (on) {
+      readOnly = false;
       keepAwake(true);
+      toast(Listener ? t('Hands-free on. Say next, back, repeat, torque or done. Your phone\'s speech service hears what you say.') : t('Hands-free on. This phone cannot listen, so each step is read aloud.'));
       listen();
       if (current) { readKey = current.key; say(current.text); }
-      toast(Listener ? t('Hands-free on. Say next, back, repeat, torque or done. Your phone\'s speech service hears what you say.') : t('Hands-free on. This phone cannot listen, so each step is read aloud.'));
     } else {
       keepAwake(false);
-      listener?.abort();
-      listener = null;
+      stopListening();
+      utterance = null;
       if ('speechSynthesis' in window) speechSynthesis.cancel();
     }
     actions.changed?.();
@@ -86,4 +118,9 @@ export const handsFree = {
   say,
 };
 
-document.addEventListener('visibilitychange', () => { if (!document.hidden && on) { keepAwake(true); listen(); } });
+document.addEventListener('visibilitychange', () => {
+  if (!on) return;
+  keepAwake(!document.hidden);
+  if (document.hidden) stopListening();
+  else listen();
+});

@@ -122,7 +122,10 @@ for (const name of names) {
       await x.settle(600);
       x.store.merge('sim', {running: false});
     }
-    await x.settle();
+    // The job camera waits for a part to lift before it moves. A slow renderer can otherwise
+    // capture the transition after the default four-second timeout.
+    if (patch.job?.step != null) await new Promise((resolve) => setTimeout(resolve, 500));
+    await x.settle(30000);
   }, STATES[name]);
   const file = path.join(out, `${shortVp}-${name}.png`);
   await p.screenshot({path: file});

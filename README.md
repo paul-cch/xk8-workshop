@@ -14,7 +14,7 @@ English or French, and works without a connection.
 | | |
 |---|---|
 | ![The car taken apart](docs/media/takeapart.jpg) | ![The engine cut open, with the four strokes named](docs/media/engine.jpg) |
-| **Take it apart.** Every part, with its numbers and torques for your car | **Run it.** The engine cut open and slowed down |
+| **Take it apart.** Explore 397 parts and look up available numbers and torques | **Run it.** The engine cut open and slowed down |
 | ![A brake pad job step](docs/media/job.jpg) | ![What's wrong, searching for a misfire](docs/media/diagnose.jpg) |
 | **Fix it.** Step by step, with a film at the right moment | **What's wrong.** Plain words or a fault code |
 
@@ -22,7 +22,7 @@ English or French, and works without a connection.
 
 ## How far to trust it
 
-This is an unofficial owner resource, built by Claude, not connected with or endorsed by Jaguar. Check safety-critical values against a
+This is an unofficial owner resource created with AI assistance. Jaguar has no involvement and gives no endorsement. Check safety-critical values against a
 factory source before relying on them. You work on your car at your own risk.
 
 Every value shows its source and a confidence level. Nearly all torques come from Jaguar's own technical data. Part numbers
@@ -39,8 +39,12 @@ npm ci
 npm run mobile:sync
 ```
 
-It builds the app's files into `dist/` and copies them into the Android and iPhone projects. `npm test` runs the fast
-checks. The rest of the commands are in [AGENTS.md](AGENTS.md).
+This copies the offline build into both native projects. To check a release candidate, install Chromium with
+`npx playwright install chromium`, then run `npm run release:check`. It runs the core and mobile regression tests,
+syncs both apps, builds the separate help site and checks the packaged files. It runs locally without signing or uploading.
+
+See [the 1.0.0 release checklist](docs/release-1.0.0.md) for the audit, device tests and outstanding reviews.
+Other commands are in [AGENTS.md](AGENTS.md).
 
 ## Run it on a phone
 
@@ -82,8 +86,9 @@ privacy text, and turning and tapping the car. Each expects a fresh install, so 
 
 ### Store builds
 
-Neither app is in a store yet. The iPhone app is on TestFlight. For each upload, raise `versionCode` and `versionName`
-in `android/app/build.gradle`, and the build number in Xcode.
+This candidate keeps version 1.0.0 on both platforms. The last recorded TestFlight build was 8. The Xcode project
+now uses 9. Android uses `versionCode` 1 for the first Play upload. Check both consoles before signing and increase
+any build number already used. Change the public version only for a new version.
 
 - **Google Play** — Make an upload key once and keep it, and its password, outside the repository:
 
@@ -91,8 +96,9 @@ in `android/app/build.gradle`, and the build number in Xcode.
   keytool -genkeypair -keystore ~/xk8-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
   ```
 
-  Then `cd android && XK8_UPLOAD_KEYSTORE=~/xk8-upload.jks XK8_UPLOAD_PASSWORD=<password> ./gradlew bundleRelease` writes
-  the signed `app/build/outputs/bundle/release/app-release.aab`. Without the two variables the bundle is unsigned.
+  Supply `XK8_UPLOAD_KEYSTORE` (absolute path) and `XK8_UPLOAD_PASSWORD` from a local secret store. Run
+  `cd android && ./gradlew bundleRelease` to produce `app/build/outputs/bundle/release/app-release.aab`.
+  Without the key the bundle is unsigned. Verify the signer before uploading.
 - **App Store** — The Xcode project names its development team. Sign in to that Apple account under Xcode > Settings >
   Accounts, then use Product > Archive and Distribute App, or these two commands. Use your own team for a fork.
 

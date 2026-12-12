@@ -19,3 +19,13 @@ research/
 # Agent worktrees
 .claude/worktrees/
 promo/
+
+# Local signing material and native exports
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.xcarchive/
+*.ipa
+*.aab
+*.apk

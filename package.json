@@ -8,13 +8,16 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "mobile:sync": "node tools/app-name.mjs && node tools/build.mjs && cap sync",
-    "test": "node tools/check.mjs validate-data test-core test-powertrain test-chassis test-feedback i18n-extract:--check i18n-check",
-    "test:ui": "node tools/check.mjs build ui-flows fr-flows sweep i18n-sweep iphone-flows ui-phone clip-check",
+    "test": "node tools/check.mjs validate-data test-core test-powertrain test-chassis test-feedback test-handsfree lift-check i18n-extract:--check i18n-check",
+    "test:ui": "node tools/check.mjs build ui-relaunch ui-inspection ui-feedback ui-job-picture ui-flows fr-flows sweep i18n-sweep iphone-flows ui-phone clip-check",
     "test:jobs": "node tools/build.mjs && node tools/job-walk.mjs",
+    "test:mobile": "node tools/check.mjs build ui-relaunch ui-inspection ui-feedback",
     "shots": "node tools/build.mjs && node tools/shots.mjs",
     "validate": "node tools/validate-data.mjs",
     "site": "node tools/site.mjs",
-    "deploy": "node tools/deploy.mjs"
+    "deploy": "node tools/deploy.mjs",
+    "release:check": "npm test && npm run mobile:sync && npm run site && node tools/release-check.mjs && node tools/check.mjs ui-relaunch ui-inspection ui-feedback",
+    "test:geometry": "node tools/check.mjs build job-walk:--no-draw job-walk:--no-draw:--phone"
   },
   "dependencies": {
     "@capacitor/android": "8.6.2",
@@ -26,7 +29,7 @@
     "three": "0.186.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.6.2",
+    "@capacitor/cli": "8.7.1",
     "esbuild": "0.28.1",
     "playwright": "1.58.2"
   }

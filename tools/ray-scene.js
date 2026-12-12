@@ -1,6 +1,6 @@
-// Browser side, injected by tools/job-walk.mjs and tools/lift-solve.mjs. A uniform grid over every triangle of the car as
+// Shared by job-walk, lift-check and lift-solve. A uniform grid over every triangle of the car as
 // it sits at rest, so a part can be swept along a lift vector against everything else in milliseconds. No three.js here.
-window.createRayScene = function createRayScene(x, {cell = 0.05} = {}) {
+globalThis.createRayScene = function createRayScene(x, {cell = 0.05} = {}) {
   const insts = []; // every visible instance: {id, inst}
   const posV = [];
   const tris = []; // arrays of per-mesh triangle data
@@ -132,5 +132,31 @@ window.createRayScene = function createRayScene(x, {cell = 0.05} = {}) {
     return out;
   }
 
-  return {insts, total, cast, points, kinds, cells: items.length, byId(id) { return insts.filter((e) => e.id === id); }};
+  function byId(id) { return insts.filter((e) => e.id === id); }
+
+  /** Sweeps a part from rest along its lift. Returns rays cast and, by blocker, how many crossed: solid and ghost apart. */
+  function sweep(r, id) {
+    const part = x.registry.get(id);
+    if (!part) return null;
+    const kind = kinds(r, id, true);
+    const per = new Int32Array(kind.length);
+    const best = new Float64Array(3);
+    let rays = 0;
+    for (const e of byId(id)) {
+      if (r.end !== 0 && part.ends.size > 1 && e.inst.end !== r.end) continue;
+      const L = e.inst.liftVec, len = Math.hypot(...L);
+      if (!len) continue;
+      const pts = points(e, 240);
+      for (let p = 0; p < pts.length; p += 3) {
+        best[1] = best[2] = Infinity;
+        rays++;
+        cast(pts[p], pts[p + 1], pts[p + 2], L[0] / len, L[1] / len, L[2] / len, 0.004, len, kind, best, per);
+      }
+    }
+    const solid = {}, ghost = {};
+    for (let k = 0; k < per.length; k++) if (per[k]) (kind[k] === 1 ? solid : ghost)[insts[k].id] = Math.max(per[k], solid[insts[k].id] ?? ghost[insts[k].id] ?? 0);
+    return {rays, solid, ghost};
+  }
+
+  return {insts, total, cast, points, kinds, cells: items.length, byId, sweep};
 };

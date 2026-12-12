@@ -286,7 +286,7 @@ export function mount(el, app) {
     chainTag.replaceChildren(h('ol.how-steps', pills), line);
     app.ui.sheetChanged?.();
     app.pick.setAutoLabels(false);
-    app.pick.setLabels(section === 'bank' ? [] : sectionLabels(+section.slice(3), {piston: t('Piston'), valve: t('Valve'), plug: t('Spark plug'), crank: t('Crankshaft')}));
+    app.pick.setLabels(section === 'bank' ? [] : sectionLabels(+section.slice(3), {piston: t('Piston'), valve: t('Valve'), plug: t('Spark plug'), crank: t('Crankshaft')}, () => app.sim));
     if (app.sim) paintHow(app.sim);
   }
   function paintHow(f) {

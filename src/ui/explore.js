@@ -286,7 +286,7 @@ export function mount(el, app) {
     if (!id && shown) setPrintable(null);
     if (!id) shown = null;
     if (changed?.has('mode') && get().mode !== 'explore' && !get().started) store.set({started: true}); // they have found the mode bar
-    const peekChanged = !changed || changed.has('lastJob') || changed.has('lastStep') || changed.has('chosen') || changed.has('doneSteps') || changed.has('mode');
+    const peekChanged = !changed || changed.has('variant') || changed.has('lastJob') || changed.has('lastStep') || changed.has('chosen') || changed.has('doneSteps') || changed.has('mode');
     if (peekChanged) renderPeek();
     if (changed?.has('selected') || peekChanged) app.ui.sheetChanged?.(); // the peek differs between home, service due, carry on, and a part
     if (!changed || changed.has('xray')) xray.set(s.xray);

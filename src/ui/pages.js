@@ -31,16 +31,13 @@ export function openPrivacy(app) {
 export function firstNotice(app) {
   const {store} = app;
   if (store.get().warned) return;
-  let again = false; // closing to change language is not an answer
   const langs = seg({options: [{value: 'en', label: 'EN', aria: 'English'}, {value: 'fr', label: 'FR', aria: 'Français'}], value: store.get().lang, className: 'seg-lang', onChange: async (v) => {
     if (v === store.get().lang) return;
     await app.setLang(v);
-    again = true;
     d.close();
   }});
-  const ok = h('button.go.notice-ok', {type: 'button', onclick: () => d.close()}, t('I understand'));
-  const d = dialog({title: t('Before you start'), className: 'dlg-notice', body: [h('p', t(DISCLAIMER)), h('div.notice-row', [langs, ok])], onClose: () => {
-    if (again) firstNotice(app); else store.set({warned: true});
-  }});
+  const ok = h('button.go.notice-ok', {type: 'button', onclick: () => { store.set({warned: true}); d.close(); }}, t('I understand'));
+  // Closing to change language is not an answer. Only the button above records one.
+  const d = dialog({title: t('Before you start'), className: 'dlg-notice', dismissible: false, body: [h('p', t(DISCLAIMER)), h('div.notice-row', [langs, ok])], onClose: () => firstNotice(app)});
   if (!matchMedia('(pointer: coarse)').matches) ok.focus();
 }

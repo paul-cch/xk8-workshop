@@ -35,21 +35,28 @@ try {
   }, WHEEL);
   const camera = () => p.evaluate(() => ({dist: __xk8.rig.pose.dist, selected: __xk8.store.get().selected}));
 
-  // A fresh install opens on the notice. It is answered once and saved with the settings.
-  const notice = p.locator('.dlg-notice');
-  if (await notice.count()) {
-    assert.match(await notice.innerText(), /not connected with or endorsed by Jaguar/);
-    await tap('.notice-ok');
-    await notice.waitFor({state: 'detached'});
-    assert.equal(await p.evaluate(() => __xk8.store.get().warned), true);
-    console.log('ok    the first-launch notice shows and is answered');
-  } else {
-    assert.equal(await p.evaluate(() => __xk8.store.get().warned), true, 'no notice, and none was ever answered');
-    console.log('ok    the first-launch notice was answered on an earlier launch');
-  }
+  // Use a fresh install. Neither Back nor switching languages can acknowledge the notice.
+  const notice = p.locator('.dlg-notice[open]');
+  assert.equal(await notice.count(), 1, 'a fresh install is required to check the first-launch notice');
+  assert.match(await notice.innerText(), /not connected with or endorsed by Jaguar/);
+  await device.shell('input keyevent KEYCODE_BACK');
+  await p.waitForTimeout(1000); // allow Android to put the activity in the background
+  await device.shell(`am start -W -n ${APP}/.MainActivity`);
+  await p.waitForFunction(() => !document.hidden);
+  assert.equal(await p.evaluate(() => __xk8.store.get().warned), false);
+  await tap('.dlg-notice[open] [data-v="fr"]');
+  await p.getByRole('button', {name: "J'ai compris", exact: true}).waitFor();
+  await tap('.dlg-notice[open] [data-v="en"]');
+  await p.getByRole('button', {name: 'I understand', exact: true}).waitFor();
+  assert.equal(await p.evaluate(() => __xk8.store.get().warned), false);
+  await tap('.notice-ok');
+  await notice.waitFor({state: 'detached'});
+  assert.equal(await p.evaluate(() => __xk8.store.get().warned), true);
+  console.log('ok    only I understand answers the first-launch notice');
 
   const targets = await p.locator('.top button:visible, .modes button:visible')
     .evaluateAll((bs) => bs.map((b) => [b.getAttribute('aria-label') || b.innerText, b.offsetWidth, b.offsetHeight]));
+  assert(targets.length >= 8, 'expected the car, search, settings and five modes');
   assert(targets.every(([, w, h]) => w >= 48 && h >= 48), `a target is under 48 px: ${JSON.stringify(targets)}`);
   console.log(`ok    ${targets.length} top-bar and mode targets are 48 px or more`);
 
@@ -68,8 +75,15 @@ try {
   const hit = await p.locator('.sr').first().innerText();
   assert(/P0340/.test(hit), hit);
   await device.shell('input keyevent KEYCODE_BACK');
-  if (await p.locator('.dlg-search').isVisible()) await tap('.dlg-search .dlg-close');
-  await p.locator('.dlg-search').waitFor({state: 'hidden'});
+  const search = p.locator('.dlg-search');
+  // The keyboard can consume the first Back. The second must close the dialog on its own.
+  try {
+    await search.waitFor({state: 'hidden', timeout: 3000});
+  } catch (error) {
+    if (error.name !== 'TimeoutError') throw error;
+    await device.shell('input keyevent KEYCODE_BACK');
+    await search.waitFor({state: 'hidden'});
+  }
   console.log('ok    search finds P0340 and Back closes it');
 
   await tap('.top-menu');

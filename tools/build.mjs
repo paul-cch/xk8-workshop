@@ -160,7 +160,7 @@ const html = page({css: readCss(CSS), printCss: readCss(['src/ui/print.css']), f
 
 // Every licence the apps must show: ours, and each package that ships inside them.
 const packages = Object.keys(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).dependencies);
-const notices = [fs.readFileSync(path.join(ROOT, 'THIRD_PARTY_NOTICES.md'), 'utf8')];
+const notices = ['LICENSE', 'THIRD_PARTY_NOTICES.md'].map((file) => fs.readFileSync(path.join(ROOT, file), 'utf8'));
 for (const name of packages) notices.push(name + '\n' + fs.readFileSync(path.join(ROOT, 'node_modules', name, 'LICENSE'), 'utf8'));
 
 // dist/ is copied whole into both apps, so nothing from an earlier build may stay in it.

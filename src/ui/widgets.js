@@ -56,14 +56,19 @@ export const proneTo = (v) => forVariant(data.weakspots.items, v).sort((a, b) =>
 
 const uiRoot = () => document.getElementById('ui') ?? document.body;
 
-/** A modal in the top layer: focus trapped, Escape closes, focus returns. On a phone it comes up from the bottom. */
-export function dialog({title, className = '', body, onClose}) {
-  const close = h('button.dlg-close', {type: 'button'}, t('Close'));
+/** A modal in the top layer. The first launch notice has its own explicit answer. */
+export function dialog({title, className = '', body, onClose, dismissible = true}) {
+  const close = dismissible && h('button.dlg-close', {type: 'button'}, t('Close'));
   const head = h('h2.dlg-title', {tabindex: '-1'}, title);
   const panel = h('div.dlg-in', [h('header.dlg-head', [head, close]), h('div.dlg-body', body)]);
   const d = h('dialog.dlg', {class: className, 'aria-label': title}, panel);
-  close.addEventListener('click', () => d.close());
-  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  if (dismissible) {
+    close.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  } else {
+    d.setAttribute('closedby', 'none');
+    d.addEventListener('cancel', (e) => e.preventDefault()); // older web views ignore closedby
+  }
   d.addEventListener('close', () => { d.remove(); onClose?.(); });
   uiRoot().append(d);
   d.showModal();

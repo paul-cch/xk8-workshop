@@ -12,7 +12,15 @@ import {createRegistry} from '../src/car/registry.js';
 import {materials} from '../src/car/materials.js';
 import * as engine from '../src/car/engine.js';
 import * as driveline from '../src/car/driveline.js';
+import {sectionLabels} from '../src/ui/engine-labels.js';
 import {ORIGIN} from '../src/car/engine-common.js';
+import {frameSeconds} from '../src/stage/stage.js';
+
+// Resuming an idle clock is different from finishing a slow frame during a flight.
+assert.equal(frameSeconds(0), 1 / 60);
+assert.equal(frameSeconds(20), 0.02);
+assert.equal(frameSeconds(250), 0.25);
+assert.equal(frameSeconds(1200), 0.25);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const raw = Object.fromEntries(fs.readdirSync(path.join(ROOT, 'data')).map((f) => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(ROOT, 'data', f)))]));
@@ -49,6 +57,8 @@ const pistonM = instOf('engine.piston').meshes[0];
 const rodM = instOf('engine.conrod').meshes[0];
 const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Vector3();
 const table = K.firingTable(spec.firingOrder);
+let frame;
+const pins = engine.ROWS.map((_, i) => sectionLabels(i + 1, {}, () => frame)[0].point);
 for (const [strokeMm, s] of [[86, spec], [90.3, specFor({...V40, engine: '4.2', my: 2004})]]) {
   const r = strokeMm / 2;
   let minRod = Infinity, maxRod = 0;
@@ -57,6 +67,13 @@ for (const [strokeMm, s] of [[86, spec], [90.3, specFor({...V40, engine: '4.2', 
     engine.update(f);
     for (let i = 0; i < 8; i++) {
       pistonM.getMatrixAt(i, m4); p.setFromMatrixPosition(m4);
+      if (table[i].bank === 'A') {
+        frame = f;
+        const [x, y, z] = pins[table[i].row]();
+        near(x, ORIGIN.x + p.x, 1e-6, 'label row');
+        near(y, ORIGIN.y + p.y, 1e-6, 'label height');
+        near(z, p.z, 1e-6, 'label depth');
+      }
       rodM.getMatrixAt(i, m4); q.setFromMatrixPosition(m4);
       const len = Math.hypot(p.y - q.y, p.z - q.z) * 1000;
       minRod = Math.min(minRod, len); maxRod = Math.max(maxRod, len);

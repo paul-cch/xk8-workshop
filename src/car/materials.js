@@ -82,6 +82,7 @@ const fresnel = (color, faceAlpha, rimAlpha, power) => new THREE.ShaderMaterial(
 });
 
 const GHOST = fresnel('#7c8894', 0.05, 0.5, 2.4);
+const ACCENT_GHOST = fresnel(ACCENT, 0.10, 0.95, 1.8);
 const XRAY = fresnel('#3e5560', 0.02, 0.62, 3.2);
 const ACCENT_MAT = new THREE.MeshStandardMaterial({color: ACCENT, roughness: 0.55, metalness: 0, emissive: ACCENT, emissiveIntensity: 0.3, envMapIntensity: 0.5, side: THREE.DoubleSide});
 const hoverCache = new WeakMap();
@@ -143,6 +144,7 @@ export const growlerMaterial = (field) => new THREE.MeshPhysicalMaterial({map: g
 export function lookMaterial(look, base) {
   switch (look) {
     case 'ghost': return GHOST;
+    case 'accentGhost': return ACCENT_GHOST;
     case 'xray': return XRAY;
     case 'accent': return ACCENT_MAT;
     case 'hover': return hover(base);
@@ -151,4 +153,4 @@ export function lookMaterial(look, base) {
 }
 
 /** Every look material the page can swap to, for the shader warm-up. */
-export const lookMaterials = () => [GHOST, XRAY, ACCENT_MAT, hover(materials.steel), hover(materials.paint)];
+export const lookMaterials = () => [GHOST, ACCENT_GHOST, XRAY, ACCENT_MAT, hover(materials.steel), hover(materials.paint)];

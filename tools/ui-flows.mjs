@@ -2,7 +2,7 @@
 // Real events on the real page: keyboard, mouse, touch. Each check prints PASS or FAIL. Exits 1 on any failure or console
 // error. Screenshots live in tools/ui-check.mjs; this one proves behaviour.
 import {chromium, devices, webkit} from 'playwright';
-import {APP, launch, seed as seedState} from './app.mjs';
+import {APP, JPEG, launch, seed as seedState} from './app.mjs';
 
 const url = (q = '') => `${APP}index.html${q}`;
 let fails = 0;
@@ -431,7 +431,6 @@ for (const [name, seed, hash] of [['null car', {variant: null}, ''], ['bad ticks
   await p.context().close();
 }
 // ---- tutorials: nothing leaves the page until it has to --------------------------------------------------------------
-const JPEG = Buffer.from('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAT8AVP/Z', 'base64');
 /** Stands in for YouTube, so these tests need no network and can count what the page asks for. */
 async function fakeYouTube(ctx, {thumbs = true} = {}) {
   const asked = {thumbs: 0, frames: 0};
@@ -1334,8 +1333,13 @@ await wk.close();
     const b = await open(PHONE_DEV);
     await b.locator('.choice[data-what=buy]').tap();
     await b.waitForTimeout(900);
-    const n = await b.locator('.ws-check').count();
-    check('buying opens the short list, at full height', n > 0 && n <= 11 && await b.evaluate(() => document.querySelector('.ws-tabbody').getBoundingClientRect().top < 200), n);
+    // A car without a VIN has to include every possible gearbox, even if yours is different.
+    const walk = await b.evaluate(() => ({
+      expected: window.__xk8.data.inspect.items.filter((i) => i.viewing && i.decider === 'walk').map((i) => i.id).sort(),
+      actual: [...document.querySelectorAll('.ws-check')].map((el) => el.dataset.rec).sort(),
+      top: document.querySelector('.ws-tabbody').getBoundingClientRect().top,
+    }));
+    check('buying opens the short list, at full height', walk.actual.length > 0 && walk.actual.join() === walk.expected.join() && walk.top < 200, JSON.stringify(walk));
     await b.context().close();
   }
 }

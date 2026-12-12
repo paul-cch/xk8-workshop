@@ -4,8 +4,9 @@ Paste into App Store Connect. Paul chose the name, Cutaway Garage, on 1 December
 is my pick and is his to change. Limits, from the App Store Connect reference pages "App information" and "Platform version
 information": name 30 characters, subtitle 30, promotional text 170, description 4,000, keywords 100 bytes.
 
-Counts in the text (43 jobs, 363 torque figures, 564 fault codes, 399 parts) are the record counts in `data/` on
-30 November 2026. Recount before pasting if the data has changed.
+Checked against the bundled data on 12 December 2026. There are 43 jobs, 363 torque figures and 411 distinct
+fault codes across 564 records. The model includes 397 of the 399 catalogue parts and all 139 referenced in job steps.
+Recheck with `npm run release:check` and `node tools/coverage.mjs` after data or model changes.
 
 ## Fields that are the same in every language
 
@@ -18,7 +19,7 @@ Counts in the text (43 jobs, 363 torque figures, 564 fault codes, 399 parts) are
 | Secondary category | Lifestyle, or none |
 | Price | Free, no in-app purchases |
 | Copyright | `2026 Paul Couach` |
-| Version | `1.0.0`, build 1. The record was created with this version |
+| Version | `1.0.0`, candidate build 9. Build 8 was the last recorded TestFlight upload |
 
 ## English (U.K.)
 
@@ -41,22 +42,22 @@ Cutaway Garage puts a working 3D car on your phone, so you can see how it goes t
 The first car in the garage is the Jaguar XK8 and XKR (X100), built from 1996 to 2006: 4.0 and 4.2, coupe and convertible, with or without the supercharger. Choose yours and everything on screen is cut down to that car.
 
 TAKE IT APART
-A 3D model built part by part, 399 of them. Pull the car apart, look through the body, and tap any part to see what it is, where it sits and the numbers that go with it.
+Explore 397 parts in 3D. Pull the car apart, look through the body and tap a part to see its name, location and specifications.
 
 RUN IT
 Watch the engine turn with the block cut open and slowed down. Change gear, open the roof, and see what the suspension and steering do.
 
 FIX IT
-43 repair jobs, step by step. Each step shows the part on the car, the tools, the torque and what to be careful of. Tick steps off as you go. The app remembers where you stopped.
+43 repair jobs, step by step. See where parts fit and check the tools, warnings and available torque figures as you work. Tick steps off as you go. The app remembers where you stopped.
 
 WHAT'S WRONG
-Describe the fault in plain words, or type a fault code. 564 codes and the weak spots this car is known for.
+Describe the fault in plain words, or type a fault code. Look up 411 codes and the weak spots this car is known for.
 
 UPKEEP
 The service schedule for your mileage, fluids and capacities, 363 torque figures, a buying inspection and a shopping list.
 
 MADE FOR THE GARAGE
-- Works with no connection. Only the repair films, links to other sites and sending feedback need the internet.
+- Works with no connection. Films, external links and feedback need internet access. Some speech services also need a connection.
 - Hands-free reads each step aloud, for when your hands are dirty.
 - Large text, dark mode, Nm or lb ft.
 - Share a job card as a PDF.
@@ -90,8 +91,7 @@ any new version.
 
 **Marketing URL** (optional): `https://xk8.paulcouach.com`
 
-None of the three loads the new pages until the site is deployed from this branch. Guideline 2.1(a) asks for "fully
-functional URLs", so deploy first.
+The English and French support and privacy pages matched the live site on 12 December 2026. Recheck before submission.
 
 ## French
 
@@ -109,27 +109,27 @@ Démontez la voiture en 3D, suivez chaque réparation étape par étape et trouv
 **Description:**
 
 ```
-Cutaway Garage met une voiture 3D qui fonctionne sur votre téléphone, pour voir comment elle est assemblée avant de prendre une clé.
+Avec Cutaway Garage, explorez votre voiture en 3D sur votre téléphone avant de sortir les outils.
 
-La première voiture du garage est la Jaguar XK8 et XKR (X100), construite de 1996 à 2006 : 4.0 et 4.2, coupé et cabriolet, avec ou sans compresseur. Choisissez la vôtre et tout ce qui s'affiche est limité à cette voiture.
+Le guide couvre les Jaguar XK8 et XKR (X100) produites de 1996 à 2006, en coupé ou cabriolet, avec un moteur de 4,0 ou 4,2 litres, avec ou sans compresseur. Sélectionnez votre modèle pour afficher les informations qui le concernent.
 
 LA DÉMONTER
-Un modèle 3D construit pièce par pièce, 399 au total. Écartez les pièces, regardez à travers la carrosserie, et touchez une pièce pour voir ce qu'elle est, où elle se trouve et les valeurs qui vont avec.
+Explorez 397 pièces en 3D. Affichez la vue éclatée ou rendez la carrosserie transparente. Touchez une pièce pour découvrir son nom, son emplacement et ses caractéristiques.
 
 LA FAIRE TOURNER
 Regardez le moteur tourner, bloc ouvert et au ralenti. Changez de rapport, ouvrez le toit, et voyez ce que font la suspension et la direction.
 
 LA RÉPARER
-43 interventions, étape par étape. Chaque étape montre la pièce sur la voiture, les outils, le couple de serrage et les précautions. Cochez les étapes au fur et à mesure. L'application retient où vous vous êtes arrêté.
+43 interventions, étape par étape. Repérez les pièces sur la voiture et consultez les outils nécessaires, les précautions et les couples de serrage disponibles. Cochez les étapes au fur et à mesure. L'application retient où vous vous êtes arrêté.
 
-QU'EST-CE QUI NE VA PAS
-Décrivez la panne avec vos mots, ou saisissez un code défaut. 564 codes et les points faibles connus de cette voiture.
+TROUVER UNE PANNE
+Décrivez la panne avec vos mots, ou saisissez un code défaut. Consultez les 411 codes et les points faibles connus de ce modèle.
 
 L'ENTRETIEN
 Le plan d'entretien selon votre kilométrage, les fluides et les capacités, 363 couples de serrage, une inspection avant achat et une liste d'achats.
 
 FAITE POUR LE GARAGE
-- Fonctionne sans connexion. Seuls les vidéos de réparation, les liens vers d'autres sites et l'envoi d'un avis ont besoin d'Internet.
+- Fonctionne sans connexion. Les vidéos, les liens externes et l’envoi de commentaires nécessitent une connexion, tout comme certains services vocaux.
 - Le mode mains libres lit chaque étape à voix haute, quand vos mains sont sales.
 - Grand texte, mode sombre, Nm ou lb ft.
 - Partagez une fiche d'intervention en PDF.
@@ -139,7 +139,7 @@ FAITE POUR LE GARAGE
 JUSQU'OÙ S'Y FIER
 Chaque valeur indique d'où elle vient et son degré de certitude. Une valeur introuvable reste vide, jamais devinée. Vérifiez dans les documents du constructeur tout ce qui touche à la sécurité avant de vous y fier.
 
-Cutaway Garage est une ressource non officielle de propriétaires, sans lien avec Jaguar et non approuvée par Jaguar. Vous travaillez sur votre voiture à vos risques et périls.
+Cutaway Garage est un guide indépendant destiné aux propriétaires. Jaguar n’est pas associé à ce projet et ne l’a pas approuvé. Vous travaillez sur votre voiture à vos risques et périls.
 ```
 
 **Keywords:**
@@ -152,4 +152,14 @@ xk8,xkr,x100,jaguar,réparation,manuel,couple,code défaut,obd,entretien,mécani
 
 **Privacy Policy URL:** `https://xk8.paulcouach.com/confidentialite`
 
-The README says no French reader has read the app's French. That holds for this listing too.
+Have a native French reader review both the listing and the app before submission.
+
+## Google Play draft
+
+Use the same title, long descriptions and privacy links as above. Short descriptions for review follow.
+
+- English (UK) — Explore the XK8 and XKR in 3D with offline repair guides and fault codes.
+- French — Explorez les XK8 et XKR en 3D. Guides et codes défaut accessibles hors ligne.
+
+Check the final Android build against the Play Console forms. Review optional feedback, the contact address,
+third-party video requests and speech availability separately from the Apple privacy draft.

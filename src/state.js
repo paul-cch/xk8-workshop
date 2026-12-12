@@ -1,4 +1,5 @@
 // The one store, and its sync with the URL hash and the phone's saved state. Pure logic: no three.js, safe in node.
+import {brakesAreOption} from './data.js';
 import {LANGS, t} from './i18n.js';
 
 export const SYSTEMS = ['body', 'roof', 'interior', 'engine', 'induction', 'fuel', 'ignition', 'cooling', 'exhaust', 'transmission', 'driveline', 'front-suspension', 'rear-suspension', 'steering', 'brakes', 'wheels', 'electrical', 'hvac'];
@@ -17,6 +18,7 @@ export function fitVariant(v) {
   const out = {engine, induction, body: v.body === 'convertible' ? 'convertible' : 'coupe', my, market: v.market === 'us' ? 'us' : 'uk'};
   if (typeof v.serial === 'string' && /^(\d{6}|A\d{5})$/.test(v.serial)) out.serial = v.serial;
   if (['17', '18', '20'].includes(v.wheels)) out.wheels = v.wheels; // a size other than the one this car left the factory on
+  if (brakesAreOption(out) && ['standard', 'brembo'].includes(v.brakes)) out.brakes = v.brakes;
   return out;
 }
 
@@ -112,7 +114,9 @@ export function parseHash(hash) {
   if (seg[0] === 'job' && seg[1]) {
     const n = parseInt(seg[2], 10);
     patch.mode = 'jobs';
-    patch.job = {id: decodeURIComponent(seg[1]), step: n >= 1 ? n - 1 : null};
+    // A malformed escape in a link must not send the owner to the boot screen's data reset.
+    try { patch.job = {id: decodeURIComponent(seg[1]), step: n >= 1 ? n - 1 : null}; }
+    catch { patch.job = null; }
   } else if (MODES.includes(seg[0])) {
     patch.mode = seg[0];
     patch.job = null;

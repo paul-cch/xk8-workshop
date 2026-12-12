@@ -473,6 +473,7 @@ export function mount(el, app) {
     const above = top.offsetHeight + (banner.hidden ? 0 : banner.offsetHeight);
     document.documentElement.style.setProperty('--banner-h', `${banner.hidden ? 0 : banner.offsetHeight}px`);
     if (isRail) {
+      if (app.noGL) dock.style.setProperty('--banner-bottom', `${banner.offsetTop + banner.offsetHeight}px`);
       const low = introOn && introEl && window.innerHeight < SHORT_H ? introEl.offsetHeight + 8 : 0; // no room beside the car: the heading goes above it
       stage.setInsets({top: above + overlay() + low, right: dock.offsetWidth, bottom: 0, left: 0});
       return;
@@ -824,6 +825,7 @@ export function mount(el, app) {
 
   // ---- keys --------------------------------------------------------------------------------------
   window.addEventListener('keydown', (e) => {
+    if (!store.get().warned) return; // no search dialog over the first-launch notice
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ui.openSearch(); return; }
     if (e.key === '/' && !typing && !document.querySelector('dialog[open]')) { e.preventDefault(); ui.openSearch(); return; }

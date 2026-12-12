@@ -8,7 +8,8 @@ export async function connectAndroidBack() {
   const {App} = await import('@capacitor/app');
   await App.addListener('backButton', async ({canGoBack}) => {
     const dialog = [...document.querySelectorAll('dialog[open]')].at(-1);
-    if (dialog) dialog.close();
+    if (dialog?.getAttribute('closedby') === 'none') await App.minimizeApp();
+    else if (dialog) dialog.close();
     else if (canGoBack) history.back();
     else await App.minimizeApp();
   });
