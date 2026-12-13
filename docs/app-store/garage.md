@@ -43,9 +43,10 @@ vehicle choices apply only to that Jaguar. Choosing a MINI or Porsche immediatel
 The right-hand-drive models use reference proportions. Equipment includes illustrative options.
 Part counts refer to selectable groups. Repeated fasteners can share one selection. The cutaway, exploded
 views and guided camera moves show relationships. They do not establish access, removal order, lifting points
-or tool clearance. Steering, suspension, connecting rods, valve timing and routing are schematic. Jaguar's
-collision sweeps apply to the X100 only. The 911 and MINI are fixed body styles. Automatic gearboxes and
-convertible roof mechanisms are outside the simulated configurations.
+or tool clearance. Steering, suspension, connecting rods, valve timing and routing are schematic. The garage uses the same
+triangle sweep and 3% cutoff as the X100 to check visible obstructions as a part separates. The check
+starts at rest with the car assembled. Translucent parts can still overlap. The 911 and MINI are fixed
+body styles. Automatic gearboxes and convertible roof mechanisms are outside the simulated configurations.
 
 The [MINI](../../data/mini.json) and [Porsche](../../data/porsche.json) packs retain the original identifiers.
 Each has companion jobs, tutorials, specs and diagnosis files prefixed with `r50-` or `996-`.

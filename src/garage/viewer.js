@@ -64,6 +64,17 @@ function displacement(id, centre, engineEnd) {
     'headlight-bulb': [.59, .38, side * .18], 'headlight-cover': [.5, .38, side * .18],
     'washer-pump': [.48, .07, side * .16], 'door-seal': [0, .54, side * .65],
     'window-motor': [0, .51, side * .78], 'window-regulator': [0, .54, side * .85],
+    'front-bumper': [.74, 0, 0], 'rear-bumper': [-.74, 0, 0],
+    'front-valance': [.83, -.10, 0], 'rear-valance': [-.83, -.10, 0],
+    'front-bracket': [.49, 0, 0], 'rear-bracket': [-.49, 0, 0],
+    'number-plate': [end * 1.05, 0, 0], 'plate-light': [-.97, .04, 0],
+    'sill-cover': [0, -.06, side * 1.05], 'fuel-flap': [0, .06, side * .72],
+    'repeater-lamp': [0, .06, side * .78], 'door-handle': [0, .43, side * 1.19],
+    'door-glass': [0, .76, side * .94], 'quarter-glass': [0, .70, side * .81],
+    'waist-seal': [0, .57, side * .90], 'rear-view': [0, -.18, 0],
+    windscreen: [.50, 1.13, 0], 'screen-seal': [.40, 1.02, 0],
+    'rear-window': [-.50, 1.13, 0], 'rear-window-seal': [-.40, 1.02, 0],
+    'rear-demister': [-.35, .94, 0], 'washer-jet': [.30, 1.39, 0],
     tyre: [0, 0, side * 1.28], 'centre-cap': [0, 0, side * 1.46], 'wheel-bolt': [0, 0, side * 1.41],
     caliper: [0, .32, side * .69], 'brake-pad': [0, .14, side * .81], hub: [0, 0, side * .48],
     spring: [0, .24, side * .26], 'strut-top': [0, .36, side * .24], 'control-arm': [0, -.095, side * .31],
@@ -83,10 +94,9 @@ function displacement(id, centre, engineEnd) {
   return new THREE.Vector3(...(separate[id] ?? travel[parentPart(id)] ?? [0, 0, 0]));
 }
 
-export function createViewer(canvas, spec, onPick) {
-  const stage = createStage(canvas, {tier: 'low'});
+// Build and style the same geometry in the browser and in the offline lift checks.
+export function createWorkshopModel(spec) {
   const registry = createRegistry();
-  stage.scene.add(registry.root);
   const engineEnd = spec.id === '996' ? -1 : 1;
   const build = spec.id === '996' ? porsche : mini;
   build(spec, registry.add);
@@ -105,18 +115,6 @@ export function createViewer(canvas, spec, onPick) {
     lift.multiplyScalar(THREE.MathUtils.clamp(box.getSize(new THREE.Vector3()).length() * .61, .098, .48));
     return {id, inst, box, centre, travel, lift, separated: 0, goal: 0};
   }));
-  const byMesh = new Map();
-  for (const piece of pieces) for (const mesh of piece.inst.meshes) byMesh.set(mesh, piece);
-
-  // A local store keeps camera gestures independent of the saved XK8 workshop.
-  const store = createStore({view: null, explode: 0});
-  const rig = createCameraRig({stage, registry, store, dims: {...spec, trackF: spec.track, trackR: spec.rearTrack ?? spec.track}});
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let selected = null, picked = null, cut = false, amount = 0, target = 0;
-
-  let mode = null, crank = 0, wheels = 0, crankSpeed = 0, wheelSpeed = 0;
-  let lifting = false;
-  const targetBox = (p) => p.box.clone().translate(p.travel.clone().multiplyScalar(target)).translate(p.lift.clone().multiplyScalar(p.goal));
 
   // One selection colour, with enough variation to separate a tyre from its rim or hoses from cast metal.
   const shades = [0.34, 0.65, 1].map((k) => {
@@ -137,10 +135,25 @@ export function createViewer(canvas, spec, onPick) {
   const faint = lookMaterial('ghost').clone();
   faint.uniforms.faceAlpha.value = .016;
   faint.uniforms.rimAlpha.value = .19;
-  function paint() {
+  // During separation, fade only the surroundings swept by the exterior part.
+  // Include the return trip and both ends of any simultaneous explode transition.
+  function envelope(p, from, to) {
+    if (!from && !to) return p.box;
+    const bounds = p.box.clone().translate(p.travel.clone().multiplyScalar(from));
+    if (to !== from) bounds.union(p.box.clone().translate(p.travel.clone().multiplyScalar(to)));
+    return bounds;
+  }
+  function paint(selected, mode, cut, amount = 0, target = 0) {
     const internal = selected && !exterior(selected) && selected !== 'tyre';
     const system = parentPart(selected);
-    for (const {id, inst} of pieces) {
+    const sweeps = [];
+    if (!internal && !mode) for (const piece of pieces) {
+      if (!piece.goal && !piece.separated) continue;
+      const bounds = envelope(piece, amount, target);
+      sweeps.push(bounds.clone().translate(piece.lift).union(bounds));
+    }
+    for (const piece of pieces) {
+      const {id, inst} = piece;
       const hot = id === selected;
       const skin = exterior(id);
       // Engine mode strips the castings to reveal each bank. In drive mode retain a faint
@@ -154,16 +167,41 @@ export function createViewer(canvas, spec, onPick) {
         : mode === 'drive' ? drive || (skin && !cut)
         : mode === 'chassis' ? chassis || (skin && !cut)
         : !internal || related || (REFERENCE.has(id) && !(skin && cut));
+      const bounds = !hot && sweeps.length && envelope(piece, amount, target);
+      const inPath = bounds && sweeps.some((box) => box.intersectsBox(bounds));
       const thin = mode === 'engine' ? !moving : mode === 'drive' ? skin || id === 'engine' || (cut && (id === 'gearbox' || id === 'differential'))
         : mode === 'chassis' ? skin || (cut && family === 'wheels')
-        : (skin && cut) || (!hot && internal);
-      const tint = thin && (internal && !mode ? faint : lookMaterial(hot ? 'accentGhost' : cut && skin ? 'xray' : 'ghost'));
+        : !hot && ((skin && cut) || internal || inPath);
+      const tint = thin && (internal && !mode ? faint : lookMaterial(cut && skin ? 'xray' : 'ghost'));
       for (const mesh of inst.meshes) {
         const marker = (mode === 'engine' && mesh.userData.reference) || (mode === 'chassis' && ACTIVE.has(axleBase(id)));
         mesh.material = tint || (marker ? accent() : hot ? highlight(mesh.userData.base) : mesh.userData.base);
         mesh.layers.set(thin ? LAYER.GHOST : mesh.userData.layer);
       }
     }
+  }
+  return {registry, engineEnd, pieces, pose, paint};
+}
+
+export function createViewer(canvas, spec, onPick) {
+  const stage = createStage(canvas, {tier: 'low'});
+  const {registry, engineEnd, pieces, pose, paint: styleModel} = createWorkshopModel(spec);
+  stage.scene.add(registry.root);
+  const byMesh = new Map();
+  for (const piece of pieces) for (const mesh of piece.inst.meshes) byMesh.set(mesh, piece);
+
+  // A local store keeps camera gestures independent of the saved XK8 workshop.
+  const store = createStore({view: null, explode: 0});
+  const rig = createCameraRig({stage, registry, store, dims: {...spec, trackF: spec.track, trackR: spec.rearTrack ?? spec.track}});
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let selected = null, picked = null, cut = false, amount = 0, target = 0;
+
+  let mode = null, crank = 0, wheels = 0, crankSpeed = 0, wheelSpeed = 0;
+  let lifting = false;
+  const targetBox = (p) => p.box.clone().translate(p.travel.clone().multiplyScalar(target)).translate(p.lift.clone().multiplyScalar(p.goal));
+
+  function paint() {
+    styleModel(selected, mode, cut, amount, target);
     stage.markShadows();
     stage.invalidate();
   }
@@ -287,7 +325,8 @@ export function createViewer(canvas, spec, onPick) {
         if (goal !== p.separated) lifting = true;
         inst.rig.position.copy(travel).multiplyScalar(amount).addScaledVector(lift, p.separated).toArray(inst.cur);
       }
-      stage.markShadows();
+      if (!lifting && amount === target) paint();
+      else stage.markShadows();
     }
     if (crankSpeed) {
       crank += crankSpeed * dt;
@@ -338,6 +377,7 @@ export function createViewer(canvas, spec, onPick) {
       const next = THREE.MathUtils.clamp(Number(value) || 0, 0, 1);
       if (target === next) return;
       target = next;
+      if (selected) paint();
       frame(store.get().view ?? (selected ? 'focus' : 'hero'), 0.24);
     },
     cutaway(on) { cut = on; paint(); },

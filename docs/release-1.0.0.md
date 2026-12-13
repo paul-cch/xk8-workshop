@@ -24,10 +24,11 @@ numbers in the store consoles before signing. This audit did not access either c
 
 | Check | Result |
 |---|---|
-| Core and localisation | All ten suites passed. All 10,825 French entries passed the automated checks. The search tests include all 411 distinct codes in the 564 source records. |
+| Core and localisation | All eleven suites passed. All 10,825 French entries passed the automated checks. The search tests include all 411 distinct codes in the 564 source records. |
 | Mobile regression tests | Four Chromium flows passed without WebGL. They exercise first launch, reopening a French job, switching cars, inspections, PDF content, queued feedback and 320 px large text. Browser PDF tests capture the input to the native plugin. |
 | Additional cars | MINI has 433 selectable groups and 46 jobs. Porsche has 443 groups and 50 jobs. Across both, 465 offline steps link to model locations, with 121 tutorials including 74 videos. There are 318 torque rows, 39 fluid rows, 176 part references, 545 local code descriptions and 19 symptom checks. |
 | Reference links | The 133 component and 545 fault-code URLs were checked for availability. Video links were matched to publisher metadata. Some archives challenge automated readers. Verify procedures and fitment before release. |
+| MINI and Porsche geometry | The first pass found 293 solid crossings, counting both mesh densities. Bumpers and trim now separate outwards and intervening meshes fade until the part returns. All 1,752 sweeps of the 876 selectable groups passed the X100 test at the 3% threshold. Of those sweeps, 1,634 still meet translucent geometry. This is a visibility check in the assembled view. |
 | Jaguar geometry | 4,328 lift sweeps over 16 configurations and two mesh densities found no solid crossing at the 3% ray threshold. The desktop and phone job walks each cover 86 runs of 43 jobs and 819 steps. They advance a virtual clock and skip drawing after boot. The checks still recorded 368 desktop and 374 phone intersections with translucent parts. |
 | Jaguar catalogue | 397 of 399 catalogue parts are modelled, including all 139 parts referenced by job steps. The listing covers 43 jobs and 363 torque figures. |
 | Browser layout | With drawing disabled for layout diagnostics, 52 screens had no clipped text and 290 French stops had no English strings flagged or page errors. Rendered checks covered part picking, the mobile sheet, the boot badge, the oil job and both torque units. |
@@ -56,6 +57,7 @@ From a clean checkout with Node 22 or later, run the following commands. Finish 
 npm ci
 npx playwright install chromium webkit
 npm run release:check
+node tools/garage-lifts.mjs
 node tools/garage-walk.mjs
 node tools/ui-garage-models.mjs --shots
 node tools/ui-garage-models.mjs --webkit
