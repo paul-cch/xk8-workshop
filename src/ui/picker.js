@@ -1,5 +1,6 @@
 // The car picker: read a VIN, or choose year, engine, supercharger, body and market. It sets the variant everywhere and
 // says what that car is prone to. Everything shown is read from variants.json and weakspots.json.
+import {chooser} from '../garage/chooser.js';
 import {appliesStatus, data, decodeVin, specFor} from '../data.js';
 import {N, t, isFrench} from '../i18n.js';
 import {fitVariant, variantCode} from '../state.js';
@@ -154,7 +155,7 @@ export function openPicker(app) {
     h('div.pick-field', [h('span', t('Wheels')), wheels]),
   ]);
 
-  const d = dialog({title: t('Your car'), className: 'dlg-car', body: [h('div.pick-cols', [left, h('div.pick-right', [sheet])]), h('div.pick-foot', useCar)]});
+  const d = dialog({title: t('Your car'), className: 'dlg-car', body: [chooser(app), h('div.pick-cols', [left, h('div.pick-right', [sheet])]), h('div.pick-foot', useCar)]});
   if (draft.serial) { result = decodeVin(draft.serial); renderVin(); }
   refresh();
 }

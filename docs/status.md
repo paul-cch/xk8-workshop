@@ -2,6 +2,8 @@
 
 Cutaway Garage is an iPhone and Android app. The iPhone app is on TestFlight, builds 1.0.0 (1) to (8). Neither app is in
 a store yet. The [1.0.0 candidate audit](release-1.0.0.md) covers iOS build 9 and Android version code 1.
+The draft also adds the [MINI and Porsche workshops](app-store/garage.md). Their data and 3D models are
+included in the offline build. The revised support and privacy pages have been built locally.
 No build from that audit has been submitted.
 
 ## App only, since 4 December 2026

@@ -38,6 +38,6 @@ export function firstNotice(app) {
   }});
   const ok = h('button.go.notice-ok', {type: 'button', onclick: () => { store.set({warned: true}); d.close(); }}, t('I understand'));
   // Closing to change language is not an answer. Only the button above records one.
-  const d = dialog({title: t('Before you start'), className: 'dlg-notice', dismissible: false, body: [h('p', t(DISCLAIMER)), h('div.notice-row', [langs, ok])], onClose: () => firstNotice(app)});
+  const d = dialog({title: t('Before you start'), className: 'dlg-notice', dismissible: false, body: [h('p', t(app.disclaimer ?? DISCLAIMER)), h('div.notice-row', [langs, ok])], onClose: () => firstNotice(app)});
   if (!matchMedia('(pointer: coarse)').matches) ok.focus();
 }

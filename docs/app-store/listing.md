@@ -4,7 +4,7 @@ Paste into App Store Connect. Paul chose the name, Cutaway Garage, on 1 December
 is my pick and is his to change. Limits, from the App Store Connect reference pages "App information" and "Platform version
 information": name 30 characters, subtitle 30, promotional text 170, description 4,000, keywords 100 bytes.
 
-Checked against the bundled data on 12 December 2026. There are 43 jobs, 363 torque figures and 411 distinct
+Checked against the bundled data on 13 December 2026. The Jaguar has 43 jobs, 363 torque figures and 411 distinct
 fault codes across 564 records. The model includes 397 of the 399 catalogue parts and all 139 referenced in job steps.
 Recheck with `npm run release:check` and `node tools/coverage.mjs` after data or model changes.
 
@@ -28,10 +28,10 @@ Recheck with `npm run release:check` and `node tools/coverage.mjs` after data or
 **Subtitle:** `3D repair guides for your car` (29). Two others that fit: `Take your car apart in 3D` (25),
 `A 3D workshop for home garages` (30).
 
-**Promotional text** (140 characters):
+**Promotional text**
 
 ```
-Take the car apart in 3D, follow each repair step by step, and find the right torque for your exact car. Works in the garage with no signal.
+Explore three cars in 3D. See what’s under the bodywork, follow offline checklists and find a guide for your model.
 ```
 
 **Description:**
@@ -39,7 +39,11 @@ Take the car apart in 3D, follow each repair step by step, and find the right to
 ```
 Cutaway Garage puts a working 3D car on your phone, so you can see how it goes together before you pick up a spanner.
 
-The first car in the garage is the Jaguar XK8 and XKR (X100), built from 1996 to 2006: 4.0 and 4.2, coupe and convertible, with or without the supercharger. Choose yours and everything on screen is cut down to that car.
+MINI AND PORSCHE
+Explore the 2002–2006 MINI Cooper R50 1.6 hatch and the 1998–2001 Porsche 911 Carrera 996.1 3.4 rear-wheel-drive coupé. Each car has 22 selectable assemblies, a cutaway and an exploded view. The two cars include 14 offline checklists and 33 tutorial links, including 16 videos. Progress is saved separately for each car.
+
+JAGUAR WORKSHOP
+The following repair, simulation, fault-finding and upkeep features cover the Jaguar XK8 and XKR (X100), built from 1996 to 2006. Choose the engine, body and year to see the details for your car.
 
 TAKE IT APART
 Explore 397 parts in 3D. Pull the car apart, look through the body and tap a part to see its name, location and specifications.
@@ -58,7 +62,7 @@ The service schedule for your mileage, fluids and capacities, 363 torque figures
 
 MADE FOR THE GARAGE
 - Works with no connection. Films, external links and feedback need internet access. Some speech services also need a connection.
-- Hands-free reads each step aloud, for when your hands are dirty.
+- On the Jaguar, hands-free reads each step aloud, for when your hands are dirty.
 - Large text, dark mode, Nm or lb ft.
 - Share a job card as a PDF.
 - English and French.
@@ -67,7 +71,7 @@ MADE FOR THE GARAGE
 HOW FAR TO TRUST IT
 Every figure shows where it comes from and how sure it is. A value that could not be found is left blank, never guessed. Check anything that matters for safety against the maker's own documents before you rely on it.
 
-Cutaway Garage is an unofficial owner resource. It is not connected with or endorsed by Jaguar. You work on your car at your own risk.
+Cutaway Garage is an unofficial owner resource. It is not connected with or endorsed by Jaguar, MINI or Porsche. You work on your car at your own risk.
 ```
 
 **Keywords** (two sets, each under 100 bytes; pick one):
@@ -80,10 +84,7 @@ xk8,xkr,x100,jaguar,repair,manual,torque,fault codes,obd,service,diy,mechanic,3d
 car repair,manual,torque,fault codes,obd,service,diy,mechanic,3d,engine,workshop,classic car
 ```
 
-The first names the car, which is what an owner types. Guideline 2.3.7 asks for "keywords that accurately describe your
-app" and forbids packing metadata "with trademarked terms ... just to game the system". Naming the one car the app covers
-is accurate, so my recommendation is the first set. If Apple objects, switch to the second: keywords can be changed with
-any new version.
+The first set focuses on Jaguar-specific repair terms. Use the broader second set if required by review.
 
 **Support URL:** `https://xk8.paulcouach.com/support`
 
@@ -91,7 +92,7 @@ any new version.
 
 **Marketing URL** (optional): `https://xk8.paulcouach.com`
 
-The English and French support and privacy pages matched the live site on 12 December 2026. Recheck before submission.
+The bundled support and privacy copy changed on 13 December. Publish and recheck both languages before submission.
 
 ## French
 
@@ -100,10 +101,10 @@ The English and French support and privacy pages matched the live site on 12 Dec
 **Subtitle:** `Guides de réparation en 3D` (26). Two others that fit: `Votre voiture démontée en 3D` (28),
 `L'atelier 3D du garage maison` (29).
 
-**Promotional text** (158 characters):
+**Promotional text**
 
 ```
-Démontez la voiture en 3D, suivez chaque réparation étape par étape et trouvez le bon couple de serrage pour votre voiture. Fonctionne au garage, sans réseau.
+Explorez trois voitures en 3D. Regardez sous la carrosserie, suivez les fiches hors ligne et trouvez un tutoriel pour votre modèle.
 ```
 
 **Description:**
@@ -111,7 +112,11 @@ Démontez la voiture en 3D, suivez chaque réparation étape par étape et trouv
 ```
 Avec Cutaway Garage, explorez votre voiture en 3D sur votre téléphone avant de sortir les outils.
 
-Le guide couvre les Jaguar XK8 et XKR (X100) produites de 1996 à 2006, en coupé ou cabriolet, avec un moteur de 4,0 ou 4,2 litres, avec ou sans compresseur. Sélectionnez votre modèle pour afficher les informations qui le concernent.
+MINI ET PORSCHE
+Découvrez la MINI Cooper R50 1,6 l de 2002 à 2006 et la Porsche 911 Carrera 996.1 3,4 l, coupé à propulsion de 1998 à 2001. Chaque modèle propose 22 ensembles sélectionnables, une vue en coupe et un éclaté. Pour ces deux voitures, vous disposez de 14 listes de contrôle hors ligne et de 33 liens vers des tutoriels, dont 16 vidéos. La progression est enregistrée séparément pour chaque voiture.
+
+ATELIER JAGUAR
+Les fonctions de réparation, simulation, diagnostic et entretien ci-dessous concernent les Jaguar XK8 et XKR (X100) produites de 1996 à 2006. Choisissez la motorisation, la carrosserie et l’année pour afficher les informations correspondant à votre modèle.
 
 LA DÉMONTER
 Explorez 397 pièces en 3D. Affichez la vue éclatée ou rendez la carrosserie transparente. Touchez une pièce pour découvrir son nom, son emplacement et ses caractéristiques.
@@ -130,7 +135,7 @@ Le plan d'entretien selon votre kilométrage, les fluides et les capacités, 363
 
 FAITE POUR LE GARAGE
 - Fonctionne sans connexion. Les vidéos, les liens externes et l’envoi de commentaires nécessitent une connexion, tout comme certains services vocaux.
-- Le mode mains libres lit chaque étape à voix haute, quand vos mains sont sales.
+- Sur la Jaguar, le mode mains libres lit chaque étape à voix haute, quand vos mains sont sales.
 - Grand texte, mode sombre, Nm ou lb ft.
 - Partagez une fiche d'intervention en PDF.
 - En français et en anglais.
@@ -139,7 +144,7 @@ FAITE POUR LE GARAGE
 JUSQU'OÙ S'Y FIER
 Chaque valeur indique d'où elle vient et son degré de certitude. Une valeur introuvable reste vide, jamais devinée. Vérifiez dans les documents du constructeur tout ce qui touche à la sécurité avant de vous y fier.
 
-Cutaway Garage est un guide indépendant destiné aux propriétaires. Jaguar n’est pas associé à ce projet et ne l’a pas approuvé. Vous travaillez sur votre voiture à vos risques et périls.
+Cutaway Garage est un guide indépendant destiné aux propriétaires. Jaguar, MINI et Porsche ne participent pas au projet et ne l’ont pas approuvé. Vous travaillez sur votre voiture à vos risques et périls.
 ```
 
 **Keywords:**
@@ -158,8 +163,8 @@ Have a native French reader review both the listing and the app before submissio
 
 Use the same title, long descriptions and privacy links as above. Short descriptions for review follow.
 
-- English (UK) — Explore the XK8 and XKR in 3D with offline repair guides and fault codes.
-- French — Explorez les XK8 et XKR en 3D. Guides et codes défaut accessibles hors ligne.
+- English (UK) — Explore Jaguar, MINI and Porsche in 3D with offline checklists.
+- French — Jaguar, MINI et Porsche en 3D avec des fiches hors ligne.
 
 Check the final Android build against the Play Console forms. Review optional feedback, the contact address,
 third-party video requests and speech availability separately from the Apple privacy draft.

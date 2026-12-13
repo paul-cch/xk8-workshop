@@ -1,7 +1,18 @@
 # Cutaway Garage
 
-A 3D workshop app for the Jaguar XK8 and XKR (X100, 1996 to 2006), for owners working on the real car. It runs on iPhone
-and Android. The repository keeps its first name, `xk8-workshop`.
+A 3D workshop for iPhone and Android. Tap the car at the top to switch vehicles. Each saves its own progress.
+The models, checklists and English and French text work offline. External films and guides need a connection.
+
+| Vehicle | In the app |
+|---|---|
+| Jaguar XK8 and XKR (X100) | 397 modelled parts, 43 repair jobs, diagnostics, service planning and torque tables |
+| MINI Cooper (R50, 2002–2006) | 1.6 hatch, 22 selectable assemblies, seven checklists, eight videos and nine guides or references |
+| Porsche 911 Carrera (996.1, 1998–2001) | 3.4 rear-wheel-drive coupé, 22 selectable assemblies, seven checklists, eight videos and eight guides or references |
+
+On the MINI and Porsche, tap the engine to find related tasks, use Cutaway to see the drivetrain, or open
+Tutorials to filter by video or guide. [Vehicle coverage and sources](docs/app-store/garage.md) describes the limits.
+
+## Jaguar workshop
 
 [![The car turning, coming apart and showing a part](docs/media/tour.gif)](docs/media/tour.mp4)
 
@@ -22,7 +33,7 @@ English or French, and works without a connection.
 
 ## How far to trust it
 
-This is an unofficial owner resource created with AI assistance. Jaguar has no involvement and gives no endorsement. Check safety-critical values against a
+This is an unofficial owner resource created with AI assistance. It is independent of Jaguar, MINI and Porsche. Check safety-critical values against a
 factory source before relying on them. You work on your car at your own risk.
 
 Every value shows its source and a confidence level. Nearly all torques come from Jaguar's own technical data. Part numbers
@@ -128,5 +139,5 @@ The method follows [teardown](https://github.com/elvarofficial/teardown), and th
 in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Code and original text are under the MIT licence. Facts and specifications remain facts, and the sources cited in `data/`
-keep their own rights. Jaguar, XK8, XKR and related names are trademarks of their owners and are used here only to identify
-the car.
+keep their own rights. Jaguar, MINI, Porsche and their model names are trademarks of their owners and are used here only to identify
+the cars.

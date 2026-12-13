@@ -71,11 +71,17 @@ for (const name of assets.filter((n) => n !== 'index.html')) assert.ok(!site.inc
 assert.ok(!text('dist-site/index.html').includes('workshop.js'), 'Workshop in site home page');
 const data = json('dist/workshop.json');
 const codes = new Set(data.dtc.items.map((r) => r.code)).size;
+const garage = ['mini', 'porsche'].map((name) => json('data/' + name + '.json'));
+const checklists = garage.flatMap((pack) => pack.jobs);
+const tutorials = garage.flatMap((pack) => pack.tutorials);
 const listing = text('docs/app-store/listing.md');
 const descriptions = [...listing.matchAll(/\*\*Description:\*\*\s+```\n([\s\S]*?)\n```/g)].map((m) => m[1]);
 assert.equal(descriptions.length, 2, 'Check the English and French descriptions');
 const [english, french] = descriptions;
 for (const [number, en, fr] of [
+  [checklists.length, 'offline checklists', 'listes de contrôle hors ligne'],
+  [tutorials.length, 'tutorial links', 'liens vers des tutoriels'],
+  [tutorials.filter((t) => t.kind === 'video').length, 'videos', 'vidéos'],
   [codes, 'codes', 'codes'],
   [data.jobs.items.length, 'repair jobs', 'interventions'],
   [data.torques.items.length, 'torque figures', 'couples de serrage'],

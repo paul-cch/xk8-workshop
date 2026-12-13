@@ -1,6 +1,7 @@
 // The one store, and its sync with the URL hash and the phone's saved state. Pure logic: no three.js, safe in node.
 import {brakesAreOption} from './data.js';
 import {LANGS, t} from './i18n.js';
+import {carKey, checkKey, garageIds, garagePath} from './garage/routes.js';
 
 export const SYSTEMS = ['body', 'roof', 'interior', 'engine', 'induction', 'fuel', 'ignition', 'cooling', 'exhaust', 'transmission', 'driveline', 'front-suspension', 'rear-suspension', 'steering', 'brakes', 'wheels', 'electrical', 'hvac'];
 export const MODES = ['explore', 'run', 'jobs', 'diagnose', 'plan'];
@@ -156,6 +157,7 @@ export function connectHash(st, win = window, onLang = null) {
   let last = '', applying = false;
   const apply = () => {
     if (win.location.hash === last) return;
+    if (garagePath(win.location.hash)) { win.location.reload(); return; }
     // Back to the bare first URL: the hash leaves out every default, so they are all stated here.
     const patch = win.location.hash ? parseHash(win.location.hash) : {mode: 'explore', job: null, selected: null, view: 'hero', explode: 0, xray: false, systems: {}, isolate: null};
     const now = st.get();
@@ -236,8 +238,14 @@ export async function connectStorage(st, storage = globalThis.localStorage) {
   }, [...SAVED, 'linked']);
 }
 
-/** Clears everything the app saves. The boot failure screen offers it. */
+export const feedbackKey = 'xk8-feedback-queue';
+
+/** Explicit full reset on the boot failure screen. Clear unsent feedback before the next start can retry it. */
 export async function clearSaved(storage = globalThis.localStorage) {
-  try { await Promise.all([storage.removeItem(KEY), storage.removeItem(`${KEY}-plan`)]); }
+  for (const key of [feedbackKey, 'xk8-boot']) {
+    try { globalThis.localStorage?.removeItem(key); } catch { /* browser storage unavailable */ }
+  }
+  try { await Promise.all([storage.removeItem(KEY), storage.removeItem(`${KEY}-plan`),
+    storage.removeItem(carKey), ...garageIds.map((id) => storage.removeItem(checkKey(id)))]); }
   catch { /* reloading must still work when storage is unavailable */ }
 }

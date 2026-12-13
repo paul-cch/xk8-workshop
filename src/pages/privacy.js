@@ -8,7 +8,7 @@ import {N} from '../i18n.js';
 
 export const PRIVACY = {
   title: N('Privacy'),
-  updated: '2026-12-04',
+  updated: '2026-12-13',
   blocks: [
     ['p', N('{app} is made by Paul Couach. It has no accounts, no adverts and no analytics, and it does not track you. This page says what it keeps and what it sends.')],
 
@@ -26,7 +26,7 @@ export const PRIVACY = {
     ['h', N('Other companies')],
     ['ul', [
       N('Cloudflare hosts the inbox, and the web pages for help and privacy. Like any web host, it handles your IP address when you send a message or open one of those pages, and feedback messages are stored on its servers.'),
-      N('YouTube, which belongs to Google, supplies the repair films. The small picture of each film loads from YouTube when a panel that lists films opens, and a film loads only after you tap it, in YouTube\'s privacy-enhanced player. Either way YouTube receives your IP address.'),
+      N('For the Jaguar, YouTube receives your IP address when thumbnails load and when you play a film in its privacy-enhanced player. MINI and Porsche tutorials open externally. When you follow a link, the publisher or YouTube receives your IP address and its privacy policy applies.'),
       N('Hands-free is off until you turn it on. Reading a step aloud and listening for a spoken word use the speech service of your phone, which may send the text or the sound to its maker: Apple on an iPhone, usually Google on an Android phone. We never receive the sound.'),
     ]],
     ['a', 'https://www.cloudflare.com/privacypolicy/', N('Cloudflare\'s privacy policy')],

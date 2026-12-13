@@ -1,13 +1,43 @@
-# From one car to a garage
+# Choosing a vehicle
 
-Paul's direction of 30 November 2026: the store app becomes a garage that can hold more cars. This says how far the code
-is from that, what was settled in this change, and what should wait. No multi-car code has been written.
+The first launch opens the Jaguar. Tap the car name at the top to switch. The detailed X100 controls below the
+vehicle choices apply only to that Jaguar. Choosing a MINI or Porsche immediately opens its separate workshop.
 
-## Recommendation
+| Model | Reference | Coverage |
+|---|---|---|
+| MINI Cooper R50, 2002–2006 | Naturally aspirated 1.6 hatch. The outline uses the 2004 US dimensions. | Engine bay, front and rear wipers, cabin and engine filters, plate light, parcel shelf |
+| Porsche 911 Carrera 996.1, 1998–2001 | Standard 3.4 rear-wheel-drive coupé. | Vehicle identification, cabin and engine filters, cooling, tyres, bodywork and service records |
 
-Ship the first store release as a garage with one car in it. The two things that can never be changed later, the name
-and the bundle identifier, are now car-neutral or one edit from it. The refactor that lets a second car in should start
-when a second car does, because the right shape for it depends on what that car shares with the first.
+Each additional car has a selectable body, cabin and running gear, six camera angles, cutaway and exploded views.
+Each checklist includes links, local progress and a printable PDF. The models use right-hand-drive interiors.
+Body proportions follow the cited reference versions. Wheel placement, trim, plumbing, part shapes and clearances
+are illustrative. The cars have no collision-tested teardown paths, torque tables, simulated driving, VIN decoding,
+diagnostics or service planner. Those facilities are specific to the Jaguar.
+
+## Evidence and validation
+
+[MINI](../../data/mini.json) and [Porsche](../../data/porsche.json) contain the English and French text, the source
+of each job, reference and specification, confidence labels, and known gaps. Check the stated year and market.
+A 2005 MINI can differ in length. The Porsche engine table gives 220 kW while one model summary gives 221 kW.
+The filters shown in some US 996 guides start at model year 1999. Do not infer compatibility from a similar body.
+
+The 33 links include 16 YouTube videos. The links and channel metadata were checked. Content, safety and
+applicability still need human review. No film, handbook page, logo or third-party mesh is bundled.
+External guides open on their original sites. The checklists are original summaries.
+
+## Architecture
+
+- The separate workshops share the Three.js stage, the camera, reusable mesh builders, preferences, language,
+  PDF export, privacy dialog and feedback. The original Jaguar catalogue stays separate. The new scene IDs
+  name selectable assemblies within one model. They never act as Jaguar part numbers.
+- The picker stores the choice in `xk8-workshop-car`. Checklists use `xk8-workshop-checks-r50` and
+  `xk8-workshop-checks-996`. Existing Jaguar state and service records keep their original keys.
+- Example links are `#/garage/r50/jobs/under-bonnet` and `#/garage/996/parts/engine`. A link overrides the saved
+  choice for that visit. Regular Jaguar hashes keep their old meaning. Changing workshop reloads the local
+  document to release the previous GPU scene.
+- Run `npm test` to validate the references, English and French pairs, links between records and geometry.
+  Run `npm run test:mobile` for storage, switcher, navigation and PDF checks. After building, run
+  `node tools/ui-garage-models.mjs --shots` and `node tools/ui-garage-models.mjs --webkit` for the WebGL flows.
 
 ## Permanent identifiers
 
@@ -37,45 +67,3 @@ Not changed, because nothing permanent hangs on them and each has a cost:
 | Storage keys `xk8-workshop`, `xk8-workshop-plan`, `xk8-feedback-queue` | `src/state.js`, `src/ui/plan.js`, `src/ui/feedback.js` | Renaming loses what people have saved |
 | `XK8_UPLOAD_KEYSTORE`, `XK8_UPLOAD_PASSWORD` | `android/app/build.gradle` | None, only names |
 | The test hook `window.__xk8` | `src/main.js`, every tool in `tools/` | None for users. It is in 28 files |
-
-## How car-specific the code is today
-
-Measured on 30 November 2026.
-
-| Layer | Size | How tied to the XK8 |
-|---|---|---|
-| The 3D car, `src/car/` | 6,932 lines in 16 files | Entirely. The car is built in code, one module per area, and `lifts.js` holds a solved exit path for each part. There is no model file to swap |
-| The data, `data/` | 16 files, 2.3 MB: 399 parts, 43 jobs, 363 torques, 564 fault codes, 313 films and guides | Entirely. It is the research for this car. The layout of the files is general: `docs/data-contract.md` describes records that any car could fill |
-| The simulation, `src/sim/` | 600 lines | The maths is general. The numbers it is fed come from `data/variants.json` |
-| The stage, `src/stage/` | 1,300 lines | Not at all. It does not name the car once |
-| The interface, `src/ui/` | 5,080 lines | In structure, little. In detail, about 40 places name the car or assume its shape: `carName()` writes "XK8" or "XKR", the picker offers 4.0 or 4.2, coupe or convertible |
-| The store and links, `src/state.js` | 237 lines | The car in a link is `v=4.0-na-coupe-1999`. The pattern, the default car and the saved-value check are written for these engines and bodies |
-| The words, `i18n/` | 10,270 strings | 649 name the car or the maker. Nearly all the rest are this car's data. About 1,100 are interface text |
-| The feedback worker | 368 lines | One function turns the car code into words for the inbox. The rest is general |
-| The app's files, `dist/` | 4.3 MB: code 1.15 MB, data 1.66 MB, French 1.37 MB | No size limit applies inside an app. The limit of 1 MB went with the web version on 4 December 2026 |
-
-## The smallest "car as a pack" change
-
-1. **Give a car a folder.** `cars/x100/` holding what is now `data/`, `src/car/`, and that car's description of its own
-   variants: the choices, the code in a link, the default, the name to show. Everything outside the folder asks the
-   pack instead of knowing.
-2. **Load a pack on demand.** The app keeps the stage, the interface and the list of cars. A car's model and data
-   are their own files inside the app, read when the car is chosen, the way French is today, so a phone parses only
-   the car on show.
-3. **Put the car in the link and in what is saved.** `#/x100/explore?v=...`, with old links read as the X100. Saved
-   progress is kept per car.
-4. **Move the forty or so mentions** in `src/ui/`, `src/data.js` and the worker behind the pack.
-5. **Split the strings by car**, so a pack brings its own French.
-6. **Add the choice of car** to the first screen. With packs in place this is small.
-
-Steps 1 to 5 change no behaviour, so the existing checks (`npm test`, `npm run test:ui`, `npm run test:jobs`, both phone
-trials) say whether they worked. I would expect several working sessions and a full run of the slow checks after each
-step. That is an estimate, not a measurement.
-
-The second car is the real cost. The XK8 took 6,932 lines of modelling and 2.3 MB of sourced data, and that work does not
-transfer: another car is another model and another round of research.
-
-## What the listing should say meanwhile
-
-The drafts in [listing.md](listing.md) call the XK8 and XKR "the first car in the garage" and keep the unofficial
-wording. Nothing in them promises a second car or a date.

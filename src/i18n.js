@@ -13,7 +13,7 @@ import {APP_NAME} from './brand.js';
 export const N = (s) => s;
 
 export const DOC_TITLE = APP_NAME;
-export const DOC_DESC = N('An interactive 3D workshop manual for the Jaguar XK8 and XKR (X100): take the car apart, follow step-by-step jobs, look up torques, chase faults and plan the service.');
+export const DOC_DESC = N('Explore the Jaguar XK8 and XKR, MINI Cooper R50 and Porsche 911 Carrera 996.1 in 3D. Follow offline checklists on your phone and find tutorials for your car.');
 export const LANGS = ['en', 'fr'];
 /** The words in index.html itself. tools/build.mjs writes these in, in French when i18n/fr has them. */
 export const STAGE_LABEL = N('3D model of the car. Arrow keys orbit, plus and minus zoom, Escape clears the selection. The same parts are listed in the panels.');

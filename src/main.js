@@ -1,4 +1,6 @@
 // Boot only: load the data, build the stage and the car, wire the frame loop, hand over to the UI.
+import {currentPack} from './garage/catalogue.js';
+import {mountGarage} from './garage/workshop.js';
 import * as THREE from 'three';
 import {applies, carDims, data, forVariant, jobSteps, loadData, setProvenanceCar, specFor, translateData} from './data.js';
 import {getLang, loadFrench, t, useLanguage} from './i18n.js';
@@ -58,19 +60,27 @@ async function boot() {
   const marks = [['start', performance.now()]];
   const mark = (name) => marks.push([name, performance.now()]);
   setDetail(matchMedia('(pointer: coarse)').matches ? 0.6 : 1);
-  // The body surface is sampled in workers from here, while the data loads and the rest of the car builds.
-  const surfaces = startSurfaces(globalThis.__xk8SurfaceWorker);
   await connectAndroidBack();
+  storage = await workshopStorage();
+  const pack = await currentPack(storage, new URL(location.href));
+  const surfaces = pack ? null : startSurfaces(globalThis.__xk8SurfaceWorker);
   await loadData();
   mark('data');
   registry.setData(data.parts);
-  storage = await workshopStorage();
   await Promise.all([connectStorage(store, storage), loadPlan(storage)]);
   // The loading screen comes up before the phone's store can be read, so it reads these two from here: see LOADER in tools/build.mjs.
   const forLoader = (s) => { try { localStorage.setItem('xk8-boot', JSON.stringify({lang: s.lang, theme: s.theme})); } catch { /* the next launch opens in English, in the device's look */ } };
   forLoader(store.get());
   store.subscribe(forLoader, ['lang', 'theme']);
   const wanted = parseHash(location.hash).lang ?? store.get().lang;
+  if (pack) {
+    await setLang(wanted);
+    await mountGarage({store, storage, pack, setLang, ui: {}, noGL: !canDraw()});
+    const cover = document.getElementById('boot');
+    cover.classList.add('gone');
+    setTimeout(() => cover.remove(), 500);
+    return;
+  }
   connectHash(store, window, setLang);
   await setLang(wanted);
 
@@ -112,7 +122,7 @@ async function boot() {
   const tunnel = gl ? createTunnel(registry) : null;
   const clock = newClock();
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const app = {store, data, stage, rig, pick, registry, ctx, clock, tunnel, sim: null, pose: null, noGL: !gl, setLang};
+  const app = {store, storage, data, stage, rig, pick, registry, ctx, clock, tunnel, sim: null, pose: null, noGL: !gl, setLang};
 
   const step = (dt) => {
     const s = store.get();
@@ -236,8 +246,12 @@ boot().catch((e) => {
   const reset = document.createElement('button');
   reset.type = 'button';
   reset.className = 'boot-reset';
-  reset.textContent = t('Reset saved data and restart');
-  reset.addEventListener('click', async () => { await clearSaved(storage); location.hash = ''; location.reload(); });
+  reset.textContent = t('Erase saved data and unsent feedback, then restart');
+  reset.addEventListener('click', async () => {
+    await clearSaved(storage);
+    history.replaceState(null, '', location.pathname);
+    location.reload();
+  });
   const words = document.createElement('p');
   words.textContent = t('The workshop did not start: {why}', {why: e.message});
   cover.replaceChildren(words, reset);

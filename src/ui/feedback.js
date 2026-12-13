@@ -6,12 +6,11 @@
 //   app.ui.feedback(here)             opens the form. here is {aboutKind, about, label}, from hereNow(), or nothing.
 import {data, en, jobSteps} from '../data.js';
 import {N, plural, t} from '../i18n.js';
-import {formatHash, variantCode} from '../state.js';
+import {feedbackKey as QUEUE_KEY, formatHash, variantCode} from '../state.js';
 import {dialog, h, toast} from './widgets.js';
 
 // The inbox is on the site that also holds the privacy and help pages.
 const API = 'https://xk8.paulcouach.com/api/feedback';
-const QUEUE_KEY = 'xk8-feedback-queue';
 const QUEUE_MAX = 20;
 const MAX_MESSAGE = 2000, MAX_CONTACT = 200, MAX_PAGE = 500, MAX_ABOUT = 300; // as in worker/_worker.js
 const SHOW_COUNT_FROM = 200; // characters left at which the count appears
@@ -187,8 +186,8 @@ function openForm(app, here) {
     send.disabled = true;
     send.textContent = t('Sending');
     const item = {
-      kind, message: text, contact: contact.value.trim(), page: formatHash(s).slice(0, MAX_PAGE),
-      car: s.chosen || s.linked ? variantCode(s.variant) : '',
+      kind, message: text, contact: contact.value.trim(), page: (app.pack ? app.ui.path() : formatHash(s)).slice(0, MAX_PAGE),
+      car: app.pack ? app.pack.series : s.chosen || s.linked ? variantCode(s.variant) : '',
       aboutKind: here?.aboutKind ?? '', about: here?.about.slice(0, MAX_ABOUT) ?? '', website: trap.value,
     };
     const result = await post(item);
@@ -236,7 +235,7 @@ export function mount(app, {top, before, dock}) {
     else if (to.lastElementChild !== link) to.append(link);
   };
 
-  app.ui.feedback = (here = null) => openForm(app, here);
+  connectFeedback(app);
   paintWords();
   new MutationObserver(place).observe(dock, {childList: true, subtree: true});
   store.subscribe((s, changed) => {
@@ -244,7 +243,10 @@ export function mount(app, {top, before, dock}) {
     place();
   }, ['lang', 'mode', 'job', 'selected', 'variant']);
   place();
+}
 
+export function connectFeedback(app) {
+  app.ui.feedback = (here = null) => openForm(app, here);
   // A message saved earlier goes when the network comes back, or when the page next opens or is looked at again.
   window.addEventListener('online', flush);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) flush(); });

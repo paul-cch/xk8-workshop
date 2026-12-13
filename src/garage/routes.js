@@ -1,0 +1,9 @@
+// Keep route and preference names independent of the renderer and the Jaguar data loader.
+export const garageIds = ['r50', '996'];
+export const carKey = 'xk8-workshop-car';
+export const checkKey = (id) => 'xk8-workshop-checks-' + id;
+
+export function garagePath(hash) {
+  const [root, id, tab, item] = hash.split('?')[0].split('/').slice(1);
+  return root === 'garage' && garageIds.includes(id) ? {id, tab, item} : null;
+}

@@ -1,0 +1,693 @@
+{
+  "id": "r50",
+  "name": "MINI Cooper",
+  "series": "R50",
+  "years": "2002–2006",
+  "sources": {
+    "dimensions": {
+      "title": "MINI USA · 2004 Cooper Owner’s Manual, p. 133 · Dimensions",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=135"
+    },
+    "motor": {
+      "title": "MINI USA · 2004 Cooper Owner’s Manual, p. 132 · Engine data",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=134"
+    },
+    "tyre-chart": {
+      "title": "MINI USA · 2004 Cooper Owner’s Manual, p. 88 · Cooper tyres",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=90"
+    },
+    "base": {
+      "title": "Edmunds · 2004 MINI Cooper Base, US specifications",
+      "url": "https://www.edmunds.com/mini/cooper/2004/st-100330896/features-specs/"
+    },
+    "engine-map": {
+      "title": "MINI USA · 2004 Cooper Owner’s Manual, pp. 95–96 · Bonnet and engine compartment",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=97"
+    },
+    "bonnet-release": {
+      "title": "HardReset_info CARs · Find both bonnet releases",
+      "url": "https://www.youtube.com/watch?v=QZahrV01eSY"
+    },
+    "blade-diagrams": {
+      "title": "MINI USA · 2004 Cooper Owner’s Manual, pp. 110–111 · Wiper blades",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=112"
+    },
+    "haynes-wipers": {
+      "title": "Haynes Manuals · Change the front wiper blades",
+      "url": "https://www.youtube.com/watch?v=8FvARvFUnxI"
+    },
+    "late-rear-wiper": {
+      "title": "AKJeeper · Recognise the later R50 rear wiper",
+      "url": "https://www.youtube.com/watch?v=CXSai-x0LGk"
+    },
+    "cabin-photos": {
+      "title": "Eli · iFixit · Find the cabin filter clips and guides",
+      "url": "https://www.ifixit.com/Guide/2001+2002+2003+2004+2005+2006+Mini+Cooper+Cabin+Air+Filter+Replacement/19589"
+    },
+    "cabin-trq": {
+      "title": "TRQ · Replace the cabin filter on a 2004 Cooper",
+      "url": "https://www.youtube.com/watch?v=C78GNlbsLuo"
+    },
+    "cabin-r50": {
+      "title": "No Garage Required · A tool-free cabin filter change",
+      "url": "https://www.youtube.com/watch?v=2WOYhN-5y6k"
+    },
+    "cabin-four-clips": {
+      "title": "thibaut.ansaldi · Oscaro · A four-clip cabin filter cover",
+      "url": "https://tutoriels.oscaro.com/Guide/Changer+le+filtre+d%27habitacle+sur+MINI/2816"
+    },
+    "airbox-trq": {
+      "title": "TRQ · Replace the engine air filter",
+      "url": "https://www.youtube.com/watch?v=rFTyaoQ9n3Q"
+    },
+    "airbox-autodoc": {
+      "title": "autodoc.co.uk · Inspect the airbox lid and hose",
+      "url": "https://www.youtube.com/watch?v=CC4ln38KB-o"
+    },
+    "airbox-photos": {
+      "title": "dylan.leviavant · Oscaro · Compare the old and new air filters",
+      "url": "https://tutoriels.oscaro.com/Guide/Changer+le+filtre+%C3%A0+air+sur+Mini+phase+I+-+1.6l+90cv/2817"
+    },
+    "plate-diagram": {
+      "title": "MINI USA · 2004 Cooper Owner’s Manual, p. 115 · Licence plate lamps",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=117"
+    },
+    "plate-bulb": {
+      "title": "No Garage Required · Look inside the R50 number plate light",
+      "url": "https://www.youtube.com/watch?v=a11s2QscNow"
+    },
+    "shelf-diagram": {
+      "title": "MINI USA · 2004 Cooper Owner’s Manual, p. 75 · Cargo area",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=77"
+    },
+    "later-dimensions": {
+      "title": "MINI USA · Compare the 2005 body dimensions",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf#page=143"
+    }
+  },
+  "specs": [
+    {
+      "key": "length",
+      "value": 3.626,
+      "src": "dimensions",
+      "conf": "official"
+    },
+    {
+      "key": "width",
+      "value": 1.688,
+      "src": "dimensions",
+      "conf": "official"
+    },
+    {
+      "key": "height",
+      "value": 1.408,
+      "src": "dimensions",
+      "conf": "official"
+    },
+    {
+      "key": "wheelbase",
+      "value": 2.467,
+      "src": "dimensions",
+      "conf": "official"
+    },
+    {
+      "key": "track",
+      "value": 1.458,
+      "src": "dimensions",
+      "conf": "official"
+    },
+    {
+      "key": "displacement",
+      "value": 1598,
+      "src": "motor",
+      "conf": "official"
+    },
+    {
+      "key": "cylinders",
+      "value": 4,
+      "src": "motor",
+      "conf": "official"
+    },
+    {
+      "key": "power",
+      "value": 85,
+      "src": "motor",
+      "conf": "official"
+    },
+    {
+      "key": "layout",
+      "value": [
+        "1.6 L inline four · front-wheel drive",
+        "Quatre cylindres en ligne de 1,6 L · traction avant"
+      ],
+      "src": "base",
+      "conf": "specialist"
+    },
+    {
+      "key": "tyres",
+      "value": [
+        "175/65 R15 · standard US fitment",
+        "175/65 R15 · monte de série aux États-Unis"
+      ],
+      "src": "base",
+      "conf": "specialist"
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "engine-map",
+      "title": [
+        "Find your way around the engine bay",
+        "Se repérer sous le capot"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=97",
+      "kind": "guide",
+      "part": "engine",
+      "note": [
+        "Use the US Cooper drawing on p. 96. The next page shows the Cooper S, which has a different layout.",
+        "Voir le schéma de la Cooper américaine p. 96. La page suivante montre la Cooper S, dont l’agencement diffère."
+      ],
+      "src": "engine-map",
+      "conf": "official"
+    },
+    {
+      "id": "bonnet-release",
+      "title": [
+        "Find both bonnet releases",
+        "Repérer les deux commandes du capot"
+      ],
+      "by": "HardReset_info CARs",
+      "url": "https://www.youtube.com/watch?v=QZahrV01eSY",
+      "kind": "video",
+      "part": "bonnet",
+      "note": [
+        "Covers several first-generation MINIs. Compare the lever by the door and the catch under the bonnet with your own car.",
+        "Plusieurs MINI de première génération sont concernées. Repérez sur votre voiture la manette près de la portière et le loquet sous le capot."
+      ],
+      "src": "bonnet-release",
+      "conf": "community"
+    },
+    {
+      "id": "blade-diagrams",
+      "title": [
+        "Front and rear wiper fittings",
+        "Fixations des balais avant et arrière"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=112",
+      "kind": "guide",
+      "part": "glass",
+      "note": [
+        "The front spring catch is on p. 110. Turn to p. 111 for the pivot on the rear arm. Check which fittings your car has.",
+        "Le ressort de retenue avant figure p. 110 et le pivot arrière p. 111. Vérifiez les fixations présentes sur votre voiture."
+      ],
+      "src": "blade-diagrams",
+      "conf": "official"
+    },
+    {
+      "id": "haynes-wipers",
+      "title": [
+        "Change the front wiper blades",
+        "Changer les balais avant"
+      ],
+      "by": "Haynes Manuals",
+      "url": "https://www.youtube.com/watch?v=8FvARvFUnxI",
+      "kind": "video",
+      "part": "glass",
+      "note": [
+        "Haynes shows a MINI One. Its guide also covers the 1.6 Cooper hatchback with a manual gearbox. Compare the blade clips first.",
+        "Haynes présente une MINI One. Le guide couvre aussi la Cooper 1.6 à hayon et boîte manuelle. Comparez d’abord les attaches des balais."
+      ],
+      "src": "haynes-wipers",
+      "conf": "specialist"
+    },
+    {
+      "id": "late-rear-wiper",
+      "title": [
+        "Recognise the later R50 rear wiper",
+        "Reconnaître le bras arrière des dernières R50"
+      ],
+      "by": "AKJeeper",
+      "url": "https://www.youtube.com/watch?v=CXSai-x0LGk",
+      "kind": "video",
+      "part": "glass",
+      "note": [
+        "Shown on a 2006 Cooper S. The author covers the 2005–2006 R50 arm and earlier cars converted to that assembly. Check the pivot before ordering.",
+        "Démonstration sur une Cooper S de 2006. L’auteur couvre le bras des R50 de 2005–2006 et les voitures plus anciennes équipées de ce montage. Vérifiez le pivot avant de commander."
+      ],
+      "src": "late-rear-wiper",
+      "conf": "community"
+    },
+    {
+      "id": "cabin-photos",
+      "title": [
+        "Find the cabin filter clips and guides",
+        "Repérer les clips et les glissières du filtre d’habitacle"
+      ],
+      "by": "Eli · iFixit",
+      "url": "https://www.ifixit.com/Guide/2001+2002+2003+2004+2005+2006+Mini+Cooper+Cabin+Air+Filter+Replacement/19589",
+      "kind": "guide",
+      "part": "interior",
+      "note": [
+        "iFixit shows a three-clip cover under the glovebox. Compare your cover before pulling on it. The last photo shows the airflow marking.",
+        "La trappe sous la boîte à gants a trois clips sur ces photos. Comparez avec la vôtre avant de tirer. La dernière photo montre le sens de circulation de l’air."
+      ],
+      "src": "cabin-photos",
+      "conf": "community"
+    },
+    {
+      "id": "cabin-trq",
+      "title": [
+        "Replace the cabin filter on a 2004 Cooper",
+        "Remplacer le filtre d’habitacle sur une Cooper de 2004"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=C78GNlbsLuo",
+      "kind": "video",
+      "part": "interior",
+      "note": [
+        "The car is a manual 1.6 Cooper hatchback. Look for the shape of the filter door in the passenger footwell before starting.",
+        "La voiture est une Cooper 1.6 à hayon et boîte manuelle. Comparez la forme de la trappe aux pieds du passager avant de commencer."
+      ],
+      "src": "cabin-trq",
+      "conf": "specialist"
+    },
+    {
+      "id": "cabin-r50",
+      "title": [
+        "A tool-free cabin filter change",
+        "Changer le filtre d’habitacle sans outil"
+      ],
+      "by": "No Garage Required",
+      "url": "https://www.youtube.com/watch?v=2WOYhN-5y6k",
+      "kind": "video",
+      "part": "interior",
+      "note": [
+        "The owner’s R50 has a cover that opens by hand. Stop if yours has screws or the catches resist.",
+        "La trappe de cette R50 s’ouvre à la main. Arrêtez-vous si la vôtre est vissée ou si les attaches résistent."
+      ],
+      "src": "cabin-r50",
+      "conf": "community"
+    },
+    {
+      "id": "cabin-four-clips",
+      "title": [
+        "A four-clip cabin filter cover",
+        "La trappe à quatre clips"
+      ],
+      "by": "thibaut.ansaldi · Oscaro",
+      "url": "https://tutoriels.oscaro.com/Guide/Changer+le+filtre+d%27habitacle+sur+MINI/2816",
+      "kind": "guide",
+      "part": "interior",
+      "note": [
+        "French photo guide for a 1.6 MINI One automatic. Step 2 shows four catches. Only use these pictures if they match your cover.",
+        "Ce tuto photo porte sur une MINI One 1.6 automatique. L’étape 2 montre quatre clips. Suivez ces photos uniquement si la trappe est identique."
+      ],
+      "src": "cabin-four-clips",
+      "conf": "community"
+    },
+    {
+      "id": "airbox-trq",
+      "title": [
+        "Replace the engine air filter",
+        "Remplacer le filtre à air moteur"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=rFTyaoQ9n3Q",
+      "kind": "video",
+      "part": "intake",
+      "note": [
+        "TRQ used a 1.6 Cooper hatchback from 2004. Compare the lid fasteners before choosing a tool.",
+        "TRQ intervient sur une Cooper 1.6 à hayon de 2004. Comparez les fixations du couvercle de la boîte à air avant de choisir un outil."
+      ],
+      "src": "airbox-trq",
+      "conf": "specialist"
+    },
+    {
+      "id": "airbox-autodoc",
+      "title": [
+        "Inspect the airbox lid and hose",
+        "Examiner le couvercle et la durite d’admission"
+      ],
+      "by": "autodoc.co.uk",
+      "url": "https://www.youtube.com/watch?v=CC4ln38KB-o",
+      "kind": "video",
+      "part": "intake",
+      "note": [
+        "The title groups R50 and R53. The description identifies a 1.6 hatchback from 2004. If your hose or fasteners differ, follow the instructions for your intake.",
+        "Le titre regroupe les R50 et R53. La description indique une 1.6 à hayon de 2004. Si la durite ou les fixations diffèrent, suivez la notice de votre admission."
+      ],
+      "src": "airbox-autodoc",
+      "conf": "specialist"
+    },
+    {
+      "id": "airbox-photos",
+      "title": [
+        "Compare the old and new air filters",
+        "Comparer les deux filtres à air"
+      ],
+      "by": "dylan.leviavant · Oscaro",
+      "url": "https://tutoriels.oscaro.com/Guide/Changer+le+filtre+%C3%A0+air+sur+Mini+phase+I+-+1.6l+90cv/2817",
+      "kind": "guide",
+      "part": "intake",
+      "note": [
+        "French photo sequence on a first-generation MINI One 1.6. Use steps 4–6 to compare the filter shapes and seating. Confirm the replacement by VIN.",
+        "Photos sur une MINI One 1.6 de première génération. Les étapes 4 à 6 montrent la forme des filtres et leur mise en place. Vérifiez la référence avec le VIN."
+      ],
+      "src": "airbox-photos",
+      "conf": "community"
+    },
+    {
+      "id": "plate-diagram",
+      "title": [
+        "Identify the number plate lamp cover",
+        "Identifier le cache de l’éclairage de plaque"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=117",
+      "kind": "guide",
+      "part": "lamps",
+      "note": [
+        "The first picture on p. 115 shows the US hatchback lamp. Match the recess to your own housing before looking for parts.",
+        "La première illustration p. 115 montre le feu de la version américaine à hayon. Vérifiez la position de l’encoche sur le vôtre avant de chercher une pièce."
+      ],
+      "src": "plate-diagram",
+      "conf": "official"
+    },
+    {
+      "id": "plate-bulb",
+      "title": [
+        "Look inside the R50 number plate light",
+        "Voir l’intérieur de l’éclairage de plaque de la R50"
+      ],
+      "by": "No Garage Required",
+      "url": "https://www.youtube.com/watch?v=a11s2QscNow",
+      "kind": "video",
+      "part": "lamps",
+      "note": [
+        "The owner demonstrates a bulb change on an R50. Compare the lamp unit first. A replacement LED assembly may have a different cover.",
+        "Le propriétaire change une ampoule sur une R50. Comparez d’abord le bloc d’éclairage. Un bloc à LED de remplacement peut avoir un cache différent."
+      ],
+      "src": "plate-bulb",
+      "conf": "community"
+    },
+    {
+      "id": "shelf-diagram",
+      "title": [
+        "Remove the parcel shelf",
+        "Déposer la plage arrière"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=77",
+      "kind": "guide",
+      "part": "boot",
+      "note": [
+        "The US hatchback drawing shows the straps on the tailgate and the direction to slide the shelf. Leave the seat release alone for this job.",
+        "Le schéma de la version américaine à hayon indique les cordons et le sens de retrait de la plage. Les dossiers de siège peuvent rester en place."
+      ],
+      "src": "shelf-diagram",
+      "conf": "official"
+    },
+    {
+      "id": "later-dimensions",
+      "title": [
+        "Compare the 2005 body dimensions",
+        "Comparer les cotes du millésime 2005"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf#page=143",
+      "kind": "guide",
+      "part": "body",
+      "note": [
+        "MINI lists a 3,635 mm length for the 2005 US Cooper hatchback on p. 141. The 2004 model shown here measures 3,626 mm. Read the first figure on each line.",
+        "Page 141, MINI indique 3 635 mm pour la Cooper américaine à hayon de 2005. Le modèle de 2004 représenté ici mesure 3 626 mm. Lisez la première valeur de chaque ligne."
+      ],
+      "src": "later-dimensions",
+      "conf": "official"
+    },
+    {
+      "id": "tyre-chart",
+      "title": [
+        "Match your tyre size to the handbook",
+        "Retrouver sa dimension de pneu dans le manuel"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=90",
+      "kind": "guide",
+      "part": "wheels",
+      "note": [
+        "Read the complete size on the sidewall. The 2004 US table lists several wheels for the Cooper. Use the label on your own car to confirm its fitment.",
+        "Relevez la dimension complète sur le flanc du pneu. Le tableau américain de 2004 présente plusieurs montes pour la Cooper. Vérifiez celle de votre voiture sur son étiquette."
+      ],
+      "src": "tyre-chart",
+      "conf": "official"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "under-bonnet",
+      "title": [
+        "Get to know the engine bay",
+        "Repérer les organes sous le capot"
+      ],
+      "part": "engine",
+      "steps": [
+        [
+          "Park securely, switch off and let the engine cool. This is a visual check. Leave all caps closed.",
+          "Stationnez la voiture en sécurité, coupez le moteur et laissez-le refroidir. Pour ce contrôle visuel, laissez tous les bouchons fermés."
+        ],
+        [
+          "Use the release inside the car, then the catch under the bonnet. Check the bonnet stays up before looking inside.",
+          "Actionnez la commande intérieure puis le loquet sous le capot. Vérifiez que le capot tient ouvert avant de vous pencher."
+        ],
+        [
+          "Find the battery and the oil filler cap. Look for the dipstick handle lower down in front of the engine.",
+          "Repérez la batterie et le bouchon de remplissage d’huile. Cherchez la poignée de la jauge plus bas, devant le moteur."
+        ],
+        [
+          "Identify the screenwash symbol. Cars with headlamp washers may have another washer reservoir. Keep both distinct from the coolant tank.",
+          "Repérez le pictogramme du lave-glace. Les modèles avec lave-phares peuvent avoir un autre réservoir de lavage. Distinguez-les du vase d’expansion."
+        ],
+        [
+          "Clear the opening, close the bonnet and check that it has latched securely.",
+          "Dégagez le passage, fermez le capot puis vérifiez son verrouillage."
+        ]
+      ],
+      "tutorials": [
+        "engine-map",
+        "bonnet-release"
+      ],
+      "src": "engine-map",
+      "conf": "official"
+    },
+    {
+      "id": "front-wipers",
+      "title": [
+        "Replace the front wiper blades",
+        "Remplacer les balais avant"
+      ],
+      "part": "glass",
+      "steps": [
+        [
+          "Park the wipers and switch the ignition off. Lay out the correct replacement for each side. Work on one arm at a time.",
+          "Laissez les essuie-glaces revenir au repos et coupez le contact. Préparez le bon balai pour chaque côté. Procédez bras par bras."
+        ],
+        [
+          "Lift and support the arm so it cannot spring back against the glass. Tilt the blade to expose the spring catch.",
+          "Relevez et maintenez le bras pour éviter qu’il ne retombe sur le pare-brise. Inclinez le balai pour dégager le ressort de retenue."
+        ],
+        [
+          "On the hooked arm, press the catch and slide the blade towards the glass to free it. Lift the blade past the hook. Stop if the fitting differs.",
+          "Sur le bras à crochet, appuyez sur la languette et faites coulisser le balai vers le pare-brise. Dégagez-le par le haut. Si la fixation diffère, arrêtez-vous."
+        ],
+        [
+          "Slide the matching blade onto the hook until it clicks. Check it holds, lower the arm gently and repeat on the other side.",
+          "Engagez le balai adapté dans le crochet jusqu’au déclic. Vérifiez sa tenue, reposez doucement le bras et passez à l’autre côté."
+        ],
+        [
+          "With both blades down and hands clear, try a sweep on wet glass. Check for streaks or contact with the trim.",
+          "Les deux balais en place et les mains à l’écart, faites un essai sur le pare-brise mouillé. Vérifiez l’absence de traces et de contact avec les garnitures."
+        ]
+      ],
+      "tutorials": [
+        "blade-diagrams",
+        "haynes-wipers"
+      ],
+      "src": "blade-diagrams",
+      "conf": "official"
+    },
+    {
+      "id": "rear-blade",
+      "title": [
+        "Change the rear wiper blade",
+        "Changer le balai arrière"
+      ],
+      "part": "glass",
+      "steps": [
+        [
+          "Leave the rear wiper at rest and turn off the ignition. Match the replacement to the pivot on the fitted arm.",
+          "Laissez l’essuie-glace arrière au repos et coupez le contact. Comparez la fixation du nouveau balai au pivot du bras en place."
+        ],
+        [
+          "Hold the arm away from the glass. Turn the blade towards the rear of the car until it reaches its stop.",
+          "Maintenez le bras écarté de la vitre. Faites pivoter le balai vers l’arrière de la voiture jusqu’à la butée."
+        ],
+        [
+          "On the push-fit pivot, press the blade against the stop to release it. If it resists, check the fitting before going further.",
+          "Sur le pivot à emboîtement, appuyez le balai contre la butée pour le déclipser. En cas de résistance, vérifiez le montage avant de poursuivre."
+        ],
+        [
+          "Press the replacement into the pivot. Check it stays attached, lower the arm gently and test on wet glass with hands clear.",
+          "Emboîtez le nouveau balai sur le pivot. Vérifiez sa tenue, reposez doucement le bras et testez sur la vitre mouillée, les mains à l’écart."
+        ]
+      ],
+      "tutorials": [
+        "blade-diagrams",
+        "late-rear-wiper"
+      ],
+      "src": "blade-diagrams",
+      "conf": "official"
+    },
+    {
+      "id": "cabin-filter",
+      "title": [
+        "Change the cabin filter",
+        "Changer le filtre d’habitacle"
+      ],
+      "part": "interior",
+      "steps": [
+        [
+          "Switch the fan and ignition off. Shine a light under the glovebox from the passenger footwell. Find the long filter cover.",
+          "Coupez la ventilation et le contact. Éclairez le dessous de la boîte à gants depuis le plancher passager. Repérez le long couvercle du filtre."
+        ],
+        [
+          "Check how the cover is fixed. On the three-clip version, support the cover and free the rear clip, then the front pair. Stop if the mounting differs.",
+          "Vérifiez la fixation. Sur la version à trois clips, soutenez le couvercle puis libérez le clip arrière et les deux clips avant. Si le montage diffère, arrêtez-vous."
+        ],
+        [
+          "Note which way the airflow arrow points. Grip the filter by its lower edge and ease it out along the guides.",
+          "Notez le sens de la flèche du débit d’air. Saisissez le bord inférieur du filtre et faites-le glisser hors des glissières."
+        ],
+        [
+          "Compare the new filter with the old one. On this housing the airflow arrow points down towards the footwell. Check the markings on your filter.",
+          "Comparez le filtre neuf avec l’ancien. Sur ce boîtier, la flèche du débit d’air pointe vers le plancher. Vérifiez le marquage du filtre."
+        ],
+        [
+          "Guide both edges into their tracks without folding the pleats. Refit the cover and check every clip holds.",
+          "Engagez les deux bords dans les glissières sans écraser les plis. Remettez le couvercle et vérifiez chaque clip."
+        ]
+      ],
+      "tutorials": [
+        "cabin-photos",
+        "cabin-trq",
+        "cabin-r50",
+        "cabin-four-clips"
+      ],
+      "src": "cabin-photos",
+      "conf": "community"
+    },
+    {
+      "id": "intake-filter",
+      "title": [
+        "Check and renew the engine air filter",
+        "Vérifier et remplacer le filtre à air moteur"
+      ],
+      "part": "intake",
+      "steps": [
+        [
+          "With the engine off and cold, open the bonnet securely. Follow the wide intake hose to the airbox. These steps cover a standard screw-down lid.",
+          "Moteur coupé et froid, ouvrez le capot et vérifiez sa tenue. Suivez la grosse durite d’admission jusqu’à la boîte à air. Ces étapes concernent un couvercle d’origine vissé."
+        ],
+        [
+          "Check the screw heads before choosing a driver. Loosen the lid screws and lift gently. Stop if the hose pulls tight or anything else holds the lid.",
+          "Vérifiez les empreintes avant de choisir le tournevis. Desserrez les vis du couvercle et soulevez-le doucement. Arrêtez-vous si la durite se tend ou si le couvercle reste retenu."
+        ],
+        [
+          "Note how the filter sits. Lift it by the frame and keep dirt out of the open intake. Compare the shape and seal of the replacement.",
+          "Repérez la position du filtre. Soulevez-le par son cadre sans laisser tomber de saletés dans l’admission. Comparez la forme et le joint du filtre neuf."
+        ],
+        [
+          "Seat the filter squarely. Run a finger around the edge to check the seal lies flat before lowering the lid.",
+          "Placez le filtre bien à plat. Faites le tour du joint avec le doigt pour vérifier son appui avant de reposer le couvercle."
+        ],
+        [
+          "Refit the fasteners. Check the lid sits evenly and the hose is secure. Remove tools and close the bonnet securely.",
+          "Resserrez les fixations. Vérifiez que le couvercle repose uniformément et que la durite tient bien. Retirez les outils et verrouillez le capot."
+        ]
+      ],
+      "tutorials": [
+        "airbox-trq",
+        "airbox-autodoc",
+        "airbox-photos",
+        "engine-map"
+      ],
+      "src": "airbox-trq",
+      "conf": "specialist"
+    },
+    {
+      "id": "plate-light",
+      "title": [
+        "Check the number plate lights",
+        "Contrôler l’éclairage de plaque"
+      ],
+      "part": "lamps",
+      "steps": [
+        [
+          "Park safely, leave the engine off and switch on the sidelights. Stand behind the stationary car.",
+          "Stationnez en sécurité, laissez le moteur coupé et allumez les feux de position. Placez-vous derrière la voiture à l’arrêt."
+        ],
+        [
+          "Look under the tailgate trim above the number plate. Check for dark areas on the plate and note which lamp is dim or out.",
+          "Regardez sous la garniture du hayon, au-dessus de la plaque. Repérez les zones sombres et notez quel feu éclaire faiblement ou reste éteint."
+        ],
+        [
+          "Switch the lights off. Compare the lamp cover with the manual drawing before buying a bulb. Leave damaged fittings or wiring to a garage.",
+          "Éteignez les feux. Comparez le cache au schéma du manuel avant d’acheter une ampoule. Confiez au garage toute fixation ou tout câblage endommagé."
+        ]
+      ],
+      "tutorials": [
+        "plate-diagram",
+        "plate-bulb"
+      ],
+      "src": "plate-diagram",
+      "conf": "official"
+    },
+    {
+      "id": "parcel-shelf",
+      "title": [
+        "Remove the parcel shelf for a large load",
+        "Retirer la plage arrière pour un chargement volumineux"
+      ],
+      "part": "boot",
+      "steps": [
+        [
+          "Empty the shelf, open the tailgate fully and check that it stays up. Find the straps that lift the shelf.",
+          "Videz la plage arrière, ouvrez complètement le hayon et vérifiez qu’il tient ouvert. Repérez les cordons qui soulèvent la plage."
+        ],
+        [
+          "Support the shelf with one hand and unhook its straps from the tailgate. Leave the seat latches alone.",
+          "Soutenez la plage d’une main et décrochez ses cordons du hayon. Laissez les dossiers de siège verrouillés."
+        ],
+        [
+          "Draw the shelf straight out towards you through the boot opening. Store it securely before loading.",
+          "Tirez la plage vers vous dans l’axe du coffre. Rangez-la en lieu sûr avant de charger."
+        ],
+        [
+          "When refitting, seat the shelf in its supports and reconnect the straps. Check it rises freely with the tailgate. Keep hard or heavy objects off it.",
+          "Au remontage, replacez la plage sur ses supports et raccrochez les cordons. Vérifiez qu’elle se relève librement avec le hayon. N’y posez aucun objet dur ou lourd."
+        ]
+      ],
+      "tutorials": [
+        "shelf-diagram"
+      ],
+      "src": "shelf-diagram",
+      "conf": "official"
+    }
+  ],
+  "gaps": [
+    "Dimensions are for the US 2004 Cooper hatchback. The 2005 US handbook lists a length of 3.635 m. Wheel options and regional equipment vary.",
+    "The rear wiper arm, filter fasteners and replacement lamps can differ on individual cars. Match the installed fitting before ordering.",
+    "Videos are selected by title and publisher description. YouTube confirmed the links and channels, but the footage has not been reviewed."
+  ]
+}

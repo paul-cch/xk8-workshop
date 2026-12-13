@@ -1,15 +1,15 @@
 {
  "ui": {
-  "strings": 1135,
-  "chars": 31525
+  "strings": 1200,
+  "chars": 33235
  },
  "jobs": {
   "strings": 1422,
   "chars": 126878
  },
  "parts": {
-  "strings": 2943,
-  "chars": 111647
+  "strings": 2936,
+  "chars": 111589
  },
  "dtc": {
   "strings": 1246,
@@ -20,8 +20,8 @@
   "chars": 73022
  },
  "advice": {
-  "strings": 1610,
-  "chars": 111138
+  "strings": 1609,
+  "chars": 111128
  },
  "tutorials": {
   "strings": 523,
@@ -32,7 +32,7 @@
   "chars": 6683
  },
  "total": {
-  "strings": 10258,
-  "chars": 577868
+  "strings": 10315,
+  "chars": 579510
  }
 }
