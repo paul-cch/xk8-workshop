@@ -1198,5 +1198,19 @@
  "Your serial: {serial}.": "Votre n° de série : {serial}.",
  "Your time, estimated": "Votre temps, estimé",
  "Your VIN, the long number on the car": "Votre VIN, le long numéro sur la voiture",
- "Zoom in": "Zoomer"
+ "Zoom in": "Zoomer",
+ "Archived {year} reference. Confirm the engine and control unit. A code is a starting point for testing, not a diagnosis. The linked procedures require an internet connection.": "Référence archivée de {year}. Vérifiez le moteur et le calculateur. Un code oriente les contrôles sans établir le diagnostic. Les procédures liées nécessitent une connexion.",
+ "Archived {year} workshop reference. Confirm applicability before using the linked instructions.": "Référence d’atelier archivée de {year}. Vérifiez son application à votre voiture avant de suivre les instructions.",
+ "Diagnose": "Diagnostic",
+ "Each car keeps its own progress. VIN lookup, torque tables and driving simulation are available for the Jaguar.": "Chaque voiture conserve sa progression. Le décodage du VIN, les tableaux de couples et la simulation de conduite sont disponibles pour la Jaguar.",
+ "Fault code references": "Références des codes défaut",
+ "Last completed": "Dernière réalisation",
+ "Odometer in miles": "Compteur en miles",
+ "Save": "Enregistrer",
+ "Saved": "Enregistré",
+ "Search fault codes": "Rechercher un code défaut",
+ "Service record": "Carnet d’entretien",
+ "Show more": "Afficher plus",
+ "Showing {n} of {total}": "{n} affichés sur {total}",
+ "Workshop references": "Manuels d’atelier"
 }

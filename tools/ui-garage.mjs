@@ -50,7 +50,9 @@ try {
     const card = await sharedPdf(p);
     assert.ok(card.includes(pack.name) && card.includes('[x]') && !card.includes('XKR'));
     await tap('[data-tab=tutorials]');
-    assert.equal(await p.locator('.g-tutorial').count(), pack.tutorials.length);
+    assert.equal(await p.locator('.g-tutorial').count(), pack.tutorials.length + pack.manuals.length);
+    await tap('.g-scroll [data-v=manual]');
+    assert.equal(await p.locator('.g-results .g-tutorial').count(), pack.manuals.length);
     await tap('.g-scroll [data-v=video]');
     assert.deepEqual(await p.locator('.g-tutorial').evaluateAll((links) => links.map((a) => a.getAttribute('href'))),
       pack.tutorials.filter((x) => x.kind === 'video').map((x) => x.url));
@@ -70,6 +72,26 @@ try {
   await p.locator('.fb-done').waitFor();
   assert.equal(report.car, packs[1].series);
   assert.equal(report.page, '#/garage/996/specs');
+  await tap('.fb-done button');
+  await tap('[data-tab=diagnose]');
+  assert.equal(await p.locator('.g-scroll a').count(), 40);
+  await tap('.g-scroll button.btn');
+  assert.equal(await p.locator('.g-scroll a').count(), 80);
+  await p.fill('.g-search', 'P-0301');
+  assert.equal(await p.locator('.g-scroll a').count(), 1);
+  assert.ok((await p.getAttribute('.g-scroll a', 'href')).includes('/P0301/'));
+  await tap('[data-tab=service]');
+  await p.locator('.g-service input[type=date]').first().fill('2026-12-01');
+  await p.locator('.g-service input[type=number]').first().fill('64000');
+  await tap('.g-service button');
+  await p.locator('.g-service [role=status]').first().filter({hasText: 'Saved'}).waitFor();
+  await p.reload();
+  await p.locator('.g-service').first().waitFor();
+  assert.equal(await p.locator('.g-service input[type=number]').first().inputValue(), '64000');
+  await select('r50');
+  await tap('[data-tab=service]');
+  assert.equal(await p.locator('.g-service input[type=number]').first().inputValue(), '', 'service records stay with their car');
+  await select('996');
   // The last vehicle survives a cold start. A Jaguar link overrides that preference for a single visit.
   await p.goto(APP);
   await p.locator('.g-car').waitFor();
@@ -118,8 +140,20 @@ try {
   await q.locator('.g-step').first().waitFor();
   assert.equal(await q.locator('.g-step input').first().isDisabled(), true);
   assert.ok((await q.innerText('.g-scroll')).includes('Impossible de charger'));
+  const r = await c.newPage();
+  await r.addInitScript(() => {
+    const read = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (key.endsWith('-service-996')) throw new Error('Unavailable');
+      return read.call(this, key);
+    };
+  });
+  await r.goto(APP + 'index.html#/garage/996/service');
+  await r.locator('.g-service').first().waitFor();
+  assert.equal(await r.locator('.g-service button').first().isDisabled(), true);
+  assert.equal(await r.locator('.g-service input').first().isDisabled(), true);
   assert.deepEqual(errors, []);
-  console.log('Car picker, per-car progress, references, videos, PDF cards, French, cold start and Jaguar links passed.');
+  console.log('Car picker, isolated progress and service records, code search, references, videos, PDF cards, French, cold start and Jaguar links passed.');
 } finally {
   await browser.close();
 }

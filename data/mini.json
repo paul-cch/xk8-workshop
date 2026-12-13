@@ -83,6 +83,318 @@
     "later-dimensions": {
       "title": "MINI USA · Compare the 2005 body dimensions",
       "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf#page=143"
+    },
+    "diagnostic-index": {
+      "title": "Operation CHARM · 2004 MINI Cooper · DTC index",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/"
+    },
+    "film-oil-service": {
+      "title": "Pelican Parts · Oil and filter change",
+      "url": "https://www.youtube.com/watch?v=SGKJVW0LmHs"
+    },
+    "film-alternator": {
+      "title": "Pelican Parts · Alternator replacement",
+      "url": "https://www.youtube.com/watch?v=8QPsKnMDijA"
+    },
+    "film-spark-plugs": {
+      "title": "Pelican Parts · Spark plugs and ignition leads",
+      "url": "https://www.youtube.com/watch?v=kZscF-_NRIw"
+    },
+    "film-steering-pump": {
+      "title": "Pelican Parts · Power steering pump replacement",
+      "url": "https://www.youtube.com/watch?v=6wIwdGSEU5k"
+    },
+    "film-front-bumper": {
+      "title": "Pelican Parts · Front bumper removal",
+      "url": "https://www.youtube.com/watch?v=znVzpS5xalQ"
+    },
+    "film-lamp-bulbs": {
+      "title": "Pelican Parts · Lamp lenses and bulbs",
+      "url": "https://www.youtube.com/watch?v=qfwT_Fq2qd8"
+    },
+    "film-front-struts": {
+      "title": "Pelican Parts · Front shocks and springs",
+      "url": "https://www.youtube.com/watch?v=b52AAR1aUu0"
+    },
+    "film-control-arms": {
+      "title": "Pelican Parts · Control arm bushes and ball joints",
+      "url": "https://www.youtube.com/watch?v=rTi_l-RuPSw"
+    },
+    "service-book": {
+      "title": "MINI USA · 2004 Service and Warranty Information · pp. 5–9",
+      "url": "https://device.report/m/6f8354104737b2da2188ce6a190c966b8ed229e62788b4aba5b39030ddb2bb23.pdf"
+    },
+    "manual-oil-filter": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Oil Filter",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Filters/Oil%20Filter/"
+    },
+    "manual-engine-oil": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Engine Oil",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Fluids/Engine%20Oil/"
+    },
+    "manual-air-filter-element": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Air Filter Element",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Filters/Air%20Cleaner%20Housing/Air%20Filter%20Element/"
+    },
+    "manual-fuel-filter": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Fuel Filter",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Filters/Fuel%20Filter/"
+    },
+    "manual-spark-plug": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Spark Plug",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Spark%20Plug/Service%20and%20Repair/"
+    },
+    "manual-ignition-coil": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Ignition Coil",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Ignition%20Coil/"
+    },
+    "manual-ignition-cable": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Ignition Cable",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Ignition%20Cable/"
+    },
+    "manual-drive-belt": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Drive Belt",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Drive%20Belt/"
+    },
+    "manual-water-pump": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Water Pump",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Water%20Pump/"
+    },
+    "manual-thermostat": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Thermostat",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/"
+    },
+    "manual-thermostat-housing": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Thermostat Housing",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat%20Housing/"
+    },
+    "manual-radiator": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Radiator",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/"
+    },
+    "manual-radiator-cooling-fan": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Radiator Cooling Fan",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Service%20and%20Repair/"
+    },
+    "manual-coolant": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Coolant",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Fluids/Coolant/"
+    },
+    "manual-coolant-reservoir": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Coolant Reservoir",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/"
+    },
+    "manual-brake-fluid": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Brake Fluid",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Fluids/Brake%20Fluid/"
+    },
+    "manual-brake-pad": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Brake Pad",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Pad/Service%20and%20Repair/Rear/"
+    },
+    "manual-brake-rotor-disc": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Brake Rotor/Disc",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Rotor%2FDisc/"
+    },
+    "manual-brake-caliper": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Brake Caliper",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Caliper/"
+    },
+    "manual-brake-master-cylinder": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Brake Master Cylinder",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Master%20Cylinder/"
+    },
+    "manual-brake-hose": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Brake Hose",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Hose%2FLine/"
+    },
+    "manual-brake-bleeding": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Brake Bleeding",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Brake%20Bleeding/"
+    },
+    "manual-parking-brake-system": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Parking Brake System",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Parking%20Brake%20System/Testing%20and%20Inspection/"
+    },
+    "manual-wheel-bearing": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Wheel Bearing",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Wheel%20Bearing/"
+    },
+    "manual-wheel-hub": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Wheel Hub",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Wheel%20Hub/"
+    },
+    "manual-tires": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Tires",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Tires/"
+    },
+    "manual-control-arm": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Control Arm",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Control%20Arm/Service%20and%20Repair/Front/"
+    },
+    "manual-ball-joint": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Ball Joint",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Ball%20Joint/"
+    },
+    "manual-stabilizer-bar": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Stabilizer Bar",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Stabilizer%20Bar/Service%20and%20Repair/Rear/"
+    },
+    "manual-trailing-arm": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Trailing Arm",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Trailing%20Arm/Service%20and%20Repair/"
+    },
+    "manual-alignment": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Alignment",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Alignment/"
+    },
+    "manual-power-steering-pump": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Power Steering Pump",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/"
+    },
+    "manual-power-steering-fluid": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Power Steering Fluid",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Fluids/Power%20Steering%20Fluid/"
+    },
+    "manual-steering-gear": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Steering Gear",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/"
+    },
+    "manual-battery": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Battery",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Service%20and%20Repair/Procedures/General%20Information%20on%20Car%20Battery/"
+    },
+    "manual-alternator": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Alternator",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Alternator/Service%20and%20Repair/"
+    },
+    "manual-starter-motor": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Starter Motor",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Service%20and%20Repair/"
+    },
+    "manual-clutch": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Clutch",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Tools%20and%20Equipment/Clutch/"
+    },
+    "manual-clutch-hydraulic-system": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Clutch Hydraulic System",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Clutch%20Hydraulic%20System/Service%20and%20Repair/"
+    },
+    "manual-clutch-master-cylinder": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Clutch Master Cylinder",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Clutch%20Hydraulic%20System/Clutch%20Master%20Cylinder/"
+    },
+    "manual-clutch-slave-cylinder": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Clutch Slave Cylinder",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Clutch%20Hydraulic%20System/Clutch%20Slave%20Cylinder/"
+    },
+    "manual-manual-transmission-transaxle": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Manual Transmission/Transaxle",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/"
+    },
+    "manual-automatic-transmission-transaxle": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Automatic Transmission/Transaxle",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Fluid%20Pan/"
+    },
+    "manual-axle-shaft-assembly": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Axle Shaft Assembly",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Service%20and%20Repair/Removing%20and%20Installing%20Left%20Output%20Shaft/"
+    },
+    "manual-intake-manifold": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Intake Manifold",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/"
+    },
+    "manual-throttle-body": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Throttle Body",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Throttle%20Body/"
+    },
+    "manual-fuel-pump": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Fuel Pump",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/Procedures/"
+    },
+    "manual-fuel-injector": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Fuel Injector",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Injector/"
+    },
+    "manual-fuel-tank": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Fuel Tank",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Service%20and%20Repair/Removal%20and%20Replacement/"
+    },
+    "manual-oxygen-sensor": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Oxygen Sensor",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Oxygen%20Sensor/"
+    },
+    "manual-exhaust-manifold": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Exhaust Manifold",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Exhaust%20System/Exhaust%20Manifold/"
+    },
+    "manual-muffler": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Muffler",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Exhaust%20System/Muffler/"
+    },
+    "manual-engine-mount": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Engine Mount",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belts%2C%20Mounts%2C%20Brackets%20and%20Accessories/Engine%20Mount/"
+    },
+    "manual-oil-pan": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Oil Pan",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Pan/"
+    },
+    "manual-oil-pump": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Oil Pump",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Pump/Service%20and%20Repair/"
+    },
+    "manual-cylinder-head-assembly": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Cylinder Head Assembly",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Cylinder%20Head%20Assembly/Service%20and%20Repair/"
+    },
+    "manual-compression-check": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Compression Check",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Compression%20Check/"
+    },
+    "manual-positive-crankcase-ventilation": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Positive Crankcase Ventilation",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Emission%20Control%20Systems/Positive%20Crankcase%20Ventilation/Description%20and%20Operation/"
+    },
+    "manual-headlamp": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Headlamp",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Headlamp/Service%20and%20Repair/Removing%20and%20Installing%2FReplacing%20Left%20or%20Right%20Headlight%20%28Halogen%20Headlight%29/"
+    },
+    "manual-tail-lamp": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Tail Lamp",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/"
+    },
+    "manual-brake-lamp": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Brake Lamp",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Brake%20Lamp/Service%20and%20Repair/"
+    },
+    "manual-horn": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Horn",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Horn/Horn%20Relay/"
+    },
+    "manual-wiper-motor": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Wiper Motor",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Wiper%20and%20Washer%20Systems/Wiper%20Motor/"
+    },
+    "manual-front-door": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Front Door",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Front%20Door/Service%20and%20Repair/"
+    },
+    "manual-window-regulator": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Window Regulator",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Windows%20and%20Glass/Windows/Window%20Regulator/Front%20Door%20Window%20Regulator/"
+    },
+    "manual-blower-motor": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Blower Motor",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor/Service%20and%20Repair/"
+    },
+    "manual-heater-core": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Heater Core",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core/"
+    },
+    "manual-compressor-hvac": {
+      "title": "Operation CHARM · 2004 MINI Cooper · Compressor HVAC",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Compressor%20HVAC/Service%20and%20Repair/Instructions%20For%20Compressor%20Replacement/"
     }
   },
   "specs": [
@@ -442,6 +754,142 @@
       ],
       "src": "tyre-chart",
       "conf": "official"
+    },
+    {
+      "id": "film-oil-service",
+      "title": [
+        "Oil and filter change",
+        "Vidange et filtre à huile"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=SGKJVW0LmHs",
+      "kind": "video",
+      "part": "engine",
+      "note": [
+        "Publisher covers related models. Match the engine, year and fitted equipment. Video footage has not been reviewed.",
+        "L’éditeur couvre plusieurs modèles. Vérifiez le moteur, le millésime et les équipements. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "film-oil-service",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-alternator",
+      "title": [
+        "Alternator replacement",
+        "Remplacement de l’alternateur"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=8QPsKnMDijA",
+      "kind": "video",
+      "part": "battery",
+      "note": [
+        "Publisher covers related models. Match the engine, year and fitted equipment. Video footage has not been reviewed.",
+        "L’éditeur couvre plusieurs modèles. Vérifiez le moteur, le millésime et les équipements. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "film-alternator",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-spark-plugs",
+      "title": [
+        "Spark plugs and ignition leads",
+        "Bougies et câbles d’allumage"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=kZscF-_NRIw",
+      "kind": "video",
+      "part": "engine",
+      "note": [
+        "Publisher covers related models. Match the engine, year and fitted equipment. Video footage has not been reviewed.",
+        "L’éditeur couvre plusieurs modèles. Vérifiez le moteur, le millésime et les équipements. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "film-spark-plugs",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-steering-pump",
+      "title": [
+        "Power steering pump replacement",
+        "Remplacement de la pompe de direction"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=6wIwdGSEU5k",
+      "kind": "video",
+      "part": "steering",
+      "note": [
+        "Check recall eligibility before buying a replacement pump. The film also shows Cooper S equipment.",
+        "Vérifiez l’éligibilité au rappel avant d’acheter une pompe. La vidéo présente aussi des équipements Cooper S."
+      ],
+      "src": "film-steering-pump",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-front-bumper",
+      "title": [
+        "Front bumper removal",
+        "Dépose du pare-chocs avant"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=znVzpS5xalQ",
+      "kind": "video",
+      "part": "body",
+      "note": [
+        "Publisher covers related models. Match the engine, year and fitted equipment. Video footage has not been reviewed.",
+        "L’éditeur couvre plusieurs modèles. Vérifiez le moteur, le millésime et les équipements. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "film-front-bumper",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-lamp-bulbs",
+      "title": [
+        "Lamp lenses and bulbs",
+        "Optiques et ampoules"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=qfwT_Fq2qd8",
+      "kind": "video",
+      "part": "lamps",
+      "note": [
+        "Publisher covers related models. Match the engine, year and fitted equipment. Video footage has not been reviewed.",
+        "L’éditeur couvre plusieurs modèles. Vérifiez le moteur, le millésime et les équipements. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "film-lamp-bulbs",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-front-struts",
+      "title": [
+        "Front shocks and springs",
+        "Amortisseurs et ressorts avant"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=b52AAR1aUu0",
+      "kind": "video",
+      "part": "suspension",
+      "note": [
+        "Publisher covers related models. Match the engine, year and fitted equipment. Video footage has not been reviewed.",
+        "L’éditeur couvre plusieurs modèles. Vérifiez le moteur, le millésime et les équipements. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "film-front-struts",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-control-arms",
+      "title": [
+        "Control arm bushes and ball joints",
+        "Silentblocs de bras et rotules"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=rTi_l-RuPSw",
+      "kind": "video",
+      "part": "suspension",
+      "note": [
+        "Publisher covers related models. Match the engine, year and fitted equipment. Video footage has not been reviewed.",
+        "L’éditeur couvre plusieurs modèles. Vérifiez le moteur, le millésime et les équipements. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "film-control-arms",
+      "conf": "specialist"
     }
   ],
   "jobs": [
@@ -688,6 +1136,1829 @@
   "gaps": [
     "Dimensions are for the US 2004 Cooper hatchback. The 2005 US handbook lists a length of 3.635 m. Wheel options and regional equipment vary.",
     "The rear wiper arm, filter fasteners and replacement lamps can differ on individual cars. Match the installed fitting before ordering.",
-    "Videos are selected by title and publisher description. YouTube confirmed the links and channels, but the footage has not been reviewed."
-  ]
+    "Videos are selected by title and publisher description. YouTube confirmed the links and channels, but the footage has not been reviewed.",
+    "Workshop reference directory and code index are from an archived 2004 edition. Cross-model content exists in the archive. Confirm engine, transmission and ECU before applying any procedure. Reference links are online, and are not offline repair instructions."
+  ],
+  "manuals": [
+    {
+      "id": "manual-oil-filter",
+      "title": [
+        "Oil Filter",
+        "Filtre à huile"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Filters/Oil%20Filter/",
+      "src": "manual-oil-filter",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-engine-oil",
+      "title": [
+        "Engine Oil",
+        "Huile moteur"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Fluids/Engine%20Oil/",
+      "src": "manual-engine-oil",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-air-filter-element",
+      "title": [
+        "Air Filter Element",
+        "Filtre à air"
+      ],
+      "part": "intake",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Filters/Air%20Cleaner%20Housing/Air%20Filter%20Element/",
+      "src": "manual-air-filter-element",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-fuel-filter",
+      "title": [
+        "Fuel Filter",
+        "Filtre à carburant"
+      ],
+      "part": "fuel",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Filters/Fuel%20Filter/",
+      "src": "manual-fuel-filter",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-spark-plug",
+      "title": [
+        "Spark Plug",
+        "Bougie d’allumage"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Spark%20Plug/Service%20and%20Repair/",
+      "src": "manual-spark-plug",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-ignition-coil",
+      "title": [
+        "Ignition Coil",
+        "Bobine d’allumage"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Ignition%20Coil/",
+      "src": "manual-ignition-coil",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-ignition-cable",
+      "title": [
+        "Ignition Cable",
+        "Câble d’allumage"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Ignition%20System/Ignition%20Cable/",
+      "src": "manual-ignition-cable",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-drive-belt",
+      "title": [
+        "Drive Belt",
+        "Courroie d’accessoires"
+      ],
+      "part": "belt",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Drive%20Belt/",
+      "src": "manual-drive-belt",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-water-pump",
+      "title": [
+        "Water Pump",
+        "Pompe à eau"
+      ],
+      "part": "cooling",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Water%20Pump/",
+      "src": "manual-water-pump",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-thermostat",
+      "title": [
+        "Thermostat",
+        "Thermostat de refroidissement"
+      ],
+      "part": "cooling",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat/",
+      "src": "manual-thermostat",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-thermostat-housing",
+      "title": [
+        "Thermostat Housing",
+        "Boîtier de thermostat"
+      ],
+      "part": "cooling",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Thermostat%20Housing/",
+      "src": "manual-thermostat-housing",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-radiator",
+      "title": [
+        "Radiator",
+        "Radiateur de refroidissement"
+      ],
+      "part": "cooling",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator/",
+      "src": "manual-radiator",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-radiator-cooling-fan",
+      "title": [
+        "Radiator Cooling Fan",
+        "Ventilateur de radiateur"
+      ],
+      "part": "cooling",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Radiator%20Cooling%20Fan/Service%20and%20Repair/",
+      "src": "manual-radiator-cooling-fan",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-coolant",
+      "title": [
+        "Coolant",
+        "Liquide de refroidissement"
+      ],
+      "part": "cooling",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Fluids/Coolant/",
+      "src": "manual-coolant",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-coolant-reservoir",
+      "title": [
+        "Coolant Reservoir",
+        "Vase d’expansion"
+      ],
+      "part": "cooling",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/",
+      "src": "manual-coolant-reservoir",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-brake-fluid",
+      "title": [
+        "Brake Fluid",
+        "Liquide de frein"
+      ],
+      "part": "brakes",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Fluids/Brake%20Fluid/",
+      "src": "manual-brake-fluid",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-brake-pad",
+      "title": [
+        "Brake Pad",
+        "Plaquettes de frein"
+      ],
+      "part": "brakes",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Pad/Service%20and%20Repair/Rear/",
+      "src": "manual-brake-pad",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-brake-rotor-disc",
+      "title": [
+        "Brake Rotor/Disc",
+        "Disque de frein"
+      ],
+      "part": "brakes",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Rotor%2FDisc/",
+      "src": "manual-brake-rotor-disc",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-brake-caliper",
+      "title": [
+        "Brake Caliper",
+        "Étrier de frein"
+      ],
+      "part": "brakes",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Caliper/",
+      "src": "manual-brake-caliper",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-brake-master-cylinder",
+      "title": [
+        "Brake Master Cylinder",
+        "Maître-cylindre de frein"
+      ],
+      "part": "brakes",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Master%20Cylinder/",
+      "src": "manual-brake-master-cylinder",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-brake-hose",
+      "title": [
+        "Brake Hose",
+        "Flexible de frein"
+      ],
+      "part": "brakes",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Hydraulic%20System/Brake%20Hose%2FLine/",
+      "src": "manual-brake-hose",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-brake-bleeding",
+      "title": [
+        "Brake Bleeding",
+        "Purge des freins"
+      ],
+      "part": "brakes",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Brake%20Bleeding/",
+      "src": "manual-brake-bleeding",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-parking-brake-system",
+      "title": [
+        "Parking Brake System",
+        "Frein de stationnement"
+      ],
+      "part": "brakes",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Parking%20Brake%20System/Testing%20and%20Inspection/",
+      "src": "manual-parking-brake-system",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-wheel-bearing",
+      "title": [
+        "Wheel Bearing",
+        "Roulement de roue"
+      ],
+      "part": "wheels",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Wheel%20Bearing/",
+      "src": "manual-wheel-bearing",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-wheel-hub",
+      "title": [
+        "Wheel Hub",
+        "Moyeu de roue"
+      ],
+      "part": "wheels",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Wheel%20Hub/",
+      "src": "manual-wheel-hub",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-tires",
+      "title": [
+        "Tires",
+        "Pneus"
+      ],
+      "part": "wheels",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Tires/",
+      "src": "manual-tires",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-control-arm",
+      "title": [
+        "Control Arm",
+        "Bras de suspension"
+      ],
+      "part": "suspension",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Control%20Arm/Service%20and%20Repair/Front/",
+      "src": "manual-control-arm",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-ball-joint",
+      "title": [
+        "Ball Joint",
+        "Rotule de suspension"
+      ],
+      "part": "suspension",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Ball%20Joint/",
+      "src": "manual-ball-joint",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-stabilizer-bar",
+      "title": [
+        "Stabilizer Bar",
+        "Barre stabilisatrice"
+      ],
+      "part": "suspension",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Stabilizer%20Bar/Service%20and%20Repair/Rear/",
+      "src": "manual-stabilizer-bar",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-trailing-arm",
+      "title": [
+        "Trailing Arm",
+        "Bras longitudinal"
+      ],
+      "part": "suspension",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Suspension/Trailing%20Arm/Service%20and%20Repair/",
+      "src": "manual-trailing-arm",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-alignment",
+      "title": [
+        "Alignment",
+        "Géométrie des trains"
+      ],
+      "part": "suspension",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Alignment/",
+      "src": "manual-alignment",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-power-steering-pump",
+      "title": [
+        "Power Steering Pump",
+        "Pompe de direction assistée"
+      ],
+      "part": "steering",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Power%20Steering/Power%20Steering%20Pump/",
+      "src": "manual-power-steering-pump",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-power-steering-fluid",
+      "title": [
+        "Power Steering Fluid",
+        "Liquide de direction assistée"
+      ],
+      "part": "steering",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Fluids/Power%20Steering%20Fluid/",
+      "src": "manual-power-steering-fluid",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-steering-gear",
+      "title": [
+        "Steering Gear",
+        "Crémaillère de direction"
+      ],
+      "part": "steering",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Steering%20Gear/",
+      "src": "manual-steering-gear",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-battery",
+      "title": [
+        "Battery",
+        "Batterie de démarrage"
+      ],
+      "part": "battery",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Service%20and%20Repair/Procedures/General%20Information%20on%20Car%20Battery/",
+      "src": "manual-battery",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-alternator",
+      "title": [
+        "Alternator",
+        "Alternateur"
+      ],
+      "part": "battery",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Charging%20System/Alternator/Service%20and%20Repair/",
+      "src": "manual-alternator",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-starter-motor",
+      "title": [
+        "Starter Motor",
+        "Démarreur"
+      ],
+      "part": "battery",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Service%20and%20Repair/",
+      "src": "manual-starter-motor",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-clutch",
+      "title": [
+        "Clutch",
+        "Embrayage"
+      ],
+      "part": "gearbox",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Tools%20and%20Equipment/Clutch/",
+      "src": "manual-clutch",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-clutch-hydraulic-system",
+      "title": [
+        "Clutch Hydraulic System",
+        "Commande hydraulique d’embrayage"
+      ],
+      "part": "gearbox",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Clutch%20Hydraulic%20System/Service%20and%20Repair/",
+      "src": "manual-clutch-hydraulic-system",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-clutch-master-cylinder",
+      "title": [
+        "Clutch Master Cylinder",
+        "Émetteur d’embrayage"
+      ],
+      "part": "gearbox",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Clutch%20Hydraulic%20System/Clutch%20Master%20Cylinder/",
+      "src": "manual-clutch-master-cylinder",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-clutch-slave-cylinder",
+      "title": [
+        "Clutch Slave Cylinder",
+        "Récepteur d’embrayage"
+      ],
+      "part": "gearbox",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Clutch%20Hydraulic%20System/Clutch%20Slave%20Cylinder/",
+      "src": "manual-clutch-slave-cylinder",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-manual-transmission-transaxle",
+      "title": [
+        "Manual Transmission/Transaxle",
+        "Boîte de vitesses manuelle"
+      ],
+      "part": "gearbox",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Service%20and%20Repair/",
+      "src": "manual-manual-transmission-transaxle",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-automatic-transmission-transaxle",
+      "title": [
+        "Automatic Transmission/Transaxle",
+        "Boîte de vitesses automatique"
+      ],
+      "part": "gearbox",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Fluid%20Pan/",
+      "src": "manual-automatic-transmission-transaxle",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-axle-shaft-assembly",
+      "title": [
+        "Axle Shaft Assembly",
+        "Demi-arbre de transmission"
+      ],
+      "part": "shaft",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Service%20and%20Repair/Removing%20and%20Installing%20Left%20Output%20Shaft/",
+      "src": "manual-axle-shaft-assembly",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-intake-manifold",
+      "title": [
+        "Intake Manifold",
+        "Collecteur d’admission"
+      ],
+      "part": "intake",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Intake%20Manifold/",
+      "src": "manual-intake-manifold",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-throttle-body",
+      "title": [
+        "Throttle Body",
+        "Boîtier papillon"
+      ],
+      "part": "intake",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Throttle%20Body/",
+      "src": "manual-throttle-body",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-fuel-pump",
+      "title": [
+        "Fuel Pump",
+        "Pompe à carburant"
+      ],
+      "part": "fuel",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Pump/Service%20and%20Repair/Procedures/",
+      "src": "manual-fuel-pump",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-fuel-injector",
+      "title": [
+        "Fuel Injector",
+        "Injecteur de carburant"
+      ],
+      "part": "fuel",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Injector/",
+      "src": "manual-fuel-injector",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-fuel-tank",
+      "title": [
+        "Fuel Tank",
+        "Réservoir de carburant"
+      ],
+      "part": "fuel",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Fuel%20Tank/Service%20and%20Repair/Removal%20and%20Replacement/",
+      "src": "manual-fuel-tank",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-oxygen-sensor",
+      "title": [
+        "Oxygen Sensor",
+        "Sonde lambda"
+      ],
+      "part": "exhaust",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Oxygen%20Sensor/",
+      "src": "manual-oxygen-sensor",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-exhaust-manifold",
+      "title": [
+        "Exhaust Manifold",
+        "Collecteur d’échappement"
+      ],
+      "part": "exhaust",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Exhaust%20System/Exhaust%20Manifold/",
+      "src": "manual-exhaust-manifold",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-muffler",
+      "title": [
+        "Muffler",
+        "Silencieux d’échappement"
+      ],
+      "part": "exhaust",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Exhaust%20System/Muffler/",
+      "src": "manual-muffler",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-engine-mount",
+      "title": [
+        "Engine Mount",
+        "Support moteur"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Drive%20Belts%2C%20Mounts%2C%20Brackets%20and%20Accessories/Engine%20Mount/",
+      "src": "manual-engine-mount",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-oil-pan",
+      "title": [
+        "Oil Pan",
+        "Carter d’huile"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Pan/",
+      "src": "manual-oil-pan",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-oil-pump",
+      "title": [
+        "Oil Pump",
+        "Pompe à huile"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Engine%20Lubrication/Oil%20Pump/Service%20and%20Repair/",
+      "src": "manual-oil-pump",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-cylinder-head-assembly",
+      "title": [
+        "Cylinder Head Assembly",
+        "Culasse"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Cylinder%20Head%20Assembly/Service%20and%20Repair/",
+      "src": "manual-cylinder-head-assembly",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-compression-check",
+      "title": [
+        "Compression Check",
+        "Contrôle de compression"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Compression%20Check/",
+      "src": "manual-compression-check",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-positive-crankcase-ventilation",
+      "title": [
+        "Positive Crankcase Ventilation",
+        "Ventilation du carter"
+      ],
+      "part": "engine",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Emission%20Control%20Systems/Positive%20Crankcase%20Ventilation/Description%20and%20Operation/",
+      "src": "manual-positive-crankcase-ventilation",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-headlamp",
+      "title": [
+        "Headlamp",
+        "Projecteur avant"
+      ],
+      "part": "lamps",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Headlamp/Service%20and%20Repair/Removing%20and%20Installing%2FReplacing%20Left%20or%20Right%20Headlight%20%28Halogen%20Headlight%29/",
+      "src": "manual-headlamp",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-tail-lamp",
+      "title": [
+        "Tail Lamp",
+        "Feu arrière"
+      ],
+      "part": "lamps",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Tail%20Lamp/Service%20and%20Repair/",
+      "src": "manual-tail-lamp",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-brake-lamp",
+      "title": [
+        "Brake Lamp",
+        "Feu stop"
+      ],
+      "part": "lamps",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Brake%20Lamp/Service%20and%20Repair/",
+      "src": "manual-brake-lamp",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-horn",
+      "title": [
+        "Horn",
+        "Avertisseur sonore"
+      ],
+      "part": "lamps",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Horn/Horn%20Relay/",
+      "src": "manual-horn",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-wiper-motor",
+      "title": [
+        "Wiper Motor",
+        "Moteur d’essuie-glace"
+      ],
+      "part": "glass",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Wiper%20and%20Washer%20Systems/Wiper%20Motor/",
+      "src": "manual-wiper-motor",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-front-door",
+      "title": [
+        "Front Door",
+        "Porte avant"
+      ],
+      "part": "doors",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Doors/Front%20Door/Service%20and%20Repair/",
+      "src": "manual-front-door",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-window-regulator",
+      "title": [
+        "Window Regulator",
+        "Lève-vitre"
+      ],
+      "part": "doors",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Windows%20and%20Glass/Windows/Window%20Regulator/Front%20Door%20Window%20Regulator/",
+      "src": "manual-window-regulator",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-blower-motor",
+      "title": [
+        "Blower Motor",
+        "Ventilateur d’habitacle"
+      ],
+      "part": "interior",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Blower%20Motor/Service%20and%20Repair/",
+      "src": "manual-blower-motor",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-heater-core",
+      "title": [
+        "Heater Core",
+        "Radiateur de chauffage"
+      ],
+      "part": "interior",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Heater%20Core/",
+      "src": "manual-heater-core",
+      "conf": "community",
+      "year": 2004
+    },
+    {
+      "id": "manual-compressor-hvac",
+      "title": [
+        "Compressor HVAC",
+        "Compresseur de climatisation"
+      ],
+      "part": "interior",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Compressor%20HVAC/Service%20and%20Repair/Instructions%20For%20Compressor%20Replacement/",
+      "src": "manual-compressor-hvac",
+      "conf": "community",
+      "year": 2004
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "P0030",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0030/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0031",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0031/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0032",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0032/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0036",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0036/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0037",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0037/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0038",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0038/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0053",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0053/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0054",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0054/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0107",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0107/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0108",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0108/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0112",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0112/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0113",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0113/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0117",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0117/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0118",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0118/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0122",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0122/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0123",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0123/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0125",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0125/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0128",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0128/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0130",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0130/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0131",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0131/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0132",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0132/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0133",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0133/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0136",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0136/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0137",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0137/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0138",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0138/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0171",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0171/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0172",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0172/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0201",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0201/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0202",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0202/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0203",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0203/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0204",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0204/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0218",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0218/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0222",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0222/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0223",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0223/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0261",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0261/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0262",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0262/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0264",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0264/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0265",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0265/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0267",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0267/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0268",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0268/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0270",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0270/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0271",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0271/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0300",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0300/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0301",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0301/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0302",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0302/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0303",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0303/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0304",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0304/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0313",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0313/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0324",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0324/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0326",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0326/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0335",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0335/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0336",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0336/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0340",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0340/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0341",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0341/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0420",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0420/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0441",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0441/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0442",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0442/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0443",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0443/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0444",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0444/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0445",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0445/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0455",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0455/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0456",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0456/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0500",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0500/OBDII%20Summary%20Table/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0506",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0506/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0507",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0507/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0568",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0568/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0571",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0571/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0575",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0575/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0601",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0601/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0603",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0603/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0604",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0604/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0638",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0638/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0642",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0642/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0643",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0643/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0652",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0652/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0653",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0653/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0704",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0704/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0705",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0705/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0712",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0712/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0713",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0713/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0721",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0721/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0790",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0790/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0815",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0815/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P0816",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P0816/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1106",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1106/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1107",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1107/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1108",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1108/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1109",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1109/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1125",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1125/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1126",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1126/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1229",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1229/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1320",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1320/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1321",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1321/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1475",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1475/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1476",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1476/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1477",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1477/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1572",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1572/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1575",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1575/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1600",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1600/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1607",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1607/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1611",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1611/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1612",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1612/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1613",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1613/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1615",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1615/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1617",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1617/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1679",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1679/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1680",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1680/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1681",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1681/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1682",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1682/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1683",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1683/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1684",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1684/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1685",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1685/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1686",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1686/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1687",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1687/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1688",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1688/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1689",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1689/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1691",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1691/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1692",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1692/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1693",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1693/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1698",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1698/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1699",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1699/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1705",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1705/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1706",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1706/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1739",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1739/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1741",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1741/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1742",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1742/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1749",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1749/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1751",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1751/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1752",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1752/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1785",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1785/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1786",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1786/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1787",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1787/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1788",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1788/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1789",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1789/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1815",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1815/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1816",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1816/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P1826",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P1826/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2096",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2096/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2097",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2097/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2122",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2122/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2123",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2123/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2127",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2127/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2128",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2128/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2138",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2138/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2270",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2270/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2271",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2271/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2300",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2300/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2301",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2301/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2303",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2303/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2304",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2304/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2400",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2400/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2401",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2401/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2402",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2402/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    },
+    {
+      "code": "P2404",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/A%20L%20L%20%20Diagnostic%20Trouble%20Codes%20%28%20DTC%20%29/Testing%20and%20Inspection/P%20Code%20Charts/P2404/",
+      "src": "diagnostic-index",
+      "conf": "community"
+    }
+  ],
+  "referenceYear": 2004,
+  "serviceScope": [
+    "2004 US service booklet. Oil Service and Inspections follow the service indicator. Confirm other model years and markets in the vehicle’s booklet.",
+    "Carnet américain de 2004. Vidange et inspections selon l’indicateur de maintenance. Pour les autres millésimes et marchés, consultez le carnet de la voiture."
+  ],
+  "service": [
+    {
+      "id": "brake-fluid",
+      "part": "brakes",
+      "title": [
+        "Brake fluid",
+        "Liquide de frein"
+      ],
+      "interval": [
+        "Every 2 years",
+        "Tous les 2 ans"
+      ],
+      "src": "service-book",
+      "conf": "official"
+    },
+    {
+      "id": "coolant",
+      "part": "cooling",
+      "title": [
+        "Engine coolant",
+        "Liquide de refroidissement"
+      ],
+      "interval": [
+        "Every 4 years",
+        "Tous les 4 ans"
+      ],
+      "src": "service-book",
+      "conf": "official"
+    },
+    {
+      "id": "plugs",
+      "part": "engine",
+      "title": [
+        "Spark plugs",
+        "Bougies d’allumage"
+      ],
+      "interval": [
+        "Every 100,000 miles",
+        "Tous les 100 000 miles"
+      ],
+      "src": "service-book",
+      "conf": "official"
+    },
+    {
+      "id": "oxygen",
+      "part": "exhaust",
+      "title": [
+        "Oxygen sensors",
+        "Sondes lambda"
+      ],
+      "interval": [
+        "Every 100,000 miles",
+        "Tous les 100 000 miles"
+      ],
+      "src": "service-book",
+      "conf": "official"
+    },
+    {
+      "id": "inspection-two",
+      "part": "belt",
+      "title": [
+        "Inspection II",
+        "Inspection de niveau II"
+      ],
+      "interval": [
+        "Includes air filter and drive belt replacement",
+        "Comprend le remplacement du filtre à air et de la courroie"
+      ],
+      "src": "service-book",
+      "conf": "official"
+    }
+  ],
+  "manualPublisher": "Operation CHARM"
 }

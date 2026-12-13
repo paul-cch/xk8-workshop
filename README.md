@@ -6,8 +6,10 @@ The models, checklists and English and French text work offline. External films 
 | Vehicle | In the app |
 |---|---|
 | Jaguar XK8 and XKR (X100) | 397 modelled parts, 43 repair jobs, diagnostics, service planning and torque tables |
-| MINI Cooper (R50, 2002–2006) | 1.6 hatch, 22 selectable assemblies, seven checklists, eight videos and nine guides or references |
-| Porsche 911 Carrera (996.1, 1998–2001) | 3.4 rear-wheel-drive coupé, 22 selectable assemblies, seven checklists, eight videos and eight guides or references |
+| MINI Cooper (R50, 2002–2006) | 1.6 hatch, 22 selectable assemblies, seven checklists, 16 videos and nine guides or references |
+| Porsche 911 Carrera (996.1, 1998–2001) | 3.4 rear-wheel-drive coupé, 22 selectable assemblies, seven checklists, 12 videos and eight guides or references |
+
+Both also include searchable archived workshop references, fault-code indexes and service records.
 
 On the MINI and Porsche, tap the engine to find related tasks, use Cutaway to see the drivetrain, or open
 Tutorials to filter by video or guide. [Vehicle coverage and sources](docs/app-store/garage.md) describes the limits.

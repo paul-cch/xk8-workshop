@@ -40,7 +40,7 @@ Explore three cars in 3D. See what’s under the bodywork, follow offline checkl
 Cutaway Garage puts a working 3D car on your phone, so you can see how it goes together before you pick up a spanner.
 
 MINI AND PORSCHE
-Explore the 2002–2006 MINI Cooper R50 1.6 hatch and the 1998–2001 Porsche 911 Carrera 996.1 3.4 rear-wheel-drive coupé. Each car has 22 selectable assemblies, a cutaway and an exploded view. The two cars include 14 offline checklists and 33 tutorial links, including 16 videos. Progress is saved separately for each car.
+Explore the 2002–2006 MINI Cooper R50 1.6 hatch and the 1998–2001 Porsche 911 Carrera 996.1 3.4 rear-wheel-drive coupé. Each car has 22 selectable assemblies, a cutaway and an exploded view. The two cars include 14 offline checklists and 45 tutorial links, including 28 videos. Search archived workshop and fault-code references, and save service dates and mileage separately for each car.
 
 JAGUAR WORKSHOP
 The following repair, simulation, fault-finding and upkeep features cover the Jaguar XK8 and XKR (X100), built from 1996 to 2006. Choose the engine, body and year to see the details for your car.
@@ -113,7 +113,7 @@ Explorez trois voitures en 3D. Regardez sous la carrosserie, suivez les fiches h
 Avec Cutaway Garage, explorez votre voiture en 3D sur votre téléphone avant de sortir les outils.
 
 MINI ET PORSCHE
-Découvrez la MINI Cooper R50 1,6 l de 2002 à 2006 et la Porsche 911 Carrera 996.1 3,4 l, coupé à propulsion de 1998 à 2001. Chaque modèle propose 22 ensembles sélectionnables, une vue en coupe et un éclaté. Pour ces deux voitures, vous disposez de 14 listes de contrôle hors ligne et de 33 liens vers des tutoriels, dont 16 vidéos. La progression est enregistrée séparément pour chaque voiture.
+Découvrez la MINI Cooper R50 1,6 l de 2002 à 2006 et la Porsche 911 Carrera 996.1 3,4 l, coupé à propulsion de 1998 à 2001. Chaque modèle propose 22 ensembles sélectionnables, une vue en coupe et un éclaté. Pour ces deux voitures, vous disposez de 14 listes de contrôle hors ligne et de 45 liens vers des tutoriels, dont 28 vidéos. Recherchez des références d’atelier et des codes défaut dans les archives, puis enregistrez les dates et kilométrages d’entretien séparément pour chaque voiture.
 
 ATELIER JAGUAR
 Les fonctions de réparation, simulation, diagnostic et entretien ci-dessous concernent les Jaguar XK8 et XKR (X100) produites de 1996 à 2006. Choisissez la motorisation, la carrosserie et l’année pour afficher les informations correspondant à votre modèle.

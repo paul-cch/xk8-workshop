@@ -96,25 +96,31 @@ export async function resources(app, go) {
     let kind = 'all';
     function update() {
       const query = fold(input.value).trim();
-      const list = tutorials.filter((x) => (kind === 'all' || x.kind === kind) &&
+      const manualLinks = pack.manuals.map((x) => ({...x, kind: 'manual', by: pack.manualPublisher,
+        note: t('Archived {year} workshop reference. Confirm applicability before using the linked instructions.', {year: x.year})}));
+      const all = [...tutorials, ...manualLinks];
+      const list = all.filter((x) => (kind === 'all' || x.kind === kind) &&
         fold([words(x.title), label(x.part), x.by, words(x.note)].join(' ')).includes(query));
-      fill(count, list.length ? list.length + ' / ' + tutorials.length : t('No matching tutorials'));
+      fill(count, list.length ? String(list.length) : t('No matching tutorials'));
       fill(results, list.map(tutorial));
     }
     const input = h('input.g-search', {type: 'search', placeholder: t('Search tutorials'), 'aria-label': t('Search tutorials'), oninput: update});
     const filters = seg({label: t('Tutorials'), value: kind, className: 'seg-wide', options: [
-      {value: 'all', label: t('All')}, {value: 'video', label: t('Videos')}, {value: 'guide', label: t('Guides')},
+      {value: 'all', label: t('All')}, {value: 'video', label: t('Videos')}, {value: 'guide', label: t('Guides')}, {value: 'manual', label: t('Workshop references')},
     ], onChange: (v) => { kind = v; update(); }});
+    filters.classList.add('g-filters');
     update();
     return [heading(t('Tutorials')), input, filters, count, online(), results];
   }
   function partDetail(id) {
     const relatedJobs = jobs.filter((job) => job.part === id);
     const related = tutorials.filter((x) => x.part === id);
+    const manuals = pack.manuals.filter((x) => x.part === id);
     return [button('‹ ' + t('Parts'), () => go('parts'), 'g-back'), heading(label(id)),
       relatedJobs.length > 0 && [h('h3', t('Jobs')), relatedJobs.map(jobRow)],
       related.length > 0 && [h('h3', t('Tutorials')), online(), related.map(tutorial)],
-      !relatedJobs.length && !related.length && [hint(t('This assembly has no dedicated guide yet.')),
+      manuals.length > 0 && [h('h3', t('Workshop references')), manuals.map((x) => h('a.g-tutorial', {...away(x.url)}, [h('strong', words(x.title)), h('span', t('Archived {year} workshop reference. Confirm applicability before using the linked instructions.', {year: x.year}))]))],
+      !relatedJobs.length && !related.length && !manuals.length && [hint(t('This assembly has no dedicated guide yet.')),
         linkRow(t('Tutorials'), tutorials.length, () => go('tutorials'))]];
   }
   function specList() {

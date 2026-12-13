@@ -24,9 +24,10 @@ numbers in the store consoles before signing. This audit did not access either c
 
 | Check | Result |
 |---|---|
-| Core and localisation | All ten suites passed. All 10,315 French entries passed the automated checks. The search tests include all 411 distinct codes in the 564 source records. |
+| Core and localisation | All ten suites passed. All 10,327 French entries passed the automated checks. The search tests include all 411 distinct codes in the 564 source records. |
 | Mobile regression tests | Four Chromium flows passed without WebGL. They exercise first launch, reopening a French job, switching cars, inspections, PDF content, queued feedback and 320 px large text. Browser PDF tests capture the input to the native plugin. |
-| Additional cars | Each model has 22 selectable assemblies verified at both mesh densities. Across the two cars there are 14 checklists, 58 steps and 33 external references including 16 videos. Chromium and WebKit passed the garage controls, close-up, reset, French and large-text checks across portrait and landscape layouts. |
+| Additional cars | Each model has 22 selectable assemblies verified at both mesh densities. Across the two cars there are 14 checklists, 58 steps and 45 tutorial links including 28 videos, plus 133 component references and 545 fault-code links. The latter are online archive entries, not offline diagnostic procedures. Service records use 13 sourced schedule items. Chromium and WebKit passed the garage controls, close-up, reset, French and large-text checks across portrait and landscape layouts. |
+| Reference links | All 678 new component and fault-code URLs responded successfully. These archived pages can mix model variants; mechanical applicability remains unreviewed. |
 | Geometry | 4,328 lift sweeps over 16 configurations and two mesh densities found no solid crossing at the 3% ray threshold. The desktop and phone job walks each cover 86 runs of 43 jobs and 819 steps. They advance a virtual clock and skip drawing after boot. The checks still recorded 368 desktop and 374 phone intersections with translucent parts. |
 | Catalogue | 397 of 399 catalogue parts are modelled, including all 139 parts referenced by job steps. The listing covers 43 jobs and 363 torque figures. |
 | Browser layout | With drawing disabled for layout diagnostics, 52 screens had no clipped text and 290 French stops had no English strings flagged or page errors. Rendered checks covered part picking, the mobile sheet, the boot badge, the oil job and both torque units. |
@@ -71,7 +72,7 @@ Use the [native build instructions](../README.md#store-builds) for the signed pa
 
 - [ ] Switch Jaguar → MINI → Porsche → Jaguar with a partially completed job on each car. Confirm separate
       progress after force quit. Check cutaway, camera reset and touch picking on each device.
-- [ ] Verify the [new reference editions](app-store/garage.md) against actual cars. The 16 new video links were
+- [ ] Verify the [new reference editions](app-store/garage.md) against actual cars. The 28 new video links were
       checked against publisher metadata. Review the footage and confirm the two FCP Euro articles open
       from an installed app. Direct automated requests to those articles returned 403.
 - [ ] Publish the revised support and privacy pages in English and French and verify the live versions.

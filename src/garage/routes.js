@@ -7,3 +7,5 @@ export function garagePath(hash) {
   const [root, id, tab, item] = hash.split('?')[0].split('/').slice(1);
   return root === 'garage' && garageIds.includes(id) ? {id, tab, item} : null;
 }
+
+export const serviceKey = (id) => 'xk8-workshop-service-' + id;

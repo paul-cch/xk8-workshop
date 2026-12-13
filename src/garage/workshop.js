@@ -1,4 +1,5 @@
 import {N, STAGE_LABEL, t} from '../i18n.js';
+import {maintenance, diagnostics} from './maintenance.js';
 import {APP_NAME} from '../brand.js';
 import {connectFeedback} from '../ui/feedback.js';
 import {firstNotice, openPrivacy} from '../ui/pages.js';
@@ -9,7 +10,7 @@ import {chooser} from './chooser.js';
 import {button, linkRow, resources} from './resources.js';
 import {createViewer} from './viewer.js';
 
-const tabs = {parts: N('Parts'), jobs: N('Jobs'), tutorials: N('Tutorials'), specs: N('Specs')};
+const tabs = {parts: N('Parts'), jobs: N('Jobs'), tutorials: N('Tutorials'), specs: N('Specs'), diagnose: N('Diagnose'), service: N('Service')};
 const views = {hero: N('Overview'), front: N('Front'), side: N('Side'), rear: N('Rear'), top: N('Above'), under: N('Below')};
 const notice = N('Independent owner guide. The 3D model is illustrative. Check the manufacturer’s instructions for your exact car before working on it. Stop if a task is unsafe or unfamiliar.');
 
@@ -47,6 +48,7 @@ export async function mountGarage(app) {
   app.ui.path = path;
   app.disclaimer = notice;
   const content = await resources(app, go);
+  const service = await maintenance(app);
   const deviceDark = matchMedia('(prefers-color-scheme: dark)');
   function theme() {
     const s = store.get();
@@ -57,7 +59,7 @@ export async function mountGarage(app) {
   }
   function choose() {
     dialog({title: t('Your car'), className: 'g-switch', body: [chooser(app), h('p.g-hint',
-      t('Each car keeps its own progress. VIN lookup, diagnostics and the service planner are available for the Jaguar.'))]});
+      t('Each car keeps its own progress. VIN lookup, torque tables and driving simulation are available for the Jaguar.'))]});
   }
   function controls() {
     const title = [pack.name, pack.series].join(' · ');
@@ -104,6 +106,8 @@ export async function mountGarage(app) {
       }, 'g-reset', {'aria-label': t('Reset view'), title: t('Reset view')}));
   }
   function list() {
+    if (tab === 'service') return service();
+    if (tab === 'diagnose') return diagnostics(pack);
     if (tab === 'specs') return content.specList();
     if (tab === 'tutorials') return content.tutorialList();
     if (tab === 'jobs') {

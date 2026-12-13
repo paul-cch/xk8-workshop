@@ -26,7 +26,7 @@ try {
         return {over: nodes.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.className),
           height: document.querySelector('#stage').offsetHeight};
       });
-      assert.deepEqual(sizes.over, [], pack.id + ' overflow ' + JSON.stringify(sizes.over));
+      assert.deepEqual(sizes.over, [], p.url() + ' overflow ' + JSON.stringify(sizes.over));
       assert.ok(sizes.height > 65, 'canvas height ' + sizes.height);
     }
     await p.goto(APP + 'index.html?car=' + pack.id);
@@ -63,6 +63,15 @@ try {
     for (const [width, height] of [[320, 640], [640, 360], [667, 375], [1190, 760]]) {
       await p.setViewportSize({width, height});
       await fits();
+      for (const tab of ['tutorials', 'diagnose', 'service']) {
+        await tap('[data-tab=' + tab + ']');
+        await fits();
+        if (tab === 'tutorials') {
+          await tap('.g-scroll [data-v=manual]');
+          assert.equal(await p.locator('.g-results .g-tutorial').count(), pack.manuals.length);
+        }
+        if (width === 320) await shot(tab + '-large');
+      }
       if (width <= 640) await shot('large-' + width);
       await tap('.g-expand');
       assert.ok(await p.locator('#stage').evaluate((el) => el.offsetHeight >= innerHeight * 0.52));

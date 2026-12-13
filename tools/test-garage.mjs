@@ -43,7 +43,7 @@ function catalogue(pack) {
   });
   unique(urls, id + ' duplicate source URL');
   assert.deepEqual(specs.map((s) => s.key).sort(), [...keys].sort(), id + ' expected one of each spec');
-  for (const entry of [...specs, ...jobs, ...tutorials]) {
+  for (const entry of [...specs, ...jobs, ...tutorials, ...pack.manuals, ...pack.diagnostics, ...pack.service]) {
     const label = id + ' ' + (entry.key ?? entry.id);
     assert.ok(Object.hasOwn(sources, entry.src), label + ' source');
     assert.ok(['official', 'specialist', 'community'].includes(entry.conf), label + ' confidence');
@@ -53,7 +53,7 @@ function catalogue(pack) {
     else if (key === 'cylinders') assert.equal(value, id === 'r50' ? 4 : 6, id + ' cylinders');
     else positive(value, id + ' ' + key);
   }
-  for (const group of [jobs, tutorials]) {
+  for (const group of [jobs, tutorials, pack.manuals, pack.service]) {
     unique(group.map((x) => x.id), id + ' duplicate ID');
     for (const x of group) {
       assert.match(x.id, slug);
@@ -61,6 +61,18 @@ function catalogue(pack) {
       translated(x.title, x.id + ' title');
     }
   }
+  for (const row of pack.manuals) {
+    assert.equal(row.url, sources[row.src].url);
+    assert.equal(row.year, pack.referenceYear);
+  }
+  unique(pack.diagnostics.map((x) => x.code), id + ' diagnostic codes');
+  for (const row of pack.diagnostics) {
+    assert.match(row.code, /^[PBCU][0-9]{4}$/);
+    assert.ok(row.url.startsWith(sources['diagnostic-index'].url));
+    assert.ok(row.url.includes('/' + row.code + '/'));
+  }
+  for (const row of pack.service) translated(row.interval, row.id + ' interval');
+  translated(pack.serviceScope, id + ' service scope');
   unique(tutorials.map((x) => x.url), id + ' duplicate tutorial URL');
   for (const item of tutorials) {
     assert.equal(item.url, sources[item.src].url, item.id + ' source URL');
