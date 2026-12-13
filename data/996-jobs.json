@@ -1,0 +1,2408 @@
+{
+  "sources": {
+    "wsm-oil-and-filter": {
+      "title": "996 · 1999 · Oil and filter change, 3.4",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Fluids/Engine%20Oil/Service%20and%20Repair/Coupe%2FCabriolet/"
+    },
+    "wsm-poly-belt": {
+      "title": "996 · 1999 · Polyrib belt, Carrera coupé",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Drive%20Belt/Testing%20and%20Inspection/Coupe%2FCabriolet/"
+    },
+    "wsm-oil-level": {
+      "title": "996 · 1999 · Engine oil level",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Fluids/Engine%20Oil/Testing%20and%20Inspection/"
+    },
+    "wsm-coolant-level": {
+      "title": "996 · 1999 · Coolant level",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Fluids/Coolant/Testing%20and%20Inspection/Checking%20Coolant%20Level/"
+    },
+    "wsm-coolant-frost": {
+      "title": "996 · 1999 · Antifreeze protection",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Testing%20and%20Inspection/Checking%20Cooling%20System%2C%20Level%20and%20Protection/"
+    },
+    "wsm-cooling-pressure": {
+      "title": "996 · 1999 · Cold pressure test",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Testing%20and%20Inspection/Checking%20the%20Cooling%20System%20For%20Leaks/"
+    },
+    "wsm-pas-level": {
+      "title": "996 · 1999 · Power steering level",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Fluids/Power%20Steering%20Fluid/Testing%20and%20Inspection/Coupe%2FCabriolet/"
+    },
+    "wsm-track-rods": {
+      "title": "996 · 1999 · Track rod joints",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Steering%20and%20Suspension/Steering/Tie%20Rod/Testing%20and%20Inspection/"
+    },
+    "wsm-tiptronic-atf": {
+      "title": "996 · 1999 · ATF level, Tiptronic",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Fluids/Fluid%20-%20A%2FT/Testing%20and%20Inspection/"
+    },
+    "wsm-battery-renewal": {
+      "title": "996 · 1999 · Battery replacement",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Starting%20and%20Charging/Battery/Service%20and%20Repair/Battery/"
+    },
+    "wsm-post-battery": {
+      "title": "996 · 1999 · Relearning after power loss",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Instrument%20Cluster%20%2F%20Carrier/Service%20and%20Repair/Procedures/Work%20Instructions%20After%20Disconnecting%20The%20Battery/"
+    },
+    "wsm-cdr-220": {
+      "title": "996 · 1999 · CDR-220",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Accessories%20and%20Optional%20Equipment/Radio%2C%20Stereo%2C%20and%20Compact%20Disc/Radio%2FStereo/Service%20and%20Repair/Procedures/Recoding%20Radio%2FStereo%20After%20Disconnecting%20Battery%20or%20Reinstalling%20Radio%2FStereo/CDR-220/"
+    },
+    "wsm-sunroof-reset": {
+      "title": "996 · 1999 · Sliding roof adaptation",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Body%20and%20Frame/Roof%20and%20Associated%20Components/Sunroof%20%2F%20Moonroof/Service%20and%20Repair/Sunroof/"
+    },
+    "wsm-lid-catches": {
+      "title": "996 · 1999 · Front and rear lid operation",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Service%20and%20Repair/"
+    },
+    "wsm-fuse-replacement": {
+      "title": "996 · 1999 · Fuse carrier and assignment card",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Fuses%20and%20Circuit%20Breakers/Fuse%20Block/Locations/Fuse%20Carrier%2FSupport%20Location/"
+    },
+    "wsm-wheel-refit": {
+      "title": "996 · 1999 · Standard Carrera wheel mounting",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Wheels/Service%20and%20Repair/"
+    },
+    "wsm-tyre-condition": {
+      "title": "996 · 1999 · Tyre inspection",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Tires/Testing%20and%20Inspection/"
+    },
+    "wsm-pad-measure": {
+      "title": "996 · 1999 · Brake lining thickness",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Pad/Testing%20and%20Inspection/"
+    },
+    "wsm-front-disc-measure": {
+      "title": "996 · 1999 · Front disc assessment",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Rotor%2FDisc/Testing%20and%20Inspection/Component%20Tests%20and%20General%20Diagnostics/Checking%20Front%20Brake%20Discs%20%28Wear%20Assessment%29/"
+    },
+    "wsm-front-pads": {
+      "title": "996 · 1999 · Front pads, fixed caliper",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Pad/Service%20and%20Repair/Front%20Disc%20Brake%20Pads/"
+    },
+    "wsm-front-discs": {
+      "title": "996 · 1999 · Front disc replacement",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Rotor%2FDisc/Service%20and%20Repair/Front%20Brake%20Disc%20Replacement/"
+    },
+    "wsm-parking-adjust": {
+      "title": "996 · 1999 · Parking brake shoes and cables",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Parking%20Brake%20System/Adjustments/Adjusting%20the%20Parking%20Brake%20Shoes/"
+    },
+    "wsm-rear-discs": {
+      "title": "996 · 1999 · Rear discs, Carrera",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Disc%20Brake%20System/Brake%20Rotor%2FDisc/Service%20and%20Repair/Rear%20Brake%20Disc%20Replacement/"
+    },
+    "wsm-halogen-bulb": {
+      "title": "996 · 1999 · Halogen bulb",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Headlamp/Headlamp%20Bulb/Service%20and%20Repair/Removing%20and%20Installing%20Halogen%20Bulb/"
+    },
+    "wsm-repeater-bulb": {
+      "title": "996 · 1999 · Side direction indicator",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Turn%20Signals/Turn%20Signal%20Lamp/Service%20and%20Repair/Removing%20and%20Installing%20Bulb%20For%20Side%20Direction%20Indicator%20Light/"
+    },
+    "wsm-plate-lamp": {
+      "title": "996 · 1999 · Number plate lamp",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Lighting%20and%20Horns/License%20Plate%20Lamp/License%20Plate%20Bulb/Service%20and%20Repair/"
+    },
+    "wsm-wiper-blades": {
+      "title": "996 · 1999 · Front wiper blades",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Wiper%20and%20Washer%20Systems/Wiper%20Blade/Service%20and%20Repair/"
+    },
+    "wsm-washer-tank": {
+      "title": "996 · 1999 · Washer tank, 7 l",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Wiper%20and%20Washer%20Systems/Windshield%20Washer%20Reservoir/Service%20and%20Repair/"
+    },
+    "wsm-washer-pump": {
+      "title": "996 · 1999 · Windscreen washer pump",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Wiper%20and%20Washer%20Systems/Windshield%20Washer%20Pump/Service%20and%20Repair/"
+    },
+    "wsm-axle-boots": {
+      "title": "996 · 1999 · Axle joints and shafts",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/Axle%20Shaft%20Assembly/Constant%20Velocity%20Joint/Testing%20and%20Inspection/"
+    },
+    "wsm-exhaust-trim": {
+      "title": "996 · 1999 · Tailpipe alignment",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Exhaust%20System/Adjustments/"
+    },
+    "wsm-starter": {
+      "title": "996 · 1999 · Starter, cable throttle",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Starting%20and%20Charging/Starting%20System/Starter%20Motor/Service%20and%20Repair/Coupe%2FCabriolet/"
+    },
+    "wsm-clutch-return": {
+      "title": "996 · 1999 · Hydraulic clutch pedal",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Clutch/Testing%20and%20Inspection/"
+    },
+    "wsm-seat-belts": {
+      "title": "996 · 1999 · Seat belt checks",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Restraints%20and%20Safety%20Systems/Seat%20Belt%20Systems/Seat%20Belt/Testing%20and%20Inspection/"
+    },
+    "wsm-fault-readout": {
+      "title": "996 · 1999 · Porsche System Tester II",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Testing%20and%20Inspection/Scan%20Tool%20Testing%20and%20Procedures/Operating%20Instructions%20Porsche%20System%20Tester%20II%20No.%209588/"
+    },
+    "wsm-brake-hydraulics": {
+      "title": "996 · 1999 · Visual inspection of brake lines",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Testing%20and%20Inspection/"
+    },
+    "wsm-coolant-refill": {
+      "title": "996 · 1999 · Coolant drain and vacuum refill",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Fluids/Coolant/Service%20and%20Repair/"
+    },
+    "wsm-lift": {
+      "title": "996 · 1999 · Vehicle lifting points",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Wheels%20and%20Tires/Vehicle%20Lifting/Service%20and%20Repair/Lifting%20the%20Vehicle/"
+    },
+    "wsm-lamps": {
+      "title": "996 · 1999 · Bulb selection and handling",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Lighting%20and%20Horns/Application%20and%20ID/"
+    },
+    "wsm-fans": {
+      "title": "996 · 1999 · Fan precautions",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Service%20Precautions/Technician%20Safety%20Information/Engine%20Compartment%20and%20Coolant%20Blower%20Fan/"
+    },
+    "wsm-fluid": {
+      "title": "996 · 1999 · Brake fluid level",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Fluids/Brake%20Fluid/Testing%20and%20Inspection/"
+    },
+    "wsm-socket": {
+      "title": "996 · 1999 · Diagnostic connector",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Brakes%20and%20Traction%20Control/Antilock%20Brakes%20%2F%20Traction%20Control%20Systems/Testing%20and%20Inspection/Scan%20Tool%20Testing%20and%20Procedures/Installation%20Location%2C%20Diagnostic%20Socket/"
+    }
+  },
+  "jobs": [
+    {
+      "id": "oil-and-filter",
+      "title": [
+        "Change the engine oil and filter",
+        "Vidanger le moteur et remplacer le filtre"
+      ],
+      "part": "engine",
+      "src": "wsm-oil-and-filter",
+      "conf": "community",
+      "steps": [
+        [
+          "Use a level lift at the specified points. Never go under a car supported by a jack. Let hot oil cool enough to handle safely.",
+          "Utilisez un pont de niveau aux points prescrits. Ne passez jamais sous une voiture tenue par un cric. Laissez refroidir l’huile pour éviter les brûlures."
+        ],
+        [
+          "Check that the rear filler cap opens. Place a large drain pan beneath the sump and put on gloves and goggles.",
+          "Vérifiez que le bouchon de remplissage arrière s’ouvre. Placez un grand bac sous le carter et mettez des gants et des lunettes."
+        ],
+        [
+          "Remove the drain plug and allow about 20 minutes to drain. Clean the plug, fit a fresh aluminium washer and tighten the original plug to 50 Nm.",
+          "Déposez le bouchon et laissez égoutter environ 20 minutes. Nettoyez le bouchon, remplacez la rondelle en aluminium et serrez le bouchon d’origine à 50 Nm."
+        ],
+        [
+          "Undo the housing with cup 9204. Lower it vertically over the pan and remove the old cartridge.",
+          "Dévissez le boîtier avec la cloche 9204. Descendez-le à la verticale au-dessus du bac et retirez la cartouche."
+        ],
+        [
+          "Clean the housing and renew the O-ring without sharp tools. Fit the new cartridge and tighten the housing to 25 Nm.",
+          "Nettoyez le boîtier et changez le joint torique sans outil pointu. Posez la cartouche neuve et serrez le boîtier à 25 Nm."
+        ],
+        [
+          "Lower the car. Add the approved oil gradually. The 1999 reference gives about 8.75 litres with a filter. Use the dipstick to prevent overfilling.",
+          "Redescendez la voiture. Versez l’huile homologuée progressivement. La fiche de 1999 indique environ 8,75 litres avec filtre. Surveillez la jauge pour éviter tout excès."
+        ],
+        [
+          "Refit the cap and check for leaks on start-up. Stop immediately if oil pressure fails to rise. Recheck the settled oil level and recycle the waste.",
+          "Revissez le bouchon et contrôlez l’étanchéité au démarrage. Arrêtez immédiatement si la pression d’huile ne monte pas. Revérifiez le niveau après repos et recyclez l’huile usagée."
+        ]
+      ],
+      "tutorials": [
+        "film-oil-service"
+      ],
+      "tools": [
+        [
+          "Level four-post lift and catch pan",
+          "Pont à quatre colonnes de niveau et bac de vidange"
+        ],
+        [
+          "Filter cup 9204, socket and torque wrench",
+          "Cloche 9204, douille et clé dynamométrique"
+        ],
+        [
+          "Gloves, eye protection, approved oil, cartridge and seals",
+          "Gants, lunettes, huile homologuée, cartouche et joints"
+        ]
+      ],
+      "stepParts": [
+        "floor",
+        "oil-cap",
+        "oil-plug",
+        "oil-housing",
+        "oil-filter-seal",
+        "oil-cap",
+        "dipstick"
+      ],
+      "relatedSources": [
+        "wsm-oil-level",
+        "wsm-lift",
+        "ref-1997"
+      ]
+    },
+    {
+      "id": "spark-plugs",
+      "title": [
+        "Replace the six spark plugs",
+        "Remplacer les six bougies"
+      ],
+      "part": "engine",
+      "src": "manual-spark-plug",
+      "conf": "community",
+      "steps": [
+        [
+          "Use a workshop lift and let the cylinder heads and exhaust cool. Switch off, remove the key and confirm the plugs match the fitted engine.",
+          "Utilisez un pont d’atelier et laissez refroidir les culasses et l’échappement. Coupez le contact, retirez la clé et vérifiez la référence des bougies pour le moteur installé."
+        ],
+        [
+          "Remove the heat shields on both banks. Keep their shorter screws apart from the coil screws.",
+          "Déposez les écrans thermiques des deux rangées de cylindres. Séparez leurs vis courtes des vis de bobines."
+        ],
+        [
+          "Work on one cylinder at a time. Unclip its connector, remove both fasteners and ease the coil straight out. Stop if the well contains oil.",
+          "Traitez un cylindre à la fois. Débranchez la prise, retirez les deux vis et sortez la bobine dans l’axe. Arrêtez en présence d’huile dans le puits."
+        ],
+        [
+          "Keep debris out of the bore. Unscrew the plug with the plug socket. Start its replacement by hand and stop if the threads resist.",
+          "Évitez toute entrée de saleté. Dévissez la bougie avec la douille adaptée. Engagez la neuve à la main et arrêtez si le filetage résiste."
+        ],
+        [
+          "On the 1999 3.4 with standard new plugs, tighten to 30 Nm. Do not apply this figure to reused plugs or different seats.",
+          "Sur le 3,4 l de 1999 avec bougies neuves de série, serrez à 30 Nm. N’appliquez pas cette valeur aux bougies réutilisées ou à portée différente."
+        ],
+        [
+          "Seat the coil, tighten its screws to 10 Nm and lock the connector. Repeat for all six, then secure the shields at 10 Nm.",
+          "Enfoncez la bobine, serrez ses vis à 10 Nm et verrouillez la prise. Répétez sur les six cylindres et serrez les vis des écrans à 10 Nm."
+        ],
+        [
+          "Lower the car and check idle outdoors. Stop if it misfires and recheck the connections with the ignition off.",
+          "Redescendez la voiture et contrôlez le ralenti dehors. Coupez en cas de ratés et vérifiez les prises contact coupé."
+        ]
+      ],
+      "tutorials": [
+        "film-spark-plugs"
+      ],
+      "tools": [
+        [
+          "Lift, plug socket and extension",
+          "Pont, douille à bougies et rallonge"
+        ],
+        [
+          "Torque wrench and matching new plugs",
+          "Clé dynamométrique et bougies neuves adaptées"
+        ]
+      ],
+      "stepParts": [
+        "floor",
+        "engine",
+        "coil",
+        "spark-plug",
+        "spark-plug",
+        "coil",
+        "engine"
+      ],
+      "relatedSources": [
+        "wsm-lift",
+        "ref-1999"
+      ]
+    },
+    {
+      "id": "poly-belt",
+      "title": [
+        "Inspect or renew the auxiliary belt",
+        "Contrôler ou remplacer la courroie d’accessoires"
+      ],
+      "part": "belt",
+      "src": "wsm-poly-belt",
+      "conf": "community",
+      "steps": [
+        [
+          "Wait until the belt is cold and remove the key. Keep clear of the rear lid fan, which can start after shutdown.",
+          "Attendez que la courroie soit froide et retirez la clé. Évitez le ventilateur du capot arrière qui peut démarrer après l’arrêt."
+        ],
+        [
+          "Release the intake hose clamp, air meter plug and airbox fixing. Lift the box out. Protect the open inlet from dirt.",
+          "Libérez le collier d’admission, la prise du débitmètre et la fixation du boîtier de filtre. Sortez le boîtier et protégez l’admission des saletés."
+        ],
+        [
+          "Photograph the routing and compare it with the diagram for your accessories. Mark the direction of travel if reusing the belt.",
+          "Photographiez le passage et comparez-le au schéma adapté à vos accessoires. Marquez le sens de rotation si vous réutilisez la courroie."
+        ],
+        [
+          "On the original tensioner, use a 27 mm socket to rotate clockwise. Slip the belt off and release tension slowly, keeping fingers clear.",
+          "Sur le tendeur d’origine, tournez dans le sens horaire avec une douille de 27 mm. Dégagez la courroie puis relâchez doucement en écartant les doigts."
+        ],
+        [
+          "Inspect the ribs and pulley grooves. Renew a damaged belt and resolve any pulley defect before refitting.",
+          "Examinez les nervures et les gorges des poulies. Remplacez toute courroie abîmée et corrigez tout défaut des poulies avant remontage."
+        ],
+        [
+          "Follow the diagram. Move the tensioner clockwise again, slip the belt over the final idler and ease the tensioner back. Check every groove.",
+          "Suivez le schéma. Tournez de nouveau le tendeur dans le sens horaire, passez la courroie sur le dernier galet et relâchez doucement. Vérifiez chaque gorge."
+        ],
+        [
+          "Uncover the intake. Refit the housing, clamp and plug. Remove all tools before starting and stop at once if the belt wanders.",
+          "Découvrez l’admission. Reposez le boîtier, le collier et la prise. Retirez tous les outils avant de démarrer et coupez immédiatement si la courroie dévie."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "27 mm socket and long handle",
+          "Douille de 27 mm et manche long"
+        ],
+        [
+          "Paint marker, routing diagram and suitable belt",
+          "Marqueur, schéma de cheminement et courroie adaptée"
+        ]
+      ],
+      "stepParts": [
+        "boot",
+        "air-box",
+        "belt",
+        "idler",
+        "pulley",
+        "belt",
+        "air-box"
+      ],
+      "relatedSources": [
+        "wsm-fans",
+        "manual-alternator"
+      ]
+    },
+    {
+      "id": "manual-oil",
+      "title": [
+        "Change the manual gearbox oil",
+        "Vidanger la boîte manuelle"
+      ],
+      "part": "gearbox",
+      "src": "manual-manual-transmission-transaxle",
+      "conf": "community",
+      "steps": [
+        [
+          "For the matching 1999 rear-drive manual gearbox only. Verify its code and both plug locations against the workshop drawing. Exclude Tiptronic.",
+          "Réservé à la boîte manuelle correspondante de 1999 à propulsion. Vérifiez son code et les deux bouchons sur le dessin d’atelier. Excluez la Tiptronic."
+        ],
+        [
+          "Keep the car horizontal on a rated lift. Wear eye protection and let the transmission cool. Make sure the filler plug will open before draining.",
+          "Gardez la voiture horizontale sur un pont adapté. Portez des lunettes et laissez refroidir la boîte. Vérifiez que le bouchon de remplissage se dévisse avant de vidanger."
+        ],
+        [
+          "Catch the oil in a suitable pan. Clean both plugs and inspect the threads. Stop if you find large metal fragments.",
+          "Recueillez l’huile dans un bac adapté. Nettoyez les deux bouchons et vérifiez les filetages. Arrêtez si vous trouvez de gros fragments métalliques."
+        ],
+        [
+          "Refit the drain plug at 30 Nm. Pump in approved oil until it reaches the lower lip of the filler opening. The reference capacity is 2.7 litres.",
+          "Reposez le bouchon de vidange à 30 Nm. Pompez l’huile homologuée jusqu’au bord inférieur de l’orifice de remplissage. La capacité indicative est de 2,7 litres."
+        ],
+        [
+          "Tighten the filler plug to 30 Nm. Clean the area and check both plugs for seepage. Recycle the old oil.",
+          "Serrez le bouchon de remplissage à 30 Nm. Nettoyez et contrôlez l’étanchéité des deux bouchons. Recyclez l’huile usagée."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Workshop lift, suitable sockets and torque wrench",
+          "Pont d’atelier, douilles adaptées et clé dynamométrique"
+        ],
+        [
+          "Drain pan, filling pump and approved gear oil",
+          "Bac, pompe de remplissage et huile de boîte homologuée"
+        ]
+      ],
+      "stepParts": [
+        "gearbox",
+        "gearbox-fill",
+        "gearbox-drain",
+        "gearbox-drain",
+        "gearbox-fill"
+      ],
+      "relatedSources": [
+        "wsm-lift",
+        "ref-2064",
+        "ref-2172"
+      ]
+    },
+    {
+      "id": "oil-level",
+      "title": [
+        "Check the dipstick and top up",
+        "Contrôler le niveau d’huile à la jauge"
+      ],
+      "part": "engine",
+      "src": "wsm-oil-level",
+      "conf": "community",
+      "steps": [
+        [
+          "An oil pressure warning while running calls for an immediate stop. For a routine level check, park level with a warm engine and switch off.",
+          "Si la pression d’huile déclenche une alerte moteur en marche, arrêtez immédiatement le moteur. Pour un contrôle courant, stationnez à plat moteur chaud et coupez le contact."
+        ],
+        [
+          "Allow several minutes for drain-back. Open the engine lid and stay clear of the blower, which may start unexpectedly.",
+          "Laissez l’huile redescendre quelques minutes. Ouvrez le capot moteur et restez à l’écart du ventilateur qui peut démarrer seul."
+        ],
+        [
+          "Withdraw and wipe the dipstick. Insert it fully, then withdraw it again. Read the level against both marks.",
+          "Sortez et essuyez la jauge. Enfoncez-la à fond puis ressortez-la. Comparez le niveau aux deux repères."
+        ],
+        [
+          "If necessary, add small amounts of approved oil. Wait a few minutes and repeat the reading each time. Keep the level below the upper mark.",
+          "Si nécessaire, ajoutez de petites quantités d’huile homologuée. Attendez quelques minutes et contrôlez après chaque ajout. Restez sous le repère supérieur."
+        ],
+        [
+          "Seat the dipstick and cap fully. Investigate a falling level or a persistent overfill before driving.",
+          "Enfoncez la jauge et refermez bien le bouchon. Faites vérifier toute baisse du niveau ou tout excès persistant avant de rouler."
+        ]
+      ],
+      "tutorials": [
+        "film-oil-service"
+      ],
+      "tools": [
+        [
+          "Lint-free cloth and approved oil",
+          "Chiffon non pelucheux et huile homologuée"
+        ]
+      ],
+      "stepParts": [
+        "engine",
+        "boot",
+        "dipstick",
+        "oil-cap",
+        "oil-cap"
+      ],
+      "relatedSources": [
+        "wsm-fans"
+      ]
+    },
+    {
+      "id": "coolant-level",
+      "title": [
+        "Check and correct the coolant level",
+        "Contrôler et ajuster le niveau de liquide de refroidissement"
+      ],
+      "part": "cooling",
+      "src": "wsm-coolant-level",
+      "conf": "community",
+      "steps": [
+        [
+          "Park level, switch off and let the engine cool completely. Keep clear of all fans, even with the ignition off.",
+          "Stationnez à plat, coupez le moteur et attendez son refroidissement complet. Évitez les ventilateurs même contact coupé."
+        ],
+        [
+          "Read the translucent expansion tank in the rear engine bay. A cold level between MIN and MAX needs no top-up.",
+          "Lisez le niveau par transparence sur le vase d’expansion arrière. À froid, entre MIN et MAX, aucun appoint n’est nécessaire."
+        ],
+        [
+          "Look for a wet hose or deposits. If the tank is empty or the loss substantial, leave the engine off for leak diagnosis.",
+          "Recherchez les durites humides ou les dépôts. Si le vase est vide ou la perte importante, ne démarrez pas avant de trouver la fuite."
+        ],
+        [
+          "Only when cold, cover the cap with the cloth and loosen slowly. Stop if pressure remains. Never mix unidentified coolants.",
+          "Uniquement à froid, couvrez le bouchon avec le chiffon et desserrez lentement. Arrêtez si le circuit reste sous pression. Ne mélangez jamais des liquides non identifiés."
+        ],
+        [
+          "Use matching approved premix without exceeding MAX. Secure the cap, wipe spills and recheck cold after the next journey.",
+          "Utilisez le prémélange homologué adapté sans dépasser MAX. Refermez, essuyez les traces et revérifiez à froid après le prochain trajet."
+        ]
+      ],
+      "tutorials": [
+        "film-water-pump"
+      ],
+      "tools": [
+        [
+          "Thick cloth, gloves and eye protection",
+          "Chiffon épais, gants et lunettes"
+        ],
+        [
+          "Compatible Porsche-approved premix",
+          "Liquide prémélangé compatible homologué par Porsche"
+        ]
+      ],
+      "stepParts": [
+        "boot",
+        "coolant-tank",
+        "hoses",
+        "coolant-cap",
+        "coolant-tank"
+      ],
+      "relatedSources": [
+        "manual-coolant-reservoir",
+        "wsm-fans"
+      ]
+    },
+    {
+      "id": "coolant-frost",
+      "title": [
+        "Test coolant freeze protection",
+        "Mesurer la protection antigel"
+      ],
+      "part": "cooling",
+      "src": "wsm-coolant-frost",
+      "conf": "community",
+      "steps": [
+        [
+          "Identify the coolant and select the correct scale on the tester. If its formulation is unknown, ask a specialist to identify it first.",
+          "Identifiez le liquide et choisissez la bonne échelle du testeur. Si sa formulation est inconnue, faites-la déterminer avant toute intervention."
+        ],
+        [
+          "Only with a fully cold engine, open the rear lid. Shield the tank cap with a cloth and loosen slowly. Stop if it vents under pressure.",
+          "Moteur complètement froid, ouvrez le capot arrière. Protégez le bouchon avec un chiffon et desserrez lentement. Arrêtez si le liquide est sous pression."
+        ],
+        [
+          "Take a sample following the tester instructions and refit the cap. The standard 1999 reference calls for protection down to −35 °C. Confirm regional requirements.",
+          "Prélevez un échantillon selon la notice du testeur et refermez le vase. La référence standard de 1999 prévoit une protection jusqu’à −35 °C. Vérifiez les exigences locales."
+        ],
+        [
+          "Have an inadequate concentration corrected with compatible fluid. Keep waste away from people and animals and take it for disposal.",
+          "Faites corriger toute concentration insuffisante avec un liquide compatible. Tenez les résidus hors de portée des personnes et des animaux et déposez-les en déchetterie."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Compatible coolant tester, gloves and goggles",
+          "Testeur adapté au liquide, gants et lunettes"
+        ]
+      ],
+      "stepParts": [
+        "coolant-tank",
+        "coolant-cap",
+        "coolant-tank",
+        "cooling"
+      ]
+    },
+    {
+      "id": "cooling-pressure",
+      "title": [
+        "Workshop • Test the cooling circuit for leaks",
+        "Atelier • Rechercher une fuite du circuit de refroidissement"
+      ],
+      "part": "cooling",
+      "src": "wsm-cooling-pressure",
+      "conf": "community",
+      "steps": [
+        [
+          "A technician should perform this test on a completely cold 1999 3.4. Confirm the pressure specification for your circuit before connecting anything.",
+          "Confiez ce test à un technicien sur le 3,4 de 1999 complètement froid. Confirmez la pression prescrite pour votre circuit avant de raccorder le matériel."
+        ],
+        [
+          "Shield the cap and release it slowly. Fit the correct sealed test adaptor to the expansion tank. Leave the engine off.",
+          "Protégez le bouchon et ouvrez lentement. Montez l’adaptateur étanche adapté au vase. Laissez le moteur arrêté."
+        ],
+        [
+          "Using the dedicated leak-test procedure, raise the gauge pressure gradually to 1.3 bar. Stop at any sign of distortion or leakage.",
+          "Selon la procédure spécifique de recherche de fuite, montez progressivement à 1,3 bar de pression relative. Arrêtez dès qu’une déformation ou fuite apparaît."
+        ],
+        [
+          "Watch the gauge and inspect accessible hoses, pump, radiator joints and the adaptor itself. A fall in pressure needs investigation.",
+          "Surveillez le manomètre et examinez les durites accessibles, la pompe, les raccords des radiateurs et l’adaptateur. Recherchez la cause de toute chute de pression."
+        ],
+        [
+          "Release pressure through the tester before removal. Refit the cap. Repair and retest any leak before returning the car to service.",
+          "Dépressurisez par le testeur avant dépose. Remettez le bouchon. Réparez toute fuite et refaites l’essai avant remise en circulation."
+        ]
+      ],
+      "tutorials": [
+        "film-water-pump"
+      ],
+      "tools": [
+        [
+          "Cooling pressure tester and correct adaptor",
+          "Pompe de mise sous pression et adaptateur adapté"
+        ],
+        [
+          "Safety goggles and gloves",
+          "Lunettes et gants de protection"
+        ]
+      ],
+      "stepParts": [
+        "engine",
+        "coolant-cap",
+        "hoses",
+        "radiator",
+        "coolant-tank"
+      ]
+    },
+    {
+      "id": "pas-level",
+      "title": [
+        "Check the power steering reservoir",
+        "Contrôler le réservoir de direction assistée"
+      ],
+      "part": "steering",
+      "src": "wsm-pas-level",
+      "conf": "community",
+      "steps": [
+        [
+          "For a routine check on the original system, start cold near 20 °C. Idle outdoors for about 20 seconds without moving the steering, then switch off.",
+          "Pour un contrôle courant du circuit d’origine, démarrez à froid vers 20 °C. Laissez tourner au ralenti dehors environ 20 secondes sans braquer puis coupez."
+        ],
+        [
+          "Locate the steering reservoir in the rear engine bay. Wipe its cap dipstick, screw it fully back in and withdraw it again.",
+          "Repérez le réservoir de direction dans le compartiment moteur arrière. Essuyez la jauge du bouchon, revissez à fond puis retirez-la."
+        ],
+        [
+          "Read the hatched area below COLD. The mark is the cold maximum. Leave the HOT scale for a hot-fluid check.",
+          "Lisez la zone hachurée sous COLD. Le trait indique le maximum à froid. Réservez l’échelle HOT au contrôle à chaud."
+        ],
+        [
+          "Foam or a low level warrants a leak check before topping up. The original system specifies CHF 11 S. Keep it off coolant hoses and wash off spills with water immediately.",
+          "De la mousse ou un niveau bas impose de rechercher une fuite avant appoint. Le circuit d’origine exige du CHF 11 S. Évitez les durites de refroidissement et rincez immédiatement à l’eau en cas de projection."
+        ],
+        [
+          "Refit the cap. Do not drive with leaking hydraulics or abnormal steering assistance.",
+          "Revissez le bouchon. Ne roulez pas si le circuit fuit ou si l’assistance est anormale."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Clean lint-free cloth and torch",
+          "Chiffon propre non pelucheux et lampe"
+        ]
+      ],
+      "stepParts": [
+        "engine",
+        "steering-fluid",
+        "steering-fluid",
+        "hoses",
+        "steering-fluid"
+      ],
+      "relatedSources": [
+        "wsm-fans"
+      ]
+    },
+    {
+      "id": "track-rods",
+      "title": [
+        "Inspect the steering joints and gaiters",
+        "Contrôler les rotules et soufflets de direction"
+      ],
+      "part": "steering",
+      "src": "wsm-track-rods",
+      "conf": "community",
+      "steps": [
+        [
+          "Use a locked workshop lift at the specified body points. Never crawl beneath an unsupported vehicle.",
+          "Utilisez un pont verrouillé aux points de levage prescrits de la caisse. Ne passez jamais sous un véhicule sans appui sûr."
+        ],
+        [
+          "Trace each front track rod from the hub towards the rack. Use a lamp to inspect the full fold of each boot and the small outer joint cover.",
+          "Suivez chaque biellette avant du moyeu à la crémaillère. Éclairez tous les plis des soufflets et la protection de chaque rotule extérieure."
+        ],
+        [
+          "Check for splits, displaced clips and fluid escaping from the rack gaiter. Have a technician check play at both ends without altering adjustment.",
+          "Recherchez fissures, colliers déplacés et liquide sortant du soufflet de crémaillère. Faites contrôler le jeu aux deux extrémités sans toucher au réglage."
+        ],
+        [
+          "A leaking joint cover can admit grit. Arrange joint or rod replacement and alignment assessment before driving if there is play or damage.",
+          "Un soufflet percé laisse entrer les impuretés. En cas de jeu ou de dommage, faites remplacer la rotule ou la biellette et contrôler la géométrie avant de rouler."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Inspection lamp and workshop lift",
+          "Baladeuse et pont d’atelier"
+        ]
+      ],
+      "stepParts": [
+        "floor",
+        "tie-rod",
+        "rack-boot",
+        "tie-end"
+      ],
+      "relatedSources": [
+        "wsm-lift"
+      ]
+    },
+    {
+      "id": "tiptronic-atf",
+      "title": [
+        "Workshop • Check the Tiptronic fluid level",
+        "Atelier • Vérifier le niveau d’huile Tiptronic"
+      ],
+      "part": "gearbox",
+      "src": "wsm-tiptronic-atf",
+      "conf": "community",
+      "steps": [
+        [
+          "For the matching 1999 Tiptronic only. A technician must confirm the filler, fluid and torque for the gearbox code. Stop if the transmission is in emergency mode.",
+          "Réservé à la Tiptronic correspondante de 1999. Un technicien doit confirmer orifice, huile et couple selon le code de boîte. Arrêtez en mode dégradé."
+        ],
+        [
+          "Secure the car horizontally on a locked lift. Connect exhaust extraction, position a catch pan and read actual ATF temperature on the tester.",
+          "Immobilisez la voiture à l’horizontale sur un pont verrouillé. Branchez l’extraction, placez un bac et lisez la température réelle de l’ATF au testeur."
+        ],
+        [
+          "Select P, set the parking brake, switch heating and air conditioning off and idle the engine. Keep clear of hot and moving parts.",
+          "Sélectionnez P, serrez le frein à main, coupez chauffage et climatisation et laissez le moteur au ralenti. Évitez les pièces chaudes et mobiles."
+        ],
+        [
+          "With goggles on, check for slight overflow at the filler between 30 and 40 °C. A reading outside that range is invalid.",
+          "Lunettes en place, vérifiez qu’un mince filet sort de l’orifice de remplissage entre 30 et 40 °C. Hors de cette plage, la mesure est invalide."
+        ],
+        [
+          "If dry at the top of the test range, supply approved ATF through the filler without dislodging its guard. Stop at a slight overflow.",
+          "Si rien ne sort en haut de la plage, ajoutez l’ATF homologuée sans déplacer la protection de l’orifice. Arrêtez au premier léger débordement."
+        ],
+        [
+          "Fit the plug with a new sealing ring by 45 °C and tighten to 80 Nm on the specified unit. If the temperature window was missed, let it cool and retest.",
+          "Reposez le bouchon avec un joint neuf au plus tard à 45 °C et serrez à 80 Nm sur la boîte indiquée. Si la plage a été dépassée, laissez refroidir et recommencez."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Level lift, transmission diagnostic tester and exhaust extraction",
+          "Pont de niveau, outil de diagnostic de boîte et extraction des gaz"
+        ],
+        [
+          "VAG 1924 filler, approved ATF, new sealing ring, goggles and torque wrench",
+          "Système VAG 1924, huile ATF homologuée, joint neuf, lunettes et clé dynamométrique"
+        ]
+      ],
+      "stepParts": [
+        "gearbox",
+        "floor",
+        "interior",
+        "gearbox",
+        "gearbox",
+        "gearbox"
+      ],
+      "relatedSources": [
+        "wsm-lift",
+        "ref-1949"
+      ]
+    },
+    {
+      "id": "battery-renewal",
+      "title": [
+        "Renew the battery without alarm option M 536",
+        "Remplacer la batterie sans l’option d’alarme M 536"
+      ],
+      "part": "battery",
+      "src": "wsm-battery-renewal",
+      "conf": "community",
+      "steps": [
+        [
+          "Confirm M 536 is absent. Its alarm requires a different isolation procedure. Save fault readings and locate the radio code before switching everything off and removing the key.",
+          "Vérifiez l’absence de M 536. Cette alarme nécessite une autre méthode de déconnexion. Sauvegardez les défauts et retrouvez le code radio avant de tout couper et de retirer la clé."
+        ],
+        [
+          "Open the front lid and release the battery cover catches. Wear eye and hand protection. Keep sparks and flames away. Stop if the case leaks or bulges.",
+          "Ouvrez le coffre avant et libérez les verrous du cache. Protégez vos yeux et vos mains. Évitez flammes et étincelles. Arrêtez si le bac fuit ou gonfle."
+        ],
+        [
+          "Disconnect negative first, then positive. Insulate each lead. Detach the vent hose, undo the retaining bolt and lift the battery out upright.",
+          "Débranchez la borne négative puis la positive. Isolez chaque câble. Retirez le tuyau d’évent, dévissez la fixation et sortez la batterie à la verticale."
+        ],
+        [
+          "Locate the matching battery firmly. Tighten the original retaining bolt to 23 Nm. Reconnect the vent hose without pinching it.",
+          "Placez bien la batterie adaptée. Serrez la fixation d’origine à 23 Nm. Rebranchez l’évent sans le pincer."
+        ],
+        [
+          "Connect positive first, then negative. Tighten each original clamp to 5 Nm without grease. Lock the cover and return the old battery for recycling.",
+          "Rebranchez le positif puis le négatif. Serrez chaque cosse d’origine à 5 Nm sans graisse. Verrouillez le cache et rapportez l’ancienne batterie pour recyclage."
+        ],
+        [
+          "Complete the post-battery checks for your engine management, windows and radio before driving.",
+          "Effectuez les contrôles après reconnexion propres à la gestion moteur, aux vitres et à l’autoradio avant de rouler."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Protective gloves and goggles, insulated terminal covers",
+          "Gants, lunettes et protections isolantes pour les cosses"
+        ],
+        [
+          "Matching vented battery, sockets and torque wrench",
+          "Batterie adaptée avec évent, douilles et clé dynamométrique"
+        ]
+      ],
+      "stepParts": [
+        "interior",
+        "bonnet",
+        "terminals",
+        "battery-clamp",
+        "terminals",
+        "interior"
+      ],
+      "relatedSources": [
+        "wsm-post-battery"
+      ]
+    },
+    {
+      "id": "post-battery",
+      "title": [
+        "Restore settings after a flat battery",
+        "Rétablir les réglages après une panne de batterie"
+      ],
+      "part": "battery",
+      "src": "wsm-post-battery",
+      "conf": "community",
+      "steps": [
+        [
+          "Check that the battery is secure and connected. Identify the engine controller. If uncertain, have the DME version confirmed before attempting adaptation.",
+          "Vérifiez la fixation et le branchement de la batterie. Identifiez le calculateur moteur. En cas de doute, faites confirmer la version du DME avant adaptation."
+        ],
+        [
+          "For ME 7.2 only, turn the ignition on for 1 minute without starting or touching the accelerator. Switch off for at least 10 seconds.",
+          "Sur ME 7.2 uniquement, mettez le contact pendant 1 minute sans démarrer ni accélérer. Coupez pendant au moins 10 secondes."
+        ],
+        [
+          "Keep the opening clear. Close each powered window fully by hand on its switch. Release, then press close again to store its upper stop.",
+          "Dégagez les ouvertures. Fermez chaque vitre électrique jusqu’en butée avec sa commande. Relâchez puis appuyez de nouveau sur fermeture pour mémoriser la butée haute."
+        ],
+        [
+          "Reset the clock and restore the radio with its own code card. Expect the trip counter and average consumption memory to have cleared.",
+          "Réglez l’heure et réactivez l’autoradio avec sa carte de code. Le compteur journalier et la mémoire de consommation moyenne peuvent être à zéro."
+        ],
+        [
+          "Run the engine outdoors for several minutes to relearn idle. If warning lamps or erratic running persist, read the stored faults before driving.",
+          "Laissez tourner le moteur dehors quelques minutes pour réapprendre le ralenti. Si des voyants ou des irrégularités persistent, lisez les défauts avant de rouler."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Radio code card and equipment list",
+          "Carte de code radio et liste des équipements"
+        ]
+      ],
+      "stepParts": [
+        "battery",
+        "throttle",
+        "window-switch",
+        "instrument",
+        "engine"
+      ],
+      "relatedSources": [
+        "wsm-battery-renewal"
+      ]
+    },
+    {
+      "id": "cdr-220",
+      "title": [
+        "Reactivate a CDR-220 with its code card",
+        "Réactiver un CDR-220 avec sa carte de code"
+      ],
+      "part": "radio",
+      "src": "wsm-cdr-220",
+      "conf": "community",
+      "steps": [
+        [
+          "Confirm the faceplate says CDR-220 and the code card belongs to this unit. Ask Porsche for help if the card is missing.",
+          "Vérifiez la mention CDR-220 en façade et la correspondance de la carte avec cet appareil. En cas de perte, adressez-vous à Porsche."
+        ],
+        [
+          "Turn the radio on and look for CODE with four stars. If another prompt appears, stop and identify the unit again.",
+          "Allumez l’autoradio et vérifiez la présence de CODE suivi de quatre étoiles. Si l’affichage diffère, arrêtez et vérifiez le modèle."
+        ],
+        [
+          "Use the numbered multifunction buttons to enter the four digits in order. A correct entry starts the radio automatically.",
+          "Saisissez les quatre chiffres dans l’ordre avec les touches multifonctions numérotées. L’appareil démarre automatiquement si le code est correct."
+        ],
+        [
+          "If CODE returns, verify the card before another attempt. Three failures trigger WAIT. Avoid repeated guesses and keep the card outside the car.",
+          "Si CODE revient, revérifiez la carte avant tout nouvel essai. Trois échecs déclenchent WAIT. Évitez les essais au hasard et gardez la carte hors du véhicule."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Original radio code card",
+          "Carte de code de l’autoradio d’origine"
+        ]
+      ],
+      "stepParts": [
+        "radio",
+        "radio",
+        "radio",
+        "battery"
+      ]
+    },
+    {
+      "id": "sunroof-reset",
+      "title": [
+        "Relearn the coupé sunroof travel",
+        "Réinitialiser la course du toit ouvrant du coupé"
+      ],
+      "part": "roof-switch",
+      "src": "wsm-sunroof-reset",
+      "conf": "community",
+      "steps": [
+        [
+          "For the factory tilting and sliding roof after emergency operation or repair. A battery disconnect alone does not require this. Stop for binding or damaged runners.",
+          "Pour le toit ouvrant coulissant et inclinable d’origine après manœuvre de secours ou réparation. Une simple déconnexion de batterie ne l’exige pas. Arrêtez si les glissières coincent ou sont abîmées."
+        ],
+        [
+          "Park with nobody near the moving panel. Turn the ignition on and press lift until the roof reaches its raised stop.",
+          "Stationnez en tenant toute personne éloignée du panneau mobile. Mettez le contact et appuyez sur la commande de levage jusqu’en butée haute."
+        ],
+        [
+          "Release, then hold lift again. After about 10 seconds the panel lowers, opens and closes. Keep the switch held and the opening clear throughout.",
+          "Relâchez puis maintenez à nouveau la commande. Après environ 10 secondes, le toit descend, s’ouvre et se ferme. Gardez la commande enfoncée et l’ouverture dégagée."
+        ],
+        [
+          "If movement reverses unexpectedly or the cycle stalls, release the control. Check for obstructions and have the drive inspected before retrying.",
+          "Si le mouvement s’inverse de façon inattendue ou se bloque, relâchez la commande. Vérifiez l’absence d’obstacle et faites contrôler le mécanisme avant un nouvel essai."
+        ],
+        [
+          "After a complete cycle, verify normal opening and closing from the switch. Check that the panel closes flush.",
+          "Après un cycle complet, vérifiez l’ouverture et la fermeture normales à la commande. Contrôlez l’affleurement du panneau fermé."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Ignition key and a clear roof opening",
+          "Clé de contact et ouverture de toit dégagée"
+        ]
+      ],
+      "stepParts": [
+        "sunroof-guide",
+        "roof-switch",
+        "sunroof-drive",
+        "sunroof-guide",
+        "roof-switch"
+      ]
+    },
+    {
+      "id": "lid-catches",
+      "title": [
+        "Test both lid catches and the front safety hook",
+        "Tester les verrouillages des capots et le crochet de sécurité avant"
+      ],
+      "part": "bonnet",
+      "src": "wsm-lid-catches",
+      "conf": "community",
+      "steps": [
+        [
+          "Park, switch off and lower both wiper arms against the glass before lifting the front lid.",
+          "Stationnez, coupez le contact et rabattez les deux bras d’essuie-glace sur le pare-brise avant de lever le capot avant."
+        ],
+        [
+          "Use the front release by the driver’s seat. Check that the safety catch still holds the lid until you move its lever. Keep hands away from the latch jaws.",
+          "Actionnez la commande avant près du siège conducteur. Vérifiez que le crochet retient le capot jusqu’à l’action sur son levier. Éloignez les mains du verrou."
+        ],
+        [
+          "Check that the lid stays up securely. Lower it into the lock. If needed, press only with a flat palm above the lock. Check engagement by gently lifting the edge.",
+          "Vérifiez le maintien en position ouverte. Abaissez le capot dans le verrou. Au besoin, appuyez à plat au-dessus de la serrure. Soulevez doucement le bord pour vérifier la fermeture."
+        ],
+        [
+          "Repeat the opening and closing check at the engine lid. Keep clear of its fan. Confirm both lids are secure and the warning has cleared before driving.",
+          "Contrôlez à son tour l’ouverture et la fermeture du capot moteur. Évitez son ventilateur. Avant de rouler, vérifiez que les deux capots sont verrouillés et le témoin éteint."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Torch and a helper",
+          "Lampe et aide d’une autre personne"
+        ]
+      ],
+      "stepParts": [
+        "wiper",
+        "bonnet-catch",
+        "bonnet-strut",
+        "boot-catch"
+      ]
+    },
+    {
+      "id": "fuse-replacement",
+      "title": [
+        "Find and replace a blown accessory fuse",
+        "Repérer et remplacer un fusible d’accessoire grillé"
+      ],
+      "part": "cabin-fuses",
+      "src": "wsm-fuse-replacement",
+      "conf": "community",
+      "steps": [
+        [
+          "Turn the ignition and affected accessory off. Remove the cover at the foot of the driver’s A-pillar. Use the card fitted to this car.",
+          "Coupez le contact et l’accessoire concerné. Retirez le couvercle au pied du montant avant côté conducteur. Utilisez le tableau de cette voiture."
+        ],
+        [
+          "Match the circuit name to the row, position and rating. If the card is missing or the wiring is modified, identify the circuit professionally before proceeding.",
+          "Relevez la rangée, la position et le calibre du circuit. Si le tableau manque ou si le câblage est modifié, faites identifier le circuit avant de poursuivre."
+        ],
+        [
+          "Use the puller from the lower part of the carrier. Replace a blown fuse only with the same type and amperage. Never bridge the contacts.",
+          "Utilisez la pince au bas du support. Remplacez un fusible grillé uniquement par le même type et le même calibre. Ne pontez jamais les contacts."
+        ],
+        [
+          "Stow the puller, refit the diagram and cover and test the accessory. If the new fuse blows, switch off and have the fault traced.",
+          "Rangez la pince, reposez le tableau et le couvercle et essayez l’accessoire. Si le nouveau fusible grille, coupez et faites rechercher la panne."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Factory fuse puller, matching spare and fuse card",
+          "Pince d’origine, fusible de rechange identique et tableau d’affectation"
+        ]
+      ],
+      "stepParts": [
+        "interior",
+        "cabin-fuses",
+        "fuse-box",
+        "interior"
+      ]
+    },
+    {
+      "id": "high-horn",
+      "title": [
+        "Renew the high-tone horn",
+        "Remplacer l’avertisseur aigu"
+      ],
+      "part": "horn",
+      "src": "manual-horn",
+      "conf": "community",
+      "steps": [
+        [
+          "With the ignition off, use a locked lift. Locate the paired horns at the right front between the body and condenser. This access is for the high-tone horn only.",
+          "Contact coupé, utilisez un pont verrouillé. Repérez les deux avertisseurs à l’avant droit entre la caisse et le condenseur. Cet accès est réservé à l’avertisseur aigu."
+        ],
+        [
+          "Reach through the sound outlet from below, note the horn orientation and release its connector. Avoid the condenser and lines.",
+          "Par dessous, passez par la sortie sonore, notez l’orientation de l’avertisseur et débranchez sa prise. Évitez le condenseur et les conduites."
+        ],
+        [
+          "Support the horn and release its M6 nut. Withdraw it through the outlet. Inspect the bracket for damage.",
+          "Soutenez l’avertisseur et dévissez son écrou M6. Sortez-le par l’ouverture. Vérifiez l’état du support."
+        ],
+        [
+          "Position the replacement with a toothed washer between horn and bracket. Tighten to 10 Nm and reconnect. Leave clearance to surrounding metalwork.",
+          "Positionnez la pièce avec une rondelle dentée entre avertisseur et support. Serrez à 10 Nm et rebranchez. Laissez un jeu avec les éléments voisins."
+        ],
+        [
+          "Lower the car and test briefly with everybody clear of the front. If one tone is still absent, investigate the other horn and supply.",
+          "Redescendez la voiture et testez brièvement une fois l’avant dégagé. Si une tonalité manque encore, contrôlez l’autre avertisseur et l’alimentation."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Workshop lift, sockets, torque wrench and toothed washer",
+          "Pont d’atelier, douilles, clé dynamométrique et rondelle dentée"
+        ]
+      ],
+      "stepParts": [
+        "floor",
+        "horn",
+        "horn",
+        "horn",
+        "interior"
+      ],
+      "relatedSources": [
+        "wsm-lift"
+      ]
+    },
+    {
+      "id": "wheel-refit",
+      "title": [
+        "Remove and refit a standard wheel",
+        "Déposer et remonter une roue de série"
+      ],
+      "part": "wheels",
+      "src": "wsm-wheel-refit",
+      "conf": "community",
+      "steps": [
+        [
+          "For original Carrera wheels, two-piece bolts and iron discs without spacers. Check the actual hardware. Ceramic brakes and modified wheels require their own instructions.",
+          "Pour roues Carrera, vis en deux parties et disques en fonte d’origine sans élargisseurs. Vérifiez le montage. Freins céramiques et roues modifiées ont leur propre notice."
+        ],
+        [
+          "Immobilise the car and loosen the bolts slightly. Raise at the prescribed body points and lock the lift. Support the wheel as you remove the bolts.",
+          "Immobilisez la voiture et débloquez les vis. Levez aux points de caisse prescrits et verrouillez le pont. Soutenez la roue en retirant les vis."
+        ],
+        [
+          "Lift the wheel clear of the disc. Clean mating faces and fasteners. Reject damaged bolts and seized captive rings.",
+          "Sortez la roue sans heurter le disque. Nettoyez les faces d’appui et les fixations. Écartez les vis abîmées ou à bague captive grippée."
+        ],
+        [
+          "On original 1999 bolts, apply a film of Optimoly TA to the threads, shank and between head and ring. Keep the face touching the wheel dry.",
+          "Sur les vis d’origine de 1999, appliquez un film d’Optimoly TA sur filet, tige et entre tête et bague. Gardez sèche la face touchant la jante."
+        ],
+        [
+          "Seat the wheel. Start all bolts by hand. Tighten evenly in a crossing pattern starting at the top. Finish at 130 Nm with a torque wrench. Never tighten by impact.",
+          "Centrez la roue. Engagez toutes les vis à la main. Serrez en croix en commençant en haut. Terminez à 130 Nm à la clé dynamométrique. Ne serrez jamais à la clé à chocs."
+        ],
+        [
+          "Lower the car and check tyre pressures before moving.",
+          "Redescendez la voiture et vérifiez les pressions avant de déplacer le véhicule."
+        ]
+      ],
+      "tutorials": [
+        "summer"
+      ],
+      "tools": [
+        [
+          "Lift, 19 mm socket and torque wrench",
+          "Pont, douille de 19 mm et clé dynamométrique"
+        ],
+        [
+          "Lint-free cloth and Optimoly TA paste",
+          "Chiffon non pelucheux et pâte Optimoly TA"
+        ]
+      ],
+      "stepParts": [
+        "wheels",
+        "floor",
+        "hub",
+        "wheel-bolt",
+        "wheel-bolt",
+        "tyre"
+      ],
+      "relatedSources": [
+        "wsm-lift",
+        "ref-2116"
+      ]
+    },
+    {
+      "id": "tyre-condition",
+      "title": [
+        "Check cold pressures and tread wear",
+        "Contrôler les pressions à froid et l’usure des pneus"
+      ],
+      "part": "wheels",
+      "src": "wsm-tyre-condition",
+      "conf": "community",
+      "steps": [
+        [
+          "Start with cold tyres. Find pressure data matching wheel sizes and load. Read front and rear targets separately.",
+          "Travaillez pneus froids. Relevez les pressions adaptées aux dimensions et à la charge. Distinguez les consignes avant et arrière."
+        ],
+        [
+          "Measure each tyre at the valve. Correct and recheck the pressure. Refit the dust caps and replace any missing ones.",
+          "Mesurez la pression à chaque valve. Corrigez et vérifiez à nouveau. Remettez les bouchons et remplacez ceux qui manquent."
+        ],
+        [
+          "Measure tread across the width. Inspect inner shoulders, sidewalls and grooves for exposed cords, cuts and embedded objects.",
+          "Mesurez la sculpture sur toute la largeur. Examinez épaules intérieures, flancs et rainures à la recherche de fils visibles, coupures et corps étrangers."
+        ],
+        [
+          "Check any spare against its own instructions. A bulge, deep cut or persistent pressure loss requires assistance before driving.",
+          "Contrôlez la roue de secours éventuelle selon sa notice. Une hernie, une coupure profonde ou une perte persistante de pression impose une intervention avant de rouler."
+        ]
+      ],
+      "tutorials": [
+        "summer"
+      ],
+      "tools": [
+        [
+          "Pressure gauge, inflator and tread gauge",
+          "Manomètre, gonfleur et jauge de profondeur"
+        ]
+      ],
+      "stepParts": [
+        "tyre",
+        "tyre",
+        "wheels",
+        "tyre"
+      ]
+    },
+    {
+      "id": "pad-measure",
+      "title": [
+        "Measure the brake linings",
+        "Mesurer l’usure des garnitures de frein"
+      ],
+      "part": "brakes",
+      "src": "wsm-pad-measure",
+      "conf": "community",
+      "steps": [
+        [
+          "Have the wheels removed on a locked lift using the wheel guide. Let the brakes cool and avoid raising dust.",
+          "Faites déposer les roues sur pont verrouillé selon la fiche dédiée. Laissez refroidir les freins et évitez de soulever la poussière."
+        ],
+        [
+          "Check inner and outer pads. Measure the thinnest friction layer excluding the metal backing.",
+          "Examinez les plaquettes intérieures et extérieures. Mesurez la garniture au point le plus mince sans le support métallique."
+        ],
+        [
+          "Record the lowest reading per wheel. Compare sides and inspect the warning wires.",
+          "Relevez le minimum par roue. Comparez les côtés et examinez les fils témoins."
+        ],
+        [
+          "On standard brakes, replace both sets on the axle at the wear warning or 2 mm remaining. Renew a triggered wear contact. Keep the car off the road until repaired.",
+          "Sur les freins de série, remplacez les deux jeux de l’essieu dès l’alerte ou à 2 mm restants. Changez tout témoin déclenché. Immobilisez la voiture jusqu’à réparation."
+        ],
+        [
+          "If serviceable, refit wheels to specification. Have uneven wear investigated before driving.",
+          "Si tout est en état, remontez les roues selon les prescriptions. Faites vérifier toute usure irrégulière avant de rouler."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Lift, wheel tools, pad gauge and lamp",
+          "Pont, outillage de roue, jauge de plaquettes et lampe"
+        ]
+      ],
+      "stepParts": [
+        "wheels",
+        "brake-pad",
+        "caliper",
+        "brake-pad",
+        "wheels"
+      ],
+      "relatedSources": [
+        "wsm-wheel-refit"
+      ]
+    },
+    {
+      "id": "front-disc-measure",
+      "title": [
+        "Workshop • Measure drilled front discs",
+        "Atelier • Mesurer les disques avant perforés"
+      ],
+      "part": "brakes",
+      "src": "wsm-front-disc-measure",
+      "conf": "community",
+      "steps": [
+        [
+          "With front wheels removed on a locked lift, confirm original drilled cast-iron discs and the applicable minimum thickness.",
+          "Roues avant déposées sur pont verrouillé, confirmez le montage des disques perforés en fonte d’origine et leur épaisseur minimale."
+        ],
+        [
+          "Examine perforations and edges. Have cracks assessed against the factory drawings. A split rim means replacement.",
+          "Examinez les perforations et le bord des disques. Faites évaluer les fissures selon les schémas d’usine. Une rupture au bord impose le remplacement."
+        ],
+        [
+          "Measure the smooth tracks on both sides of the drilled band. Use the micrometer at several positions clear of any raised lip.",
+          "Mesurez les pistes lisses de part et d’autre de la zone perforée. Utilisez le micromètre en plusieurs points en évitant le bourrelet."
+        ],
+        [
+          "Record the thinnest point per side. Reject a disc at its limit. Check both sides and the pads before authorising refit.",
+          "Notez le minimum de chaque côté. Écartez tout disque à sa limite. Vérifiez les deux côtés et les plaquettes avant d’autoriser le remontage."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Workshop lift and disc micrometer",
+          "Pont et micromètre à disques"
+        ],
+        [
+          "Lamp and disc specifications",
+          "Lampe et cotes des disques"
+        ]
+      ],
+      "stepParts": [
+        "wheels",
+        "brakes",
+        "brakes",
+        "hub"
+      ],
+      "relatedSources": [
+        "wsm-wheel-refit"
+      ]
+    },
+    {
+      "id": "front-pads",
+      "title": [
+        "Workshop • Renew the front pads",
+        "Atelier • Remplacer les plaquettes avant"
+      ],
+      "part": "brakes",
+      "src": "wsm-front-pads",
+      "conf": "community",
+      "steps": [
+        [
+          "For a trained technician with standard fixed calipers. Secure on a locked lift and remove both front wheels. Check discs before fitting pads.",
+          "Pour un technicien qualifié sur étriers fixes de série. Immobilisez sur pont verrouillé et déposez les roues avant. Contrôlez les disques avant la pose des plaquettes."
+        ],
+        [
+          "Control the spring while removing the clip and extracting the pin inwards. Release the wear leads and contacts. Keep the pedal untouched.",
+          "Maintenez le ressort en retirant le clip puis chassez l’axe vers l’intérieur. Libérez les fils et témoins. Ne touchez pas à la pédale."
+        ],
+        [
+          "Prevent reservoir overflow as you retract the pistons with the spreader. Stop for a seized piston or damaged seal.",
+          "Surveillez le bocal pour éviter tout débordement en repoussant les pistons avec l’outil adapté. Arrêtez si un piston grippe ou un joint est abîmé."
+        ],
+        [
+          "Extract pads and dampers. Fit new dampers in the pistons and remove their protective film. Install the specified pads with dry backs.",
+          "Extrayez plaquettes et plaques antivibratoires. Posez les plaques neuves dans les pistons et retirez leur film. Montez les plaquettes prescrites dos sec."
+        ],
+        [
+          "Renew the spring, retaining pin and clip. Reconnect and route the wear leads. Renew worn contacts and repeat on the opposite side.",
+          "Remplacez ressort, axe et clip. Rebranchez et guidez les fils témoins. Remplacez les contacts usés et répétez de l’autre côté."
+        ],
+        [
+          "Refit wheels to specification. Pump the pedal stationary until firm. Check fluid level, leaks and braking on a test stand. Follow the specified bedding procedure.",
+          "Remontez les roues selon les prescriptions. À l’arrêt, pompez jusqu’à obtenir une pédale ferme. Vérifiez niveau, étanchéité et freinage sur banc. Suivez le rodage prescrit."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Lift, wheel tools, piston spreader and pad puller",
+          "Pont, outillage de roue, repousse-pistons et extracteur de plaquettes"
+        ],
+        [
+          "Axle pad set, dampers, fitting kits and wear contacts",
+          "Jeu de plaquettes par essieu, plaques antivibratoires, kits de fixation et témoins"
+        ]
+      ],
+      "stepParts": [
+        "wheels",
+        "caliper",
+        "brake-fluid",
+        "brake-pad",
+        "caliper",
+        "brakes"
+      ],
+      "relatedSources": [
+        "wsm-wheel-refit",
+        "wsm-front-disc-measure",
+        "wsm-pad-measure"
+      ]
+    },
+    {
+      "id": "front-discs",
+      "title": [
+        "Workshop • Renew the front discs",
+        "Atelier • Remplacer les disques avant"
+      ],
+      "part": "brakes",
+      "src": "wsm-front-discs",
+      "conf": "community",
+      "steps": [
+        [
+          "Technician only, standard 1999 Carrera brakes. On a locked lift remove the front wheels. Check left and right disc markings.",
+          "Technicien uniquement, freins Carrera de série de 1999. Sur pont verrouillé, déposez les roues avant. Vérifiez le marquage gauche et droit des disques."
+        ],
+        [
+          "Disconnect the wear plug at the carrier, unclip the strut wire and release the hose bracket. Keep the hydraulic circuit closed.",
+          "Débranchez le témoin sur le porte-moyeu, déclipsez le fil sur la jambe de force et libérez le support de flexible. Gardez le circuit hydraulique fermé."
+        ],
+        [
+          "Unbolt and suspend the caliper without loading the hose. Leave the pedal untouched. Remove the retaining screws and disc.",
+          "Dévissez et suspendez l’étrier sans solliciter le flexible. Ne touchez pas à la pédale. Retirez les vis de maintien et le disque."
+        ],
+        [
+          "Clean the mating faces. Use the prescribed paste sparingly on the centring spigot only. Secure the correctly handed disc to specification.",
+          "Nettoyez les faces d’appui. Appliquez très peu de pâte prescrite sur le centrage seul. Fixez le disque du bon côté selon les prescriptions."
+        ],
+        [
+          "Use new Carrera caliper bolts and tighten to 85 Nm. Restore the hose bracket and wear wiring. Verify hose clearance throughout steering travel.",
+          "Montez des vis d’étrier Carrera neuves à 85 Nm. Reposez le support de flexible et le câblage témoin. Vérifiez le passage du flexible sur toute la course de direction."
+        ],
+        [
+          "Complete both sides with matching pads. Refit wheels, obtain a firm pedal at rest and check fluid level and braking on a test stand before bedding in.",
+          "Équipez les deux côtés de plaquettes compatibles. Remontez les roues, obtenez une pédale ferme à l’arrêt et vérifiez le niveau et le freinage sur banc avant rodage."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Lift, wheel tools, support hooks and torque wrench",
+          "Pont, outillage de roue, crochets et clé dynamométrique"
+        ],
+        [
+          "Left and right discs, matching pads and new caliper bolts",
+          "Disques gauche et droit, plaquettes adaptées et vis d’étrier neuves"
+        ]
+      ],
+      "stepParts": [
+        "wheels",
+        "brake-hose",
+        "caliper",
+        "disc-screw",
+        "caliper-bolt",
+        "brake-pad"
+      ],
+      "relatedSources": [
+        "wsm-wheel-refit",
+        "wsm-front-pads",
+        "ref-2095"
+      ]
+    },
+    {
+      "id": "parking-adjust",
+      "title": [
+        "Workshop • Set the parking brake shoes and cables",
+        "Atelier • Régler les mâchoires et câbles du frein à main"
+      ],
+      "part": "handbrake",
+      "src": "wsm-parking-adjust",
+      "conf": "community",
+      "steps": [
+        [
+          "Have a technician immobilise the car independently of the handbrake on a locked lift. Remove both rear wheels and release the lever.",
+          "Faites immobiliser la voiture par un technicien sur pont verrouillé sans dépendre du frein à main. Déposez les deux roues arrière et relâchez le levier."
+        ],
+        [
+          "Monitor the reservoir and retract rear pads just enough to free the discs. Remove the tray insert behind the lever and slacken the cables.",
+          "Surveillez le bocal et reculez les plaquettes arrière juste assez pour libérer les disques. Déposez le rangement derrière le levier et détendez les câbles."
+        ],
+        [
+          "Through a wheel bolt hole, turn the shoe adjuster until the disc locks. Back off 5 notches. Repeat on the other side.",
+          "Par un trou de vis de roue, tournez le réglage des mâchoires jusqu’au blocage du disque. Revenez de 5 crans. Répétez de l’autre côté."
+        ],
+        [
+          "Raise the lever 2 clicks. Adjust cable tension until both discs turn only with difficulty. Release the lever and confirm both turn freely.",
+          "Levez le levier de 2 crans. Réglez les câbles jusqu’à ce que les deux disques tournent difficilement. Relâchez et vérifiez qu’ils tournent librement."
+        ],
+        [
+          "Refit trim and wheels. Restore a firm pedal at rest, check fluid and verify holding force and balance on a brake tester before release.",
+          "Remontez garniture et roues. Rétablissez une pédale ferme à l’arrêt, vérifiez le niveau et contrôlez force de retenue et équilibre au banc avant restitution."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Workshop lift, wheel tools and screwdriver",
+          "Pont, outillage de roue et tournevis"
+        ],
+        [
+          "Piston spreader, spanners and brake tester",
+          "Repousse-pistons, clés et banc de freinage"
+        ]
+      ],
+      "stepParts": [
+        "wheels",
+        "rear-caliper",
+        "rear-hub",
+        "handbrake",
+        "rear-brakes"
+      ],
+      "relatedSources": [
+        "wsm-wheel-refit"
+      ]
+    },
+    {
+      "id": "rear-discs",
+      "title": [
+        "Workshop • Renew the rear discs",
+        "Atelier • Remplacer les disques arrière"
+      ],
+      "part": "rear-brakes",
+      "src": "wsm-rear-discs",
+      "conf": "community",
+      "steps": [
+        [
+          "Technician only, standard iron Carrera brakes. Immobilise on a locked lift independently of the parking brake. Remove the rear wheels and release the lever.",
+          "Technicien uniquement, freins Carrera en fonte de série. Immobilisez sur pont verrouillé sans dépendre du frein à main. Déposez les roues arrière et relâchez le levier."
+        ],
+        [
+          "Unplug the wear lead and back off the shoe adjuster through a wheel bolt hole. Free the wiring from its clips.",
+          "Débranchez le témoin et détendez le réglage des mâchoires par un trou de vis de roue. Libérez le câblage de ses attaches."
+        ],
+        [
+          "Suspend the unbolted caliper with the hydraulics closed. Avoid pressing the pedal. Remove the countersunk screws and free the disc without forcing it over the shoes.",
+          "Suspendez l’étrier dévissé sans ouvrir le circuit. N’appuyez pas sur la pédale. Retirez les vis fraisées et dégagez le disque sans forcer sur les mâchoires."
+        ],
+        [
+          "Clean the hub and mating surfaces. Apply a trace of specified paste to the centring spigot only. Secure the matching disc, then repeat across the axle.",
+          "Nettoyez moyeu et faces d’appui. Appliquez un soupçon de pâte prescrite sur le centrage seul. Fixez le disque adapté et répétez sur l’essieu."
+        ],
+        [
+          "Complete the shoe and cable adjustment before release. Refit calipers with new Carrera bolts at 85 Nm. Restore the wear wiring and check hose routing.",
+          "Terminez le réglage des mâchoires et câbles avant restitution. Reposez les étriers avec des vis Carrera neuves à 85 Nm. Rebranchez les témoins et vérifiez le passage des flexibles."
+        ],
+        [
+          "Refit wheels to specification. Restore a firm pedal and check the fluid. Test service and parking brakes on a brake tester before bedding in.",
+          "Remontez les roues selon les prescriptions. Rétablissez une pédale ferme et vérifiez le niveau. Contrôlez les freins de service et de stationnement sur banc avant rodage."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Lift, wheel tools, screwdriver and torque wrench",
+          "Pont, outillage de roue, tournevis et clé dynamométrique"
+        ],
+        [
+          "Disc pair, new caliper bolts and support hooks",
+          "Paire de disques, vis d’étrier neuves et crochets de suspension"
+        ]
+      ],
+      "stepParts": [
+        "wheels",
+        "rear-caliper",
+        "rear-disc-screw",
+        "rear-hub",
+        "rear-brakes",
+        "wheels"
+      ],
+      "relatedSources": [
+        "wsm-parking-adjust",
+        "wsm-wheel-refit",
+        "ref-2096"
+      ]
+    },
+    {
+      "id": "headlight-unit",
+      "title": [
+        "Remove and lock a headlamp unit",
+        "Déposer et verrouiller un bloc optique"
+      ],
+      "part": "lamps",
+      "src": "manual-headlamp",
+      "conf": "community",
+      "steps": [
+        [
+          "Switch off the lights and ignition, remove the key and let the lamps cool. Use this guide for halogen units. Leave Litronic high-voltage work to a specialist.",
+          "Éteignez les feux, coupez le contact, retirez la clé et laissez refroidir. Cette fiche concerne l’halogène. Confiez la haute tension Litronic à un spécialiste."
+        ],
+        [
+          "Open the front luggage compartment. Undo the side carpet’s plastic nut, fold back the carpet and pull out the rubber access plug.",
+          "Ouvrez le coffre avant. Dévissez l’écrou plastique de la moquette latérale, écartez-la et enlevez le bouchon en caoutchouc."
+        ],
+        [
+          "Engage the tool with its handle horizontal towards the rear. Support the lamp while rotating the handle about 180° to unlock. Leave the key in place.",
+          "Engagez l’outil, poignée horizontale vers l’arrière. Soutenez le phare et tournez la poignée d’environ 180° pour déverrouiller. Laissez l’outil en place."
+        ],
+        [
+          "Withdraw the unit forwards onto padding. Turn the handle back until it points down. Complete the repair before reinstalling.",
+          "Sortez le bloc vers l’avant et posez-le sur une protection. Ramenez la poignée vers le bas. Terminez la réparation avant remontage."
+        ],
+        [
+          "Guide the unit fully along both rails. Maintain rearward pressure and turn the handle back towards the rear until the lock clicks.",
+          "Enfoncez le bloc à fond sur les deux rails. Maintenez la pression vers l’arrière et ramenez la poignée vers l’arrière jusqu’au déclic."
+        ],
+        [
+          "Tug gently near the fog lamp. If secure, remove the key, refit plug and carpet, then test all lights. Verify beam alignment after replacement.",
+          "Tirez doucement près de l’antibrouillard. Si le verrouillage tient, retirez l’outil, reposez bouchon et moquette puis testez tous les feux. Vérifiez le réglage après remplacement."
+        ]
+      ],
+      "tutorials": [
+        "lamps-film"
+      ],
+      "tools": [
+        [
+          "Factory headlight release key and padded work surface",
+          "Clé de déverrouillage d’origine et surface de travail rembourrée"
+        ]
+      ],
+      "stepParts": [
+        "bonnet",
+        "bonnet",
+        "headlight",
+        "headlight",
+        "headlight",
+        "lamps"
+      ],
+      "relatedSources": [
+        "wsm-lamps"
+      ]
+    },
+    {
+      "id": "halogen-bulb",
+      "title": [
+        "Replace a halogen headlight bulb",
+        "Remplacer une ampoule halogène de phare"
+      ],
+      "part": "headlight-bulb",
+      "src": "wsm-halogen-bulb",
+      "conf": "community",
+      "steps": [
+        [
+          "Confirm a halogen unit and match the original bulb rating. Stop for Litronic or xenon. Let the lamps cool with lights and ignition off.",
+          "Confirmez le montage halogène et la puissance d’origine. Arrêtez sur Litronic ou xénon. Laissez refroidir feux et contact coupés."
+        ],
+        [
+          "Remove the headlamp using the unit guide. Open its back cover and pull the connector off the failed bulb by the plug body.",
+          "Déposez le bloc en suivant la fiche dédiée. Ouvrez le couvercle arrière et débranchez l’ampoule en tirant sur la prise."
+        ],
+        [
+          "Press the wire clip down and pivot it sideways. Note the bulb tab position before lifting out the old bulb.",
+          "Appuyez sur l’agrafe et faites-la pivoter de côté. Repérez la position des ergots avant de retirer l’ampoule."
+        ],
+        [
+          "Hold the replacement by its base and seat it flat. Secure the clip and connector and seal the cover.",
+          "Tenez l’ampoule neuve par le culot et placez-la bien à plat. Remettez agrafe et prise et refermez le couvercle de façon étanche."
+        ],
+        [
+          "Lock the headlamp into its rails, check retention and test dipped and main beam. Have the aim checked if the beam pattern changed.",
+          "Verrouillez le bloc sur ses rails, vérifiez sa tenue et essayez codes et phares. Faites contrôler le réglage si le faisceau a changé."
+        ]
+      ],
+      "tutorials": [
+        "lamps-film"
+      ],
+      "tools": [
+        [
+          "Headlight key, clean gloves and correct halogen bulb",
+          "Clé de phare, gants propres et ampoule halogène adaptée"
+        ]
+      ],
+      "stepParts": [
+        "lamps",
+        "headlight-cover",
+        "headlight-bulb",
+        "headlight-bulb",
+        "lamps"
+      ],
+      "relatedSources": [
+        "manual-headlamp",
+        "wsm-lamps"
+      ]
+    },
+    {
+      "id": "tail-bulb",
+      "title": [
+        "Change a rear light or brake bulb",
+        "Remplacer une ampoule de feu arrière ou de stop"
+      ],
+      "part": "lamps",
+      "src": "manual-tail-lamp",
+      "conf": "community",
+      "steps": [
+        [
+          "Identify the failed light with a helper. Switch off the lights and ignition. Open the engine lid and keep clear of the fan.",
+          "Repérez le feu défaillant avec une autre personne. Éteignez les feux et coupez le contact. Ouvrez le capot moteur et évitez le ventilateur."
+        ],
+        [
+          "Support the lamp, remove its M6 retaining screw and draw the unit straight rearwards. Avoid pulling on the harness.",
+          "Soutenez le feu, retirez sa vis M6 et tirez le bloc droit vers l’arrière. Ne tirez pas sur le faisceau."
+        ],
+        [
+          "Turn the correct holder anticlockwise. Release the bayonet bulb and match the base pins, contacts and power rating.",
+          "Tournez le porte-ampoule concerné dans le sens antihoraire. Retirez l’ampoule à baïonnette et vérifiez ergots, contacts et puissance."
+        ],
+        [
+          "Seat the new bulb. Lock the holder clockwise. Engage the locating tabs before tightening the retaining screw.",
+          "Montez l’ampoule neuve. Verrouillez le support dans le sens horaire. Engagez les pattes de positionnement avant de serrer la vis."
+        ],
+        [
+          "Close the lid and have the helper check every rear lamp including the brake lights.",
+          "Refermez le capot et demandez à l’autre personne de vérifier tous les feux arrière, y compris les stops."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Matching bayonet bulb, hand tools and clean gloves",
+          "Ampoule à baïonnette adaptée, outillage à main et gants propres"
+        ]
+      ],
+      "stepParts": [
+        "boot",
+        "tail-light",
+        "tail-carrier",
+        "tail-carrier",
+        "lamps"
+      ],
+      "relatedSources": [
+        "wsm-lamps",
+        "wsm-fans"
+      ]
+    },
+    {
+      "id": "repeater-bulb",
+      "title": [
+        "Replace a side repeater bulb",
+        "Remplacer l’ampoule du répétiteur latéral"
+      ],
+      "part": "repeater-bulb",
+      "src": "wsm-repeater-bulb",
+      "conf": "community",
+      "steps": [
+        [
+          "With lights and ignition off, protect the wing. Locate the upper slot between the arch liner and the repeater housing.",
+          "Feux et contact coupés, protégez l’aile. Repérez la fente supérieure entre le pare-boue et le boîtier du répétiteur."
+        ],
+        [
+          "Press the spring through that slot with the screwdriver. Ease the housing free without levering against paint and unplug it.",
+          "Appuyez sur le ressort par la fente avec le tournevis. Dégagez le boîtier sans prendre appui sur la peinture et débranchez-le."
+        ],
+        [
+          "Turn the holder anticlockwise. Fit a bulb matching your year and market, then lock the holder back into its bayonet.",
+          "Tournez la douille dans le sens antihoraire. Posez une ampoule correspondant au millésime et au marché puis reverrouillez la douille à baïonnette."
+        ],
+        [
+          "Reconnect. Insert the tabs towards the front of the wing first, then click the spring into place. Check retention and flashing.",
+          "Rebranchez. Introduisez d’abord les languettes vers l’avant de l’aile, puis enclenchez le ressort. Vérifiez la fixation et le clignotement."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Small flat screwdriver, paint protection and matching bulb",
+          "Petit tournevis plat, protection de peinture et ampoule adaptée"
+        ]
+      ],
+      "stepParts": [
+        "repeater-lamp",
+        "repeater-bulb",
+        "repeater-bulb",
+        "repeater-lamp"
+      ],
+      "relatedSources": [
+        "wsm-lamps"
+      ]
+    },
+    {
+      "id": "plate-lamp",
+      "title": [
+        "Renew a number plate bulb and reseat the seal",
+        "Changer une ampoule de plaque et remettre le joint"
+      ],
+      "part": "plate-light",
+      "src": "wsm-plate-lamp",
+      "conf": "community",
+      "steps": [
+        [
+          "With the lights off and bulbs cool, remove the two screws holding the affected lamp. Support the light as it comes out.",
+          "Feux éteints et ampoules froides, retirez les deux vis de l’éclaireur concerné. Soutenez-le pendant la dépose."
+        ],
+        [
+          "Fold the rubber boot back. Remove the old bulb from between the spring contacts. Stop if the contacts are corroded or burnt.",
+          "Rabattez le soufflet en caoutchouc. Retirez l’ampoule entre les contacts à ressort. Arrêtez si les contacts sont corrodés ou brûlés."
+        ],
+        [
+          "Seat both ends of the matching bulb in the contact holes. Stretch the boot evenly over the lamp to keep water out.",
+          "Placez les deux extrémités de l’ampoule adaptée dans les trous des contacts. Replacez le soufflet uniformément pour assurer l’étanchéité."
+        ],
+        [
+          "Secure the lamp without trapping its wires. Switch on the side lights and check that both ends of the plate are illuminated.",
+          "Fixez l’éclaireur sans coincer ses fils. Allumez les feux de position et vérifiez l’éclairage des deux côtés de la plaque."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Screwdriver and matching festoon bulb",
+          "Tournevis et ampoule navette adaptée"
+        ]
+      ],
+      "stepParts": [
+        "plate-light",
+        "plate-light",
+        "plate-light",
+        "plate-light"
+      ],
+      "relatedSources": [
+        "wsm-lamps"
+      ]
+    },
+    {
+      "id": "wiper-blades",
+      "title": [
+        "Fit the correct pair of front wipers",
+        "Monter la bonne paire de balais avant"
+      ],
+      "part": "glass",
+      "src": "wsm-wiper-blades",
+      "conf": "community",
+      "steps": [
+        [
+          "Park the wipers, switch off and leave the front lid shut. Check the clips match your steering side.",
+          "Mettez les balais au repos, coupez le contact et laissez le coffre avant fermé. Vérifiez que les agrafes conviennent au côté de conduite."
+        ],
+        [
+          "Protect the glass with a folded towel. Lift one arm at a time and hold it securely while releasing the old blade according to its clip design.",
+          "Protégez le pare-brise avec une serviette pliée. Levez un bras à la fois et maintenez-le fermement en libérant l’ancien balai selon son type d’agrafe."
+        ],
+        [
+          "Fit the straight blade on the driver’s side with its spoiler edge down. The curved blade goes on the passenger’s side, including on right-hand-drive cars.",
+          "Posez le balai droit côté conducteur, arête du déflecteur vers le bas. Le balai courbé va côté passager, même sur les conduites à droite."
+        ],
+        [
+          "Check both clips have locked by pulling gently. Lower the arms by hand, remove the towel and test on wet glass.",
+          "Vérifiez les deux verrouillages par une légère traction. Rabattez les bras à la main, enlevez la serviette et essayez sur pare-brise mouillé."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Matched blade pair and thick towel",
+          "Paire de balais adaptée et serviette épaisse"
+        ]
+      ],
+      "stepParts": [
+        "wiper",
+        "glass",
+        "wiper",
+        "wiper"
+      ]
+    },
+    {
+      "id": "washer-tank",
+      "title": [
+        "Workshop • Replace the washer tank on cars with headlamp washers",
+        "Atelier • Remplacer le réservoir sur les voitures avec lave-phares"
+      ],
+      "part": "glass",
+      "src": "wsm-washer-tank",
+      "conf": "community",
+      "steps": [
+        [
+          "For the larger tank with headlamp washers. With ignition off on a locked lift, remove the left front wheel and arch liner. Check the tank matches before proceeding.",
+          "Pour le grand réservoir avec lave-phares. Contact coupé sur pont verrouillé, déposez la roue avant gauche et le pare-boue. Vérifiez le réservoir avant de poursuivre."
+        ],
+        [
+          "Extract the liquid with a pump. Release the filler neck, separate the headlamp washer coupling at the lamp holder and disconnect the windscreen hose.",
+          "Aspirez le liquide avec une pompe. Libérez la goulotte, séparez le raccord de lave-phares au support de phare et débranchez le tuyau de pare-brise."
+        ],
+        [
+          "Support the tank. Undo the fasteners and swing the bracket inwards. Slide the tank forward, tilt down at the rear and disconnect pump and level plugs.",
+          "Soutenez le réservoir. Dévissez les fixations et basculez le support vers l’intérieur. Avancez le réservoir, abaissez l’arrière et débranchez pompes et sonde."
+        ],
+        [
+          "Offer the tank up front first, connect the pumps, slide it rearwards into its bracket and connect the level sender. Return the bracket to position.",
+          "Présentez l’avant du réservoir en premier, branchez les pompes, reculez-le dans son support et connectez la sonde de niveau. Remettez le support en position."
+        ],
+        [
+          "Tighten original M6 × 20 bolts to 10 Nm and M8 × 35 to 20 Nm. Reconnect both washer lines and lock in the filler neck.",
+          "Serrez les vis d’origine M6 × 20 à 10 Nm et M8 × 35 à 20 Nm. Rebranchez les deux conduites et enclenchez la goulotte."
+        ],
+        [
+          "Refill and test for leaks and spray before replacing the liner. Refit the standard wheel to 130 Nm using the wheel guide.",
+          "Remplissez et contrôlez l’étanchéité et les jets avant de reposer le pare-boue. Remontez la roue de série à 130 Nm selon la fiche dédiée."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Lift, wheel tools, suction pump, catch pan and torque wrench",
+          "Pont, outillage de roue, pompe d’aspiration, bac et clé dynamométrique"
+        ]
+      ],
+      "stepParts": [
+        "wheel-arch",
+        "washer",
+        "washer",
+        "body",
+        "washer",
+        "wheels"
+      ],
+      "relatedSources": [
+        "wsm-wheel-refit"
+      ]
+    },
+    {
+      "id": "washer-pump",
+      "title": [
+        "Change the windscreen washer pump",
+        "Remplacer la pompe de lave-glace"
+      ],
+      "part": "washer-pump",
+      "src": "wsm-washer-pump",
+      "conf": "community",
+      "steps": [
+        [
+          "First check the supply, fluid level and blocked jets. With the ignition off, remove the reservoir following the guide for the fitted tank.",
+          "Vérifiez d’abord alimentation, niveau et obstruction des gicleurs. Contact coupé, déposez le réservoir selon la fiche correspondant au montage."
+        ],
+        [
+          "Identify the windscreen pump by its hose. Release the jet line at the tank and turn the pump outlet rearwards.",
+          "Identifiez la pompe de pare-brise par son tuyau. Libérez la conduite des jets au réservoir et orientez la sortie de pompe vers l’arrière."
+        ],
+        [
+          "Lift the pump out of the rubber sleeve and remove the hose. Examine the sleeve for splitting or hardening and renew as necessary.",
+          "Sortez la pompe du manchon par le haut et débranchez le tuyau. Vérifiez si le manchon est fendu ou durci et remplacez-le au besoin."
+        ],
+        [
+          "Fit the matching pump fully into the sleeve. Restore hose routing without kinks. Reinstall and reconnect the tank, then fill before operating the pump.",
+          "Enfoncez la pompe adaptée dans le manchon. Remettez le tuyau sans coude. Reposez et rebranchez le réservoir puis remplissez avant d’actionner la pompe."
+        ],
+        [
+          "Check for leaks at the sleeve and hose and verify spray at both windscreen jets.",
+          "Vérifiez l’étanchéité au manchon et au tuyau puis le débit des deux gicleurs du pare-brise."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Matched pump, rubber sleeve, drain pan and tank removal tools",
+          "Pompe adaptée, manchon en caoutchouc, bac et outils de dépose du réservoir"
+        ]
+      ],
+      "stepParts": [
+        "washer",
+        "washer-pump",
+        "washer-pump",
+        "washer-pump",
+        "washer-jet"
+      ],
+      "relatedSources": [
+        "wsm-washer-tank"
+      ]
+    },
+    {
+      "id": "axle-boots",
+      "title": [
+        "Inspect drive shaft boots and suspension joints",
+        "Contrôler les soufflets de transmission et les rotules de suspension"
+      ],
+      "part": "shaft",
+      "src": "wsm-axle-boots",
+      "conf": "community",
+      "steps": [
+        [
+          "Use a locked lift at the specified body points. Ensure the engine cannot start and keep clear of pinching points as the steering is moved.",
+          "Utilisez un pont verrouillé aux points de caisse prescrits. Empêchez tout démarrage et évitez les zones de pincement lors du braquage."
+        ],
+        [
+          "Follow each rear shaft from gearbox to hub. Check the inner and outer boots, clamps and surrounding surfaces for thrown grease or torn folds.",
+          "Suivez chaque arbre arrière de la boîte au moyeu. Examinez soufflets intérieurs et extérieurs, colliers et alentours à la recherche de graisse projetée ou de plis déchirés."
+        ],
+        [
+          "Clean the suspension joint covers. Gently flex the rubber to reveal fine splits. Check hidden areas behind the brake shields with the wheels stationary.",
+          "Nettoyez les protections de rotules. Fléchissez doucement le caoutchouc pour faire apparaître les fissures. Contrôlez les zones derrière les tôles de frein, roues immobiles."
+        ],
+        [
+          "Inspect each front joint with the steering stopped at one lock, then the other. Have a technician check for play. Investigate any damaged seal before driving.",
+          "Examinez chaque rotule avant, direction arrêtée à une butée puis à l’autre. Faites contrôler le jeu par un technicien. Faites vérifier tout soufflet abîmé avant de rouler."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Workshop lift, gloves and inspection light",
+          "Pont d’atelier, gants et baladeuse"
+        ]
+      ],
+      "stepParts": [
+        "floor",
+        "cv-boot",
+        "ball-boot",
+        "tie-end"
+      ],
+      "relatedSources": [
+        "wsm-lift"
+      ]
+    },
+    {
+      "id": "exhaust-trim",
+      "title": [
+        "Realign the exhaust outlets",
+        "Réaligner les sorties d’échappement"
+      ],
+      "part": "exhaust",
+      "src": "wsm-exhaust-trim",
+      "conf": "community",
+      "steps": [
+        [
+          "Let the exhaust cool completely. Confirm standard outlets and clamps. For X54 chrome tips use the separate bulletin 2/98. Use a locked lift for access underneath.",
+          "Laissez refroidir complètement l’échappement. Vérifiez les embouts et colliers de série. Pour les embouts chromés X54, suivez le bulletin 2/98. Utilisez un pont verrouillé pour accéder au dessous."
+        ],
+        [
+          "Use a 16 mm socket to loosen the clamp nut just enough for the tip to move. Stop for a corroded or fractured clamp.",
+          "Avec une douille de 16 mm, desserrez l’écrou du collier juste assez pour déplacer l’embout. Arrêtez si le collier est corrodé ou fissuré."
+        ],
+        [
+          "Align the upper edge parallel with the rear spoiler. On the original outlet, compare dimension A in the workshop drawing and set the gap to 25–26 mm.",
+          "Alignez le bord supérieur parallèlement à l’aileron arrière. Sur la sortie d’origine, vérifiez la cote A du dessin d’atelier et réglez le jeu à 25–26 mm."
+        ],
+        [
+          "Hold the tip steady and tighten the original clamp nut to 30 Nm. Recheck clearance on both sides and make sure neither outlet touches the rear panel.",
+          "Maintenez l’embout et serrez l’écrou du collier d’origine à 30 Nm. Revérifiez le jeu des deux côtés et l’absence de contact avec la jupe arrière."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "16 mm socket, ruler and torque wrench",
+          "Douille de 16 mm, réglet et clé dynamométrique"
+        ]
+      ],
+      "stepParts": [
+        "silencer",
+        "tailpipe",
+        "body",
+        "tailpipe"
+      ],
+      "relatedSources": [
+        "guide-chrome"
+      ]
+    },
+    {
+      "id": "alternator",
+      "title": [
+        "Workshop • Renew the alternator",
+        "Atelier • Remplacer l’alternateur"
+      ],
+      "part": "battery",
+      "src": "manual-alternator",
+      "conf": "community",
+      "steps": [
+        [
+          "Technician only. Confirm the alternator and pulley match the engine number. Isolate the battery using the fitted alarm procedure and insulate the terminals.",
+          "Technicien uniquement. Vérifiez la compatibilité de l’alternateur et de la poulie avec le numéro moteur. Isolez la batterie selon l’alarme montée et protégez les bornes."
+        ],
+        [
+          "Remove the airbox after releasing its mount, throttle clamp and air meter connector. Record belt routing and remove the cold belt following the belt guide.",
+          "Libérez fixation du filtre, collier de papillon et prise de débitmètre puis déposez le boîtier. Relevez le passage et déposez la courroie froide selon sa fiche."
+        ],
+        [
+          "Disconnect and unclip the vacuum changeover valve. Remove its bracket and account for the brake servo vacuum seal.",
+          "Débranchez et déclipsez l’électrovanne de dépression. Déposez son support et récupérez le joint du circuit de dépression du servofrein."
+        ],
+        [
+          "Remove the left bolt as viewed in the direction of travel. Back out the right bolt three turns and gently free the bush using the aluminium drift. Remove the bolt with its idler.",
+          "Retirez la vis gauche dans le sens de marche. Desserrez la vis droite de trois tours et dégagez doucement la bague avec le jet en aluminium. Retirez la vis avec son galet."
+        ],
+        [
+          "Rotate the unit clockwise for clearance. Draw it back slightly, disconnect the cables and remove it rearwards. Transfer no pulley unless the exact procedure is available.",
+          "Tournez l’ensemble dans le sens horaire pour le dégager. Reculez-le, débranchez les câbles et sortez-le vers l’arrière. Ne transférez pas la poulie sans procédure adaptée."
+        ],
+        [
+          "Reconnect and secure the replacement. On the matching unit tighten the M8 cable nut to 15 Nm and M10 mounting bolts to 45 Nm. Verify the idler location.",
+          "Rebranchez et fixez la pièce neuve. Sur le montage correspondant, serrez l’écrou de câble M8 à 15 Nm et les vis de fixation M10 à 45 Nm. Vérifiez la position du galet."
+        ],
+        [
+          "Install a new servo vacuum seal. Restore the bracket, valve, belt and intake. Reconnect the battery and complete the relearn procedure. Verify charging, vacuum integrity and brake assistance before release.",
+          "Montez un joint de dépression de servofrein neuf. Reposez support, électrovanne, courroie et admission. Rebranchez la batterie et effectuez les apprentissages. Vérifiez charge, étanchéité du circuit de dépression et assistance de freinage avant restitution."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Sockets, aluminium drift, torque wrench and belt tools",
+          "Douilles, jet en aluminium, clé dynamométrique et outils de courroie"
+        ],
+        [
+          "Matched alternator and new brake servo vacuum seal",
+          "Alternateur adapté et joint neuf de dépression du servofrein"
+        ]
+      ],
+      "stepParts": [
+        "terminals",
+        "air-box",
+        "alternator-lead",
+        "alternator-bolt",
+        "alternator",
+        "alternator",
+        "servo"
+      ],
+      "relatedSources": [
+        "wsm-battery-renewal",
+        "wsm-poly-belt",
+        "wsm-post-battery",
+        "ref-1999"
+      ]
+    },
+    {
+      "id": "starter",
+      "title": [
+        "Workshop • Replace the starter on a cable-throttle engine",
+        "Atelier • Remplacer le démarreur sur moteur à accélérateur par câble"
+      ],
+      "part": "battery",
+      "src": "wsm-starter",
+      "conf": "community",
+      "steps": [
+        [
+          "For trained technicians on the 1999 cable-throttle layout only. Confirm the cable and idle valve are present. Isolate the battery per alarm option and insulate the terminal.",
+          "Réservé aux techniciens sur montage à câble de 1999. Confirmez la présence du câble et du régulateur de ralenti. Isolez la batterie selon l’option d’alarme et protégez la borne."
+        ],
+        [
+          "Remove the airbox. Label and release the tank vent line and valve plug, idle valve and throttle sensor connectors. Unhook the cable and remove the throttle body and vacuum check valve.",
+          "Déposez le boîtier de filtre. Repérez et débranchez conduite et prise de mise à l’air, régulateur de ralenti et capteur de papillon. Décrochez le câble et déposez papillon et clapet antiretour."
+        ],
+        [
+          "Free the separator vent. Loosen the four distributor clamps, slide the sleeves aside and lift the distributor rearwards. Protect the open intakes.",
+          "Libérez la mise à l’air du séparateur. Desserrez les quatre colliers du répartiteur, écartez les manchons et déposez le répartiteur vers l’arrière. Protégez les admissions."
+        ],
+        [
+          "Lift the insulating boot. Label and disconnect terminals 30 and 50. Reach the upper mounting bolt with extensions and a 15 mm swivel socket. Release the lower bolt from the alternator side.",
+          "Relevez le capuchon. Repérez et débranchez les bornes 30 et 50. Atteignez la vis supérieure avec les rallonges et la douille articulée de 15 mm. Dévissez la fixation basse côté alternateur."
+        ],
+        [
+          "Withdraw the starter rearwards. Fit the replacement with M10 bolts at 45 Nm. Tighten terminal 30 to 15 Nm and terminal 50 to 6.5 Nm with its angled lug facing forwards. Restore insulation.",
+          "Sortez le démarreur vers l’arrière. Fixez le nouveau par ses vis M10 à 45 Nm. Serrez la borne 30 à 15 Nm et la borne 50 à 6,5 Nm avec la cosse coudée vers l’avant. Rétablissez l’isolation."
+        ],
+        [
+          "Remove the inlet protection. Centre the distributor and seat both sleeves to their marks. Keep vacuum passages clear. Refit the throttle body without touching the steering pump housing, then secure outer clamps.",
+          "Retirez les protections. Centrez le répartiteur et alignez les manchons aux repères. Dégagez les passages de dépression. Reposez le papillon sans contact avec la pompe de direction, puis serrez les colliers extérieurs."
+        ],
+        [
+          "Reconnect the cable, hoses, plugs and airbox. Verify free throttle return and intake sealing. Restore battery power and adaptations before testing the starter.",
+          "Rebranchez câble, tuyaux, prises et boîtier de filtre. Vérifiez le libre retour du papillon et l’étanchéité de l’admission. Rebranchez la batterie et effectuez les apprentissages avant d’essayer le démarreur."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Long extensions, universal joint, 15 mm socket and torque wrench",
+          "Rallonges longues, cardan, douille de 15 mm et clé dynamométrique"
+        ],
+        [
+          "Insulated covers and matching starter",
+          "Protections isolantes et démarreur adapté"
+        ]
+      ],
+      "stepParts": [
+        "terminals",
+        "throttle",
+        "intake-hose",
+        "starter-terminal",
+        "starter-bolt",
+        "intake",
+        "throttle"
+      ],
+      "relatedSources": [
+        "wsm-battery-renewal",
+        "wsm-post-battery",
+        "ref-1999"
+      ]
+    },
+    {
+      "id": "clutch-return",
+      "title": [
+        "Check manual clutch pedal return",
+        "Contrôler le retour de la pédale d’embrayage"
+      ],
+      "part": "clutch-pedal",
+      "src": "wsm-clutch-return",
+      "conf": "community",
+      "steps": [
+        [
+          "For a manual car only. Park securely with the engine off, select neutral and make sure the mat cannot catch the pedal.",
+          "Uniquement en boîte manuelle. Immobilisez la voiture moteur arrêté, passez au point mort et vérifiez que le tapis ne gêne pas la pédale."
+        ],
+        [
+          "Operate and release the clutch pedal. Note whether it returns fully on its own or hangs near the floor.",
+          "Enfoncez et relâchez la pédale d’embrayage. Observez si elle revient seule en butée ou reste près du plancher."
+        ],
+        [
+          "Gently pull the resting pedal towards the seat without forcing it. Further movement suggests a problem with the pedal mechanism or assist spring.",
+          "Tirez doucement la pédale au repos vers le siège sans forcer. Un mouvement supplémentaire suggère un problème du pédalier ou du ressort d’assistance."
+        ],
+        [
+          "The hydraulic system compensates automatically. Do not adjust the pushrod or spring. If return is poor, have the mechanism, bleeding and leaks checked before driving.",
+          "La compensation hydraulique est automatique. Ne réglez ni la tige ni le ressort. En cas de mauvais retour, faites contrôler le mécanisme, la purge et l’étanchéité avant de rouler."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Inspection light",
+          "Lampe d’inspection"
+        ]
+      ],
+      "stepParts": [
+        "clutch-pedal",
+        "clutch-pedal",
+        "clutch-pedal",
+        "clutch"
+      ]
+    },
+    {
+      "id": "seat-belts",
+      "title": [
+        "Check seat belt webbing, reels and buckles",
+        "Contrôler les sangles, enrouleurs et boucles de ceinture"
+      ],
+      "part": "seat-belt",
+      "src": "wsm-seat-belts",
+      "conf": "community",
+      "steps": [
+        [
+          "Park and inspect every seating position. After a collision arrange a full professional restraint inspection even if no damage is obvious.",
+          "Stationnez et examinez toutes les places. Après une collision, faites contrôler intégralement les retenues même sans dommage apparent."
+        ],
+        [
+          "Extend each belt fully. Check both faces and edges for fraying, cuts and burns. Use mild soapy water for dirt only. Let the webbing dry away from direct sun.",
+          "Déroulez chaque ceinture. Recherchez effilochages, coupures et brûlures sur les deux faces et les bords. Nettoyez les saletés à l’eau légèrement savonneuse. Laissez sécher à l’abri du soleil."
+        ],
+        [
+          "Check the upper guides and visible fixings for cracks or distortion. Pull the webbing sharply to check reel locking, then let it rewind smoothly.",
+          "Examinez guides supérieurs et ancrages visibles pour détecter fissures ou déformations. Tirez vivement sur la sangle pour vérifier le blocage puis laissez-la se rembobiner sans à-coups."
+        ],
+        [
+          "Latch, tug and release each buckle at least 5 times. The tongue must engage and release every time. Do not lubricate the mechanism.",
+          "Bouclez, tirez et débouclez chaque ceinture au moins 5 fois. La languette doit s’enclencher et se libérer à chaque essai. Ne lubrifiez pas le mécanisme."
+        ],
+        [
+          "Keep any affected seat out of use until repaired. If the driver’s belt fails, do not drive. These stationary checks cannot verify every crash response.",
+          "N’utilisez pas une place défectueuse avant réparation. Si la ceinture conducteur échoue, ne roulez pas. Ces essais à l’arrêt ne vérifient pas toutes les réactions en cas de choc."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Inspection light and mild soapy water",
+          "Lampe d’inspection et eau légèrement savonneuse"
+        ]
+      ],
+      "stepParts": [
+        "seat-belt",
+        "belt-reel",
+        "belt-guide",
+        "belt-buckle",
+        "rear-belt"
+      ]
+    },
+    {
+      "id": "fault-readout",
+      "title": [
+        "Read and save faults before a repair",
+        "Lire et sauvegarder les défauts avant une intervention"
+      ],
+      "part": "obd-socket",
+      "src": "wsm-fault-readout",
+      "conf": "community",
+      "steps": [
+        [
+          "Park, secure the car and switch off the ignition. Locate the diagnostic socket beneath the dashboard using your car’s handbook. Keep cables away from pedals and airbags.",
+          "Stationnez, immobilisez la voiture et coupez le contact. Repérez la prise sous la planche de bord selon votre notice. Éloignez les câbles des pédales et airbags."
+        ],
+        [
+          "Connect the tester per its instructions. Switch the ignition on when requested. Select the correct 996 and identify the installed control unit before choosing a fault chart.",
+          "Branchez le testeur selon sa notice. Mettez le contact sur demande. Sélectionnez la bonne 996 et identifiez le calculateur installé avant de choisir une fiche de défaut."
+        ],
+        [
+          "Read fault memory and save a report with module identification, code, status and available measured values. Note whether the battery recently went flat.",
+          "Lisez la mémoire et sauvegardez un rapport avec calculateur, code, état et valeurs mesurées disponibles. Notez toute décharge récente de la batterie."
+        ],
+        [
+          "Leave the codes stored. Use the diagnosis screen to find the corresponding chart and verify its controller version. Avoid output tests and coding during a readout.",
+          "Conservez les codes. Utilisez l’écran de diagnostic pour retrouver la fiche et vérifier la version du calculateur. Évitez les tests d’actionneurs et le codage pendant la lecture."
+        ],
+        [
+          "End the session as specified by the tester and remove the cable before driving. A code alone cannot identify a failed part.",
+          "Clôturez la session selon la notice et retirez le câble avant de rouler. Un code seul ne permet pas d’identifier la pièce défaillante."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Porsche-compatible scanner and logbook",
+          "Outil de diagnostic compatible Porsche et carnet"
+        ]
+      ],
+      "stepParts": [
+        "obd-socket",
+        "obd-socket",
+        "engine",
+        "obd-socket",
+        "instrument"
+      ],
+      "relatedSources": [
+        "wsm-socket",
+        "wsm-post-battery"
+      ]
+    },
+    {
+      "id": "brake-hydraulics",
+      "title": [
+        "Inspect brake lines, hoses and reservoir",
+        "Examiner les canalisations, flexibles et le bocal de frein"
+      ],
+      "part": "brakes",
+      "src": "wsm-brake-hydraulics",
+      "conf": "community",
+      "steps": [
+        [
+          "Park level. Identify the brake reservoir and check its level through the wall without opening it. A level below MIN needs investigation before driving.",
+          "Stationnez à plat. Identifiez le bocal de frein et lisez le niveau par transparence sans l’ouvrir. Un niveau sous MIN nécessite un diagnostic avant de rouler."
+        ],
+        [
+          "With the vehicle secured on a locked lift, trace the visible rigid pipes. Look for rust, dents, rubbing against other parts or wet connections.",
+          "Véhicule immobilisé sur pont verrouillé, suivez les conduites rigides visibles. Recherchez corrosion, déformations, frottements ou raccords humides."
+        ],
+        [
+          "Check each flexible section at the wheel for twists, cracks, bulges and contact with moving parts. Verify the retaining clips are in place.",
+          "Sur chaque roue, examinez les flexibles pour détecter torsions, fissures, hernies et contact avec les pièces mobiles. Vérifiez les agrafes de maintien."
+        ],
+        [
+          "Look for wetness where the hose joins the caliper and around the bleed screws. Do not loosen unions during this check.",
+          "Recherchez des traces humides au raccord de l’étrier et autour des vis de purge. Ne desserrez aucun raccord pendant le contrôle."
+        ],
+        [
+          "Record the affected corner. Any suspected leak, serious corrosion or damaged hose requires professional repair and testing before use. Arrange recovery if needed.",
+          "Notez la roue concernée. Toute fuite suspectée, corrosion importante ou détérioration de flexible impose réparation et contrôle professionnels avant utilisation. Organisez un remorquage si nécessaire."
+        ]
+      ],
+      "tutorials": [],
+      "tools": [
+        [
+          "Inspection lamp, gloves and locked workshop lift",
+          "Lampe, gants et pont d’atelier verrouillé"
+        ]
+      ],
+      "stepParts": [
+        "brake-fluid",
+        "brake-line",
+        "brake-hose",
+        "caliper",
+        "brake-pedal"
+      ],
+      "relatedSources": [
+        "wsm-fluid",
+        "wsm-lift"
+      ]
+    },
+    {
+      "id": "coolant-refill",
+      "title": [
+        "Workshop • Drain and vacuum-fill the cooling system",
+        "Atelier • Vidanger et remplir le circuit de refroidissement sous vide"
+      ],
+      "part": "cooling",
+      "src": "wsm-coolant-refill",
+      "conf": "community",
+      "steps": [
+        [
+          "For trained technicians after cooling work. Start completely cold on a locked lift. Open the cap cautiously and remove the underbody cover. Capture all coolant for safe disposal.",
+          "Pour techniciens après intervention sur le circuit. Commencez à froid sur pont verrouillé. Ouvrez prudemment le bouchon et déposez le carénage inférieur. Recueillez tout le liquide pour traitement."
+        ],
+        [
+          "Drain at the engine plug, then the radiator supply and return hoses at the engine and the heater lines under the floor. Confirm each connection against the drawing.",
+          "Vidangez au bouchon moteur puis par les tuyaux aller et retour des radiateurs côté moteur et les conduites de chauffage sous le plancher. Vérifiez chaque raccord sur le dessin."
+        ],
+        [
+          "Clean and reconnect hoses, check clamp seating and install a new drain seal. Tighten the matching engine coolant plug to 10–15 Nm.",
+          "Nettoyez et rebranchez les durites, vérifiez les colliers et posez un joint de vidange neuf. Serrez le bouchon moteur correspondant à 10–15 Nm."
+        ],
+        [
+          "Fit the K 22 adaptor and vacuum filler. Supply enough approved premix to keep the pickup submerged. Route the discharge to a separate container and prime the filling hose.",
+          "Montez l’adaptateur K 22 et l’appareil de remplissage. Prévoyez assez de prémélange homologué pour immerger la crépine. Dirigez le rejet vers un autre bac et amorcez le tuyau."
+        ],
+        [
+          "Evacuate to the tool’s specified range and isolate the circuit. If vacuum falls within about 30 seconds, find and repair the leak before filling.",
+          "Atteignez la dépression indiquée par l’appareil et isolez le circuit. Si elle chute en environ 30 secondes, recherchez et réparez la fuite avant remplissage."
+        ],
+        [
+          "Disconnect the air supply and let vacuum draw in coolant per tool instructions. When flow stops and pressure equalises, remove the equipment. Set the cold level and close the cap.",
+          "Débranchez l’air et laissez la dépression aspirer le liquide selon la notice. Une fois débit arrêté et pression équilibrée, retirez l’appareil. Ajustez le niveau à froid et refermez."
+        ],
+        [
+          "Restore the underbody cover. Check for leaks, heater output and stable temperature under observation. Stop for overheating. Recheck the level only after full cooling.",
+          "Reposez le carénage. Surveillez l’étanchéité, le chauffage et la stabilité de la température. Arrêtez en cas de surchauffe. Revérifiez le niveau après refroidissement complet."
+        ]
+      ],
+      "tutorials": [
+        "film-water-pump"
+      ],
+      "tools": [
+        [
+          "Lift, drain containers, protective gloves, goggles and torque wrench",
+          "Pont, bacs de récupération, gants, lunettes et clé dynamométrique"
+        ],
+        [
+          "Vacuum filling kit, K 22 adaptor, compatible premix and drain seal",
+          "Kit de remplissage sous vide, adaptateur K 22, prémélange compatible et joint de vidange"
+        ]
+      ],
+      "stepParts": [
+        "coolant-tank",
+        "hoses",
+        "engine",
+        "coolant-tank",
+        "hoses",
+        "coolant-tank",
+        "radiator"
+      ],
+      "relatedSources": [
+        "wsm-lift",
+        "wsm-coolant-level",
+        "ref-1997"
+      ]
+    }
+  ],
+  "gaps": [
+    "Offline guides are scoped to the archived 1999 rear-drive Carrera 3.4 unless a specific option is stated. Check model year, installed parts, fasteners, gearbox code and market first.",
+    "Workshop procedures assume trained personnel, Porsche service drawings, the prescribed lifting points and professional equipment. The 3D views are illustrative."
+  ]
+}

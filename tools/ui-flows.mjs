@@ -24,6 +24,8 @@ async function open(device, q) {
   return p;
 }
 const S = (p) => p.evaluate(() => { const s = window.__xk8.store.get(); return {mode: s.mode, selected: s.selected, units: s.units, view: s.view, garage: s.garage, variant: s.variant, sim: s.sim, xray: s.xray, isolate: s.isolate, hover: s.hover}; });
+// A busy renderer can delay the first frame past the entire CSS duration. Measure the actual landing.
+const sheetSettled = (p) => p.waitForFunction(() => !document.querySelector('.dock').getAnimations().some((a) => a.transitionProperty === 'transform'), null, {timeout: 10000});
 
 // ---- desktop ---------------------------------------------------------------------------------
 {
@@ -128,11 +130,13 @@ const S = (p) => p.evaluate(() => { const s = window.__xk8.store.get(); return {
   await p.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2);
   await p.mouse.down();
   await p.waitForTimeout(500);
+  // The simulation advances by at most 250 ms per frame, even when software rendering takes longer.
+  await p.waitForFunction((base) => window.__xk8.store.get().sim.rpm > base + 300, g.rpm, {timeout: 10000});
   const held = (await S(p)).sim;
   await p.mouse.up();
-  await p.waitForTimeout(1500);
+  await p.waitForFunction((base) => Math.abs(window.__xk8.store.get().sim.rpm - base) < 1, g.rpm, {timeout: 15000});
   const after = (await S(p)).sim;
-  check('throttle is a pedal: revs while held, returns', held.rpm > g.rpm + 300 && after.throttle === 0 && Math.abs(after.rpm - g.rpm) < 60, `${Math.round(g.rpm)} > ${Math.round(held.rpm)} > ${Math.round(after.rpm)}`);
+  check('throttle is a pedal: revs while held, returns', held.throttle > 0 && held.rpm > g.rpm + 300 && after.throttle === 0 && Math.abs(after.rpm - g.rpm) < 60, `${Math.round(g.rpm)} > ${Math.round(held.rpm)} > ${Math.round(after.rpm)}`);
   await p.locator('.seg-gear button', {hasText: '4'}).click();
   await p.waitForTimeout(120);
   const shifted = await S(p);
@@ -232,7 +236,7 @@ const S = (p) => p.evaluate(() => { const s = window.__xk8.store.get(); return {
     for (let i = 1; i <= n; i++) { await touch('touchMove', x, y0 + ((y1 - y0) * i) / n); await p.waitForTimeout(ms / n); }
     await p.waitForTimeout(hold);
     await touch('touchEnd');
-    await p.waitForTimeout(450);
+    await sheetSettled(p);
   };
   const sheetTop = () => p.evaluate(() => document.querySelector('.dock').getBoundingClientRect().top);
   const insets = () => p.evaluate(() => window.__xk8.stage.insets.bottom);
@@ -267,14 +271,14 @@ const S = (p) => p.evaluate(() => { const s = window.__xk8.store.get(); return {
   const t4 = await sheetTop();
   check('a flick down lands on peek', Math.abs(t4 - t0) < 12, t4);
   await p.locator('.dock-grip').evaluate((button) => button.click());
-  await p.waitForTimeout(400);
+  await sheetSettled(p);
   check('button activation expands the sheet without dragging', Math.abs(await sheetTop() - t1) < 12);
   await p.locator('.dock-grip').press('ArrowDown');
-  await p.waitForTimeout(400);
+  await sheetSettled(p);
   await drag(195, t0 + 80, t0 - 110, 200, 0);
   check('swiping up on peek content expands the sheet', (await sheetTop()) < t0 - 40, await sheetTop());
   await p.locator('.dock-grip').press('ArrowDown');
-  await p.waitForTimeout(400);
+  await sheetSettled(p);
 
   await p.evaluate(async () => { const x = window.__xk8; x.store.set({view: 'side'}); await x.settle(); });
   const c = await p.evaluate(() => window.__xk8.stage.project([1.294, 0.33, 0.8]));
@@ -316,7 +320,7 @@ const S = (p) => p.evaluate(() => { const s = window.__xk8.store.get(); return {
   const small = await audit();
   check('touch targets at least 44 px, Explore', small.length === 0, small.slice(0, 8).join(', '));
   await p.locator('.mode[data-mode=jobs]').tap();
-  await p.waitForTimeout(400);
+  await sheetSettled(p);
   check('the job list opens immediately below the phone header', Math.abs(await sheetTop() - await p.locator('.top').evaluate((el) => el.getBoundingClientRect().bottom)) < 6);
   await p.setViewportSize({width: 667, height: 375});
   await p.waitForSelector('html.touch-nav.layout-rail');
@@ -1295,7 +1299,7 @@ await wk.close();
     await p.waitForTimeout(500);
     await p.locator('.tut-go').tap();
     await p.waitForSelector('.tut-dock iframe');
-    await p.waitForTimeout(700);
+    await sheetSettled(p);
     const look = await p.evaluate(() => { const d = document.querySelector('.tut-dock').getBoundingClientRect(), s = document.querySelector('.ws-scroll').getBoundingClientRect(); return {over: document.querySelector('.tut-dock').parentElement.id, gap: Math.round(s.top - d.bottom), text: Math.round(s.height)}; });
     check('on a phone the film sits over the car, with the words under it', look.over === 'ui' && look.gap >= 0 && look.text >= 150, JSON.stringify(look));
     const was = await p.getAttribute('.tut-dock iframe', 'src');
@@ -1303,7 +1307,7 @@ await wk.close();
     await p.waitForTimeout(350);
     check('Next takes the film to the new step', was !== await p.getAttribute('.tut-dock iframe', 'src'), await p.getAttribute('.tut-dock iframe', 'src'));
     await p.locator('.tut-close').tap();
-    await p.waitForTimeout(500);
+    await sheetSettled(p);
     check('closing gives the car back', await p.evaluate(() => !document.documentElement.classList.contains('film-over') && document.querySelector('.ws-scroll').getBoundingClientRect().top > 150));
     await p.context().close();
   }
@@ -1332,7 +1336,7 @@ await wk.close();
     await p.context().close();
     const b = await open(PHONE_DEV);
     await b.locator('.choice[data-what=buy]').tap();
-    await b.waitForTimeout(900);
+    await sheetSettled(b);
     // A car without a VIN has to include every possible gearbox, even if yours is different.
     const walk = await b.evaluate(() => ({
       expected: window.__xk8.data.inspect.items.filter((i) => i.viewing && i.decider === 'walk').map((i) => i.id).sort(),

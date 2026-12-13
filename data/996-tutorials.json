@@ -1,0 +1,801 @@
+{
+  "sources": {
+    "film-belt-path": {
+      "title": "FCP Euro · Trace the accessory belt around the pulleys",
+      "url": "https://www.youtube.com/watch?v=-tg3e-vIMxs"
+    },
+    "film-belt-tension": {
+      "title": "Pelican Parts · Distinguish the tensioner from the guide pulleys",
+      "url": "https://www.youtube.com/watch?v=Xi2jrcLEqXs"
+    },
+    "film-tank": {
+      "title": "FCP Euro · Inspect the expansion tank and hose connections",
+      "url": "https://www.youtube.com/watch?v=7vfm6OfkykE"
+    },
+    "film-steering-joints": {
+      "title": "Rick Hutton · Identify the inner and outer steering joints",
+      "url": "https://www.youtube.com/watch?v=3JJUme0AUoI"
+    },
+    "film-atf-filter": {
+      "title": "Pelican Parts · Identify the Tiptronic sump and filter",
+      "url": "https://www.youtube.com/watch?v=jLxPgIMiX-U"
+    },
+    "film-main-battery": {
+      "title": "Automotive Dysfunction · Replace the front luggage compartment battery",
+      "url": "https://www.youtube.com/watch?v=lEAwK7UCKsY"
+    },
+    "film-roof": {
+      "title": "Pelican Parts · Check sunroof switch and travel problems",
+      "url": "https://www.youtube.com/watch?v=8LA0ae4PA4A"
+    },
+    "film-front-latch": {
+      "title": "Clint Hightower · Find the front lid latch mechanism",
+      "url": "https://www.youtube.com/watch?v=DrzXsW--DZo"
+    },
+    "film-fuses": {
+      "title": "Hitchman Designs · Locate the fuse panel and relay carriers",
+      "url": "https://www.youtube.com/watch?v=NmJzijLzNQ8"
+    },
+    "film-horns": {
+      "title": "ZipZapDIY · Trace a failed horn before replacing it",
+      "url": "https://www.youtube.com/watch?v=_pxqCU5i5nM"
+    },
+    "film-front-linings": {
+      "title": "Husman Bros. · Inspect the front brake pad arrangement",
+      "url": "https://www.youtube.com/watch?v=0EUr7D2fSwc"
+    },
+    "film-front-discs-fr": {
+      "title": "Jean-Simon · Front discs and pads in French",
+      "url": "https://www.youtube.com/watch?v=0e930F3Is8I"
+    },
+    "film-rear-discs": {
+      "title": "Van Svenson · See how the parking brake adjuster works",
+      "url": "https://www.youtube.com/watch?v=9DpC0lXHP5o"
+    },
+    "film-headlamp": {
+      "title": "Carplebs · Release the headlamp and reach the bulb",
+      "url": "https://www.youtube.com/watch?v=wXdL4g_vo-g"
+    },
+    "film-plate-lamp-fr": {
+      "title": "Piston Kirk · Free the number plate lamp without cracking it",
+      "url": "https://www.youtube.com/watch?v=lkHeXoo-Xkw"
+    },
+    "film-washer-pump": {
+      "title": "AJVW · Trace a windscreen washer fault to the pump",
+      "url": "https://www.youtube.com/watch?v=kw7AAUZRPUs"
+    },
+    "film-alternator": {
+      "title": "Pelican Parts · Reach the alternator beside the belt drive",
+      "url": "https://www.youtube.com/watch?v=Eyj6xCGORYc"
+    },
+    "film-starter": {
+      "title": "Pelican Parts · Check starting faults before removing the starter",
+      "url": "https://www.youtube.com/watch?v=IPZIA2UVlTc"
+    },
+    "film-diagnostic-socket": {
+      "title": "Wheels Tips! · Find the diagnostic socket",
+      "url": "https://www.youtube.com/watch?v=K3Rt_gCBLwE"
+    },
+    "film-engine-data": {
+      "title": "Rennvision · Read engine data with Durametric",
+      "url": "https://www.youtube.com/watch?v=e5YgEiQsuck"
+    },
+    "film-coolant-drain": {
+      "title": "FCP Euro · Locate coolant drain and refill stages during pump work",
+      "url": "https://www.youtube.com/watch?v=E7rHaW19qJU"
+    },
+    "guide-manual-plugs": {
+      "title": "Porsche · Rennkit archive · 996 General · PDF p. 88 · Identify the two G96 gearbox plugs",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=88"
+    },
+    "guide-cold-fluids": {
+      "title": "Porsche · Rennkit archive · 996 General · PDF p. 72 · Read the cold fluid checks",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=72"
+    },
+    "guide-hydraulics": {
+      "title": "Porsche · Rennkit archive · 996 General · PDF p. 74 · Compare the brake reservoir marks",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=74"
+    },
+    "guide-clutch": {
+      "title": "Porsche · Rennkit archive · 996 General · PDF p. 85 · Check the clutch pedal’s rest position",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=85"
+    },
+    "guide-restraint": {
+      "title": "Porsche · Rennkit archive · 996 General · PDF p. 87 · Test the seat belt retractor and buckle",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=87"
+    },
+    "guide-radio": {
+      "title": "Porsche · Rennkit archive · 996 AC Electrics · PDF p. 73 · Identify which settings reset after battery removal",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/12-996-AC-Electrics.pdf#page=73"
+    },
+    "guide-wipers": {
+      "title": "Porsche · Rennkit archive · 996 AC Electrics · PDF p. 95 · Compare wiper curvature and clip orientation",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/12-996-AC-Electrics.pdf#page=95"
+    },
+    "guide-bulb-holders": {
+      "title": "Porsche · Rennkit archive · 996 AC Electrics · PDF p. 121 · Identify the clips and holders for exterior bulbs",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/12-996-AC-Electrics.pdf#page=121"
+    },
+    "guide-rear-shafts": {
+      "title": "Porsche · Rennkit archive · 996 Running Gear · PDF p. 84 · Locate the rear drive shaft joints",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/08-996-Running-Gear.pdf#page=84"
+    },
+    "guide-disc-limits": {
+      "title": "Porsche · Rennkit archive · 996 Running Gear · PDF p. 145 · Read the standard Carrera brake wear limits",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/08-996-Running-Gear.pdf#page=145"
+    },
+    "guide-chrome": {
+      "title": "Porsche · Operation CHARM · 996 · Bulletin 2/98 · 2634 · Identify the optional X54 chrome outlets",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Technical%20Service%20Bulletins/All%20Technical%20Service%20Bulletins/Exhaust%20-%20Installation%20of%20Chrome%20Tailpipes/"
+    }
+  },
+  "tutorials": [
+    {
+      "id": "film-belt-path",
+      "title": [
+        "Trace the accessory belt around the pulleys",
+        "Suivre le parcours de la courroie d’accessoires"
+      ],
+      "by": "FCP Euro",
+      "url": "https://www.youtube.com/watch?v=-tg3e-vIMxs",
+      "kind": "video",
+      "part": "belt",
+      "note": [
+        "The publisher lists the 1999 Carrera 3.4. Skip to 01:33 for airbox access and 03:20 for routing. Check whether your car has air conditioning.",
+        "L’éditeur cite la Carrera 3,4 de 1999. L’accès par le boîtier de filtre à air commence à 01:33 et le cheminement à 03:20. Vérifiez la présence de la climatisation."
+      ],
+      "src": "film-belt-path",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-belt-tension",
+      "title": [
+        "Distinguish the tensioner from the guide pulleys",
+        "Distinguer le tendeur des galets de renvoi"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=Xi2jrcLEqXs",
+      "kind": "video",
+      "part": "belt",
+      "note": [
+        "Covers the 1999 Carrera coupé among several versions. Compare the pulley arrangement before ordering a tensioner. Changing the belt alone requires less dismantling.",
+        "La vidéo couvre notamment la Carrera coupé de 1999. Comparez la disposition des galets avant de commander un tendeur. Le remplacement de la courroie seule demande moins de démontage."
+      ],
+      "src": "film-belt-tension",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-tank",
+      "title": [
+        "Inspect the expansion tank and hose connections",
+        "Examiner le vase d’expansion et les raccords"
+      ],
+      "by": "FCP Euro",
+      "url": "https://www.youtube.com/watch?v=7vfm6OfkykE",
+      "kind": "video",
+      "part": "cooling",
+      "note": [
+        "On a 1999 Carrera 3.4, the hose chapter starts at 05:34 and refilling at 14:12. Tank replacement involves supporting the engine. Leave that work to a workshop.",
+        "Sur une Carrera 3,4 de 1999, le chapitre sur les durites commence à 05:34 et le remplissage à 14:12. La dépose du vase nécessite de soutenir le moteur. Confiez-la à un atelier."
+      ],
+      "src": "film-tank",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-steering-joints",
+      "title": [
+        "Identify the inner and outer steering joints",
+        "Repérer les rotules axiales et les embouts de direction"
+      ],
+      "by": "Rick Hutton",
+      "url": "https://www.youtube.com/watch?v=3JJUme0AUoI",
+      "kind": "video",
+      "part": "steering",
+      "note": [
+        "This 996 owner replaces both joints. Use the video for identification during inspection. A workshop must verify fitment, tightening data and wheel alignment after repair.",
+        "Ce propriétaire de 996 remplace les deux articulations. Utilisez les images pour les repérer lors du contrôle. Après réparation, un atelier doit vérifier le montage, les couples et la géométrie."
+      ],
+      "src": "film-steering-joints",
+      "conf": "community"
+    },
+    {
+      "id": "film-atf-filter",
+      "title": [
+        "Identify the Tiptronic sump and filter",
+        "Identifier le carter et la crépine Tiptronic"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=jLxPgIMiX-U",
+      "kind": "video",
+      "part": "gearbox",
+      "note": [
+        "The application list includes the 1999 Carrera 3.4 coupé. The video covers a full service. For a level check, confirm the gearbox code and prescribed fluid temperature first.",
+        "La liste inclut la Carrera coupé 3,4 de 1999. La vidéo traite d’un entretien complet. Pour un contrôle de niveau, confirmez au préalable le code de boîte et la température de fluide prescrite."
+      ],
+      "src": "film-atf-filter",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-main-battery",
+      "title": [
+        "Replace the front luggage compartment battery",
+        "Remplacer la batterie du coffre avant"
+      ],
+      "by": "Automotive Dysfunction",
+      "url": "https://www.youtube.com/watch?v=lEAwK7UCKsY",
+      "kind": "video",
+      "part": "battery",
+      "note": [
+        "The example is a 2000 Carrera 3.4. Check the alarm option, vent connection and retaining bracket before disconnecting anything. Keep the radio code to hand.",
+        "L’exemple porte sur une Carrera 3,4 de 2000. Vérifiez l’option d’alarme, l’évent et la bride de maintien avant tout débranchement. Gardez le code de l’autoradio à portée de main."
+      ],
+      "src": "film-main-battery",
+      "conf": "community"
+    },
+    {
+      "id": "film-roof",
+      "title": [
+        "Check sunroof switch and travel problems",
+        "Contrôler la commande et la course du toit ouvrant"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=8LA0ae4PA4A",
+      "kind": "video",
+      "part": "body",
+      "note": [
+        "This Carrera guide also covers the 997. Use the reset sequence for your coupé’s controller. Keep the opening clear and stop if the panel binds.",
+        "Ce guide Carrera couvre aussi la 997. Respectez la séquence d’apprentissage du calculateur de votre coupé. Dégagez l’ouverture et arrêtez si le panneau se bloque."
+      ],
+      "src": "film-roof",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-front-latch",
+      "title": [
+        "Find the front lid latch mechanism",
+        "Repérer la serrure du capot avant"
+      ],
+      "by": "Clint Hightower",
+      "url": "https://www.youtube.com/watch?v=DrzXsW--DZo",
+      "kind": "video",
+      "part": "bonnet",
+      "note": [
+        "Covers front latch replacement on 996 and 986 cars. Compare your release mechanism before any work. Confirm both stages of retention before driving.",
+        "La vidéo traite du remplacement de la serrure avant sur 996 et 986. Comparez votre mécanisme de déverrouillage avant toute intervention. Vérifiez les deux dispositifs de retenue avant de rouler."
+      ],
+      "src": "film-front-latch",
+      "conf": "community"
+    },
+    {
+      "id": "film-fuses",
+      "title": [
+        "Locate the fuse panel and relay carriers",
+        "Localiser les fusibles et les platines de relais"
+      ],
+      "by": "Hitchman Designs",
+      "url": "https://www.youtube.com/watch?v=NmJzijLzNQ8",
+      "kind": "video",
+      "part": "interior",
+      "note": [
+        "Filmed on a 1999 manual coupé according to the publisher. Use your car’s fuse card for assignments and ratings, especially if options differ.",
+        "L’éditeur indique un coupé de 1999 à boîte manuelle. Consultez la fiche de votre voiture pour les affectations et les calibres, surtout si les options diffèrent."
+      ],
+      "src": "film-fuses",
+      "conf": "community"
+    },
+    {
+      "id": "film-horns",
+      "title": [
+        "Trace a failed horn before replacing it",
+        "Rechercher la panne d’un avertisseur sonore"
+      ],
+      "by": "ZipZapDIY",
+      "url": "https://www.youtube.com/watch?v=_pxqCU5i5nM",
+      "kind": "video",
+      "part": "lamps",
+      "note": [
+        "The publisher covers both 986 and 996 horns. Check which tone is missing and compare the connectors and mounts. Confirm the part against your VIN.",
+        "L’éditeur traite les avertisseurs des 986 et 996. Identifiez la tonalité manquante et comparez connecteurs et supports. Validez la référence avec le numéro de châssis."
+      ],
+      "src": "film-horns",
+      "conf": "community"
+    },
+    {
+      "id": "film-front-linings",
+      "title": [
+        "Inspect the front brake pad arrangement",
+        "Observer le montage des plaquettes avant"
+      ],
+      "by": "Husman Bros.",
+      "url": "https://www.youtube.com/watch?v=0EUr7D2fSwc",
+      "kind": "video",
+      "part": "brakes",
+      "note": [
+        "This owner’s 996 video covers front pad replacement. Compare the caliper and wear sensor layout. Use the correct workshop limits for your brake option.",
+        "Ce propriétaire de 996 présente le remplacement des plaquettes avant. Comparez l’étrier et le montage du témoin d’usure. Consultez les limites d’atelier correspondant à vos freins."
+      ],
+      "src": "film-front-linings",
+      "conf": "community"
+    },
+    {
+      "id": "film-front-discs-fr",
+      "title": [
+        "Front discs and pads in French",
+        "Disques et plaquettes avant en français"
+      ],
+      "by": "Jean-Simon",
+      "url": "https://www.youtube.com/watch?v=0e930F3Is8I",
+      "kind": "video",
+      "part": "brakes",
+      "note": [
+        "The title identifies a 996 without specifying the brake option. Check disc dimensions, handedness and new fastener requirements in the workshop procedure.",
+        "Le titre indique une 996 sans préciser le type de freins. Vérifiez dans la procédure d’atelier les dimensions des disques, leur côté de montage et les fixations à remplacer."
+      ],
+      "src": "film-front-discs-fr",
+      "conf": "community"
+    },
+    {
+      "id": "film-rear-discs",
+      "title": [
+        "See how the parking brake adjuster works",
+        "Comprendre le réglage du frein de stationnement"
+      ],
+      "by": "Van Svenson",
+      "url": "https://www.youtube.com/watch?v=9DpC0lXHP5o",
+      "kind": "video",
+      "part": "brakes",
+      "note": [
+        "A 996 rear brake job with an explanation of the shoe adjuster. Use the Carrera procedure for adjustment and have a workshop test both wheels before driving.",
+        "Une intervention sur les freins arrière de 996 explique le mécanisme de réglage des mâchoires. Suivez la procédure Carrera et faites contrôler les deux roues en atelier avant de rouler."
+      ],
+      "src": "film-rear-discs",
+      "conf": "community"
+    },
+    {
+      "id": "film-headlamp",
+      "title": [
+        "Release the headlamp and reach the bulb",
+        "Déverrouiller le projecteur et accéder à l’ampoule"
+      ],
+      "by": "Carplebs",
+      "url": "https://www.youtube.com/watch?v=wXdL4g_vo-g",
+      "kind": "video",
+      "part": "lamps",
+      "note": [
+        "The publisher lists bulb selection at 0:28 and installation at 1:55 on a 996. Verify the actual lamp type. Leave high-voltage xenon units to specialists.",
+        "L’éditeur indique le choix de l’ampoule à 0:28 et le montage à 1:55 sur une 996. Vérifiez le type de projecteur. Confiez les blocs au xénon haute tension à un spécialiste."
+      ],
+      "src": "film-headlamp",
+      "conf": "community"
+    },
+    {
+      "id": "film-plate-lamp-fr",
+      "title": [
+        "Free the number plate lamp without cracking it",
+        "Déposer l’éclaireur de plaque sans le casser"
+      ],
+      "by": "Piston Kirk",
+      "url": "https://www.youtube.com/watch?v=lkHeXoo-Xkw",
+      "kind": "video",
+      "part": "lamps",
+      "note": [
+        "French guide with English subtitles for 986 and 996. The opening section covers the bulb and 1:16 covers breakage. The later LED conversion is outside the original repair.",
+        "Guide en français sous-titré en anglais pour 986 et 996. Le début traite de l’ampoule et le passage à 1:16 du risque de casse. La conversion à LED qui suit sort du cadre de la réparation d’origine."
+      ],
+      "src": "film-plate-lamp-fr",
+      "conf": "community"
+    },
+    {
+      "id": "film-washer-pump",
+      "title": [
+        "Trace a windscreen washer fault to the pump",
+        "Rechercher une panne de pompe de lave-glace"
+      ],
+      "by": "AJVW",
+      "url": "https://www.youtube.com/watch?v=kw7AAUZRPUs",
+      "kind": "video",
+      "part": "glass",
+      "note": [
+        "The owner describes a 996 with inoperative washer jets. Compare hose routing and pump connections with your tank, especially if headlamp washers are fitted.",
+        "Le propriétaire décrit une 996 dont les gicleurs ne fonctionnent plus. Comparez le passage des tuyaux et les raccords de pompe avec votre réservoir, surtout en présence de lave-phares."
+      ],
+      "src": "film-washer-pump",
+      "conf": "community"
+    },
+    {
+      "id": "film-alternator",
+      "title": [
+        "Reach the alternator beside the belt drive",
+        "Accéder à l’alternateur côté courroie"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=Eyj6xCGORYc",
+      "kind": "video",
+      "part": "battery",
+      "note": [
+        "This 996 and 997 overview places the alternator in the left of the engine bay. Check your regulator connector and pulley type. Disconnect the battery before electrical work.",
+        "Cette présentation des 996 et 997 situe l’alternateur à gauche du compartiment moteur. Vérifiez le connecteur du régulateur et le type de poulie. Débranchez la batterie avant les travaux électriques."
+      ],
+      "src": "film-alternator",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-starter",
+      "title": [
+        "Check starting faults before removing the starter",
+        "Contrôler les causes de panne avant de déposer le démarreur"
+      ],
+      "by": "Pelican Parts",
+      "url": "https://www.youtube.com/watch?v=IPZIA2UVlTc",
+      "kind": "video",
+      "part": "battery",
+      "note": [
+        "The publisher recommends checking the battery and earth strap first. This guide spans 996 and 997 engines. Match the throttle linkage and intake to your Carrera before dismantling.",
+        "L’éditeur conseille de contrôler d’abord la batterie et la tresse de masse. Ce guide couvre des moteurs de 996 et 997. Comparez la commande de papillon et l’admission avec votre Carrera avant démontage."
+      ],
+      "src": "film-starter",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-diagnostic-socket",
+      "title": [
+        "Find the diagnostic socket",
+        "Repérer la prise de diagnostic"
+      ],
+      "by": "Wheels Tips!",
+      "url": "https://www.youtube.com/watch?v=K3Rt_gCBLwE",
+      "kind": "video",
+      "part": "interior",
+      "note": [
+        "Use this 996 location guide to orient yourself in the footwell. Confirm the layout on right-hand-drive cars before connecting a scanner.",
+        "Utilisez ce guide de la 996 pour vous repérer au niveau du pédalier. Sur une conduite à droite, vérifiez l’implantation avant de brancher l’outil de diagnostic."
+      ],
+      "src": "film-diagnostic-socket",
+      "conf": "community"
+    },
+    {
+      "id": "film-engine-data",
+      "title": [
+        "Read engine data with Durametric",
+        "Lire les données moteur avec Durametric"
+      ],
+      "by": "Rennvision",
+      "url": "https://www.youtube.com/watch?v=e5YgEiQsuck",
+      "kind": "video",
+      "part": "interior",
+      "note": [
+        "Jake Raby discusses M96 and M97 engine checks. Select the controller fitted to your 3.4 and record the results before clearing faults. Available data varies by ECU.",
+        "Jake Raby présente des contrôles sur les moteurs M96 et M97. Sélectionnez le calculateur de votre 3,4 et enregistrez les résultats avant tout effacement. Les données disponibles dépendent du calculateur."
+      ],
+      "src": "film-engine-data",
+      "conf": "specialist"
+    },
+    {
+      "id": "film-coolant-drain",
+      "title": [
+        "Locate coolant drain and refill stages during pump work",
+        "Repérer la vidange et le remplissage lors du changement de pompe"
+      ],
+      "by": "FCP Euro",
+      "url": "https://www.youtube.com/watch?v=E7rHaW19qJU",
+      "kind": "video",
+      "part": "cooling",
+      "note": [
+        "The publisher lists the 1999 Carrera. See 06:37 for hoses and draining, then 20:43 for filling and bleeding. Follow the workshop vacuum procedure for your cooling circuit.",
+        "L’éditeur cite la Carrera de 1999. Les durites et la vidange sont à 06:37, le remplissage et la purge à 20:43. Respectez la méthode de remplissage sous vide prévue pour votre circuit."
+      ],
+      "src": "film-coolant-drain",
+      "conf": "specialist"
+    },
+    {
+      "id": "guide-manual-plugs",
+      "title": [
+        "Identify the two G96 gearbox plugs",
+        "Identifier les deux bouchons de la boîte G96"
+      ],
+      "by": "Porsche · Rennkit archive",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=88",
+      "kind": "guide",
+      "part": "gearbox",
+      "note": [
+        "In the archived Carrera manual, PDF page 88 labels the filler and drain in drawing 97-088. The next page covers a different transmission.",
+        "La page 88 du manuel Carrera archivé repère le remplissage et la vidange sur la figure 97-088. La page suivante concerne une autre boîte."
+      ],
+      "src": "guide-manual-plugs",
+      "conf": "community"
+    },
+    {
+      "id": "guide-cold-fluids",
+      "title": [
+        "Read the cold fluid checks",
+        "Consulter les contrôles des fluides à froid"
+      ],
+      "by": "Porsche · Rennkit archive",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=72",
+      "kind": "guide",
+      "part": "steering",
+      "note": [
+        "PDF page 72 explains the two scales on the steering reservoir dipstick. Page 73 covers coolant compatibility and frost checks. Use current approvals for replacement fluids.",
+        "La page 72 du PDF explique les deux échelles de la jauge de direction. La page 73 traite de la compatibilité du liquide de refroidissement et de la protection antigel. Vérifiez les homologations actuelles des fluides de remplacement."
+      ],
+      "src": "guide-cold-fluids",
+      "conf": "community"
+    },
+    {
+      "id": "guide-hydraulics",
+      "title": [
+        "Compare the brake reservoir marks",
+        "Comparer les repères du réservoir de frein"
+      ],
+      "by": "Porsche · Rennkit archive",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=74",
+      "kind": "guide",
+      "part": "brakes",
+      "note": [
+        "See PDF page 74 for the brake reservoir drawing and brake hose inspection. Have any fluid loss investigated before driving.",
+        "Consultez la page 74 du PDF pour le schéma du réservoir et le contrôle des flexibles. Faites rechercher la cause de toute perte de liquide avant de rouler."
+      ],
+      "src": "guide-hydraulics",
+      "conf": "community"
+    },
+    {
+      "id": "guide-clutch",
+      "title": [
+        "Check the clutch pedal’s rest position",
+        "Vérifier la position de repos de la pédale d’embrayage"
+      ],
+      "by": "Porsche · Rennkit archive",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=85",
+      "kind": "guide",
+      "part": "gearbox",
+      "note": [
+        "PDF page 85 explains the helper spring and the hydraulic clutch’s automatic compensation. The pedal check is for return travel only.",
+        "La page 85 du PDF décrit le ressort d’assistance et la compensation automatique de la commande hydraulique. Le contrôle à la pédale porte sur son retour en butée."
+      ],
+      "src": "guide-clutch",
+      "conf": "community"
+    },
+    {
+      "id": "guide-restraint",
+      "title": [
+        "Test the seat belt retractor and buckle",
+        "Tester l’enrouleur et la boucle de ceinture"
+      ],
+      "by": "Porsche · Rennkit archive",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=87",
+      "kind": "guide",
+      "part": "interior",
+      "note": [
+        "Use the left column of PDF page 87 for the function and condition checks. The right column begins a separate brake fluid procedure.",
+        "La colonne de gauche de la page 87 du PDF décrit les contrôles de fonctionnement et d’état. La colonne de droite commence une autre procédure sur le liquide de frein."
+      ],
+      "src": "guide-restraint",
+      "conf": "community"
+    },
+    {
+      "id": "guide-radio",
+      "title": [
+        "Identify which settings reset after battery removal",
+        "Identifier les réglages perdus après débranchement"
+      ],
+      "by": "Porsche · Rennkit archive",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/12-996-AC-Electrics.pdf#page=73",
+      "kind": "guide",
+      "part": "interior",
+      "note": [
+        "PDF page 73 separates radio code entry from PCM and trip computer effects. Use the code card for the fitted radio and its own operating instructions.",
+        "La page 73 du PDF distingue le code de l’autoradio des effets sur le PCM et l’ordinateur de bord. Utilisez la carte et la notice de l’appareil installé."
+      ],
+      "src": "guide-radio",
+      "conf": "community"
+    },
+    {
+      "id": "guide-wipers",
+      "title": [
+        "Compare wiper curvature and clip orientation",
+        "Comparer la courbure des balais et le sens des clips"
+      ],
+      "by": "Porsche · Rennkit archive",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/12-996-AC-Electrics.pdf#page=95",
+      "kind": "guide",
+      "part": "glass",
+      "note": [
+        "PDF page 95 identifies each blade in drawing 142-96. Drawing 143-96 shows how the clips differ between left-hand and right-hand drive.",
+        "La page 95 du PDF identifie chaque balai sur la figure 142-96. La figure 143-96 montre le sens des clips selon le côté de conduite."
+      ],
+      "src": "guide-wipers",
+      "conf": "community"
+    },
+    {
+      "id": "guide-bulb-holders",
+      "title": [
+        "Identify the clips and holders for exterior bulbs",
+        "Identifier les clips et porte-ampoules extérieurs"
+      ],
+      "by": "Porsche · Rennkit archive",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/12-996-AC-Electrics.pdf#page=121",
+      "kind": "guide",
+      "part": "lamps",
+      "note": [
+        "The 996 drawings cover the side repeater on PDF page 121, the rear light on 122 and the number plate light on 123. Compare your housings before levering any clips.",
+        "Les dessins de la 996 concernent le répétiteur en page 121 du PDF, le feu arrière en page 122 et l’éclaireur de plaque en page 123. Comparez vos blocs avant de déclipser."
+      ],
+      "src": "guide-bulb-holders",
+      "conf": "community"
+    },
+    {
+      "id": "guide-rear-shafts",
+      "title": [
+        "Locate the rear drive shaft joints",
+        "Repérer les articulations des arbres arrière"
+      ],
+      "by": "Porsche · Rennkit archive",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/08-996-Running-Gear.pdf#page=84",
+      "kind": "guide",
+      "part": "shaft",
+      "note": [
+        "The drawings for the manual car start on PDF page 84. For Tiptronic, see 90. Use them to identify the boots. A visual check does not require shaft removal.",
+        "Les dessins de la version manuelle commencent à la page 84 du PDF. Pour la Tiptronic, voir la page 90. Repérez les soufflets sur ces dessins. Le contrôle visuel se fait sans déposer les arbres."
+      ],
+      "src": "guide-rear-shafts",
+      "conf": "community"
+    },
+    {
+      "id": "guide-disc-limits",
+      "title": [
+        "Read the standard Carrera brake wear limits",
+        "Lire les limites d’usure des freins de la Carrera de série"
+      ],
+      "by": "Porsche · Rennkit archive",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/08-996-Running-Gear.pdf#page=145",
+      "kind": "guide",
+      "part": "brakes",
+      "note": [
+        "Check disc diameters on PDF page 145 and distinguish the machining limits from the wear limits on 146. Pages 147 and 148 apply to the GT3.",
+        "Contrôlez les diamètres des disques en page 145 du PDF et distinguez les cotes de rectification des limites d’usure en page 146. Les pages 147 et 148 concernent la GT3."
+      ],
+      "src": "guide-disc-limits",
+      "conf": "community"
+    },
+    {
+      "id": "guide-chrome",
+      "title": [
+        "Identify the optional X54 chrome outlets",
+        "Identifier les sorties chromées en option X54"
+      ],
+      "by": "Porsche · Operation CHARM",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Technical%20Service%20Bulletins/All%20Technical%20Service%20Bulletins/Exhaust%20-%20Installation%20of%20Chrome%20Tailpipes/",
+      "kind": "guide",
+      "part": "exhaust",
+      "note": [
+        "For model year 1999 onward, bulletin 2/98 gives a different clearance for X54 tips. If fitted, follow the illustration in the bulletin instead of the standard outlet dimensions.",
+        "À partir du millésime 1999, le bulletin 2/98 indique un jeu spécifique aux embouts X54. En présence de cette option, suivez le dessin du bulletin à la place des cotes de série."
+      ],
+      "src": "guide-chrome",
+      "conf": "community"
+    }
+  ],
+  "links": {
+    "poly-belt": [
+      "film-belt-path",
+      "film-belt-tension"
+    ],
+    "cooling-pressure": [
+      "film-tank"
+    ],
+    "coolant-level": [
+      "film-tank"
+    ],
+    "coolant-refill": [
+      "film-tank",
+      "film-coolant-drain"
+    ],
+    "track-rods": [
+      "film-steering-joints"
+    ],
+    "tiptronic-atf": [
+      "film-atf-filter"
+    ],
+    "battery-renewal": [
+      "film-main-battery"
+    ],
+    "sunroof-reset": [
+      "film-roof"
+    ],
+    "post-battery": [
+      "film-roof",
+      "guide-radio"
+    ],
+    "lid-catches": [
+      "film-front-latch"
+    ],
+    "fuse-replacement": [
+      "film-fuses"
+    ],
+    "high-horn": [
+      "film-horns"
+    ],
+    "front-pads": [
+      "film-front-linings",
+      "film-front-discs-fr"
+    ],
+    "pad-measure": [
+      "film-front-linings",
+      "guide-disc-limits"
+    ],
+    "front-discs": [
+      "film-front-discs-fr"
+    ],
+    "parking-adjust": [
+      "film-rear-discs"
+    ],
+    "rear-discs": [
+      "film-rear-discs"
+    ],
+    "headlight-unit": [
+      "film-headlamp"
+    ],
+    "halogen-bulb": [
+      "film-headlamp"
+    ],
+    "plate-lamp": [
+      "film-plate-lamp-fr",
+      "guide-bulb-holders"
+    ],
+    "washer-pump": [
+      "film-washer-pump"
+    ],
+    "washer-tank": [
+      "film-washer-pump"
+    ],
+    "alternator": [
+      "film-alternator"
+    ],
+    "starter": [
+      "film-starter"
+    ],
+    "fault-readout": [
+      "film-diagnostic-socket",
+      "film-engine-data"
+    ],
+    "manual-oil": [
+      "guide-manual-plugs"
+    ],
+    "pas-level": [
+      "guide-cold-fluids"
+    ],
+    "coolant-frost": [
+      "guide-cold-fluids"
+    ],
+    "brake-hydraulics": [
+      "guide-hydraulics"
+    ],
+    "clutch-return": [
+      "guide-clutch"
+    ],
+    "seat-belts": [
+      "guide-restraint"
+    ],
+    "cdr-220": [
+      "guide-radio"
+    ],
+    "wiper-blades": [
+      "guide-wipers"
+    ],
+    "repeater-bulb": [
+      "guide-bulb-holders"
+    ],
+    "tail-bulb": [
+      "guide-bulb-holders"
+    ],
+    "axle-boots": [
+      "guide-rear-shafts"
+    ],
+    "front-disc-measure": [
+      "guide-disc-limits"
+    ],
+    "exhaust-trim": [
+      "guide-chrome"
+    ]
+  }
+}

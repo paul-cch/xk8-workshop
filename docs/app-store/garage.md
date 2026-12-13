@@ -3,27 +3,56 @@
 The first launch opens the Jaguar. Tap the car name at the top to switch. The detailed X100 controls below the
 vehicle choices apply only to that Jaguar. Choosing a MINI or Porsche immediately opens its separate workshop.
 
-| Model | Reference | Coverage |
+| Coverage | MINI Cooper R50 | Porsche 911 Carrera 996.1 |
 |---|---|---|
-| MINI Cooper R50, 2002–2006 | Naturally aspirated 1.6 hatch. The outline uses the 2004 US dimensions. | Engine bay, front and rear wipers, cabin and engine filters, plate light, parcel shelf |
-| Porsche 911 Carrera 996.1, 1998–2001 | Standard 3.4 rear-wheel-drive coupé. | Vehicle identification, cabin and engine filters, cooling, tyres, bodywork and service records |
+| Car | 2002–2006 naturally aspirated 1.6 hatch | 1998–2001 rear-drive 3.4 coupé |
+| Workshop reference | 2004 W10 | 1999 M96/01 |
+| Selectable parts and assemblies | 433 | 443 |
+| Offline jobs and steps | 46 jobs, 216 steps | 50 jobs, 249 steps |
+| Videos and guides | 41 videos, 28 guides | 33 videos, 19 guides |
+| Component reference sections | 68 | 65 |
+| Fault code descriptions and symptom checks | 154 codes, 10 checks | 391 codes, 9 checks |
+| Tightening, fluid and part-number rows | 169, 21, 91 | 149, 18, 85 |
+| Buying inspection items | 13 | 15 |
 
-Each additional car has a selectable body, cabin and running gear, six camera angles, cutaway and exploded views.
-Each checklist includes links, local progress and a printable PDF. The models use right-hand-drive interiors.
-Body proportions follow the cited reference versions. Wheel placement, trim, plumbing, part shapes and clearances
-are illustrative. The cars have no collision-tested teardown paths, torque tables, simulated driving, VIN decoding,
-a diagnostic decision tree or an automatic service-due calculator. The Jaguar workshop remains the parity target.
+## Using the workshop
 
-## Evidence and validation
+- Tap a part or search across the car with the magnifier or Cmd/Ctrl K. Try a spaced part number or
+  `P-0301`. Each diagnostic entry has a local description, initial checks and a link to the chart.
+  The archive can mix controller versions. A chart alone cannot establish a fault or the equipment fitted.
+- In **Run it**, pause the highlighted piston at any crank angle or jump between the four strokes.
+  Compare the R65 five-speed with the G96/00 six-speed. The road-speed calculation assumes nominal tyre
+  diameter and zero slip. The animation illustrates a manual car. It does not predict driving performance.
+- In **Jobs**, follow the camera to each step, separate a part for inspection, use hands-free or tick the
+  checklist. Moving on leaves the check box unchanged. Each job links to at least one video or guide.
+  External films and manuals need a connection. Descriptions and link checks do not verify video footage.
+- **Specs** keeps angles, ranges and tolerances as published. Only plain Nm readings get an extra lb ft
+  conversion. Check current factory instructions, fastener replacement and all stages of a tightening sequence.
+  Some conflicting figures have been omitted. Check part numbers against market, options and supersessions.
+- **Service** uses saved dates and mileage where the selected reference covers the year and market. It
+  accepts manual deadlines for other cars. MINI coverage includes US service books for 2003–2005 and more
+  limited owner information for 2002 and 2006. The Carrera schedule distinguishes US/Canadian model years
+  1999–2000 from 2001 and includes selected UK guidance. A service milestone is a prompt to check history.
+- The VIN helper runs on the phone. It reads a model year on supported VIN formats, checks the US digit
+  and rejects known mismatches. Other MINI markets require manual year selection. It cannot confirm
+  equipment, modifications or every body and transmission combination. MINI and Porsche VINs are discarded.
+  A candidate car has its own inspection, notes and PDF.
 
-[MINI](../../data/mini.json) and [Porsche](../../data/porsche.json) contain the English and French text, the source
-of each job, reference and specification, confidence labels, and known gaps. Check the stated year and market.
+## Model and evidence limits
+
+The right-hand-drive models use reference proportions. Equipment includes illustrative options.
+Part counts refer to selectable groups. Repeated fasteners can share one selection. The cutaway, exploded
+views and guided camera moves show relationships. They do not establish access, removal order, lifting points
+or tool clearance. Steering, suspension, connecting rods, valve timing and routing are schematic. Jaguar's
+collision sweeps apply to the X100 only. The 911 and MINI are fixed body styles. Automatic gearboxes and
+convertible roof mechanisms are outside the simulated configurations.
+
+The [MINI](../../data/mini.json) and [Porsche](../../data/porsche.json) packs retain the original identifiers.
+Each has companion jobs, tutorials, specs and diagnosis files prefixed with `r50-` or `996-`.
+[Planning](../../data/garage-planning.json) holds the year and market rules.
 A 2005 MINI can differ in length. The Porsche engine table gives 220 kW while one model summary gives 221 kW.
-The filters shown in some US 996 guides start at model year 1999. Do not infer compatibility from a similar body.
-
-The 45 links include 28 YouTube videos. The links and channel metadata were checked. Content, safety and
-applicability still need human review. No film, handbook page, logo or third-party mesh is bundled.
-External guides open on their original sites. The checklists are original summaries.
+Some US 996 guides begin in 1999. No third-party film, manual page, logo or mesh is bundled.
+Check safety-critical advice against current documentation. Independent technical and French reviews remain open.
 
 ## Architecture
 
@@ -32,13 +61,13 @@ External guides open on their original sites. The checklists are original summar
   name selectable assemblies within one model. They never act as Jaguar part numbers.
 - The picker stores the choice in `xk8-workshop-car`. Checklists use `xk8-workshop-checks-r50` and
   `xk8-workshop-checks-996`. Service records use `xk8-workshop-service-r50` and
-  `xk8-workshop-service-996`. Failed reads disable editing; queued writes preserve other tasks. Existing
+  `xk8-workshop-service-996`. Each shopping list uses its own `xk8-workshop-supplies-` key. Failed reads disable editing. Existing
   Jaguar state and service records keep their original keys.
 - Example links are `#/garage/r50/jobs/under-bonnet` and `#/garage/996/parts/engine`. A link overrides the saved
   choice for that visit. Regular Jaguar hashes keep their old meaning. Changing workshop reloads the local
   document to release the previous GPU scene.
 - Run `npm test` to validate the references, English and French pairs, links between records and geometry.
-  Run `npm run test:mobile` for storage, switcher, navigation and PDF checks. After building, run
+  Run `npm run test:mobile` for storage, switcher, navigation and PDF checks. Run `node tools/garage-walk.mjs` after a build for every offline step in both languages. After building, run
   `node tools/ui-garage-models.mjs --shots` and `node tools/ui-garage-models.mjs --webkit` for the WebGL flows.
 
 ## Permanent identifiers
@@ -69,21 +98,3 @@ Not changed, because nothing permanent hangs on them and each has a cost:
 | Storage keys `xk8-workshop`, `xk8-workshop-plan`, `xk8-feedback-queue` | `src/state.js`, `src/ui/plan.js`, `src/ui/feedback.js` | Renaming loses what people have saved |
 | `XK8_UPLOAD_KEYSTORE`, `XK8_UPLOAD_PASSWORD` | `android/app/build.gradle` | None, only names |
 | The test hook `window.__xk8` | `src/main.js`, every tool in `tools/` | None for users. It is in 28 files |
-
-## Expanded reference coverage
-
-The MINI has 68 component reference sections and 154 diagnostic-code entries. The Porsche has 65 sections
-and 391 code entries. The archived editions are 2004 W10 Cooper and 1999 Carrera 3.4 respectively. These
-counts describe online references. They do not increase the seven offline checklists per car or the modelled
-assembly count. Some archive pages mix variants, including later Porsche controllers. The interface states
-that applicability needs checking before using a procedure. All 678 component and code URLs responded successfully in the 13 December 2026 link check.
-This verifies availability, not technical accuracy or applicability. No workshop pages or diagrams are bundled.
-
-Tutorials now include 28 videos across both models. The Workshop references filter opens component references.
-Diagnose searches the code index, accepting spaces and hyphens. Service shows the source schedule and
-saves completion dates and mileage independently per car. MINI intervals follow the 2004 US booklet.
-Porsche intervals follow the US/Canadian PNA 000 162 B schedule, including the 2001 spark-plug difference.
-
-Full Jaguar parity still requires component-level 3D detail, animated repair steps, repair instructions,
-verified torque and fluid tables, symptom-led diagnostic trees, VIN filtering and automatic service planning.
-The 133 references are the source inventory for that work, not a count of completed procedures.

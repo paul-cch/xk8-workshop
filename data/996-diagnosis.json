@@ -1,0 +1,4241 @@
+{
+  "sources": {
+    "warning": {
+      "title": "The AA · Dashboard warning lights",
+      "url": "https://www.theaa.com/breakdown-cover/advice/dashboard-warning-lights"
+    },
+    "starting": {
+      "title": "The AA · Starting a car",
+      "url": "https://www.theaa.com/breakdown-cover/advice/starting-a-car"
+    },
+    "obd": {
+      "title": "US EPA · 420-F-02-016",
+      "url": "https://www.epa.gov/sites/default/files/2013-08/documents/420f02016.pdf"
+    },
+    "tyre": {
+      "title": "NHTSA · Tire safety",
+      "url": "https://www.nhtsa.gov/vehicle-safety/tires"
+    },
+    "hot": {
+      "title": "The AA · Overheating",
+      "url": "https://www.theaa.com/breakdown-cover/advice/limp-mode"
+    },
+    "dash": {
+      "title": "996 · 1999 · Operation CHARM",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Application%20and%20ID/Function%20of%20the%20Instrument%20Panels/"
+    },
+    "thermo": {
+      "title": "Operation CHARM · 1999 Porsche 996 · Coolant level indicator lamp",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Instrument%20Panel%2C%20Gauges%20and%20Warning%20Indicators/Coolant%20Level%20Indicator%20Lamp/Description%20and%20Operation/"
+    }
+  },
+  "groups": {
+    "lambda": {
+      "advice": [
+        "Confirm the bank and sensor position. Have the wiring, exhaust sealing and live sensor response checked before condemning the probe.",
+        "Confirmez le banc et la position de la sonde. Faites vérifier le câblage, l’étanchéité de l’échappement et la réponse en temps réel avant de remplacer la sonde."
+      ],
+      "part": "oxygen-sensor"
+    },
+    "heater": {
+      "advice": [
+        "Confirm the exact probe. Ask for a heater supply, resistance and harness test. Let the exhaust cool before inspection.",
+        "Identifiez la sonde concernée. Faites tester alimentation, résistance de chauffage et faisceau. Laissez refroidir l’échappement avant inspection."
+      ],
+      "part": "oxygen-sensor"
+    },
+    "air": {
+      "advice": [
+        "Record engine speed and load at the fault. Ask for intake sealing and sensor signal checks against the correct engine chart.",
+        "Relevez le régime et la charge lors du défaut. Faites contrôler l’étanchéité de l’admission et les signaux selon la fiche du moteur."
+      ],
+      "part": "intake"
+    },
+    "temperature": {
+      "advice": [
+        "If overheating is suspected, stop safely and switch off. Never open a hot cap. Have the cold temperature reading compared with ambient temperature and monitored during warm-up.",
+        "En cas de surchauffe possible, arrêtez-vous en sécurité et coupez le moteur. N’ouvrez jamais à chaud. Faites comparer la mesure à froid à la température ambiante puis suivre son évolution."
+      ],
+      "part": "cooling",
+      "route": "temperature",
+      "job": "cooling-pressure"
+    },
+    "throttle": {
+      "advice": [
+        "If throttle response is unpredictable, stop safely and request recovery. Ask for the pedal and throttle position traces to be compared with the requested opening.",
+        "Si l’accélération est imprévisible, arrêtez-vous en sécurité et demandez un remorquage. Faites comparer les valeurs de pédale et de papillon à l’ouverture demandée."
+      ],
+      "part": "throttle"
+    },
+    "trim": {
+      "advice": [
+        "Keep the fuel corrections and engine load recorded with the code. Ask for a check of intake leaks, measured air and fuel delivery.",
+        "Conservez les corrections de richesse et la charge enregistrées. Faites vérifier les prises d’air, la mesure d’air et l’alimentation en carburant."
+      ],
+      "part": "intake"
+    },
+    "fuel": {
+      "advice": [
+        "If fuel is leaking or there is a strong fuel smell, keep clear and call for help. Have the circuit and its power supply tested without opening the fuel system yourself.",
+        "En cas de fuite ou de forte odeur de carburant, éloignez-vous et demandez de l’aide. Faites contrôler le circuit électrique et son alimentation sans ouvrir le circuit de carburant."
+      ],
+      "part": "fuel"
+    },
+    "misfire": {
+      "advice": [
+        "A flashing engine light or strong vibration calls for a safe stop. Switch off and arrange recovery. Compare cylinder counts and have ignition, injection and compression checked.",
+        "Si le voyant moteur clignote ou si la voiture vibre fortement, arrêtez-vous en sécurité. Coupez le moteur et faites remorquer la voiture. Comparez les compteurs par cylindre et faites vérifier allumage, injection et compression."
+      ],
+      "part": "engine",
+      "route": "misfire"
+    },
+    "knock": {
+      "advice": [
+        "Avoid heavy load. Ask the workshop to check the knock signal and its wiring. Stop safely and switch off if there is metallic knocking.",
+        "Évitez les fortes charges. Faites contrôler le signal de cliquetis et son câblage. En cas de cognement métallique, arrêtez-vous en sécurité et coupez le moteur."
+      ],
+      "part": "engine"
+    },
+    "timing": {
+      "advice": [
+        "Keep the engine speed recorded at the fault. Have crank and cam signals compared before drawing conclusions about mechanical timing. If there is mechanical clatter, switch off and arrange recovery.",
+        "Conservez le régime enregistré. Faites comparer les signaux du vilebrequin et des arbres à cames avant de conclure à un décalage de distribution. En cas de claquement mécanique, coupez le moteur et faites remorquer la voiture."
+      ],
+      "part": "camshaft"
+    },
+    "catalyst": {
+      "advice": [
+        "Check for misfire and mixture codes first. Ask for leak and oxygen sensor tests before replacing a catalyst.",
+        "Recherchez d’abord les codes de ratés et de richesse. Faites contrôler les fuites et les sondes lambda avant de remplacer un catalyseur."
+      ],
+      "part": "catalyst",
+      "route": "engine-light"
+    },
+    "evap": {
+      "advice": [
+        "Note whether the code followed refuelling. If there is no fuel smell or leak, check the cap with the engine off. Ask for a vapour system leak and purge test.",
+        "Notez si le défaut suit un plein. En l’absence de fuite ou d’odeur d’essence, vérifiez le bouchon moteur arrêté. Demandez un contrôle d’étanchéité et de purge du circuit de vapeurs."
+      ],
+      "part": "filler-neck",
+      "route": "engine-light"
+    },
+    "speed": {
+      "advice": [
+        "Record the warning lights. Ask for comparison of wheel speeds and a scan of the ABS control unit.",
+        "Notez les témoins allumés. Demandez une comparaison des vitesses de roue et une lecture des défauts du calculateur ABS."
+      ],
+      "part": "wheels",
+      "route": "braking",
+      "job": "tyre-condition"
+    },
+    "idle": {
+      "advice": [
+        "Record whether the engine was hot or cold. Ask to compare target and measured idle speed and check for unmetered air.",
+        "Précisez si le moteur était chaud ou froid. Faites comparer la consigne de ralenti au régime réel et rechercher une prise d’air."
+      ],
+      "part": "throttle"
+    },
+    "switch": {
+      "advice": [
+        "Identify the switch state reported by the controller and compare it with the actual control position. Leave cruise control off until checked.",
+        "Faites comparer l’état du contacteur lu par le calculateur à la position de la commande. N’utilisez pas le régulateur avant contrôle."
+      ],
+      "part": "interior"
+    },
+    "brakes": {
+      "advice": [
+        "Confirm that the brake lights work before driving. If they fail, leave the vehicle parked and arrange repair. Ask for both switch signals to be checked.",
+        "Vérifiez les feux stop avant de rouler. En cas de panne, laissez la voiture stationnée et faites réparer. Faites vérifier les deux signaux du contacteur."
+      ],
+      "part": "tail-light"
+    },
+    "ecu": {
+      "advice": [
+        "Keep a full scan including module identities and supply voltage. Have power, grounds and software versions checked before replacing any controller.",
+        "Conservez le relevé complet avec identification des calculateurs et tension. Faites contrôler alimentations, masses et versions logicielles avant tout remplacement."
+      ],
+      "part": "engine"
+    },
+    "voltage": {
+      "advice": [
+        "Record any recent flat battery or jump start. Ask for battery, ground and charging checks together with the other stored faults.",
+        "Signalez toute décharge ou tout démarrage assisté récent. Faites contrôler batterie, masses et charge en tenant compte des autres défauts."
+      ],
+      "part": "battery",
+      "route": "charge"
+    },
+    "trans": {
+      "advice": [
+        "Automatic gearbox chart. Confirm the Tiptronic version and read its control unit. If drive is erratic, stop safely and request recovery.",
+        "Fiche de boîte automatique. Confirmez la version Tiptronic et faites lire son calculateur. Si la motricité est irrégulière, arrêtez-vous en sécurité et demandez un remorquage."
+      ],
+      "part": "gearbox"
+    },
+    "network": {
+      "advice": [
+        "Save a scan of all modules. Identify the unit reporting the missing signal and check power and communication at both ends.",
+        "Conservez le relevé de tous les calculateurs. Identifiez celui qui signale l’absence de données et faites vérifier alimentation et communication aux deux extrémités."
+      ],
+      "part": "engine"
+    },
+    "other": {
+      "advice": [
+        "Mixed archive. This chart covers equipment outside the selected Carrera specification. Verify the scan tool profile, vehicle identity and controller before interpreting it.",
+        "Archives mixtes. Cette fiche concerne un équipement extérieur à la configuration de la Carrera sélectionnée. Vérifiez le profil du lecteur, le véhicule et le calculateur avant interprétation."
+      ],
+      "part": null
+    },
+    "adapt": {
+      "advice": [
+        "Confirm the DME version and bank. A correction limit alone does not identify a failed oxygen sensor.",
+        "Confirmez la version du DME et le banc. Une limite de correction seule ne permet pas de conclure à une panne de sonde lambda."
+      ],
+      "part": "intake",
+      "route": "adapt"
+    },
+    "secondary": {
+      "advice": [
+        "Note whether the fault was recorded during a cold start. Have pump operation, switching valves, hoses and the response on each bank tested.",
+        "Notez si le défaut est apparu au démarrage à froid. Faites tester la pompe, les vannes, les durites et la réponse de chaque banc."
+      ],
+      "part": "exhaust"
+    },
+    "lock": {
+      "advice": [
+        "Record any key warnings and whether the spare key is recognised. Ask for engine and immobiliser fault memories to be read together.",
+        "Notez les alertes liées à la clé et si le double est reconnu. Faites lire ensemble les défauts moteur et antidémarrage."
+      ],
+      "part": "interior",
+      "route": "starting"
+    },
+    "fan": {
+      "advice": [
+        "Record which cooling light appeared. Have the fan identified on the vehicle wiring diagram before testing its supply and control. Keep hands clear of fans.",
+        "Notez le voyant de refroidissement observé. Faites identifier le ventilateur sur le schéma avant le contrôle de l’alimentation et de la commande. Gardez vos mains à distance."
+      ],
+      "part": "cooling",
+      "route": "temperature",
+      "job": "cooling-check"
+    },
+    "hvac": {
+      "advice": [
+        "Leave air conditioning switched off and have the compressor command and wiring checked. Refrigerant work requires a specialist.",
+        "Laissez la climatisation arrêtée et faites contrôler la commande du compresseur et le câblage. Confiez le circuit frigorifique à un spécialiste."
+      ],
+      "part": "compressor"
+    },
+    "airbag": {
+      "advice": [
+        "Arrange specialist diagnosis. Leave restraints and connectors undisturbed. A signal fault alone cannot identify a failed airbag.",
+        "Faites établir un diagnostic spécialisé. Ne touchez ni aux éléments de retenue ni à leurs connecteurs. Un défaut de signal seul ne permet pas d’identifier un airbag défaillant."
+      ],
+      "part": "interior"
+    }
+  },
+  "symptoms": [
+    {
+      "id": "engine-light",
+      "title": [
+        "Engine light or rough running",
+        "Voyant moteur ou ratés"
+      ],
+      "part": "engine",
+      "src": [
+        "obd",
+        "warning"
+      ],
+      "conf": "specialist",
+      "question": [
+        "What did you notice with the engine running?",
+        "Qu’avez-vous remarqué moteur en marche ?"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Flashing light, shaking or severe power loss",
+            "Voyant clignotant, vibrations ou forte perte de puissance"
+          ],
+          "action": [
+            "Stop safely and switch off. A severe misfire can damage the catalyst. Arrange recovery. Record the codes without restarting to reproduce the fault.",
+            "Arrêtez-vous en sécurité et coupez le moteur. Des ratés importants peuvent endommager le catalyseur. Faites remorquer la voiture. Relevez les codes sans redémarrer pour reproduire la panne."
+          ],
+          "part": "engine"
+        },
+        {
+          "title": [
+            "Steady light soon after filling up",
+            "Voyant fixe juste après un plein"
+          ],
+          "action": [
+            "If you smell fuel, move clear and call for help. Otherwise, with the engine off, check the filler cap is present and seated. Keep the scan report and arrange diagnosis if the warning persists.",
+            "Si vous sentez de l’essence, éloignez-vous et appelez les secours. Sinon, moteur arrêté, vérifiez la présence et la fermeture du bouchon de réservoir. Gardez le relevé et faites contrôler le véhicule si le voyant reste allumé."
+          ],
+          "part": "filler-neck"
+        },
+        {
+          "title": [
+            "Steady light, no change in running",
+            "Voyant fixe, moteur normal"
+          ],
+          "action": [
+            "Arrange a scan soon. Keep the stored and pending codes and the operating conditions saved with them. Search each exact code below before ordering parts.",
+            "Faites lire les défauts rapidement. Conservez les codes mémorisés et en attente ainsi que les conditions enregistrées à leur apparition. Recherchez chaque code exact avant de commander des pièces."
+          ],
+          "part": "engine"
+        }
+      ],
+      "keywords": "check engine service engine soon misfire rough idle flashing lack of power stutter jerking broute à-coups perte de puissance tremble clignote ralenti instable check engine warning light engine management flashing check engine light voyant moteur allumé clignotant"
+    },
+    {
+      "id": "starting",
+      "title": [
+        "Engine will not start",
+        "Le moteur ne démarre pas"
+      ],
+      "part": "battery",
+      "src": [
+        "starting"
+      ],
+      "conf": "specialist",
+      "question": [
+        "What happened when you turned the key?",
+        "Que s’est-il passé en tournant la clé ?"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Fast clicks, dim lights or slow cranking",
+            "Cliquetis rapides, éclairage faible ou rotation lente"
+          ],
+          "action": [
+            "Have the battery load-tested and its connections checked. If it goes flat again after a charge, ask for a charging-system and standby-current test.",
+            "Faites contrôler la batterie sous charge et ses connexions. Si elle se vide de nouveau après recharge, faites vérifier le circuit de charge et la consommation à l’arrêt."
+          ],
+          "part": "battery"
+        },
+        {
+          "title": [
+            "One click or silence, lights still bright",
+            "Un clic ou silence, éclairage normal"
+          ],
+          "action": [
+            "Note whether the spare key makes a difference and report any key warning. Ask for battery, start authorisation and starter-circuit checks before replacing the starter.",
+            "Notez si la seconde clé change le résultat et signalez tout voyant lié à la clé. Faites vérifier batterie, autorisation de démarrage et circuit du démarreur avant de le remplacer."
+          ],
+          "part": "starter"
+        },
+        {
+          "title": [
+            "Turns normally but never fires",
+            "Le démarreur tourne normalement sans démarrage"
+          ],
+          "action": [
+            "Check the fuel gauge and note the last fill. Avoid repeated attempts. Have the garage read engine codes and distinguish ignition loss from a fuel delivery fault.",
+            "Vérifiez la jauge et notez le dernier plein. Évitez les essais répétés. Faites relever les codes moteur et distinguer un défaut d’allumage d’un problème d’alimentation en carburant."
+          ],
+          "part": "engine"
+        }
+      ],
+      "keywords": "flat battery dead clicking won’t start wont start no crank does not start starter immobiliser panne batterie à plat démarrage impossible antidémarrage clic my car won t start no start doesnt start immobilizer start engine no ignition voiture ne demarre plus pas demarrer démarreur rien clé"
+    },
+    {
+      "id": "oil",
+      "title": [
+        "Oil pressure warning",
+        "Alerte de pression d’huile"
+      ],
+      "part": "engine",
+      "src": [
+        "dash",
+        "warning"
+      ],
+      "conf": "specialist",
+      "question": [
+        "When was the pressure light on?",
+        "Quand le voyant de pression était-il allumé ?"
+      ],
+      "answers": [
+        {
+          "title": [
+            "With the engine running, or unsure",
+            "Moteur en marche ou en cas de doute"
+          ],
+          "action": [
+            "Stop safely and switch off. Leave the engine off and arrange recovery. A normal dipstick reading cannot establish safe pressure. Ask for a pressure test.",
+            "Arrêtez-vous en sécurité et coupez le moteur. Ne redémarrez pas. Faites remorquer la voiture. Un niveau normal à la jauge ne garantit pas la pression. Demandez une mesure de pression."
+          ],
+          "part": "engine"
+        },
+        {
+          "title": [
+            "Only before starting, then went out",
+            "Uniquement avant démarrage, puis extinction"
+          ],
+          "action": [
+            "That pattern is consistent with a lamp check. If it comes back while running, stop safely and switch off immediately.",
+            "C’est compatible avec le contrôle du voyant. S’il se rallume en marche, arrêtez-vous en sécurité et coupez immédiatement le moteur."
+          ],
+          "part": "engine"
+        }
+      ],
+      "keywords": "red oil light lubrication low pressure oil can huile rouge lubrification"
+    },
+    {
+      "id": "braking",
+      "title": [
+        "Brake or ABS warning",
+        "Voyant de frein ou ABS"
+      ],
+      "part": "brakes",
+      "src": [
+        "dash",
+        "warning"
+      ],
+      "conf": "specialist",
+      "question": [
+        "Which warning is present?",
+        "Quel voyant est allumé ?"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Red light after releasing the handbrake, poor braking or unsure",
+            "Voyant rouge frein à main desserré, freinage dégradé ou doute"
+          ],
+          "action": [
+            "Stop safely and arrange recovery. Have the brake fluid level, hydraulic circuit and any leaks checked before driving again.",
+            "Arrêtez-vous en sécurité et faites remorquer la voiture. Faites vérifier le niveau de liquide de frein, le circuit hydraulique et toute fuite avant de reprendre la route."
+          ],
+          "part": "brakes"
+        },
+        {
+          "title": [
+            "ABS only and braking feels normal",
+            "ABS seul et freinage habituel"
+          ],
+          "action": [
+            "Anti-lock assistance may be unavailable. Arrange a prompt ABS system scan and avoid hard braking. Stop if a red warning appears or braking changes.",
+            "L’antiblocage peut être indisponible. Faites lire les défauts ABS rapidement et évitez les freinages brusques. Arrêtez-vous si un voyant rouge s’allume ou si le freinage change."
+          ],
+          "part": "brakes"
+        },
+        {
+          "title": [
+            "Pad wear indicator alone",
+            "Témoin d’usure des plaquettes seul"
+          ],
+          "action": [
+            "Have the pad thickness and discs checked promptly. Grinding, pulling or a change in pedal feel calls for stopping safely and arranging recovery.",
+            "Faites contrôler rapidement l’épaisseur des plaquettes et les disques. En cas de grincement métallique, de déport ou de changement à la pédale, arrêtez-vous en sécurité et demandez un remorquage."
+          ],
+          "part": "brake-pad",
+          "job": "pad-measure"
+        }
+      ],
+      "keywords": "brakes brake pedal red yellow soft pedal pads grinding handbrake anti lock brake fluid freinage pédale molle plaquettes liquide de frein frein à main"
+    },
+    {
+      "id": "charge",
+      "title": [
+        "Battery light while driving",
+        "Voyant de batterie en roulant"
+      ],
+      "part": "battery",
+      "src": [
+        "dash",
+        "warning"
+      ],
+      "conf": "specialist",
+      "question": [
+        "Which other sign did you notice?",
+        "Quel autre signe avez-vous remarqué ?"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Heavy steering or rising temperature",
+            "Direction dure ou température en hausse"
+          ],
+          "action": [
+            "Stop safely and switch off. Do not restart. Have the drive belt, charging and cooling systems checked before driving again.",
+            "Arrêtez-vous en sécurité et coupez le moteur. Ne redémarrez pas. Faites contrôler la courroie, le circuit de charge et le refroidissement avant de reprendre la route."
+          ],
+          "part": "belt"
+        },
+        {
+          "title": [
+            "Only the battery light",
+            "Voyant de batterie seul"
+          ],
+          "action": [
+            "Stop safely, switch off and call for assistance. Ask for belt and alternator checks. A battery warning with the engine running can indicate a charging fault.",
+            "Arrêtez-vous en sécurité, coupez le moteur et demandez de l’aide. Faites contrôler courroie et alternateur. Ce voyant moteur en marche peut indiquer un défaut de charge."
+          ],
+          "part": "alternator"
+        }
+      ],
+      "keywords": "alternator no charge warning red battery symbol batterie alternateur charge courroie",
+      "job": "poly-belt"
+    },
+    {
+      "id": "tyres",
+      "title": [
+        "Tyre vibration or loss of pressure",
+        "Vibrations ou perte de pression d’un pneu"
+      ],
+      "part": "wheels",
+      "src": [
+        "tyre"
+      ],
+      "conf": "specialist",
+      "question": [
+        "What happened on the road?",
+        "Que s’est-il passé en roulant ?"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Sudden pull, vibration or rapid air loss",
+            "Déport soudain, vibrations ou perte rapide de pression"
+          ],
+          "action": [
+            "Hold a steady course, ease off the accelerator and avoid sudden braking. Pull over safely and arrange assistance. Have the tyre and wheel inspected.",
+            "Gardez le cap, relâchez progressivement l’accélérateur et évitez de freiner brusquement. Garez-vous en sécurité et demandez de l’aide. Faites inspecter le pneu et la roue."
+          ],
+          "part": "wheels"
+        },
+        {
+          "title": [
+            "Gradual loss while parked",
+            "Perte progressive à l’arrêt"
+          ],
+          "action": [
+            "Compare the cold pressures with the vehicle placard for the fitted sizes and load. Have a recurring loss or visible damage assessed by a tyre specialist before driving.",
+            "Comparez les pressions à froid à celles de l’étiquette du véhicule pour les dimensions et la charge. Faites examiner toute perte récurrente ou dégradation visible par un spécialiste avant de rouler."
+          ],
+          "part": "wheels"
+        }
+      ],
+      "keywords": "flat tire tyre puncture tyre pressure shaking wheel imbalance crevaison pneu dégonflé roue vibration",
+      "job": "tyre-record"
+    },
+    {
+      "id": "temperature",
+      "title": [
+        "Coolant light on the 996",
+        "Voyant de refroidissement sur la 996"
+      ],
+      "part": "cooling",
+      "src": [
+        "thermo",
+        "hot"
+      ],
+      "conf": "specialist",
+      "question": [
+        "After stopping safely and switching off, recall the lamp and needle. Never open a hot coolant cap.",
+        "Après un arrêt en sécurité, moteur coupé, rappelez-vous le voyant et l’aiguille. N’ouvrez jamais le bouchon à chaud."
+      ],
+      "answers": [
+        {
+          "title": [
+            "Steady light, needle far right",
+            "Voyant fixe, aiguille à droite"
+          ],
+          "action": [
+            "Treat as overheating. Keep the engine off and arrange recovery. Have the cooling system checked. Blocked front air inlets can impede cooling.",
+            "Considérez qu’il y a surchauffe. Laissez le moteur arrêté et demandez un remorquage. Faites contrôler le refroidissement. Des entrées d’air avant obstruées peuvent le perturber."
+          ],
+          "part": "cooling"
+        },
+        {
+          "title": [
+            "Slow flashing",
+            "Clignotement lent"
+          ],
+          "action": [
+            "On the 1999 cluster this can mean low coolant or excessive engine bay temperature. Keep the engine off. Ask for both a leak check and a test of the rear compartment blower.",
+            "Sur le combiné de 1999, cela peut signaler un niveau bas ou un compartiment moteur trop chaud. Gardez le moteur arrêté. Demandez un contrôle des fuites et du ventilateur de compartiment arrière."
+          ],
+          "part": "cooling"
+        },
+        {
+          "title": [
+            "Rapid flashing with needle far right",
+            "Clignotement rapide, aiguille à droite"
+          ],
+          "action": [
+            "The 1999 chart flags the water outlet sensor circuit. Actual temperature remains uncertain. Leave the engine off and arrange recovery for diagnosis.",
+            "Le tableau de 1999 signale le circuit du capteur de sortie d’eau. La température réelle reste incertaine. Ne redémarrez pas et demandez un remorquage pour diagnostic."
+          ],
+          "part": "cooling"
+        },
+        {
+          "title": [
+            "Unsure of the pattern",
+            "Séquence incertaine"
+          ],
+          "action": [
+            "Leave the engine off and arrange recovery. Have the workshop compare the cluster version, coolant level, temperature signal and fans.",
+            "Laissez le moteur arrêté et demandez un remorquage. Faites contrôler la version du combiné, le niveau, le signal de température et les ventilateurs."
+          ],
+          "part": "cooling"
+        }
+      ],
+      "keywords": "red coolant light flashing blinking overheating steam radiator engine compartment temperature hot coolant leak surchauffe liquide de refroidissement clignote voyant rouge température moteur chaud radiateur",
+      "job": "cooling-check"
+    },
+    {
+      "id": "misfire",
+      "title": [
+        "Misfire code on the flat six",
+        "Ratés sur le six cylindres à plat"
+      ],
+      "part": "engine",
+      "src": [
+        "P0301",
+        "P1313",
+        "P1319",
+        "warning"
+      ],
+      "conf": "community",
+      "question": [
+        "Which family did the scan show on the 1999 Carrera chart?",
+        "Quelle famille le relevé indique-t-il sur le tableau Carrera de 1999 ?"
+      ],
+      "answers": [
+        {
+          "title": [
+            "P0300 to P0306",
+            "P0300 à P0306"
+          ],
+          "action": [
+            "This chart flags a risk to the catalyst. With a flashing lamp or rough running stop safely, switch off and arrange recovery. Ask for cylinder-specific checks of ignition and fuel delivery.",
+            "Ce tableau signale un risque pour le catalyseur. En cas de clignotement ou de ratés, arrêtez-vous en sécurité, coupez le moteur et faites remorquer la voiture. Demandez un contrôle de l’allumage et de l’alimentation par cylindre."
+          ],
+          "part": "engine"
+        },
+        {
+          "title": [
+            "P1313 to P1319",
+            "P1313 à P1319"
+          ],
+          "action": [
+            "The chart links these codes to emissions-related misfires. Ask for the affected cylinder counts and operating conditions. Stop safely and switch off if the light flashes or the car shakes.",
+            "Le tableau associe ces codes à des ratés touchant les émissions. Demandez les compteurs par cylindre et les conditions enregistrées. Arrêtez-vous en sécurité et coupez le moteur si le voyant clignote ou si la voiture tremble."
+          ],
+          "part": "engine"
+        }
+      ],
+      "keywords": "rough running misfires exhaust emissions ratés moteur vibre pollution"
+    },
+    {
+      "id": "adapt",
+      "title": [
+        "Fuel correction limits on the 996",
+        "Limites de correction de richesse sur la 996"
+      ],
+      "part": "intake",
+      "src": [
+        "P1128",
+        "P1130"
+      ],
+      "conf": "community",
+      "question": [
+        "Do P1128 and P1130 appear together on the 1999 chart?",
+        "Les codes P1128 et P1130 apparaissent-ils ensemble sur le tableau de 1999 ?"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Both present",
+            "Les deux sont présents"
+          ],
+          "action": [
+            "The correction limit concerns both cylinder banks. Ask for a comparison of the two banks, metered air and fuel delivery before replacing oxygen sensors.",
+            "La limite de correction concerne les deux bancs. Faites comparer les valeurs des deux bancs, la mesure d’air et l’alimentation en carburant avant de remplacer les sondes lambda."
+          ],
+          "part": "intake"
+        },
+        {
+          "title": [
+            "One present",
+            "Un seul est présent"
+          ],
+          "action": [
+            "The 1999 chart groups P1128 with cylinders 1–3 and P1130 with 4–6. Confirm the engine controller and compare both banks before isolating the affected side.",
+            "Le tableau de 1999 associe P1128 aux cylindres 1–3 et P1130 aux 4–6. Confirmez le calculateur et comparez les deux bancs avant d’isoler le côté concerné."
+          ],
+          "part": "engine"
+        }
+      ],
+      "keywords": "fuel trim lean rich intake vacuum leak air flow mixture enrichissement pauvre riche débitmètre prise air",
+      "job": "model-year"
+    }
+  ],
+  "codes": {
+    "P0011": {
+      "group": "timing",
+      "title": [
+        "Cam and crank positions, bank 1",
+        "Positions arbre à cames et vilebrequin, banc 1"
+      ],
+      "src": "P0011",
+      "conf": "community"
+    },
+    "P0012": {
+      "group": "timing",
+      "title": [
+        "Cam and crank positions, bank 1",
+        "Positions arbre à cames et vilebrequin, banc 1"
+      ],
+      "src": "P0012",
+      "conf": "community"
+    },
+    "P0013": {
+      "group": "timing",
+      "title": [
+        "Cam actuator circuit, bank 1",
+        "Circuit de déphaseur, banc 1"
+      ],
+      "src": "P0013",
+      "conf": "community"
+    },
+    "P0021": {
+      "group": "timing",
+      "title": [
+        "Cam and crank positions, bank 2",
+        "Positions arbre à cames et vilebrequin, banc 2"
+      ],
+      "src": "P0021",
+      "conf": "community"
+    },
+    "P0022": {
+      "group": "timing",
+      "title": [
+        "Cam and crank positions, bank 2",
+        "Positions arbre à cames et vilebrequin, banc 2"
+      ],
+      "src": "P0022",
+      "conf": "community"
+    },
+    "P0023": {
+      "group": "timing",
+      "title": [
+        "Cam actuator circuit, bank 2",
+        "Circuit de déphaseur, banc 2"
+      ],
+      "src": "P0023",
+      "conf": "community"
+    },
+    "P0026": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P0026",
+      "conf": "community"
+    },
+    "P0028": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P0028",
+      "conf": "community"
+    },
+    "P0030": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 1 upstream · control circuit",
+        "Chauffage lambda amont, banc 1 · commande"
+      ],
+      "src": "P0030",
+      "conf": "community"
+    },
+    "P0031": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 1 upstream · low",
+        "Chauffage lambda amont, banc 1 · bas"
+      ],
+      "src": "P0031",
+      "conf": "community"
+    },
+    "P0032": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 1 upstream · high",
+        "Chauffage lambda amont, banc 1 · haut"
+      ],
+      "src": "P0032",
+      "conf": "community"
+    },
+    "P0036": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 1 downstream · control circuit",
+        "Chauffage lambda aval, banc 1 · commande"
+      ],
+      "src": "P0036",
+      "conf": "community"
+    },
+    "P0037": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 1 downstream · low",
+        "Chauffage lambda aval, banc 1 · bas"
+      ],
+      "src": "P0037",
+      "conf": "community"
+    },
+    "P0038": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 1 downstream · high",
+        "Chauffage lambda aval, banc 1 · haut"
+      ],
+      "src": "P0038",
+      "conf": "community"
+    },
+    "P0045": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P0045",
+      "conf": "community"
+    },
+    "P0047": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P0047",
+      "conf": "community"
+    },
+    "P0048": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P0048",
+      "conf": "community"
+    },
+    "P0050": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 2 upstream · control circuit",
+        "Chauffage lambda amont, banc 2 · commande"
+      ],
+      "src": "P0050",
+      "conf": "community"
+    },
+    "P0051": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 2 upstream · low",
+        "Chauffage lambda amont, banc 2 · bas"
+      ],
+      "src": "P0051",
+      "conf": "community"
+    },
+    "P0052": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 2 upstream · high",
+        "Chauffage lambda amont, banc 2 · haut"
+      ],
+      "src": "P0052",
+      "conf": "community"
+    },
+    "P0056": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 2 downstream · control circuit",
+        "Chauffage lambda aval, banc 2 · commande"
+      ],
+      "src": "P0056",
+      "conf": "community"
+    },
+    "P0057": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 2 downstream · low",
+        "Chauffage lambda aval, banc 2 · bas"
+      ],
+      "src": "P0057",
+      "conf": "community"
+    },
+    "P0058": {
+      "group": "heater",
+      "title": [
+        "Lambda heater, bank 2 downstream · high",
+        "Chauffage lambda aval, banc 2 · haut"
+      ],
+      "src": "P0058",
+      "conf": "community"
+    },
+    "P0071": {
+      "group": "air",
+      "title": [
+        "Ambient air temperature",
+        "Température de l’air extérieur"
+      ],
+      "src": "P0071",
+      "conf": "community"
+    },
+    "P0101": {
+      "group": "air",
+      "title": [
+        "Airflow meter plausibility",
+        "Cohérence du débitmètre"
+      ],
+      "src": "P0101",
+      "conf": "community"
+    },
+    "P0102": {
+      "group": "air",
+      "title": [
+        "Airflow meter signal low",
+        "Débitmètre, signal bas"
+      ],
+      "src": "P0102",
+      "conf": "community"
+    },
+    "P0103": {
+      "group": "air",
+      "title": [
+        "Airflow meter signal high",
+        "Débitmètre, signal haut"
+      ],
+      "src": "P0103",
+      "conf": "community"
+    },
+    "P0107": {
+      "group": "air",
+      "title": [
+        "Ambient pressure signal low",
+        "Signal de pression atmosphérique bas"
+      ],
+      "src": "P0107",
+      "conf": "community"
+    },
+    "P0108": {
+      "group": "air",
+      "title": [
+        "Ambient pressure signal high",
+        "Signal de pression atmosphérique haut"
+      ],
+      "src": "P0108",
+      "conf": "community"
+    },
+    "P0112": {
+      "group": "air",
+      "title": [
+        "Intake air temperature · low signal",
+        "Température d’air admis · signal bas"
+      ],
+      "src": "P0112",
+      "conf": "community"
+    },
+    "P0113": {
+      "group": "air",
+      "title": [
+        "Intake air temperature · high signal",
+        "Température d’air admis · signal haut"
+      ],
+      "src": "P0113",
+      "conf": "community"
+    },
+    "P0115": {
+      "group": "temperature",
+      "title": [
+        "Coolant temperature signal",
+        "Signal de température du liquide"
+      ],
+      "src": "P0115",
+      "conf": "community"
+    },
+    "P0116": {
+      "group": "temperature",
+      "title": [
+        "Coolant temperature response",
+        "Réponse de la sonde de température"
+      ],
+      "src": "P0116",
+      "conf": "community"
+    },
+    "P0117": {
+      "group": "temperature",
+      "title": [
+        "Coolant sensor · low signal",
+        "Sonde de liquide · signal bas"
+      ],
+      "src": "P0117",
+      "conf": "community"
+    },
+    "P0118": {
+      "group": "temperature",
+      "title": [
+        "Coolant sensor · high signal",
+        "Sonde de liquide · signal haut"
+      ],
+      "src": "P0118",
+      "conf": "community"
+    },
+    "P0121": {
+      "group": "throttle",
+      "title": [
+        "Pedal track 1 mismatch",
+        "Piste de pédale 1 incohérente"
+      ],
+      "src": "P0121",
+      "conf": "community"
+    },
+    "P0122": {
+      "group": "throttle",
+      "title": [
+        "Throttle track 1 · low signal",
+        "Piste 1 du papillon · signal bas"
+      ],
+      "src": "P0122",
+      "conf": "community"
+    },
+    "P0123": {
+      "group": "throttle",
+      "title": [
+        "Throttle track 1 · high signal",
+        "Piste 1 du papillon · signal haut"
+      ],
+      "src": "P0123",
+      "conf": "community"
+    },
+    "P0125": {
+      "group": "temperature",
+      "title": [
+        "Engine temperature circuit open",
+        "Circuit de température moteur ouvert"
+      ],
+      "src": "P0125",
+      "conf": "community"
+    },
+    "P0128": {
+      "group": "temperature",
+      "title": [
+        "Coolant warm-up below target",
+        "Montée en température du liquide insuffisante"
+      ],
+      "src": "P0128",
+      "conf": "community"
+    },
+    "P0129": {
+      "group": "air",
+      "title": [
+        "Ambient pressure signal",
+        "Signal de pression ambiante"
+      ],
+      "src": "P0129",
+      "conf": "community"
+    },
+    "P0130": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 1 upstream · circuit",
+        "Signal lambda amont, banc 1 · circuit électrique"
+      ],
+      "src": "P0130",
+      "conf": "community"
+    },
+    "P0131": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 1 upstream · low",
+        "Signal lambda amont, banc 1 · bas"
+      ],
+      "src": "P0131",
+      "conf": "community"
+    },
+    "P0132": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 1 upstream · high",
+        "Signal lambda amont, banc 1 · haut"
+      ],
+      "src": "P0132",
+      "conf": "community"
+    },
+    "P0133": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 1 upstream · slow",
+        "Signal lambda amont, banc 1 · lent"
+      ],
+      "src": "P0133",
+      "conf": "community"
+    },
+    "P0134": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 1 upstream · no activity",
+        "Signal lambda amont, banc 1 · inactif"
+      ],
+      "src": "P0134",
+      "conf": "community"
+    },
+    "P0135": {
+      "group": "heater",
+      "title": [
+        "Oxygen heater, bank 1 upstream",
+        "Chauffage lambda amont, banc 1"
+      ],
+      "src": "P0135",
+      "conf": "community"
+    },
+    "P0136": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 1 downstream · circuit",
+        "Signal lambda aval, banc 1 · circuit électrique"
+      ],
+      "src": "P0136",
+      "conf": "community"
+    },
+    "P0137": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 1 downstream · low",
+        "Signal lambda aval, banc 1 · bas"
+      ],
+      "src": "P0137",
+      "conf": "community"
+    },
+    "P0138": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 1 downstream · high",
+        "Signal lambda aval, banc 1 · haut"
+      ],
+      "src": "P0138",
+      "conf": "community"
+    },
+    "P0139": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 1 downstream · slow",
+        "Signal lambda aval, banc 1 · lent"
+      ],
+      "src": "P0139",
+      "conf": "community"
+    },
+    "P0140": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 1 downstream · no activity",
+        "Signal lambda aval, banc 1 · inactif"
+      ],
+      "src": "P0140",
+      "conf": "community"
+    },
+    "P0141": {
+      "group": "heater",
+      "title": [
+        "Oxygen heater, bank 1 downstream",
+        "Chauffage lambda aval, banc 1"
+      ],
+      "src": "P0141",
+      "conf": "community"
+    },
+    "P0150": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 2 upstream · circuit",
+        "Signal lambda amont, banc 2 · circuit électrique"
+      ],
+      "src": "P0150",
+      "conf": "community"
+    },
+    "P0151": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 2 upstream · low",
+        "Signal lambda amont, banc 2 · bas"
+      ],
+      "src": "P0151",
+      "conf": "community"
+    },
+    "P0152": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 2 upstream · high",
+        "Signal lambda amont, banc 2 · haut"
+      ],
+      "src": "P0152",
+      "conf": "community"
+    },
+    "P0153": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 2 upstream · slow",
+        "Signal lambda amont, banc 2 · lent"
+      ],
+      "src": "P0153",
+      "conf": "community"
+    },
+    "P0154": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 2 upstream · no activity",
+        "Signal lambda amont, banc 2 · inactif"
+      ],
+      "src": "P0154",
+      "conf": "community"
+    },
+    "P0155": {
+      "group": "heater",
+      "title": [
+        "Oxygen heater, bank 2 upstream",
+        "Chauffage lambda amont, banc 2"
+      ],
+      "src": "P0155",
+      "conf": "community"
+    },
+    "P0156": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 2 downstream · circuit",
+        "Signal lambda aval, banc 2 · circuit électrique"
+      ],
+      "src": "P0156",
+      "conf": "community"
+    },
+    "P0157": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 2 downstream · low",
+        "Signal lambda aval, banc 2 · bas"
+      ],
+      "src": "P0157",
+      "conf": "community"
+    },
+    "P0158": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 2 downstream · high",
+        "Signal lambda aval, banc 2 · haut"
+      ],
+      "src": "P0158",
+      "conf": "community"
+    },
+    "P0159": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 2 downstream · slow",
+        "Signal lambda aval, banc 2 · lent"
+      ],
+      "src": "P0159",
+      "conf": "community"
+    },
+    "P0160": {
+      "group": "lambda",
+      "title": [
+        "Oxygen signal, bank 2 downstream · no activity",
+        "Signal lambda aval, banc 2 · inactif"
+      ],
+      "src": "P0160",
+      "conf": "community"
+    },
+    "P0161": {
+      "group": "heater",
+      "title": [
+        "Oxygen heater, bank 2 downstream",
+        "Chauffage lambda aval, banc 2"
+      ],
+      "src": "P0161",
+      "conf": "community"
+    },
+    "P0171": {
+      "group": "trim",
+      "title": [
+        "Mixture on bank 1 · lean",
+        "Richesse du banc 1 · pauvre"
+      ],
+      "src": "P0171",
+      "conf": "community"
+    },
+    "P0172": {
+      "group": "trim",
+      "title": [
+        "Mixture on bank 1 · rich",
+        "Richesse du banc 1 · riche"
+      ],
+      "src": "P0172",
+      "conf": "community"
+    },
+    "P0174": {
+      "group": "trim",
+      "title": [
+        "Mixture on bank 2 · lean",
+        "Richesse du banc 2 · pauvre"
+      ],
+      "src": "P0174",
+      "conf": "community"
+    },
+    "P0175": {
+      "group": "trim",
+      "title": [
+        "Mixture on bank 2 · rich",
+        "Richesse du banc 2 · riche"
+      ],
+      "src": "P0175",
+      "conf": "community"
+    },
+    "P0197": {
+      "group": "ecu",
+      "title": [
+        "Oil temperature signal low",
+        "Signal de température d’huile bas"
+      ],
+      "src": "P0197",
+      "conf": "community"
+    },
+    "P0198": {
+      "group": "ecu",
+      "title": [
+        "Oil temperature signal high",
+        "Signal de température d’huile haut"
+      ],
+      "src": "P0198",
+      "conf": "community"
+    },
+    "P0201": {
+      "group": "fuel",
+      "title": [
+        "Injector circuit, cylinder 1",
+        "Circuit injecteur, cylindre 1"
+      ],
+      "src": "P0201",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0202": {
+      "group": "fuel",
+      "title": [
+        "Injector circuit, cylinder 2",
+        "Circuit injecteur, cylindre 2"
+      ],
+      "src": "P0202",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0203": {
+      "group": "fuel",
+      "title": [
+        "Injector circuit, cylinder 3",
+        "Circuit injecteur, cylindre 3"
+      ],
+      "src": "P0203",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0204": {
+      "group": "fuel",
+      "title": [
+        "Injector circuit, cylinder 4",
+        "Circuit injecteur, cylindre 4"
+      ],
+      "src": "P0204",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0205": {
+      "group": "fuel",
+      "title": [
+        "Injector circuit, cylinder 5",
+        "Circuit injecteur, cylindre 5"
+      ],
+      "src": "P0205",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0206": {
+      "group": "fuel",
+      "title": [
+        "Injector circuit, cylinder 6",
+        "Circuit injecteur, cylindre 6"
+      ],
+      "src": "P0206",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0221": {
+      "group": "throttle",
+      "title": [
+        "Pedal track 2 mismatch",
+        "Piste de pédale 2 incohérente"
+      ],
+      "src": "P0221",
+      "conf": "community"
+    },
+    "P0222": {
+      "group": "throttle",
+      "title": [
+        "Pedal track 2 low",
+        "Piste de pédale 2 basse"
+      ],
+      "src": "P0222",
+      "conf": "community"
+    },
+    "P0223": {
+      "group": "throttle",
+      "title": [
+        "Pedal track 2 high",
+        "Piste de pédale 2 haute"
+      ],
+      "src": "P0223",
+      "conf": "community"
+    },
+    "P0230": {
+      "group": "fuel",
+      "title": [
+        "Fuel pump output",
+        "Commande de pompe à carburant"
+      ],
+      "src": "P0230",
+      "conf": "community"
+    },
+    "P0234": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P0234",
+      "conf": "community"
+    },
+    "P0237": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P0237",
+      "conf": "community"
+    },
+    "P0238": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P0238",
+      "conf": "community"
+    },
+    "P0261": {
+      "group": "fuel",
+      "title": [
+        "Injector 1 · low signal",
+        "Injecteur 1 · signal bas"
+      ],
+      "src": "P0261",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0262": {
+      "group": "fuel",
+      "title": [
+        "Injector 1 · high signal",
+        "Injecteur 1 · signal haut"
+      ],
+      "src": "P0262",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0264": {
+      "group": "fuel",
+      "title": [
+        "Injector 2 · low signal",
+        "Injecteur 2 · signal bas"
+      ],
+      "src": "P0264",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0265": {
+      "group": "fuel",
+      "title": [
+        "Injector 2 · high signal",
+        "Injecteur 2 · signal haut"
+      ],
+      "src": "P0265",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0267": {
+      "group": "fuel",
+      "title": [
+        "Injector 3 · low signal",
+        "Injecteur 3 · signal bas"
+      ],
+      "src": "P0267",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0268": {
+      "group": "fuel",
+      "title": [
+        "Injector 3 · high signal",
+        "Injecteur 3 · signal haut"
+      ],
+      "src": "P0268",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0270": {
+      "group": "fuel",
+      "title": [
+        "Injector 4 · low signal",
+        "Injecteur 4 · signal bas"
+      ],
+      "src": "P0270",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0271": {
+      "group": "fuel",
+      "title": [
+        "Injector 4 · high signal",
+        "Injecteur 4 · signal haut"
+      ],
+      "src": "P0271",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0273": {
+      "group": "fuel",
+      "title": [
+        "Injector 5 · low signal",
+        "Injecteur 5 · signal bas"
+      ],
+      "src": "P0273",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0274": {
+      "group": "fuel",
+      "title": [
+        "Injector 5 · high signal",
+        "Injecteur 5 · signal haut"
+      ],
+      "src": "P0274",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0276": {
+      "group": "fuel",
+      "title": [
+        "Injector 6 · low signal",
+        "Injecteur 6 · signal bas"
+      ],
+      "src": "P0276",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0277": {
+      "group": "fuel",
+      "title": [
+        "Injector 6 · high signal",
+        "Injecteur 6 · signal haut"
+      ],
+      "src": "P0277",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P0300": {
+      "group": "misfire",
+      "title": [
+        "Misfire with catalyst damage risk",
+        "Ratés avec risque pour le catalyseur"
+      ],
+      "src": "P0300",
+      "conf": "community"
+    },
+    "P0301": {
+      "group": "misfire",
+      "title": [
+        "Misfire on cylinder 1",
+        "Ratés sur le cylindre 1"
+      ],
+      "src": "P0301",
+      "conf": "community"
+    },
+    "P0302": {
+      "group": "misfire",
+      "title": [
+        "Misfire on cylinder 2",
+        "Ratés sur le cylindre 2"
+      ],
+      "src": "P0302",
+      "conf": "community"
+    },
+    "P0303": {
+      "group": "misfire",
+      "title": [
+        "Misfire on cylinder 3",
+        "Ratés sur le cylindre 3"
+      ],
+      "src": "P0303",
+      "conf": "community"
+    },
+    "P0304": {
+      "group": "misfire",
+      "title": [
+        "Misfire on cylinder 4",
+        "Ratés sur le cylindre 4"
+      ],
+      "src": "P0304",
+      "conf": "community"
+    },
+    "P0305": {
+      "group": "misfire",
+      "title": [
+        "Misfire on cylinder 5",
+        "Ratés sur le cylindre 5"
+      ],
+      "src": "P0305",
+      "conf": "community"
+    },
+    "P0306": {
+      "group": "misfire",
+      "title": [
+        "Misfire on cylinder 6",
+        "Ratés sur le cylindre 6"
+      ],
+      "src": "P0306",
+      "conf": "community"
+    },
+    "P0324": {
+      "group": "knock",
+      "title": [
+        "Knock control fault",
+        "Défaut de régulation du cliquetis"
+      ],
+      "src": "P0324",
+      "conf": "community"
+    },
+    "P0327": {
+      "group": "knock",
+      "title": [
+        "Knock signal 1 low",
+        "Signal de cliquetis 1 bas"
+      ],
+      "src": "P0327",
+      "conf": "community"
+    },
+    "P0328": {
+      "group": "knock",
+      "title": [
+        "Knock signal 1 high",
+        "Signal de cliquetis 1 haut"
+      ],
+      "src": "P0328",
+      "conf": "community"
+    },
+    "P0332": {
+      "group": "knock",
+      "title": [
+        "Knock signal 2 low",
+        "Signal de cliquetis 2 bas"
+      ],
+      "src": "P0332",
+      "conf": "community"
+    },
+    "P0333": {
+      "group": "knock",
+      "title": [
+        "Knock signal 2 high",
+        "Signal de cliquetis 2 haut"
+      ],
+      "src": "P0333",
+      "conf": "community"
+    },
+    "P0335": {
+      "group": "timing",
+      "title": [
+        "Crankshaft signal missing",
+        "Signal de vilebrequin absent"
+      ],
+      "src": "P0335",
+      "conf": "community",
+      "part": "crankshaft"
+    },
+    "P0336": {
+      "group": "timing",
+      "title": [
+        "Inconsistent crankshaft signal",
+        "Signal de vilebrequin incohérent"
+      ],
+      "src": "P0336",
+      "conf": "community"
+    },
+    "P0341": {
+      "group": "timing",
+      "title": [
+        "Camshaft signal inconsistent, bank 1",
+        "Signal d’arbre à cames incohérent, banc 1"
+      ],
+      "src": "P0341",
+      "conf": "community"
+    },
+    "P0342": {
+      "group": "timing",
+      "title": [
+        "Cam position signal, bank 1",
+        "Signal de position d’arbre à cames, banc 1"
+      ],
+      "src": "P0342",
+      "conf": "community"
+    },
+    "P0343": {
+      "group": "timing",
+      "title": [
+        "Cam position signal, bank 1",
+        "Signal de position d’arbre à cames, banc 1"
+      ],
+      "src": "P0343",
+      "conf": "community"
+    },
+    "P0344": {
+      "group": "timing",
+      "title": [
+        "Cam position signal, bank 1",
+        "Signal de position d’arbre à cames, banc 1"
+      ],
+      "src": "P0344",
+      "conf": "community"
+    },
+    "P0346": {
+      "group": "timing",
+      "title": [
+        "Cam position signal, bank 2",
+        "Signal de position d’arbre à cames, banc 2"
+      ],
+      "src": "P0346",
+      "conf": "community"
+    },
+    "P0347": {
+      "group": "timing",
+      "title": [
+        "Cam position signal, bank 2",
+        "Signal de position d’arbre à cames, banc 2"
+      ],
+      "src": "P0347",
+      "conf": "community"
+    },
+    "P0348": {
+      "group": "timing",
+      "title": [
+        "Cam position signal, bank 2",
+        "Signal de position d’arbre à cames, banc 2"
+      ],
+      "src": "P0348",
+      "conf": "community"
+    },
+    "P0349": {
+      "group": "timing",
+      "title": [
+        "Cam position signal, bank 2",
+        "Signal de position d’arbre à cames, banc 2"
+      ],
+      "src": "P0349",
+      "conf": "community"
+    },
+    "P0410": {
+      "group": "secondary",
+      "title": [
+        "Secondary air flow",
+        "Débit d’air secondaire"
+      ],
+      "src": "P0410",
+      "conf": "community"
+    },
+    "P0411": {
+      "group": "secondary",
+      "title": [
+        "Secondary air flow",
+        "Débit d’air secondaire"
+      ],
+      "src": "P0411",
+      "conf": "community"
+    },
+    "P0413": {
+      "group": "secondary",
+      "title": [
+        "Secondary air switching valve",
+        "Vanne de commutation d’air secondaire"
+      ],
+      "src": "P0413",
+      "conf": "community"
+    },
+    "P0414": {
+      "group": "secondary",
+      "title": [
+        "Secondary air switching valve",
+        "Vanne de commutation d’air secondaire"
+      ],
+      "src": "P0414",
+      "conf": "community"
+    },
+    "P0418": {
+      "group": "secondary",
+      "title": [
+        "Secondary air pump circuit",
+        "Circuit de pompe à air secondaire"
+      ],
+      "src": "P0418",
+      "conf": "community"
+    },
+    "P0420": {
+      "group": "catalyst",
+      "title": [
+        "Catalyst performance, bank 1",
+        "Rendement du catalyseur, banc 1"
+      ],
+      "src": "P0420",
+      "conf": "community"
+    },
+    "P0430": {
+      "group": "catalyst",
+      "title": [
+        "Catalyst performance, bank 2",
+        "Rendement du catalyseur, banc 2"
+      ],
+      "src": "P0430",
+      "conf": "community"
+    },
+    "P0440": {
+      "group": "evap",
+      "title": [
+        "Fuel vapour control",
+        "Gestion des vapeurs de carburant"
+      ],
+      "src": "P0440",
+      "conf": "community"
+    },
+    "P0441": {
+      "group": "evap",
+      "title": [
+        "Fuel vapour purge flow",
+        "Débit de purge des vapeurs de carburant"
+      ],
+      "src": "P0441",
+      "conf": "community"
+    },
+    "P0442": {
+      "group": "evap",
+      "title": [
+        "Small vapour leak",
+        "Petite fuite de vapeurs de carburant"
+      ],
+      "src": "P0442",
+      "conf": "community"
+    },
+    "P0444": {
+      "group": "evap",
+      "title": [
+        "Purge valve open circuit",
+        "Circuit de vanne de purge ouvert"
+      ],
+      "src": "P0444",
+      "conf": "community"
+    },
+    "P0445": {
+      "group": "evap",
+      "title": [
+        "Purge valve short circuit",
+        "Court-circuit de vanne de purge"
+      ],
+      "src": "P0445",
+      "conf": "community"
+    },
+    "P0446": {
+      "group": "evap",
+      "title": [
+        "Tank vent valve circuit",
+        "Circuit de mise à l’air du réservoir"
+      ],
+      "src": "P0446",
+      "conf": "community"
+    },
+    "P0447": {
+      "group": "evap",
+      "title": [
+        "Tank vent valve circuit",
+        "Circuit de mise à l’air du réservoir"
+      ],
+      "src": "P0447",
+      "conf": "community"
+    },
+    "P0448": {
+      "group": "evap",
+      "title": [
+        "Tank vent valve circuit",
+        "Circuit de mise à l’air du réservoir"
+      ],
+      "src": "P0448",
+      "conf": "community"
+    },
+    "P0450": {
+      "group": "evap",
+      "title": [
+        "Tank pressure sensor",
+        "Capteur de pression du réservoir"
+      ],
+      "src": "P0450",
+      "conf": "community"
+    },
+    "P0451": {
+      "group": "evap",
+      "title": [
+        "Tank pressure sensor",
+        "Capteur de pression du réservoir"
+      ],
+      "src": "P0451",
+      "conf": "community"
+    },
+    "P0452": {
+      "group": "evap",
+      "title": [
+        "Tank pressure sensor",
+        "Capteur de pression du réservoir"
+      ],
+      "src": "P0452",
+      "conf": "community"
+    },
+    "P0453": {
+      "group": "evap",
+      "title": [
+        "Tank pressure sensor",
+        "Capteur de pression du réservoir"
+      ],
+      "src": "P0453",
+      "conf": "community"
+    },
+    "P0455": {
+      "group": "evap",
+      "title": [
+        "Large vapour leak or missing cap",
+        "Fuite importante de vapeurs ou bouchon absent"
+      ],
+      "src": "P0455",
+      "conf": "community"
+    },
+    "P0456": {
+      "group": "evap",
+      "title": [
+        "Very small vapour leak",
+        "Très petite fuite de vapeurs"
+      ],
+      "src": "P0456",
+      "conf": "community"
+    },
+    "P0480": {
+      "group": "fan",
+      "title": [
+        "Cooling fan circuit 1",
+        "Circuit de ventilateur 1"
+      ],
+      "src": "P0480",
+      "conf": "community"
+    },
+    "P0481": {
+      "group": "fan",
+      "title": [
+        "Cooling fan circuit 2",
+        "Circuit de ventilateur 2"
+      ],
+      "src": "P0481",
+      "conf": "community"
+    },
+    "P0482": {
+      "group": "fan",
+      "title": [
+        "Cooling fan circuit 3",
+        "Circuit de ventilateur 3"
+      ],
+      "src": "P0482",
+      "conf": "community"
+    },
+    "P0491": {
+      "group": "secondary",
+      "title": [
+        "Secondary air flow, bank 1",
+        "Débit d’air secondaire, banc 1"
+      ],
+      "src": "P0491",
+      "conf": "community"
+    },
+    "P0492": {
+      "group": "secondary",
+      "title": [
+        "Secondary air flow, bank 2",
+        "Débit d’air secondaire, banc 2"
+      ],
+      "src": "P0492",
+      "conf": "community"
+    },
+    "P0501": {
+      "group": "speed",
+      "title": [
+        "Vehicle speed signal",
+        "Signal de vitesse véhicule"
+      ],
+      "src": "P0501",
+      "conf": "community"
+    },
+    "P0506": {
+      "group": "idle",
+      "title": [
+        "Idle speed below target",
+        "Ralenti sous la consigne"
+      ],
+      "src": "P0506",
+      "conf": "community"
+    },
+    "P0507": {
+      "group": "idle",
+      "title": [
+        "Idle speed above target",
+        "Ralenti au-dessus de la consigne"
+      ],
+      "src": "P0507",
+      "conf": "community"
+    },
+    "P0513": {
+      "group": "lock",
+      "title": [
+        "Key authorisation",
+        "Autorisation de clé"
+      ],
+      "src": "P0513",
+      "conf": "community"
+    },
+    "P0560": {
+      "group": "voltage",
+      "title": [
+        "Supply voltage",
+        "Tension d’alimentation"
+      ],
+      "src": "P0560",
+      "conf": "community"
+    },
+    "P0562": {
+      "group": "voltage",
+      "title": [
+        "Supply voltage low",
+        "Tension d’alimentation faible"
+      ],
+      "src": "P0562",
+      "conf": "community"
+    },
+    "P0563": {
+      "group": "voltage",
+      "title": [
+        "Supply voltage high",
+        "Tension d’alimentation élevée"
+      ],
+      "src": "P0563",
+      "conf": "community"
+    },
+    "P0571": {
+      "group": "brakes",
+      "title": [
+        "Brake pedal switch signal",
+        "Signal de contacteur de frein"
+      ],
+      "src": "P0571",
+      "conf": "community"
+    },
+    "P0600": {
+      "group": "network",
+      "title": [
+        "Data link failure",
+        "Défaillance de liaison de données"
+      ],
+      "src": "P0600",
+      "conf": "community"
+    },
+    "P0601": {
+      "group": "ecu",
+      "title": [
+        "DME reset or relay monitoring",
+        "Surveillance de réinitialisation ou de relais DME"
+      ],
+      "src": "P0601",
+      "conf": "community"
+    },
+    "P0602": {
+      "group": "trans",
+      "title": [
+        "Controller watchdog",
+        "Surveillance interne du calculateur"
+      ],
+      "src": "P0602",
+      "conf": "community"
+    },
+    "P0603": {
+      "group": "ecu",
+      "title": [
+        "Module memory fault",
+        "Défaut de mémoire de calculateur"
+      ],
+      "src": "P0603",
+      "conf": "community"
+    },
+    "P0604": {
+      "group": "ecu",
+      "title": [
+        "Controller internal fault",
+        "Défaut interne de calculateur"
+      ],
+      "src": "P0604",
+      "conf": "community"
+    },
+    "P0605": {
+      "group": "trans",
+      "title": [
+        "Controller checksum",
+        "Somme de contrôle de calculateur"
+      ],
+      "src": "P0605",
+      "conf": "community"
+    },
+    "P0607": {
+      "group": "ecu",
+      "title": [
+        "Controller performance",
+        "Fonctionnement du calculateur"
+      ],
+      "src": "P0607",
+      "conf": "community"
+    },
+    "P0638": {
+      "group": "throttle",
+      "title": [
+        "Throttle actuator response",
+        "Réponse de l’actionneur de papillon"
+      ],
+      "src": "P0638",
+      "conf": "community"
+    },
+    "P0645": {
+      "group": "hvac",
+      "title": [
+        "Compressor relay circuit",
+        "Circuit de relais de compresseur"
+      ],
+      "src": "P0645",
+      "conf": "community"
+    },
+    "P0646": {
+      "group": "hvac",
+      "title": [
+        "Compressor relay circuit",
+        "Circuit de relais de compresseur"
+      ],
+      "src": "P0646",
+      "conf": "community"
+    },
+    "P0650": {
+      "group": "ecu",
+      "title": [
+        "Engine warning lamp circuit",
+        "Circuit de voyant moteur"
+      ],
+      "src": "P0650",
+      "conf": "community"
+    },
+    "P0674": {
+      "group": "hvac",
+      "title": [
+        "Compressor control high",
+        "Commande de compresseur haute"
+      ],
+      "src": "P0674",
+      "conf": "community"
+    },
+    "P0700": {
+      "group": "trans",
+      "title": [
+        "Transmission controller fault",
+        "Défaut de gestion de boîte"
+      ],
+      "src": "P0700",
+      "conf": "community"
+    },
+    "P0701": {
+      "group": "trans",
+      "title": [
+        "Transmission controller fault",
+        "Défaut de gestion de boîte"
+      ],
+      "src": "P0701",
+      "conf": "community"
+    },
+    "P0702": {
+      "group": "trans",
+      "title": [
+        "Transmission controller fault",
+        "Défaut de gestion de boîte"
+      ],
+      "src": "P0702",
+      "conf": "community"
+    },
+    "P0706": {
+      "group": "trans",
+      "title": [
+        "Transmission selector range",
+        "Position de sélection de boîte"
+      ],
+      "src": "P0706",
+      "conf": "community"
+    },
+    "P0710": {
+      "group": "trans",
+      "title": [
+        "Transmission oil temperature sensor",
+        "Sonde de température d’huile de boîte"
+      ],
+      "src": "P0710",
+      "conf": "community"
+    },
+    "P0712": {
+      "group": "trans",
+      "title": [
+        "Transmission temperature · low signal",
+        "Température de boîte · signal bas"
+      ],
+      "src": "P0712",
+      "conf": "community"
+    },
+    "P0713": {
+      "group": "trans",
+      "title": [
+        "Transmission temperature · high signal",
+        "Température de boîte · signal haut"
+      ],
+      "src": "P0713",
+      "conf": "community"
+    },
+    "P0715": {
+      "group": "trans",
+      "title": [
+        "Gearbox speed sensor supply",
+        "Alimentation des capteurs de vitesse de boîte"
+      ],
+      "src": "P0715",
+      "conf": "community"
+    },
+    "P0717": {
+      "group": "trans",
+      "title": [
+        "Gearbox input speed signal",
+        "Signal de vitesse d’entrée de boîte"
+      ],
+      "src": "P0717",
+      "conf": "community"
+    },
+    "P0720": {
+      "group": "trans",
+      "title": [
+        "CAN speed, right rear wheel",
+        "Vitesse CAN, roue arrière droite"
+      ],
+      "src": "P0720",
+      "conf": "community"
+    },
+    "P0722": {
+      "group": "trans",
+      "title": [
+        "Transmission speed signal",
+        "Signal de vitesse de boîte"
+      ],
+      "src": "P0722",
+      "conf": "community"
+    },
+    "P0725": {
+      "group": "trans",
+      "title": [
+        "Engine speed to gearbox",
+        "Régime transmis à la boîte"
+      ],
+      "src": "P0725",
+      "conf": "community"
+    },
+    "P0727": {
+      "group": "trans",
+      "title": [
+        "Engine speed to gearbox",
+        "Régime transmis à la boîte"
+      ],
+      "src": "P0727",
+      "conf": "community"
+    },
+    "P0730": {
+      "group": "trans",
+      "title": [
+        "Transmission ratio mismatch",
+        "Rapport de boîte incohérent"
+      ],
+      "src": "P0730",
+      "conf": "community"
+    },
+    "P0732": {
+      "group": "trans",
+      "title": [
+        "Ratio error, gear 2",
+        "Rapport incohérent, vitesse 2"
+      ],
+      "src": "P0732",
+      "conf": "community"
+    },
+    "P0733": {
+      "group": "trans",
+      "title": [
+        "Ratio error, gear 3",
+        "Rapport incohérent, vitesse 3"
+      ],
+      "src": "P0733",
+      "conf": "community"
+    },
+    "P0734": {
+      "group": "trans",
+      "title": [
+        "Ratio error, gear 4",
+        "Rapport incohérent, vitesse 4"
+      ],
+      "src": "P0734",
+      "conf": "community"
+    },
+    "P0735": {
+      "group": "trans",
+      "title": [
+        "Ratio error, gear 5",
+        "Rapport incohérent, vitesse 5"
+      ],
+      "src": "P0735",
+      "conf": "community"
+    },
+    "P0740": {
+      "group": "trans",
+      "title": [
+        "Torque converter lock-up",
+        "Pontage du convertisseur"
+      ],
+      "src": "P0740",
+      "conf": "community"
+    },
+    "P0743": {
+      "group": "trans",
+      "title": [
+        "Gearbox solenoid 3",
+        "Électrovanne de boîte 3"
+      ],
+      "src": "P0743",
+      "conf": "community"
+    },
+    "P0748": {
+      "group": "trans",
+      "title": [
+        "Gearbox pressure solenoid",
+        "Électrovanne de pression de boîte"
+      ],
+      "src": "P0748",
+      "conf": "community"
+    },
+    "P0753": {
+      "group": "trans",
+      "title": [
+        "Gearbox solenoid 1",
+        "Électrovanne de boîte 1"
+      ],
+      "src": "P0753",
+      "conf": "community"
+    },
+    "P0758": {
+      "group": "trans",
+      "title": [
+        "Gearbox solenoid 2",
+        "Électrovanne de boîte 2"
+      ],
+      "src": "P0758",
+      "conf": "community"
+    },
+    "P0763": {
+      "group": "trans",
+      "title": [
+        "Shift valve for gears 3–4",
+        "Électrovanne de passage 3–4"
+      ],
+      "src": "P0763",
+      "conf": "community"
+    },
+    "P0778": {
+      "group": "trans",
+      "title": [
+        "Gearbox pressure solenoid",
+        "Électrovanne de pression de boîte"
+      ],
+      "src": "P0778",
+      "conf": "community"
+    },
+    "P0830": {
+      "group": "switch",
+      "title": [
+        "Clutch pedal switch",
+        "Contacteur de pédale d’embrayage"
+      ],
+      "src": "P0830",
+      "conf": "community"
+    },
+    "P1101": {
+      "group": "air",
+      "title": [
+        "Calculated engine load signal",
+        "Signal de charge moteur calculée"
+      ],
+      "src": "P1101",
+      "conf": "community"
+    },
+    "P1102": {
+      "group": "heater",
+      "title": [
+        "Upstream oxygen heating, bank 1",
+        "Chauffage lambda amont, banc 1"
+      ],
+      "src": "P1102",
+      "conf": "community"
+    },
+    "P1105": {
+      "group": "heater",
+      "title": [
+        "Downstream oxygen heating, bank 1",
+        "Chauffage lambda aval, banc 1"
+      ],
+      "src": "P1105",
+      "conf": "community"
+    },
+    "P1106": {
+      "group": "trim",
+      "title": [
+        "Upper load correction, bank 2",
+        "Correction à charge élevée, banc 2"
+      ],
+      "src": "P1106",
+      "conf": "community"
+    },
+    "P1107": {
+      "group": "heater",
+      "title": [
+        "Upstream oxygen heating, bank 2",
+        "Chauffage lambda amont, banc 2"
+      ],
+      "src": "P1107",
+      "conf": "community"
+    },
+    "P1108": {
+      "group": "trim",
+      "title": [
+        "Lower load correction, bank 2",
+        "Correction à faible charge, banc 2"
+      ],
+      "src": "P1108",
+      "conf": "community"
+    },
+    "P1109": {
+      "group": "air",
+      "title": [
+        "Calculated engine load signal",
+        "Signal de charge moteur calculée"
+      ],
+      "src": "P1109",
+      "conf": "community"
+    },
+    "P1110": {
+      "group": "heater",
+      "title": [
+        "Downstream oxygen heating, bank 2",
+        "Chauffage lambda aval, banc 2"
+      ],
+      "src": "P1110",
+      "conf": "community"
+    },
+    "P1114": {
+      "group": "heater",
+      "title": [
+        "Oxygen heating during fuel cut",
+        "Chauffage lambda lors de la coupure d’injection"
+      ],
+      "src": "P1114",
+      "conf": "community"
+    },
+    "P1115": {
+      "group": "heater",
+      "title": [
+        "Upstream oxygen heating, bank 1",
+        "Chauffage lambda amont, banc 1"
+      ],
+      "src": "P1115",
+      "conf": "community"
+    },
+    "P1116": {
+      "group": "heater",
+      "title": [
+        "Oxygen heating during fuel cut",
+        "Chauffage lambda lors de la coupure d’injection"
+      ],
+      "src": "P1116",
+      "conf": "community"
+    },
+    "P1117": {
+      "group": "heater",
+      "title": [
+        "Downstream oxygen heating, bank 1",
+        "Chauffage lambda aval, banc 1"
+      ],
+      "src": "P1117",
+      "conf": "community"
+    },
+    "P1118": {
+      "group": "heater",
+      "title": [
+        "Downstream oxygen heating, bank 2",
+        "Chauffage lambda aval, banc 2"
+      ],
+      "src": "P1118",
+      "conf": "community"
+    },
+    "P1119": {
+      "group": "heater",
+      "title": [
+        "Upstream oxygen heating, bank 2",
+        "Chauffage lambda amont, banc 2"
+      ],
+      "src": "P1119",
+      "conf": "community"
+    },
+    "P1120": {
+      "group": "throttle",
+      "title": [
+        "Inconsistent throttle signal",
+        "Signal de papillon incohérent"
+      ],
+      "src": "P1120",
+      "conf": "community"
+    },
+    "P1121": {
+      "group": "heater",
+      "title": [
+        "Downstream oxygen heating, bank 2",
+        "Chauffage lambda aval, banc 2"
+      ],
+      "src": "P1121",
+      "conf": "community"
+    },
+    "P1122": {
+      "group": "throttle",
+      "title": [
+        "Throttle position signal 2",
+        "Signal de position du papillon 2"
+      ],
+      "src": "P1122",
+      "conf": "community"
+    },
+    "P1123": {
+      "group": "trim",
+      "title": [
+        "Trim zone 1, bank 1 · lean limit",
+        "Correction zone 1, banc 1 · limite pauvre"
+      ],
+      "src": "P1123",
+      "conf": "community"
+    },
+    "P1124": {
+      "group": "trim",
+      "title": [
+        "Trim zone 1, bank 1 · rich limit",
+        "Correction zone 1, banc 1 · limite riche"
+      ],
+      "src": "P1124",
+      "conf": "community"
+    },
+    "P1125": {
+      "group": "trim",
+      "title": [
+        "Trim zone 1, bank 2 · lean limit",
+        "Correction zone 1, banc 2 · limite pauvre"
+      ],
+      "src": "P1125",
+      "conf": "community"
+    },
+    "P1126": {
+      "group": "trim",
+      "title": [
+        "Trim zone 1, bank 2 · rich limit",
+        "Correction zone 1, banc 2 · limite riche"
+      ],
+      "src": "P1126",
+      "conf": "community"
+    },
+    "P1127": {
+      "group": "trim",
+      "title": [
+        "Trim zone 2, bank 1 · lean limit",
+        "Correction zone 2, banc 1 · limite pauvre"
+      ],
+      "src": "P1127",
+      "conf": "community"
+    },
+    "P1128": {
+      "group": "adapt",
+      "title": [
+        "Trim zone 2, bank 1 · rich limit",
+        "Correction zone 2, banc 1 · limite riche"
+      ],
+      "src": "P1128",
+      "conf": "community"
+    },
+    "P1129": {
+      "group": "trim",
+      "title": [
+        "Trim zone 2, bank 2 · lean limit",
+        "Correction zone 2, banc 2 · limite pauvre"
+      ],
+      "src": "P1129",
+      "conf": "community"
+    },
+    "P1130": {
+      "group": "adapt",
+      "title": [
+        "Trim zone 2, bank 2 · rich limit",
+        "Correction zone 2, banc 2 · limite riche"
+      ],
+      "src": "P1130",
+      "conf": "community"
+    },
+    "P1132": {
+      "group": "trim",
+      "title": [
+        "Upper load correction, bank 2",
+        "Correction à charge élevée, banc 2"
+      ],
+      "src": "P1132",
+      "conf": "community"
+    },
+    "P1133": {
+      "group": "trim",
+      "title": [
+        "Lower load correction, bank 2",
+        "Correction à faible charge, banc 2"
+      ],
+      "src": "P1133",
+      "conf": "community"
+    },
+    "P1134": {
+      "group": "lambda",
+      "title": [
+        "Oxygen sensor test, bank 2",
+        "Contrôle de sonde lambda, banc 2"
+      ],
+      "src": "P1134",
+      "conf": "community"
+    },
+    "P1136": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P1136",
+      "conf": "community"
+    },
+    "P1137": {
+      "group": "switch",
+      "title": [
+        "Clutch switch mismatch",
+        "Incohérence du contacteur d’embrayage"
+      ],
+      "src": "P1137",
+      "conf": "community"
+    },
+    "P1138": {
+      "group": "throttle",
+      "title": [
+        "Throttle signal 1 high",
+        "Signal de papillon 1 haut"
+      ],
+      "src": "P1138",
+      "conf": "community"
+    },
+    "P1139": {
+      "group": "throttle",
+      "title": [
+        "Throttle signal 1 low",
+        "Signal de papillon 1 bas"
+      ],
+      "src": "P1139",
+      "conf": "community"
+    },
+    "P1140": {
+      "group": "air",
+      "title": [
+        "Calculated engine load signal",
+        "Signal de charge moteur calculée"
+      ],
+      "src": "P1140",
+      "conf": "community"
+    },
+    "P1141": {
+      "group": "throttle",
+      "title": [
+        "Throttle signal 2 low",
+        "Signal de papillon 2 bas"
+      ],
+      "src": "P1141",
+      "conf": "community"
+    },
+    "P1142": {
+      "group": "lambda",
+      "title": [
+        "Oxygen sensor test, bank 1",
+        "Contrôle de sonde lambda, banc 1"
+      ],
+      "src": "P1142",
+      "conf": "community"
+    },
+    "P1143": {
+      "group": "lambda",
+      "title": [
+        "Oxygen sensor test, bank 2",
+        "Contrôle de sonde lambda, banc 2"
+      ],
+      "src": "P1143",
+      "conf": "community"
+    },
+    "P1145": {
+      "group": "lambda",
+      "title": [
+        "Upstream oxygen circuit, bank 1",
+        "Circuit lambda amont, banc 1"
+      ],
+      "src": "P1145",
+      "conf": "community"
+    },
+    "P1146": {
+      "group": "lambda",
+      "title": [
+        "Upstream oxygen circuit, bank 1",
+        "Circuit lambda amont, banc 1"
+      ],
+      "src": "P1146",
+      "conf": "community"
+    },
+    "P1155": {
+      "group": "lambda",
+      "title": [
+        "Upstream oxygen circuit, bank 2",
+        "Circuit lambda amont, banc 2"
+      ],
+      "src": "P1155",
+      "conf": "community"
+    },
+    "P1156": {
+      "group": "lambda",
+      "title": [
+        "Upstream oxygen circuit, bank 2",
+        "Circuit lambda amont, banc 2"
+      ],
+      "src": "P1156",
+      "conf": "community"
+    },
+    "P1157": {
+      "group": "fan",
+      "title": [
+        "Engine bay temperature sensor grounded",
+        "Capteur de température du compartiment moteur à la masse"
+      ],
+      "src": "P1157",
+      "conf": "community"
+    },
+    "P1158": {
+      "group": "fan",
+      "title": [
+        "Engine bay sensor short to positive",
+        "Capteur de compartiment moteur en court-circuit au positif"
+      ],
+      "src": "P1158",
+      "conf": "community"
+    },
+    "P1159": {
+      "group": "lambda",
+      "title": [
+        "Oxygen sensor circuit",
+        "Circuit de sonde lambda"
+      ],
+      "src": "P1159",
+      "conf": "community"
+    },
+    "P1160": {
+      "group": "lambda",
+      "title": [
+        "Oxygen sensor circuit",
+        "Circuit de sonde lambda"
+      ],
+      "src": "P1160",
+      "conf": "community"
+    },
+    "P1213": {
+      "group": "fuel",
+      "title": [
+        "Injector 1 · short to positive",
+        "Injecteur 1 · court-circuit au positif"
+      ],
+      "src": "P1213",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1214": {
+      "group": "fuel",
+      "title": [
+        "Injector 2 · short to positive",
+        "Injecteur 2 · court-circuit au positif"
+      ],
+      "src": "P1214",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1215": {
+      "group": "fuel",
+      "title": [
+        "Injector 3 · short to positive",
+        "Injecteur 3 · court-circuit au positif"
+      ],
+      "src": "P1215",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1216": {
+      "group": "fuel",
+      "title": [
+        "Injector 4 · short to positive",
+        "Injecteur 4 · court-circuit au positif"
+      ],
+      "src": "P1216",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1217": {
+      "group": "fuel",
+      "title": [
+        "Injector 5 · short to positive",
+        "Injecteur 5 · court-circuit au positif"
+      ],
+      "src": "P1217",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1218": {
+      "group": "fuel",
+      "title": [
+        "Injector 6 · short to positive",
+        "Injecteur 6 · court-circuit au positif"
+      ],
+      "src": "P1218",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1219": {
+      "group": "throttle",
+      "title": [
+        "Pedal position mismatch",
+        "Position de pédale incohérente"
+      ],
+      "src": "P1219",
+      "conf": "community"
+    },
+    "P1225": {
+      "group": "fuel",
+      "title": [
+        "Injector 1 · short to earth",
+        "Injecteur 1 · court-circuit à la masse"
+      ],
+      "src": "P1225",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1226": {
+      "group": "fuel",
+      "title": [
+        "Injector 2 · short to earth",
+        "Injecteur 2 · court-circuit à la masse"
+      ],
+      "src": "P1226",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1227": {
+      "group": "fuel",
+      "title": [
+        "Injector 3 · short to earth",
+        "Injecteur 3 · court-circuit à la masse"
+      ],
+      "src": "P1227",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1228": {
+      "group": "fuel",
+      "title": [
+        "Injector 4 · short to earth",
+        "Injecteur 4 · court-circuit à la masse"
+      ],
+      "src": "P1228",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1229": {
+      "group": "fuel",
+      "title": [
+        "Injector 5 · short to earth",
+        "Injecteur 5 · court-circuit à la masse"
+      ],
+      "src": "P1229",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1230": {
+      "group": "fuel",
+      "title": [
+        "Injector 6 · short to earth",
+        "Injecteur 6 · court-circuit à la masse"
+      ],
+      "src": "P1230",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1237": {
+      "group": "fuel",
+      "title": [
+        "Injector 1 · open circuit",
+        "Injecteur 1 · circuit ouvert"
+      ],
+      "src": "P1237",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1238": {
+      "group": "fuel",
+      "title": [
+        "Injector 2 · open circuit",
+        "Injecteur 2 · circuit ouvert"
+      ],
+      "src": "P1238",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1239": {
+      "group": "fuel",
+      "title": [
+        "Injector 3 · open circuit",
+        "Injecteur 3 · circuit ouvert"
+      ],
+      "src": "P1239",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1240": {
+      "group": "fuel",
+      "title": [
+        "Injector 4 · open circuit",
+        "Injecteur 4 · circuit ouvert"
+      ],
+      "src": "P1240",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1241": {
+      "group": "fuel",
+      "title": [
+        "Injector 5 · open circuit",
+        "Injecteur 5 · circuit ouvert"
+      ],
+      "src": "P1241",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1242": {
+      "group": "fuel",
+      "title": [
+        "Injector 6 · open circuit",
+        "Injecteur 6 · circuit ouvert"
+      ],
+      "src": "P1242",
+      "conf": "community",
+      "part": "injector"
+    },
+    "P1249": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P1249",
+      "conf": "community"
+    },
+    "P1250": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P1250",
+      "conf": "community"
+    },
+    "P1255": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P1255",
+      "conf": "community"
+    },
+    "P1265": {
+      "group": "airbag",
+      "title": [
+        "Airbag signal implausible",
+        "Signal d’airbag incohérent"
+      ],
+      "src": "P1265",
+      "conf": "community"
+    },
+    "P1266": {
+      "group": "fuel",
+      "title": [
+        "Fuel shut-off monitoring",
+        "Surveillance de coupure de carburant"
+      ],
+      "src": "P1266",
+      "conf": "community"
+    },
+    "P1275": {
+      "group": "lambda",
+      "title": [
+        "Slow upstream probe, bank 1",
+        "Sonde amont lente, banc 1"
+      ],
+      "src": "P1275",
+      "conf": "community"
+    },
+    "P1276": {
+      "group": "lambda",
+      "title": [
+        "Slow upstream probe, bank 2",
+        "Sonde amont lente, banc 2"
+      ],
+      "src": "P1276",
+      "conf": "community"
+    },
+    "P1313": {
+      "group": "misfire",
+      "title": [
+        "Emissions misfire, cylinder 1",
+        "Ratés affectant les émissions, cylindre 1"
+      ],
+      "src": "P1313",
+      "conf": "community"
+    },
+    "P1314": {
+      "group": "misfire",
+      "title": [
+        "Emissions misfire, cylinder 2",
+        "Ratés affectant les émissions, cylindre 2"
+      ],
+      "src": "P1314",
+      "conf": "community"
+    },
+    "P1315": {
+      "group": "misfire",
+      "title": [
+        "Emissions misfire, cylinder 3",
+        "Ratés affectant les émissions, cylindre 3"
+      ],
+      "src": "P1315",
+      "conf": "community"
+    },
+    "P1316": {
+      "group": "misfire",
+      "title": [
+        "Emissions misfire, cylinder 4",
+        "Ratés affectant les émissions, cylindre 4"
+      ],
+      "src": "P1316",
+      "conf": "community"
+    },
+    "P1317": {
+      "group": "misfire",
+      "title": [
+        "Emissions misfire, cylinder 5",
+        "Ratés affectant les émissions, cylindre 5"
+      ],
+      "src": "P1317",
+      "conf": "community"
+    },
+    "P1318": {
+      "group": "misfire",
+      "title": [
+        "Emissions misfire, cylinder 6",
+        "Ratés affectant les émissions, cylindre 6"
+      ],
+      "src": "P1318",
+      "conf": "community"
+    },
+    "P1319": {
+      "group": "misfire",
+      "title": [
+        "Emissions-related misfire",
+        "Ratés affectant les émissions"
+      ],
+      "src": "P1319",
+      "conf": "community"
+    },
+    "P1324": {
+      "group": "timing",
+      "title": [
+        "Chain timing below limit, bank 2",
+        "Calage de chaîne sous la limite, banc 2"
+      ],
+      "src": "P1324",
+      "conf": "community"
+    },
+    "P1325": {
+      "group": "timing",
+      "title": [
+        "Cam timing control, bank 2",
+        "Réglage d’arbre à cames, banc 2"
+      ],
+      "src": "P1325",
+      "conf": "community"
+    },
+    "P1328": {
+      "group": "timing",
+      "title": [
+        "Inlet cam actuator open circuit",
+        "Circuit de déphaseur d’admission ouvert"
+      ],
+      "src": "P1328",
+      "conf": "community"
+    },
+    "P1331": {
+      "group": "timing",
+      "title": [
+        "Inlet cam actuator open circuit",
+        "Circuit de déphaseur d’admission ouvert"
+      ],
+      "src": "P1331",
+      "conf": "community"
+    },
+    "P1340": {
+      "group": "timing",
+      "title": [
+        "Chain timing above limit, bank 1",
+        "Calage de chaîne au-delà de la limite, banc 1"
+      ],
+      "src": "P1340",
+      "conf": "community"
+    },
+    "P1341": {
+      "group": "timing",
+      "title": [
+        "Cam timing control, bank 1",
+        "Réglage d’arbre à cames, banc 1"
+      ],
+      "src": "P1341",
+      "conf": "community"
+    },
+    "P1342": {
+      "group": "timing",
+      "title": [
+        "Cam actuator circuit, bank 1",
+        "Circuit de déphaseur, banc 1"
+      ],
+      "src": "P1342",
+      "conf": "community"
+    },
+    "P1343": {
+      "group": "timing",
+      "title": [
+        "Cam actuator circuit, bank 2",
+        "Circuit de déphaseur, banc 2"
+      ],
+      "src": "P1343",
+      "conf": "community"
+    },
+    "P1344": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1344",
+      "conf": "community"
+    },
+    "P1345": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1345",
+      "conf": "community"
+    },
+    "P1348": {
+      "group": "timing",
+      "title": [
+        "Cam timing control, bank 1",
+        "Réglage d’arbre à cames, banc 1"
+      ],
+      "src": "P1348",
+      "conf": "community"
+    },
+    "P1349": {
+      "group": "timing",
+      "title": [
+        "Cam timing control, bank 1",
+        "Réglage d’arbre à cames, banc 1"
+      ],
+      "src": "P1349",
+      "conf": "community"
+    },
+    "P1350": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1350",
+      "conf": "community"
+    },
+    "P1351": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1351",
+      "conf": "community"
+    },
+    "P1352": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1352",
+      "conf": "community"
+    },
+    "P1353": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1353",
+      "conf": "community"
+    },
+    "P1354": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1354",
+      "conf": "community"
+    },
+    "P1355": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1355",
+      "conf": "community"
+    },
+    "P1356": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1356",
+      "conf": "community"
+    },
+    "P1357": {
+      "group": "timing",
+      "title": [
+        "Cam timing control, bank 2",
+        "Réglage d’arbre à cames, banc 2"
+      ],
+      "src": "P1357",
+      "conf": "community"
+    },
+    "P1358": {
+      "group": "timing",
+      "title": [
+        "Cam timing control, bank 2",
+        "Réglage d’arbre à cames, banc 2"
+      ],
+      "src": "P1358",
+      "conf": "community"
+    },
+    "P1359": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1359",
+      "conf": "community"
+    },
+    "P1360": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1360",
+      "conf": "community"
+    },
+    "P1361": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1361",
+      "conf": "community"
+    },
+    "P1362": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1362",
+      "conf": "community"
+    },
+    "P1363": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1363",
+      "conf": "community"
+    },
+    "P1364": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1364",
+      "conf": "community"
+    },
+    "P1371": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1371",
+      "conf": "community"
+    },
+    "P1374": {
+      "group": "other",
+      "title": [
+        "Variable valve lift · check variant",
+        "Levée variable des soupapes · vérifier la version"
+      ],
+      "src": "P1374",
+      "conf": "community"
+    },
+    "P1384": {
+      "group": "knock",
+      "title": [
+        "Knock signal 1 implausible",
+        "Signal de cliquetis 1 incohérent"
+      ],
+      "src": "P1384",
+      "conf": "community"
+    },
+    "P1385": {
+      "group": "knock",
+      "title": [
+        "Knock signal 2 implausible",
+        "Signal de cliquetis 2 incohérent"
+      ],
+      "src": "P1385",
+      "conf": "community"
+    },
+    "P1386": {
+      "group": "knock",
+      "title": [
+        "Knock monitoring test pulse",
+        "Impulsion de contrôle du cliquetis"
+      ],
+      "src": "P1386",
+      "conf": "community"
+    },
+    "P1397": {
+      "group": "timing",
+      "title": [
+        "Camshaft signal 2 implausible",
+        "Signal d’arbre à cames 2 incohérent"
+      ],
+      "src": "P1397",
+      "conf": "community"
+    },
+    "P1411": {
+      "group": "secondary",
+      "title": [
+        "Secondary air flow",
+        "Débit d’air secondaire"
+      ],
+      "src": "P1411",
+      "conf": "community"
+    },
+    "P1455": {
+      "group": "hvac",
+      "title": [
+        "Compressor control circuit",
+        "Circuit de commande du compresseur"
+      ],
+      "src": "P1455",
+      "conf": "community"
+    },
+    "P1456": {
+      "group": "hvac",
+      "title": [
+        "Compressor control circuit",
+        "Circuit de commande du compresseur"
+      ],
+      "src": "P1456",
+      "conf": "community"
+    },
+    "P1457": {
+      "group": "hvac",
+      "title": [
+        "Compressor control circuit",
+        "Circuit de commande du compresseur"
+      ],
+      "src": "P1457",
+      "conf": "community"
+    },
+    "P1501": {
+      "group": "fuel",
+      "title": [
+        "Fuel pump relay grounded",
+        "Relais de pompe à carburant à la masse"
+      ],
+      "src": "P1501",
+      "conf": "community",
+      "part": "fuel-pump"
+    },
+    "P1502": {
+      "group": "fuel",
+      "title": [
+        "Pump relay short to positive",
+        "Relais de pompe en court-circuit au positif"
+      ],
+      "src": "P1502",
+      "conf": "community",
+      "part": "fuel-pump"
+    },
+    "P1503": {
+      "group": "throttle",
+      "title": [
+        "Throttle motor control",
+        "Commande moteur du papillon"
+      ],
+      "src": "P1503",
+      "conf": "community"
+    },
+    "P1504": {
+      "group": "throttle",
+      "title": [
+        "Throttle motor control",
+        "Commande moteur du papillon"
+      ],
+      "src": "P1504",
+      "conf": "community"
+    },
+    "P1505": {
+      "group": "throttle",
+      "title": [
+        "Throttle motor control",
+        "Commande moteur du papillon"
+      ],
+      "src": "P1505",
+      "conf": "community"
+    },
+    "P1506": {
+      "group": "throttle",
+      "title": [
+        "Throttle motor control",
+        "Commande moteur du papillon"
+      ],
+      "src": "P1506",
+      "conf": "community"
+    },
+    "P1507": {
+      "group": "throttle",
+      "title": [
+        "Throttle motor control",
+        "Commande moteur du papillon"
+      ],
+      "src": "P1507",
+      "conf": "community"
+    },
+    "P1508": {
+      "group": "ecu",
+      "title": [
+        "Engine torque monitoring",
+        "Surveillance du couple moteur"
+      ],
+      "src": "P1508",
+      "conf": "community"
+    },
+    "P1509": {
+      "group": "ecu",
+      "title": [
+        "Engine torque monitoring",
+        "Surveillance du couple moteur"
+      ],
+      "src": "P1509",
+      "conf": "community"
+    },
+    "P1510": {
+      "group": "idle",
+      "title": [
+        "Idle valve opening coil",
+        "Bobine d’ouverture de vanne de ralenti"
+      ],
+      "src": "P1510",
+      "conf": "community"
+    },
+    "P1511": {
+      "group": "throttle",
+      "title": [
+        "Throttle motor control",
+        "Commande moteur du papillon"
+      ],
+      "src": "P1511",
+      "conf": "community"
+    },
+    "P1512": {
+      "group": "air",
+      "title": [
+        "Intake changeover circuit",
+        "Circuit de commutation d’admission"
+      ],
+      "src": "P1512",
+      "conf": "community"
+    },
+    "P1513": {
+      "group": "idle",
+      "title": [
+        "Idle valve opening coil",
+        "Bobine d’ouverture de vanne de ralenti"
+      ],
+      "src": "P1513",
+      "conf": "community"
+    },
+    "P1514": {
+      "group": "idle",
+      "title": [
+        "Idle valve opening coil",
+        "Bobine d’ouverture de vanne de ralenti"
+      ],
+      "src": "P1514",
+      "conf": "community"
+    },
+    "P1515": {
+      "group": "air",
+      "title": [
+        "Intake changeover circuit",
+        "Circuit de commutation d’admission"
+      ],
+      "src": "P1515",
+      "conf": "community"
+    },
+    "P1516": {
+      "group": "air",
+      "title": [
+        "Intake changeover circuit",
+        "Circuit de commutation d’admission"
+      ],
+      "src": "P1516",
+      "conf": "community"
+    },
+    "P1517": {
+      "group": "throttle",
+      "title": [
+        "Throttle motor control",
+        "Commande moteur du papillon"
+      ],
+      "src": "P1517",
+      "conf": "community"
+    },
+    "P1518": {
+      "group": "throttle",
+      "title": [
+        "Throttle motor control",
+        "Commande moteur du papillon"
+      ],
+      "src": "P1518",
+      "conf": "community"
+    },
+    "P1524": {
+      "group": "timing",
+      "title": [
+        "Cam timing control, bank 2",
+        "Réglage d’arbre à cames, banc 2"
+      ],
+      "src": "P1524",
+      "conf": "community"
+    },
+    "P1530": {
+      "group": "timing",
+      "title": [
+        "Cam timing control, bank 1",
+        "Réglage d’arbre à cames, banc 1"
+      ],
+      "src": "P1530",
+      "conf": "community"
+    },
+    "P1531": {
+      "group": "timing",
+      "title": [
+        "Cam timing control, bank 1",
+        "Réglage d’arbre à cames, banc 1"
+      ],
+      "src": "P1531",
+      "conf": "community"
+    },
+    "P1539": {
+      "group": "timing",
+      "title": [
+        "Cam timing control, bank 2",
+        "Réglage d’arbre à cames, banc 2"
+      ],
+      "src": "P1539",
+      "conf": "community"
+    },
+    "P1541": {
+      "group": "fuel",
+      "title": [
+        "Pump relay open circuit",
+        "Circuit de relais de pompe ouvert"
+      ],
+      "src": "P1541",
+      "conf": "community",
+      "part": "fuel-pump"
+    },
+    "P1546": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P1546",
+      "conf": "community"
+    },
+    "P1547": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P1547",
+      "conf": "community"
+    },
+    "P1548": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P1548",
+      "conf": "community"
+    },
+    "P1551": {
+      "group": "idle",
+      "title": [
+        "Idle valve closing coil",
+        "Bobine de fermeture de vanne de ralenti"
+      ],
+      "src": "P1551",
+      "conf": "community"
+    },
+    "P1552": {
+      "group": "idle",
+      "title": [
+        "Idle valve closing coil",
+        "Bobine de fermeture de vanne de ralenti"
+      ],
+      "src": "P1552",
+      "conf": "community"
+    },
+    "P1553": {
+      "group": "idle",
+      "title": [
+        "Idle valve closing coil",
+        "Bobine de fermeture de vanne de ralenti"
+      ],
+      "src": "P1553",
+      "conf": "community"
+    },
+    "P1570": {
+      "group": "lock",
+      "title": [
+        "Immobiliser range",
+        "Plage de fonctionnement de l’antidémarrage"
+      ],
+      "src": "P1570",
+      "conf": "community"
+    },
+    "P1571": {
+      "group": "lock",
+      "title": [
+        "Missing immobiliser signal",
+        "Signal d’antidémarrage absent"
+      ],
+      "src": "P1571",
+      "conf": "community"
+    },
+    "P1574": {
+      "group": "brakes",
+      "title": [
+        "Brake lamp switch mismatch",
+        "Incohérence du contacteur de feux stop"
+      ],
+      "src": "P1574",
+      "conf": "community"
+    },
+    "P1575": {
+      "group": "throttle",
+      "title": [
+        "Pedal travel signal",
+        "Signal de course de pédale"
+      ],
+      "src": "P1575",
+      "conf": "community"
+    },
+    "P1576": {
+      "group": "network",
+      "title": [
+        "Cruise indicator communication",
+        "Communication du voyant de régulateur"
+      ],
+      "src": "P1576",
+      "conf": "community"
+    },
+    "P1577": {
+      "group": "throttle",
+      "title": [
+        "Pedal sensor 1 high",
+        "Capteur de pédale 1 haut"
+      ],
+      "src": "P1577",
+      "conf": "community"
+    },
+    "P1578": {
+      "group": "throttle",
+      "title": [
+        "Pedal sensor 2 high",
+        "Capteur de pédale 2 haut"
+      ],
+      "src": "P1578",
+      "conf": "community"
+    },
+    "P1579": {
+      "group": "timing",
+      "title": [
+        "Crankshaft position mismatch",
+        "Incohérence de position du vilebrequin"
+      ],
+      "src": "P1579",
+      "conf": "community",
+      "part": "crankshaft"
+    },
+    "P1585": {
+      "group": "misfire",
+      "title": [
+        "Misfire with empty tank",
+        "Ratés avec réservoir vide"
+      ],
+      "src": "P1585",
+      "conf": "community"
+    },
+    "P1586": {
+      "group": "network",
+      "title": [
+        "Invalid DME messages",
+        "Messages DME incohérents"
+      ],
+      "src": "P1586",
+      "conf": "community"
+    },
+    "P1600": {
+      "group": "voltage",
+      "title": [
+        "Low controller supply",
+        "Alimentation calculateur trop faible"
+      ],
+      "src": "P1600",
+      "conf": "community"
+    },
+    "P1601": {
+      "group": "network",
+      "title": [
+        "CAN link to instruments",
+        "Liaison CAN avec le combiné"
+      ],
+      "src": "P1601",
+      "conf": "community"
+    },
+    "P1602": {
+      "group": "network",
+      "title": [
+        "CAN link to instruments",
+        "Liaison CAN avec le combiné"
+      ],
+      "src": "P1602",
+      "conf": "community"
+    },
+    "P1603": {
+      "group": "network",
+      "title": [
+        "PSM communication timeout",
+        "Absence de communication PSM"
+      ],
+      "src": "P1603",
+      "conf": "community"
+    },
+    "P1640": {
+      "group": "ecu",
+      "title": [
+        "DME internal error",
+        "Erreur interne du DME"
+      ],
+      "src": "P1640",
+      "conf": "community"
+    },
+    "P1654": {
+      "group": "fan",
+      "title": [
+        "Coolant shut-off valve circuit",
+        "Circuit de vanne de coupure du refroidissement"
+      ],
+      "src": "P1654",
+      "conf": "community"
+    },
+    "P1655": {
+      "group": "fan",
+      "title": [
+        "Coolant shut-off valve circuit",
+        "Circuit de vanne de coupure du refroidissement"
+      ],
+      "src": "P1655",
+      "conf": "community"
+    },
+    "P1656": {
+      "group": "fan",
+      "title": [
+        "Coolant shut-off valve circuit",
+        "Circuit de vanne de coupure du refroidissement"
+      ],
+      "src": "P1656",
+      "conf": "community"
+    },
+    "P1657": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P1657",
+      "conf": "community"
+    },
+    "P1658": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P1658",
+      "conf": "community"
+    },
+    "P1659": {
+      "group": "other",
+      "title": [
+        "Boost equipment · check variant",
+        "Suralimentation · vérifier la version"
+      ],
+      "src": "P1659",
+      "conf": "community"
+    },
+    "P1671": {
+      "group": "fan",
+      "title": [
+        "Engine bay fan control",
+        "Commande de ventilateur de compartiment moteur"
+      ],
+      "src": "P1671",
+      "conf": "community"
+    },
+    "P1673": {
+      "group": "fan",
+      "title": [
+        "Fan output open circuit",
+        "Sortie de ventilateur en circuit ouvert"
+      ],
+      "src": "P1673",
+      "conf": "community"
+    },
+    "P1674": {
+      "group": "fan",
+      "title": [
+        "Engine bay fan control",
+        "Commande de ventilateur de compartiment moteur"
+      ],
+      "src": "P1674",
+      "conf": "community"
+    },
+    "P1675": {
+      "group": "fan",
+      "title": [
+        "Engine bay fan control",
+        "Commande de ventilateur de compartiment moteur"
+      ],
+      "src": "P1675",
+      "conf": "community"
+    },
+    "P1676": {
+      "group": "fan",
+      "title": [
+        "Engine bay fan control",
+        "Commande de ventilateur de compartiment moteur"
+      ],
+      "src": "P1676",
+      "conf": "community"
+    },
+    "P1677": {
+      "group": "fan",
+      "title": [
+        "Engine bay fan control",
+        "Commande de ventilateur de compartiment moteur"
+      ],
+      "src": "P1677",
+      "conf": "community"
+    },
+    "P1689": {
+      "group": "ecu",
+      "title": [
+        "Engine control unit fault",
+        "Défaut du calculateur moteur"
+      ],
+      "src": "P1689",
+      "conf": "community"
+    },
+    "P1691": {
+      "group": "ecu",
+      "title": [
+        "Engine lamp open circuit",
+        "Circuit de voyant moteur ouvert"
+      ],
+      "src": "P1691",
+      "conf": "community"
+    },
+    "P1692": {
+      "group": "ecu",
+      "title": [
+        "Engine lamp grounded",
+        "Voyant moteur en court-circuit à la masse"
+      ],
+      "src": "P1692",
+      "conf": "community"
+    },
+    "P1693": {
+      "group": "ecu",
+      "title": [
+        "Engine lamp short to positive",
+        "Voyant moteur en court-circuit au positif"
+      ],
+      "src": "P1693",
+      "conf": "community"
+    },
+    "P1702": {
+      "group": "trans",
+      "title": [
+        "Solenoid supply circuit",
+        "Circuit d’alimentation des électrovannes"
+      ],
+      "src": "P1702",
+      "conf": "community"
+    },
+    "P1704": {
+      "group": "trans",
+      "title": [
+        "Kickdown switch",
+        "Contacteur de rétrogradage forcé"
+      ],
+      "src": "P1704",
+      "conf": "community"
+    },
+    "P1710": {
+      "group": "speed",
+      "title": [
+        "Right front wheel speed",
+        "Vitesse de roue avant droite"
+      ],
+      "src": "P1710",
+      "conf": "community"
+    },
+    "P1715": {
+      "group": "speed",
+      "title": [
+        "Left front wheel speed",
+        "Vitesse de roue avant gauche"
+      ],
+      "src": "P1715",
+      "conf": "community"
+    },
+    "P1744": {
+      "group": "trans",
+      "title": [
+        "Manual mode input",
+        "Signal du mode manuel"
+      ],
+      "src": "P1744",
+      "conf": "community"
+    },
+    "P1746": {
+      "group": "trans",
+      "title": [
+        "Solenoid supply circuit",
+        "Circuit d’alimentation des électrovannes"
+      ],
+      "src": "P1746",
+      "conf": "community"
+    },
+    "P1748": {
+      "group": "trans",
+      "title": [
+        "Shift pressure valve",
+        "Électrovanne de pression de passage"
+      ],
+      "src": "P1748",
+      "conf": "community"
+    },
+    "P1749": {
+      "group": "trans",
+      "title": [
+        "Controller relay",
+        "Relais de calculateur de boîte"
+      ],
+      "src": "P1749",
+      "conf": "community"
+    },
+    "P1750": {
+      "group": "trans",
+      "title": [
+        "Solenoid supply circuit",
+        "Circuit d’alimentation des électrovannes"
+      ],
+      "src": "P1750",
+      "conf": "community"
+    },
+    "P1761": {
+      "group": "trans",
+      "title": [
+        "Selector lock in P or N",
+        "Verrouillage du sélecteur en P ou N"
+      ],
+      "src": "P1761",
+      "conf": "community"
+    },
+    "P1762": {
+      "group": "trans",
+      "title": [
+        "Selector lock in P or N",
+        "Verrouillage du sélecteur en P ou N"
+      ],
+      "src": "P1762",
+      "conf": "community"
+    },
+    "P1764": {
+      "group": "trans",
+      "title": [
+        "Instrument cluster command",
+        "Commande du combiné"
+      ],
+      "src": "P1764",
+      "conf": "community"
+    },
+    "P1765": {
+      "group": "trans",
+      "title": [
+        "Throttle input to gearbox",
+        "Information de papillon à la boîte"
+      ],
+      "src": "P1765",
+      "conf": "community"
+    },
+    "P1770": {
+      "group": "trans",
+      "title": [
+        "Engine load to gearbox",
+        "Information de charge moteur à la boîte"
+      ],
+      "src": "P1770",
+      "conf": "community"
+    },
+    "P1782": {
+      "group": "trans",
+      "title": [
+        "Engine torque signal grounded",
+        "Signal de couple moteur à la masse"
+      ],
+      "src": "P1782",
+      "conf": "community"
+    },
+    "P1813": {
+      "group": "trans",
+      "title": [
+        "Pressure regulator 1",
+        "Régulateur de pression 1"
+      ],
+      "src": "P1813",
+      "conf": "community"
+    },
+    "P1818": {
+      "group": "trans",
+      "title": [
+        "Pressure regulator 2",
+        "Régulateur de pression 2"
+      ],
+      "src": "P1818",
+      "conf": "community"
+    },
+    "P1828": {
+      "group": "trans",
+      "title": [
+        "Pressure regulator 4",
+        "Régulateur de pression 4"
+      ],
+      "src": "P1828",
+      "conf": "community"
+    },
+    "P2088": {
+      "group": "timing",
+      "title": [
+        "Camshaft actuator, bank 1",
+        "Déphaseur, banc 1"
+      ],
+      "src": "P2088",
+      "conf": "community"
+    },
+    "P2089": {
+      "group": "timing",
+      "title": [
+        "Camshaft actuator, bank 1",
+        "Déphaseur, banc 1"
+      ],
+      "src": "P2089",
+      "conf": "community"
+    },
+    "P2092": {
+      "group": "timing",
+      "title": [
+        "Camshaft actuator, bank 2",
+        "Déphaseur, banc 2"
+      ],
+      "src": "P2092",
+      "conf": "community"
+    },
+    "P2093": {
+      "group": "timing",
+      "title": [
+        "Camshaft actuator, bank 2",
+        "Déphaseur, banc 2"
+      ],
+      "src": "P2093",
+      "conf": "community"
+    },
+    "P2096": {
+      "group": "lambda",
+      "title": [
+        "Oxygen response delay, bank 1 · above limit",
+        "Délai de réponse lambda, banc 1 · au-dessus de la limite"
+      ],
+      "src": "P2096",
+      "conf": "community"
+    },
+    "P2097": {
+      "group": "lambda",
+      "title": [
+        "Oxygen response delay, bank 1 · below limit",
+        "Délai de réponse lambda, banc 1 · sous la limite"
+      ],
+      "src": "P2097",
+      "conf": "community"
+    },
+    "P2098": {
+      "group": "lambda",
+      "title": [
+        "Oxygen response delay, bank 2 · above limit",
+        "Délai de réponse lambda, banc 2 · au-dessus de la limite"
+      ],
+      "src": "P2098",
+      "conf": "community"
+    },
+    "P2099": {
+      "group": "lambda",
+      "title": [
+        "Oxygen response delay, bank 2 · below limit",
+        "Délai de réponse lambda, banc 2 · sous la limite"
+      ],
+      "src": "P2099",
+      "conf": "community"
+    },
+    "P2135": {
+      "group": "throttle",
+      "title": [
+        "Accelerator pedal signal mismatch",
+        "Signal de pédale incohérent"
+      ],
+      "src": "P2135",
+      "conf": "community"
+    }
+  },
+  "gaps": [
+    "Titles identify the monitored system in one archived chart. Other controllers, model years and markets may assign different meanings. An equipment match is essential.",
+    "Guidance is initial triage. Specific tests and limits require the applicable workshop chart."
+  ]
+}

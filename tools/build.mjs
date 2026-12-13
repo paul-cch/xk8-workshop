@@ -108,7 +108,7 @@ async function bundleWorker() {
 }
 
 // stage.css comes first: it styles the studio and the loading screen, which show before the bundle runs.
-const CSS = ['src/stage/stage.css', 'src/ui/style.css', 'src/ui/content.css', 'src/ui/feedback.css', 'src/ui/tutorials.css', 'src/ui/system.css', 'src/garage/garage.css'];
+const CSS = ['src/stage/stage.css', 'src/ui/style.css', 'src/ui/content.css', 'src/ui/feedback.css', 'src/ui/tutorials.css', 'src/ui/system.css', 'src/garage/garage.css', 'src/garage/diagnosis.css', 'src/garage/maintenance.css'];
 const readCss = (files) => {
   const parts = files.map((f) => path.join(ROOT, f)).filter((f) => fs.existsSync(f));
   return parts.map((f) => fs.readFileSync(f, 'utf8')).join('\n')

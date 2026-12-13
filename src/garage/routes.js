@@ -4,8 +4,9 @@ export const carKey = 'xk8-workshop-car';
 export const checkKey = (id) => 'xk8-workshop-checks-' + id;
 
 export function garagePath(hash) {
-  const [root, id, tab, item] = hash.split('?')[0].split('/').slice(1);
-  return root === 'garage' && garageIds.includes(id) ? {id, tab, item} : null;
+  const [root, id, tab, item, step] = hash.split('?')[0].split('/').slice(1);
+  return root === 'garage' && garageIds.includes(id) ? {id, tab, item, step} : null;
 }
 
 export const serviceKey = (id) => 'xk8-workshop-service-' + id;
+export const listKey = (id) => 'xk8-workshop-supplies-' + id;

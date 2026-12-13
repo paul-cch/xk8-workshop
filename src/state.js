@@ -1,7 +1,7 @@
 // The one store, and its sync with the URL hash and the phone's saved state. Pure logic: no three.js, safe in node.
 import {brakesAreOption} from './data.js';
 import {LANGS, t} from './i18n.js';
-import {carKey, checkKey, garageIds, garagePath, serviceKey} from './garage/routes.js';
+import {carKey, checkKey, garageIds, garagePath, listKey, serviceKey} from './garage/routes.js';
 
 export const SYSTEMS = ['body', 'roof', 'interior', 'engine', 'induction', 'fuel', 'ignition', 'cooling', 'exhaust', 'transmission', 'driveline', 'front-suspension', 'rear-suspension', 'steering', 'brakes', 'wheels', 'electrical', 'hvac'];
 export const MODES = ['explore', 'run', 'jobs', 'diagnose', 'plan'];
@@ -246,6 +246,6 @@ export async function clearSaved(storage = globalThis.localStorage) {
     try { globalThis.localStorage?.removeItem(key); } catch { /* browser storage unavailable */ }
   }
   try { await Promise.all([storage.removeItem(KEY), storage.removeItem(`${KEY}-plan`),
-    storage.removeItem(carKey), ...garageIds.flatMap((id) => [storage.removeItem(checkKey(id)), storage.removeItem(serviceKey(id))])]); }
+    storage.removeItem(carKey), ...garageIds.flatMap((id) => [storage.removeItem(checkKey(id)), storage.removeItem(serviceKey(id)), storage.removeItem(listKey(id))])]); }
   catch { /* reloading must still work when storage is unavailable */ }
 }

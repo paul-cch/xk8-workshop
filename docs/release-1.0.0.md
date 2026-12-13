@@ -24,26 +24,29 @@ numbers in the store consoles before signing. This audit did not access either c
 
 | Check | Result |
 |---|---|
-| Core and localisation | All ten suites passed. All 10,327 French entries passed the automated checks. The search tests include all 411 distinct codes in the 564 source records. |
+| Core and localisation | All ten suites passed. All 10,825 French entries passed the automated checks. The search tests include all 411 distinct codes in the 564 source records. |
 | Mobile regression tests | Four Chromium flows passed without WebGL. They exercise first launch, reopening a French job, switching cars, inspections, PDF content, queued feedback and 320 px large text. Browser PDF tests capture the input to the native plugin. |
-| Additional cars | Each model has 22 selectable assemblies verified at both mesh densities. Across the two cars there are 14 checklists, 58 steps and 45 tutorial links including 28 videos, plus 133 component references and 545 fault-code links. The latter are online archive entries, not offline diagnostic procedures. Service records use 13 sourced schedule items. Chromium and WebKit passed the garage controls, close-up, reset, French and large-text checks across portrait and landscape layouts. |
-| Reference links | All 678 new component and fault-code URLs responded successfully. These archived pages can mix model variants; mechanical applicability remains unreviewed. |
-| Geometry | 4,328 lift sweeps over 16 configurations and two mesh densities found no solid crossing at the 3% ray threshold. The desktop and phone job walks each cover 86 runs of 43 jobs and 819 steps. They advance a virtual clock and skip drawing after boot. The checks still recorded 368 desktop and 374 phone intersections with translucent parts. |
-| Catalogue | 397 of 399 catalogue parts are modelled, including all 139 parts referenced by job steps. The listing covers 43 jobs and 363 torque figures. |
+| Additional cars | MINI has 433 selectable groups and 46 jobs. Porsche has 443 groups and 50 jobs. Across both, 465 offline steps link to model locations, with 121 tutorials including 74 videos. There are 318 torque rows, 39 fluid rows, 176 part references, 545 local code descriptions and 19 symptom checks. |
+| Reference links | The 133 component and 545 fault-code URLs were checked for availability. Video links were matched to publisher metadata. Some archives challenge automated readers. Verify procedures and fitment before release. |
+| Jaguar geometry | 4,328 lift sweeps over 16 configurations and two mesh densities found no solid crossing at the 3% ray threshold. The desktop and phone job walks each cover 86 runs of 43 jobs and 819 steps. They advance a virtual clock and skip drawing after boot. The checks still recorded 368 desktop and 374 phone intersections with translucent parts. |
+| Jaguar catalogue | 397 of 399 catalogue parts are modelled, including all 139 parts referenced by job steps. The listing covers 43 jobs and 363 torque figures. |
 | Browser layout | With drawing disabled for layout diagnostics, 52 screens had no clipped text and 290 French stops had no English strings flagged or page errors. Rendered checks covered part picking, the mobile sheet, the boot badge, the oil job and both torque units. |
 | Native files | The five offline assets matched byte for byte in both synced projects. The iOS app, privacy and export plists parsed. Xcode is still required to compile and sign the candidate. |
 | Android | Release AAB and debug APK built. Bundletool validated the unsigned bundle. The merged release manifest, APK debug signature and offline assets were verified. Android lint reported 0 errors and 14 warnings about launcher icons, unused resources and available Gradle and AppCompat updates. |
 | Network | npm audit reported zero known vulnerabilities. The local support and privacy pages now describe the new vehicles and external links. The previously deployed pages predate these edits. Feedback and video tests used fixtures. No live feedback was sent. |
 
-**Graphics checks remain open.** On this Linux host, the full Chromium suite timed out on a units click under
-software rendering. Switching units both ways passed separately with WebGL in WebKit. The iPhone browser profile
-missed the animation threshold under load. The final WebKit run passed all 12 checks, including animation at 9 frames in 1.5 seconds. Chromium screenshot runs
-reported software driver warnings. A new screenshot test checks the visible drain plug above the job panel, since the
-model can still respond to taps when the image is missing. The final composited screenshot passed with 671
-highlighted pixels. Separate diagnostic checks with drawing disabled cannot test the GPU picker. A delayed tap in
-rendered Chromium selected the wheel centre cap and raised the sheet. The job page also has a regression check for
-the shopping list and PDF actions fitting side by side. Run both rendered suites on a machine with GPU acceleration. Geometry and desktop browser checks
-cannot establish how a phone performs in a garage.
+**Rendered verification.** Both new workshops passed the Chromium and WebKit checks for the model,
+camera reset, a guided oil change, component separation, animated powertrain, steering, suspension,
+French and large text. The 320 px offline walk covered all 465 steps once in each language.
+These checks establish route, label and model links. They cannot establish safe removal paths or
+confirm that a linked procedure applies to a particular vehicle.
+
+**Full UI rerun remains open.** The long Jaguar run passed 336 of 338 checks within `ui-flows` and
+stopped on two sheet positions while the renderer was still moving the panel. Those tests now wait
+for the transform to settle. All 28 checks in the targeted phone rerun passed, including both positions.
+The separate Jaguar screenshot runner reported SwiftShader stall and unavailable parallel shader
+compilation warnings. The full command has yet to pass end to end. Repeat on GPU hardware, then check
+real device performance, offline speech and the native share sheet.
 
 ## Reproduce the checks
 
@@ -53,6 +56,7 @@ From a clean checkout with Node 22 or later, run the following commands. Finish 
 npm ci
 npx playwright install chromium webkit
 npm run release:check
+node tools/garage-walk.mjs
 node tools/ui-garage-models.mjs --shots
 node tools/ui-garage-models.mjs --webkit
 npm audit
@@ -72,7 +76,7 @@ Use the [native build instructions](../README.md#store-builds) for the signed pa
 
 - [ ] Switch Jaguar → MINI → Porsche → Jaguar with a partially completed job on each car. Confirm separate
       progress after force quit. Check cutaway, camera reset and touch picking on each device.
-- [ ] Verify the [new reference editions](app-store/garage.md) against actual cars. The 28 new video links were
+- [ ] Verify the [new reference editions](app-store/garage.md) against actual cars. The 74 video links were
       checked against publisher metadata. Review the footage and confirm the two FCP Euro articles open
       from an installed app. Direct automated requests to those articles returned 403.
 - [ ] Publish the revised support and privacy pages in English and French and verify the live versions.

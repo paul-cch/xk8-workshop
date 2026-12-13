@@ -1,0 +1,978 @@
+{
+  "sources": {
+    "r50-video-coil": {
+      "title": "TRQ · Replacing the ignition coil pack",
+      "url": "https://www.youtube.com/watch?v=FAXDju89RUM"
+    },
+    "r50-video-leads": {
+      "title": "TRQ · Renewing the ignition leads",
+      "url": "https://www.youtube.com/watch?v=F2G8MA2WrT4"
+    },
+    "r50-video-spark": {
+      "title": "TRQ · Spark plug access on the W10",
+      "url": "https://www.youtube.com/watch?v=XYplK38jpks"
+    },
+    "r50-video-coil-fr": {
+      "title": "auto-doc.fr · Ignition coil change in French",
+      "url": "https://www.youtube.com/watch?v=sBjkwkgJz2k"
+    },
+    "r50-video-cover": {
+      "title": "TRQ · Cam cover gasket replacement",
+      "url": "https://www.youtube.com/watch?v=yUX5JPIAcns"
+    },
+    "r50-video-belt": {
+      "title": "TRQ · Changing the accessory drive belt",
+      "url": "https://www.youtube.com/watch?v=knAZ_P_TYzc"
+    },
+    "r50-video-thermostat": {
+      "title": "TRQ · Thermostat replacement on the W10",
+      "url": "https://www.youtube.com/watch?v=ZBVxWOh1Bf8"
+    },
+    "r50-video-upstream": {
+      "title": "TRQ · Oxygen sensor before the catalyst",
+      "url": "https://www.youtube.com/watch?v=UwmlqUYLmF4"
+    },
+    "r50-video-downstream": {
+      "title": "TRQ · Oxygen sensor after the catalyst",
+      "url": "https://www.youtube.com/watch?v=dmLpMYJgnJI"
+    },
+    "r50-video-manual": {
+      "title": "HOWSTUFFINMYCARWORKS · Early manual gearbox oil service",
+      "url": "https://www.youtube.com/watch?v=cjHGpfT74S0"
+    },
+    "r50-video-pads": {
+      "title": "TRQ · Front brake service on a Cooper",
+      "url": "https://www.youtube.com/watch?v=4v70xYhrluE"
+    },
+    "r50-video-wear": {
+      "title": "TRQ · Front pad wear sensor replacement",
+      "url": "https://www.youtube.com/watch?v=-8SJtsa_WT0"
+    },
+    "r50-video-pads-fr": {
+      "title": "auto-doc.fr · Front pad replacement in French",
+      "url": "https://www.youtube.com/watch?v=OXpc08TLPQ8"
+    },
+    "r50-video-dipped": {
+      "title": "TRQ · Replacing a dipped beam bulb",
+      "url": "https://www.youtube.com/watch?v=lNl1O6IgGbA"
+    },
+    "r50-video-main-beam": {
+      "title": "TRQ · Replacing a main beam bulb",
+      "url": "https://www.youtube.com/watch?v=O-5eneF43qw"
+    },
+    "r50-video-tail": {
+      "title": "TRQ · Rear lamp assembly replacement",
+      "url": "https://www.youtube.com/watch?v=6yOBcNJxKcM"
+    },
+    "r50-video-liner": {
+      "title": "Mark's Garage · Front wheel arch liner fixings",
+      "url": "https://www.youtube.com/watch?v=g4M-AU9MxH8"
+    },
+    "r50-video-window": {
+      "title": "iofix · Resetting the door glass after a battery disconnect",
+      "url": "https://www.youtube.com/watch?v=Fz8XUHPhzGY"
+    },
+    "r50-video-sunroof": {
+      "title": "Grimm Germanys next strongest man · Manually closing an early glass roof",
+      "url": "https://www.youtube.com/watch?v=eXpOo8B41SI"
+    },
+    "r50-video-mirror": {
+      "title": "Select Automotive · Removing the complete door mirror",
+      "url": "https://www.youtube.com/watch?v=B4YY59lGn7w"
+    },
+    "r50-video-obd": {
+      "title": "iofix · Diagnostic socket and live readings",
+      "url": "https://www.youtube.com/watch?v=fqUHP1ejKJU"
+    },
+    "r50-video-fuses": {
+      "title": "Fuse Box Info · Fuse box locations and layouts",
+      "url": "https://www.youtube.com/watch?v=RVBxpSHcSb8"
+    },
+    "r50-video-monitor": {
+      "title": "Lurgs How To Guides · Finding the tyre monitor reset button",
+      "url": "https://www.youtube.com/watch?v=Wj1VmPt3ggw"
+    },
+    "r50-video-spare": {
+      "title": "Driveway Garage · Compact spare on the R50",
+      "url": "https://www.youtube.com/watch?v=kYD9TstQvnE"
+    },
+    "r50-video-hatch-switch": {
+      "title": "Paul Steele · Boot handle switch fault",
+      "url": "https://www.youtube.com/watch?v=0OoD6Uxy9UY"
+    }
+  },
+  "tutorials": [
+    {
+      "id": "r50-video-coil",
+      "title": [
+        "Replacing the ignition coil pack",
+        "Remplacer le bloc de bobines"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=FAXDju89RUM",
+      "kind": "video",
+      "part": "engine",
+      "note": [
+        "On a 2004 Cooper. Mark the leads before disconnecting them so each goes back to its own tower. Video footage has not been reviewed.",
+        "Sur une Cooper de 2004. Repérez les fils avant de les débrancher pour retrouver la bonne sortie de bobine. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-coil",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-leads",
+      "title": [
+        "Renewing the ignition leads",
+        "Changer les fils de bougies"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=F2G8MA2WrT4",
+      "kind": "video",
+      "part": "engine",
+      "note": [
+        "The 2004 Cooper example covers a complete set. Follow the original clips and routing even when replacing a single lead. Video footage has not been reviewed.",
+        "L’exemple de 2004 concerne le jeu complet. Respectez le cheminement et les attaches d’origine même si vous ne changez qu’un fil. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-leads",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-spark",
+      "title": [
+        "Spark plug access on the W10",
+        "Accéder aux bougies du W10"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=XYplK38jpks",
+      "kind": "video",
+      "part": "engine",
+      "note": [
+        "The publisher specifies a 2004 Cooper despite the wide year range in the title. Use the plug specification for your engine. Video footage has not been reviewed.",
+        "Malgré les nombreux millésimes du titre, l’éditeur précise qu’il s’agit d’une Cooper de 2004. Vérifiez la référence des bougies pour votre moteur. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-spark",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-coil-fr",
+      "title": [
+        "Ignition coil change in French",
+        "Remplacement de la bobine en français"
+      ],
+      "by": "auto-doc.fr",
+      "url": "https://www.youtube.com/watch?v=sBjkwkgJz2k",
+      "kind": "video",
+      "part": "engine",
+      "note": [
+        "French tutorial for the 2004 hatchback. Check the mounting and lead positions against the coil fitted to your W10. Video footage has not been reviewed.",
+        "Tutoriel en français sur la berline de 2004. Comparez la fixation et la position des fils avec la bobine de votre W10. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-coil-fr",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-cover",
+      "title": [
+        "Cam cover gasket replacement",
+        "Changer le joint du couvre-culasse"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=yUX5JPIAcns",
+      "kind": "video",
+      "part": "engine",
+      "note": [
+        "The example is a 2004 Cooper. Check the condition of the plug well seals while the cover is off. Video footage has not been reviewed.",
+        "Exemple sur une Cooper de 2004. Profitez de la dépose du couvre-culasse pour contrôler les joints des puits de bougie. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-cover",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-belt",
+      "title": [
+        "Changing the accessory drive belt",
+        "Changer la courroie d’accessoires"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=knAZ_P_TYzc",
+      "kind": "video",
+      "part": "belt",
+      "note": [
+        "The 2004 Cooper in this guide has no supercharger. Compare the pulley layout and air conditioning equipment before choosing a belt. Video footage has not been reviewed.",
+        "La Cooper de 2004 de ce guide est atmosphérique. Comparez les poulies et vérifiez la présence de la climatisation avant de choisir la courroie. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-belt",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-thermostat",
+      "title": [
+        "Thermostat replacement on the W10",
+        "Changer le thermostat du W10"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=ZBVxWOh1Bf8",
+      "kind": "video",
+      "part": "cooling",
+      "note": [
+        "Demonstration vehicle specified as a 2004 Cooper. Work cold and follow the W10 filling and bleeding procedure for this engine. Video footage has not been reviewed.",
+        "L’éditeur indique une Cooper de 2004. Travaillez à froid et suivez la procédure de remplissage et de purge du W10 pour ce moteur. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-thermostat",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-upstream",
+      "title": [
+        "Oxygen sensor before the catalyst",
+        "Sonde lambda en amont du catalyseur"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=UwmlqUYLmF4",
+      "kind": "video",
+      "part": "exhaust",
+      "note": [
+        "For the upstream sensor on a 2004 Cooper. Trace its connector and check the diagnosis before ordering a replacement. Video footage has not been reviewed.",
+        "Sonde amont d’une Cooper de 2004. Suivez son faisceau jusqu’au connecteur et confirmez le diagnostic avant de commander. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-upstream",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-downstream",
+      "title": [
+        "Oxygen sensor after the catalyst",
+        "Sonde lambda en aval du catalyseur"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=dmLpMYJgnJI",
+      "kind": "video",
+      "part": "exhaust",
+      "note": [
+        "The 2004 Cooper example covers the downstream sensor. Let the exhaust cool and use rated supports for access underneath. Video footage has not been reviewed.",
+        "L’exemple de 2004 concerne la sonde aval. Laissez refroidir l’échappement et utilisez des chandelles adaptées pour accéder au dessous. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-downstream",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-manual",
+      "title": [
+        "Early manual gearbox oil service",
+        "Vidanger la première boîte manuelle"
+      ],
+      "by": "HOWSTUFFINMYCARWORKS",
+      "url": "https://www.youtube.com/watch?v=cjHGpfT74S0",
+      "kind": "video",
+      "part": "gearbox",
+      "note": [
+        "A 2003 Cooper example. Confirm the R65 gearbox before using this guide. Later Getrag and CVT units have separate specifications. Video footage has not been reviewed.",
+        "Exemple sur une Cooper de 2003. Confirmez la présence d’une boîte R65. Les boîtes Getrag plus récentes et la CVT ont leurs propres spécifications. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-manual",
+      "conf": "community"
+    },
+    {
+      "id": "r50-video-pads",
+      "title": [
+        "Front brake service on a Cooper",
+        "Intervenir sur les freins avant d’une Cooper"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=4v70xYhrluE",
+      "kind": "video",
+      "part": "brakes",
+      "note": [
+        "TRQ identifies a 2004 Cooper Base. Compare the caliper and use the workshop tightening figures for the fitted brakes. Video footage has not been reviewed.",
+        "TRQ indique une Cooper de 2004 en finition de base. Comparez l’étrier et appliquez les couples d’atelier correspondant aux freins montés. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-pads",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-wear",
+      "title": [
+        "Front pad wear sensor replacement",
+        "Remplacer le témoin d’usure des plaquettes avant"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=-8SJtsa_WT0",
+      "kind": "video",
+      "part": "brakes",
+      "note": [
+        "For the wear sensor on a 2004 Cooper. Follow the cable route through its clips and check clearance from the wheel. Video footage has not been reviewed.",
+        "Capteur d’usure sur une Cooper de 2004. Respectez le passage du câble dans ses attaches et vérifiez qu’il reste à l’écart de la roue. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-wear",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-pads-fr",
+      "title": [
+        "Front pad replacement in French",
+        "Changement des plaquettes avant en français"
+      ],
+      "by": "auto-doc.fr",
+      "url": "https://www.youtube.com/watch?v=OXpc08TLPQ8",
+      "kind": "video",
+      "part": "brakes",
+      "note": [
+        "French guide covering the R50 and R52. Verify the fitted caliper and the wear sensor arrangement before dismantling. Video footage has not been reviewed.",
+        "Guide en français pour R50 et R52. Vérifiez le modèle d’étrier et le montage du témoin d’usure avant la dépose. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-pads-fr",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-dipped",
+      "title": [
+        "Replacing a dipped beam bulb",
+        "Remplacer une ampoule de feu de croisement"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=lNl1O6IgGbA",
+      "kind": "video",
+      "part": "lamps",
+      "note": [
+        "2004 Cooper example. Confirm the halogen bulb retainer matches your lamp. Leave xenon units to a specialist. Video footage has not been reviewed.",
+        "Exemple sur Cooper de 2004. Vérifiez la fixation de l’ampoule halogène sur votre phare. Confiez les blocs au xénon à un spécialiste. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-dipped",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-main-beam",
+      "title": [
+        "Replacing a main beam bulb",
+        "Remplacer une ampoule de feu de route"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=O-5eneF43qw",
+      "kind": "video",
+      "part": "lamps",
+      "note": [
+        "2004 Cooper example. Identify the main beam cover before opening the lamp. Use this guide only with a matching halogen assembly. Video footage has not been reviewed.",
+        "Exemple sur Cooper de 2004. Repérez le cache du feu de route. Utilisez ce guide uniquement pour un bloc halogène identique. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-main-beam",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-tail",
+      "title": [
+        "Rear lamp assembly replacement",
+        "Changer le bloc optique arrière"
+      ],
+      "by": "TRQ",
+      "url": "https://www.youtube.com/watch?v=6yOBcNJxKcM",
+      "kind": "video",
+      "part": "lamps",
+      "note": [
+        "For the complete unit on a 2004 Cooper. Check the connector and reversing lamp position before buying a replacement. Video footage has not been reviewed.",
+        "Bloc complet d’une Cooper de 2004. Vérifiez la prise et la position du feu de recul avant de choisir la pièce. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-tail",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-liner",
+      "title": [
+        "Front wheel arch liner fixings",
+        "Fixations du pare-boue avant"
+      ],
+      "by": "Mark's Garage",
+      "url": "https://www.youtube.com/watch?v=g4M-AU9MxH8",
+      "kind": "video",
+      "part": "lamps",
+      "note": [
+        "Access reference for the 2001 R50. For fog lamp access, move only the front section needed to reach the holder. Video footage has not been reviewed.",
+        "Repère d’accès sur une R50 de 2001. Pour l’antibrouillard, écartez juste l’avant du pare-boue pour atteindre le porte-ampoule. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-liner",
+      "conf": "community"
+    },
+    {
+      "id": "r50-video-window",
+      "title": [
+        "Resetting the door glass after a battery disconnect",
+        "Réinitialiser les vitres après débranchement de la batterie"
+      ],
+      "by": "iofix",
+      "url": "https://www.youtube.com/watch?v=Fz8XUHPhzGY",
+      "kind": "video",
+      "part": "glass",
+      "note": [
+        "For a lost window drop on the R50. Stop if the glass tilts, binds or fails to clear the door seal. Video footage has not been reviewed.",
+        "Pour rétablir la descente automatique à l’ouverture d’une R50. Arrêtez si la vitre se met de travers, coince ou accroche le joint. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-window",
+      "conf": "community"
+    },
+    {
+      "id": "r50-video-sunroof",
+      "title": [
+        "Manually closing an early glass roof",
+        "Fermer manuellement le toit ouvrant des premières séries"
+      ],
+      "by": "Grimm Germanys next strongest man",
+      "url": "https://www.youtube.com/watch?v=eXpOo8B41SI",
+      "kind": "video",
+      "part": "body",
+      "note": [
+        "2003 Cooper with an electric roof. Check which overhead trim is fitted. A jammed panel needs professional attention. Video footage has not been reviewed.",
+        "Cooper de 2003 avec toit électrique. Identifiez la garniture du plafonnier. Si le panneau est bloqué, faites intervenir un professionnel. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-sunroof",
+      "conf": "community"
+    },
+    {
+      "id": "r50-video-mirror",
+      "title": [
+        "Removing the complete door mirror",
+        "Déposer le rétroviseur extérieur complet"
+      ],
+      "by": "Select Automotive",
+      "url": "https://www.youtube.com/watch?v=B4YY59lGn7w",
+      "kind": "video",
+      "part": "doors",
+      "note": [
+        "The publisher covers several MINI bodies, including the R50 hatch. Match the base and electrical connector to the door. Video footage has not been reviewed.",
+        "L’éditeur couvre plusieurs carrosseries dont la R50 à hayon. Comparez l’embase et le connecteur côté porte. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-mirror",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-video-obd",
+      "title": [
+        "Diagnostic socket and live readings",
+        "Prise de diagnostic et données en direct"
+      ],
+      "by": "iofix",
+      "url": "https://www.youtube.com/watch?v=fqUHP1ejKJU",
+      "kind": "video",
+      "part": "engine",
+      "note": [
+        "R50 socket location and an example of reading coolant temperature. Record codes and freeze frame data before clearing faults. Video footage has not been reviewed.",
+        "Localisation de la prise sur R50 et exemple de lecture de la température du liquide de refroidissement. Sauvegardez les codes et les données figées avant effacement. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-obd",
+      "conf": "community"
+    },
+    {
+      "id": "r50-video-fuses",
+      "title": [
+        "Fuse box locations and layouts",
+        "Localiser les boîtes à fusibles"
+      ],
+      "by": "Fuse Box Info",
+      "url": "https://www.youtube.com/watch?v=RVBxpSHcSb8",
+      "kind": "video",
+      "part": "battery",
+      "note": [
+        "Covers the R50 and related models. Identify the circuit and current rating on the chart fitted to your own car. Video footage has not been reviewed.",
+        "Le guide couvre la R50 et des modèles proches. Utilisez le schéma de votre voiture pour identifier le circuit et le calibre. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-fuses",
+      "conf": "community"
+    },
+    {
+      "id": "r50-video-monitor",
+      "title": [
+        "Finding the tyre monitor reset button",
+        "Repérer la commande du témoin de crevaison"
+      ],
+      "by": "Lurgs How To Guides",
+      "url": "https://www.youtube.com/watch?v=Wj1VmPt3ggw",
+      "kind": "video",
+      "part": "wheels",
+      "note": [
+        "For the R50 with a reset button. Check all cold pressures first. Never initialise with a temporary spare fitted. Video footage has not been reviewed.",
+        "Pour R50 avec bouton de réinitialisation. Vérifiez d’abord les pressions à froid. Ne réinitialisez jamais avec une roue galette. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-monitor",
+      "conf": "community"
+    },
+    {
+      "id": "r50-video-spare",
+      "title": [
+        "Compact spare on the R50",
+        "Roue de secours de la R50"
+      ],
+      "by": "Driveway Garage",
+      "url": "https://www.youtube.com/watch?v=kYD9TstQvnE",
+      "kind": "video",
+      "part": "wheels",
+      "note": [
+        "Portuguese video about the optional spare. Compare the underfloor carrier with the handbook drawings before unlatching it. Video footage has not been reviewed.",
+        "Vidéo en portugais sur la roue de secours en option. Comparez le support sous le plancher aux schémas du manuel avant de le déverrouiller. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-spare",
+      "conf": "community"
+    },
+    {
+      "id": "r50-video-hatch-switch",
+      "title": [
+        "Boot handle switch fault",
+        "Panne du contacteur de hayon"
+      ],
+      "by": "Paul Steele",
+      "url": "https://www.youtube.com/watch?v=0OoD6Uxy9UY",
+      "kind": "video",
+      "part": "boot",
+      "note": [
+        "An R50 and R53 switch repair example for use after opening the hatch. For emergency release, use the seat and ring diagram. Video footage has not been reviewed.",
+        "Exemple de réparation du contacteur sur R50 et R53 après ouverture du hayon. Pour le déverrouillage de secours, consultez le schéma de l’anneau sous la banquette. Le contenu vidéo n’a pas été visionné."
+      ],
+      "src": "r50-video-hatch-switch",
+      "conf": "community"
+    },
+    {
+      "id": "r50-guide-duct",
+      "title": [
+        "Intake hose and breather clip",
+        "Durite d’admission et collier du reniflard"
+      ],
+      "by": "Operation CHARM",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Tune-up%20and%20Engine%20Performance%20Checks/Air%20Cleaner%20Housing/Service%20and%20Repair/Removing%20Intake%20Coupling%20From%20Intake%20Filter%20Housing/",
+      "kind": "guide",
+      "part": "intake",
+      "note": [
+        "Follow the large duct between the throttle and airbox. The small branch in the drawing goes to the breather.",
+        "Suivez la grosse durite entre papillon et boîte à air. La petite dérivation du schéma rejoint le reniflard."
+      ],
+      "src": "r50-workshop-248",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-guide-airbox",
+      "title": [
+        "Airbox fasteners and harness clips",
+        "Vis et attaches de faisceau de la boîte à air"
+      ],
+      "by": "Operation CHARM",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Maintenance/Tune-up%20and%20Engine%20Performance%20Checks/Air%20Cleaner%20Housing/Service%20and%20Repair/Removing%20and%20Installing%20Intake%20Filter%20Housing/",
+      "kind": "guide",
+      "part": "intake",
+      "note": [
+        "Use the numbered drawing to locate the harness clips before lifting the complete housing.",
+        "Repérez les attaches du faisceau sur le dessin numéroté avant de soulever la boîte complète."
+      ],
+      "src": "r50-workshop-247",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-guide-throttle",
+      "title": [
+        "Throttle body seal position",
+        "Emplacement du joint de boîtier papillon"
+      ],
+      "by": "Operation CHARM",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Powertrain%20Management/Fuel%20Delivery%20and%20Air%20Induction/Throttle%20Body/Service%20and%20Repair/",
+      "kind": "guide",
+      "part": "intake",
+      "note": [
+        "The final drawing locates the seal on the manifold side. The adaptation note concerns replacement of the throttle assembly.",
+        "Le dernier dessin situe le joint côté collecteur. La note d’adaptation concerne le remplacement du boîtier papillon."
+      ],
+      "src": "r50-workshop-1032-0",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-guide-oil",
+      "title": [
+        "Reading the Cooper dipstick",
+        "Lire la jauge d’huile de la Cooper"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=100",
+      "kind": "guide",
+      "part": "engine",
+      "note": [
+        "The 2004 handbook shows the dipstick marks. Read the adjoining page for topping up after measurement.",
+        "Le manuel de 2004 illustre les repères de la jauge. La page suivante décrit l’appoint après mesure."
+      ],
+      "src": "r50-handbook-100",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-coolant",
+      "title": [
+        "Cold coolant level and cap type",
+        "Niveau à froid et type de bouchon"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=102",
+      "kind": "guide",
+      "part": "cooling",
+      "note": [
+        "Look for the Cooper tank with a pull tab. The Cooper S instructions on the same page describe a different cap.",
+        "Repérez le vase à languette de la Cooper. Sur la même page, la Cooper S utilise un bouchon différent."
+      ],
+      "src": "r50-handbook-102",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-tank",
+      "title": [
+        "Expansion tank mounting points",
+        "Fixations du vase d’expansion"
+      ],
+      "by": "Operation CHARM",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Coolant%20Reservoir/Service%20and%20Repair/",
+      "kind": "guide",
+      "part": "cooling",
+      "note": [
+        "Identify the hose, retaining nut and lower mounts in the W10 drawing before lifting the tank.",
+        "Repérez la durite, l’écrou et les appuis inférieurs sur le schéma du W10 avant de lever le vase."
+      ],
+      "src": "r50-workshop-482-0",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-guide-tester",
+      "title": [
+        "Pressure tester connections",
+        "Branchement du contrôleur de pression"
+      ],
+      "by": "Operation CHARM",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Cooling%20System/Service%20and%20Repair/17%2000%20009%20Checking%20Coolant%20System%20For%20Leaks%20%28W10%29/",
+      "kind": "guide",
+      "part": "cooling",
+      "note": [
+        "Separate diagrams for the filler neck and the pressure cap. The two tests use different adapters and limits.",
+        "Les schémas distinguent le goulot de remplissage et le bouchon taré. Les adaptateurs et les limites diffèrent selon le test."
+      ],
+      "src": "r50-workshop-621",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-guide-strut",
+      "title": [
+        "Bonnet strut retaining spring",
+        "Ressort de retenue du vérin de capot"
+      ],
+      "by": "Operation CHARM",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Doors%2C%20Hood%20and%20Trunk/Hood/Hood%20Shock%20%2F%20Support/Service%20and%20Repair/",
+      "kind": "guide",
+      "part": "bonnet",
+      "note": [
+        "Check the spring position on the ball joint. Support the bonnet independently before releasing either end.",
+        "Repérez la position du ressort sur la rotule. Maintenez le capot avec un support indépendant avant de libérer une extrémité."
+      ],
+      "src": "r50-workshop-3041-0",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-guide-glass",
+      "title": [
+        "Mirror glass catches and mounting tabs",
+        "Clips et ergots de la glace de rétroviseur"
+      ],
+      "by": "Operation CHARM",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Body%20and%20Frame/Mirrors/Service%20and%20Repair/Replacing%20Mirror%20Glass/",
+      "kind": "guide",
+      "part": "doors",
+      "note": [
+        "The drawings show the glass release and the lugs on its back. Protect the short heater wires if fitted.",
+        "Les dessins indiquent comment déclipser la glace et montrent les ergots au dos. Préservez les fils courts du dégivrage si présent."
+      ],
+      "src": "r50-workshop-3332",
+      "conf": "specialist"
+    },
+    {
+      "id": "r50-guide-hatch",
+      "title": [
+        "Emergency hatch release ring",
+        "Anneau de déverrouillage de secours du hayon"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf#page=32",
+      "kind": "guide",
+      "part": "boot",
+      "note": [
+        "Use the hatchback drawing under the rear seat. The convertible section on the same page has a different release.",
+        "Consultez le dessin sous la banquette de la version à hayon. La section cabriolet de la même page décrit un autre mécanisme."
+      ],
+      "src": "r50-handbook-05-32",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-washer",
+      "title": [
+        "Windscreen and headlamp washers",
+        "Lave-glace et lave-phares"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf#page=110",
+      "kind": "guide",
+      "part": "glass",
+      "note": [
+        "The 2005 US handbook distinguishes the window washer reservoir from the optional headlamp washer supply.",
+        "Le manuel américain de 2005 distingue le réservoir de lave-glace de celui des lave-phares en option."
+      ],
+      "src": "r50-handbook-05-110",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-brake",
+      "title": [
+        "Brake fluid warning lamp and reservoir",
+        "Témoin de liquide de frein et réservoir"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf#page=113",
+      "kind": "guide",
+      "part": "brakes",
+      "note": [
+        "Compare the US warning symbols with your market’s handbook. A low reading needs investigation before further driving.",
+        "Comparez les témoins américains avec ceux du manuel de votre pays. Faites rechercher la cause d’un niveau bas avant de reprendre la route."
+      ],
+      "src": "r50-handbook-05-113",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-lamp-early",
+      "title": [
+        "Early headlamp and indicator access",
+        "Accès au phare et au clignotant des premières séries"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=114",
+      "kind": "guide",
+      "part": "lamps",
+      "note": [
+        "The 2004 handbook describes the wire retainer on an early halogen lamp. The front indicator has a separate holder.",
+        "Le manuel de 2004 décrit l’agrafe métallique des premiers phares halogènes. Le clignotant avant a son propre porte-ampoule."
+      ],
+      "src": "r50-handbook-114",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-lamp-late",
+      "title": [
+        "Later headlamp and indicator access",
+        "Accès au phare et au clignotant des dernières séries"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf#page=124",
+      "kind": "guide",
+      "part": "lamps",
+      "note": [
+        "The 2005 handbook describes the later clip fitting. Match the holder on the car before releasing the bulb.",
+        "Le manuel de 2005 présente le montage à clip plus récent. Comparez le porte-ampoule de la voiture avant toute dépose."
+      ],
+      "src": "r50-handbook-05-124",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-rear",
+      "title": [
+        "Later rear lamp bulb carrier",
+        "Platine des feux arrière des dernières séries"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf#page=125",
+      "kind": "guide",
+      "part": "lamps",
+      "note": [
+        "The 2005 US drawing marks the connector and the clips on the carrier. Bulb locations vary by year and market.",
+        "Sur le dessin américain de 2005, repérez la prise et les clips de la platine. L’emplacement des ampoules varie selon l’année et le marché."
+      ],
+      "src": "r50-handbook-05-125",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-reverse",
+      "title": [
+        "Early rear light and bumper reversing lamp",
+        "Premiers feux arrière et feu de recul du pare-chocs"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=116",
+      "kind": "guide",
+      "part": "lamps",
+      "note": [
+        "The 2004 US handbook describes bumper access for cars with a compact spare. Other equipment may require workshop access.",
+        "Le manuel américain de 2004 décrit l’accès par le pare-chocs avec la roue galette. Un autre équipement peut imposer un passage en atelier."
+      ],
+      "src": "r50-handbook-116",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-spare",
+      "title": [
+        "Spare wheel lifting handle and springs",
+        "Poignée de levage et ressorts de la roue de secours"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=120",
+      "kind": "guide",
+      "part": "wheels",
+      "note": [
+        "The 2004 handbook shows how the carrier releases. Begin on the preceding page for tool access and precautions.",
+        "Le manuel de 2004 illustre le déverrouillage du support. Commencez à la page précédente pour les outils et les précautions."
+      ],
+      "src": "r50-handbook-120",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-jack",
+      "title": [
+        "Positioning the emergency jack",
+        "Mettre en place le cric de secours"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf#page=130",
+      "kind": "guide",
+      "part": "wheels",
+      "note": [
+        "Use the jacking point drawing with the factory wheel kit. Never work underneath a vehicle held by its jack.",
+        "Utilisez le schéma du point de levage avec l’outillage de bord d’origine. Ne passez jamais sous un véhicule tenu par son cric."
+      ],
+      "src": "r50-handbook-05-130",
+      "conf": "official"
+    },
+    {
+      "id": "r50-guide-battery",
+      "title": [
+        "Jump lead sequence for the Cooper",
+        "Ordre de branchement des câbles sur la Cooper"
+      ],
+      "by": "MINI USA",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=128",
+      "kind": "guide",
+      "part": "battery",
+      "note": [
+        "Begin on page 126 of the 2004 handbook. The following page labels the illustrated remote terminal as Cooper S equipment.",
+        "Commencez à la page 126 du manuel de 2004. À la page suivante, la borne déportée illustrée est celle de la Cooper S."
+      ],
+      "src": "r50-handbook-128",
+      "conf": "official"
+    }
+  ],
+  "links": {
+    "coil-pack": [
+      "r50-video-coil",
+      "r50-video-coil-fr"
+    ],
+    "ignition-lead": [
+      "r50-video-leads"
+    ],
+    "spark-plugs": [
+      "r50-video-spark"
+    ],
+    "cam-cover-seal": [
+      "r50-video-cover"
+    ],
+    "alternator-belt": [
+      "r50-video-belt"
+    ],
+    "thermostat": [
+      "r50-video-thermostat",
+      "r50-guide-airbox",
+      "r50-guide-tester"
+    ],
+    "lambda-sensor": [
+      "r50-video-upstream",
+      "r50-video-downstream"
+    ],
+    "early-gear-oil": [
+      "r50-video-manual"
+    ],
+    "front-pads": [
+      "r50-video-pads",
+      "r50-video-wear",
+      "r50-video-pads-fr"
+    ],
+    "front-light": [
+      "r50-video-dipped",
+      "r50-video-main-beam",
+      "r50-guide-lamp-early",
+      "r50-guide-lamp-late"
+    ],
+    "tail-unit": [
+      "r50-video-tail"
+    ],
+    "fog-light": [
+      "r50-video-liner"
+    ],
+    "power-windows": [
+      "r50-video-window"
+    ],
+    "sunroof-emergency": [
+      "r50-video-sunroof"
+    ],
+    "door-mirror": [
+      "r50-video-mirror"
+    ],
+    "obd-scan": [
+      "r50-video-obd"
+    ],
+    "fuse": [
+      "r50-video-fuses"
+    ],
+    "tyre-monitor": [
+      "r50-video-monitor"
+    ],
+    "spare-release": [
+      "r50-video-spare",
+      "r50-guide-spare"
+    ],
+    "rear-release": [
+      "r50-video-hatch-switch",
+      "r50-guide-hatch"
+    ],
+    "intake-duct": [
+      "r50-guide-duct"
+    ],
+    "airbox-housing": [
+      "r50-guide-airbox"
+    ],
+    "throttle-seal": [
+      "r50-guide-throttle"
+    ],
+    "oil-level": [
+      "r50-guide-oil"
+    ],
+    "coolant-level": [
+      "r50-guide-coolant"
+    ],
+    "expansion-tank": [
+      "r50-guide-tank"
+    ],
+    "cooling-test": [
+      "r50-guide-tester"
+    ],
+    "bonnet-strut": [
+      "r50-guide-strut"
+    ],
+    "mirror-glass": [
+      "r50-guide-glass"
+    ],
+    "washer-top-up": [
+      "r50-guide-washer"
+    ],
+    "brake-warning": [
+      "r50-guide-brake"
+    ],
+    "front-indicator": [
+      "r50-guide-lamp-early",
+      "r50-guide-lamp-late"
+    ],
+    "rear-bulb": [
+      "r50-guide-rear",
+      "r50-guide-reverse"
+    ],
+    "early-reverse-lamp": [
+      "r50-guide-reverse"
+    ],
+    "wheel-change": [
+      "r50-guide-spare",
+      "r50-guide-jack"
+    ],
+    "jump-start": [
+      "r50-guide-battery"
+    ]
+  }
+}

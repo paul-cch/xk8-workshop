@@ -1,7 +1,10 @@
+import {handsFree} from '../ui/handsfree.js';
+import {reference} from './reference.js';
+import {supplies} from './supplies.js';
 import {N, t, fold, isFrench} from '../i18n.js';
 import {shareCard} from '../mobile.js';
 import {fill, h, seg, toast} from '../ui/widgets.js';
-import {checkKey, edition, partLabel, words} from './catalogue.js';
+import {checkKey, edition, partLabel, words, parentPart, childrenFor, systemLabel} from './catalogue.js';
 
 const fields = {
   layout: N('Layout'), displacement: N('Displacement'), cylinders: N('Cylinders'), power: N('Power'),
@@ -25,7 +28,7 @@ function valueFor({key, value}) {
   return Math.round(value * 1000).toLocaleString(isFrench() ? 'fr-FR' : 'en-GB') + ' mm';
 }
 
-export async function resources(app, go) {
+export async function resources(app, go, inspect, scope) {
   const {pack, storage} = app;
   const {jobs, tutorials, specs} = pack;
   const label = (part) => partLabel(pack, part);
@@ -47,8 +50,10 @@ export async function resources(app, go) {
   const progress = (job) => job.steps.filter((_, i) => checked.has(stepId(job, i))).length + ' / ' + job.steps.length;
   const source = (record) => {
     const ref = pack.sources[record.src];
-    return h('a.g-source', away(ref.url), [t(levels[record.conf]), ' · ', ref.title, ' ↗']);
+    return h('a.g-source', away(ref.url), [record.conf && [t(levels[record.conf]), ' · '], ref.title, ' ↗']);
   };
+  const shopping = await supplies(app);
+  const referenceBook = reference(app, go, source, shopping);
   const jobRow = (job) => linkRow(words(job.title), progress(job), () => go('jobs', job.id), {job: job.id});
   const tutorial = (item) => h('a.g-tutorial', {...away(item.url), dataset: {kind: item.kind}}, [
     h('span.g-by', [(film(item) ? t('Video') : t('Guide')), ' · ', item.by]),
@@ -60,37 +65,96 @@ export async function resources(app, go) {
     const ref = pack.sources[job.src];
     return h('article.ws-card', [
       h('h1', [pack.name, ' · ', words(job.title)]), h('p', [titleLine(), ' · ', edition(pack)]),
-      h('h2', [t('Checklist'), ' · ', progress(job)]),
+      scope() && h('p', scope()), h('h2', [t('Checklist'), ' · ', progress(job)]),
       h('ol', job.steps.map((step, i) => h('li', [(checked.has(stepId(job, i)) ? '[x] ' : '[  ] '), words(step)]))),
-      h('h2', t('Sources')), h('p', [ref.title, ' · ', ref.url]),
+      job.tools.length > 0 && [h('h2', t('Tools')), h('ul', job.tools.map((x) => h('li', words(x))))],
+      h('h2', t('Sources')), jobSources(job).map((x) => {
+        const item = pack.sources[x.src];
+        return h('p', [item.title, ' · ', item.url]);
+      }),
       refs(job).filter((r) => r.url !== ref.url).map((r) => h('p', [words(r.title), ' · ', r.url])),
       h('h2', t('Before you start')), h('p', t(app.disclaimer)),
     ]);
   }
-  function jobDetail(job) {
+  function checklist(job, i, status) {
+    const id = stepId(job, i);
+    return h('label.g-step', [
+      h('input', {type: 'checkbox', disabled: !canWrite, checked: checked.has(id), onchange: async (e) => {
+        if (!canWrite) return;
+        const box = e.target, done = box.checked;
+        if (done) checked.add(id); else checked.delete(id);
+        status.textContent = progress(job);
+        try { await storage.setItem(key, JSON.stringify([...checked])); }
+        catch {
+          if (checked.has(id) === done) {
+            if (done) checked.delete(id); else checked.add(id);
+            box.checked = !done;
+            status.textContent = progress(job);
+          }
+          toast(t('Progress could not be saved on this device.'));
+        }
+      }}), h('span', words(job.steps[i])),
+    ]);
+  }
+  const jobSources = (job) => [job, ...(job.relatedSources ?? []).map((src) => ({src}))];
+  const materials = (job) => job.tools.length > 0 && [h('h3', t('Tools')),
+    h('ul.g-kit', job.tools.map((pair) => h('li', words(pair)))), shopping.tools(job)];
+  function guided(job, i, status) {
+    const id = job.stepParts[i], step = checklist(job, i, status), last = job.steps.length - 1;
+    const show = (n) => go('jobs', job.id, true, n + 1);
+    const say = () => words(job.steps[i]);
+    const voice = button(t('Hands-free'), () => handsFree.toggle(), 'btn', {'aria-pressed': String(handsFree.on)});
+    const next = () => { if (i < last) show(i + 1); };
+    handsFree.use({
+      back: () => { if (i) show(i - 1); },
+      next, repeat: () => handsFree.say(say()),
+      done: () => { const box = step.querySelector('input'); if (!box.checked) box.click(); },
+      torque: () => handsFree.say(/\bNm\b/.test(say()) ? say() : t('Check the tightening sequence and source in Specs.')),
+      changed: () => voice.setAttribute('aria-pressed', String(handsFree.on)),
+    });
+    handsFree.read([pack.id, job.id, i, isFrench()].join('/'), say());
+    return [
+      button('‹ ' + words(job.title), () => go('jobs', job.id), 'g-back'),
+      h('div.g-tools', [h('strong', t('Step {n} of {total}', {n: i + 1, total: last + 1})), status]),
+      step,
+      h('div.g-actions', [button(t('Previous step'), () => show(i - 1), 'btn', {disabled: !i}),
+        button(i === last ? t('Checklist') : t('Next step'), i === last ? () => go('jobs', job.id) : next,
+          'g-primary', {dataset: {fk: 'next'}})]),
+      h('div.g-actions', [voice, inspect(id)]),
+      linkRow(label(id), t('Parts'), () => go('parts', id), {part: id}),
+      referenceBook.related(id), materials(job), jobSources(job).map(source),
+      refs(job).length > 0 && [h('h3', t('Tutorials')), online(), refs(job).map(tutorial)],
+    ];
+  }
+  function jobDetail(job, step) {
     const status = h('span.g-progress', {role: 'status'}, progress(job));
-    return [button('‹ ' + t('Jobs'), () => go('jobs'), 'g-back'), heading(words(job.title)),
-      !canWrite && h('p.g-hint', {role: 'status'}, t('Could not load progress. Reopen the app to edit this checklist.')),
+    const readError = !canWrite && h('p.g-hint', {role: 'status'}, t('Could not load progress. Reopen the app to edit this checklist.'));
+    const mismatch = scope() && hint(scope());
+    if (step) return [readError, mismatch, guided(job, step - 1, status)];
+    const first = job.steps.findIndex((_, i) => !checked.has(stepId(job, i)));
+    return [button('‹ ' + t('Jobs'), () => go('jobs'), 'g-back'), heading(words(job.title)), readError, mismatch,
       h('div.g-tools', [status, button(t('Share PDF'), async () => {
         try { await shareCard(card(job)); } catch { toast(t('Could not share the job card.')); }
       }, 'g-action', {dataset: {fk: 'pdf'}})]),
-      h('ol', job.steps.map((step, i) => {
-        const id = stepId(job, i);
-        return h('li', h('label.g-step', [
-          h('input', {type: 'checkbox', disabled: !canWrite, checked: checked.has(id), onchange: async (e) => {
-            if (!canWrite) return;
-            if (e.target.checked) checked.add(id); else checked.delete(id);
-            status.textContent = progress(job);
-            try { await storage.setItem(key, JSON.stringify([...checked])); }
-            catch { toast(t('Progress could not be saved on this device.')); }
-          }}), h('span', words(step)),
-        ]));
-      })),
-      source(job), linkRow(label(job.part), t('Parts'), () => go('parts', job.part), {part: job.part}),
-      h('h3', t('Tutorials')), online(), refs(job).map(tutorial)];
+      button(first > 0 ? t('Resume job') : t('Start the job'), () => go('jobs', job.id, true, Math.max(first, 0) + 1), 'g-primary', {dataset: {fk: 'start'}}),
+      materials(job), h('ol.g-checks', job.steps.map((_, i) => h('li', [checklist(job, i, status),
+        button(label(job.stepParts[i]) + ' ›', () => go('jobs', job.id, true, i + 1), 'g-part-step')]))),
+      jobSources(job).map(source), linkRow(label(job.part), t('Parts'), () => go('parts', job.part), {part: job.part}),
+      refs(job).length > 0 && [h('h3', t('Tutorials')), online(), refs(job).map(tutorial)]];
   }
 
-  function tutorialList() {
+  function jobList() {
+    const rows = h('div');
+    const input = h('input.g-search', {type: 'search', placeholder: t('Search jobs'), 'aria-label': t('Search jobs'), oninput: update});
+    function update() {
+      const q = fold(input.value).trim();
+      const hits = jobs.filter((j) => fold([words(j.title), label(j.part), ...j.stepParts.map(label), ...j.tools.map(words)].join(' ')).includes(q));
+      fill(rows, hits.length ? hits.map(jobRow) : hint(t('No matches')));
+    }
+    update();
+    return [heading(t('Jobs')), input, hint(t(app.disclaimer)), rows];
+  }
+  function tutorialList(selected) {
     const results = h('div.g-results');
     const count = h('p.g-hint', {role: 'status'});
     let kind = 'all';
@@ -109,14 +173,21 @@ export async function resources(app, go) {
       {value: 'all', label: t('All')}, {value: 'video', label: t('Videos')}, {value: 'guide', label: t('Guides')}, {value: 'manual', label: t('Workshop references')},
     ], onChange: (v) => { kind = v; update(); }});
     filters.classList.add('g-filters');
+    const hit = selected && [...tutorials, ...pack.manuals].find((x) => x.id === selected);
+    if (hit) input.value = words(hit.title);
     update();
     return [heading(t('Tutorials')), input, filters, count, online(), results];
   }
   function partDetail(id) {
-    const relatedJobs = jobs.filter((job) => job.part === id);
-    const related = tutorials.filter((x) => x.part === id);
-    const manuals = pack.manuals.filter((x) => x.part === id);
-    return [button('‹ ' + t('Parts'), () => go('parts'), 'g-back'), heading(label(id)),
+    const parent = parentPart(id), children = childrenFor(pack, id);
+    const relatedJobs = jobs.filter((job) => job.part === id || job.stepParts.includes(id) || parentPart(job.part) === id);
+    const related = tutorials.filter((x) => x.part === id || x.part === parent);
+    const manuals = pack.manuals.filter((x) => x.part === id || x.part === parent);
+    return [button('‹ ' + t('Parts'), () => go('parts'), 'g-back'), heading(label(id)), inspect(id),
+      parent !== id && linkRow(systemLabel(pack, parent), t('Assembly'), () => go('parts', parent)),
+      referenceBook.related(id),
+      children.length > 0 && h('details.g-box', [h('summary', [t('Parts'), ' · ', children.length]),
+        children.map((child) => linkRow(label(child), null, () => go('parts', child), {part: child}))]),
       relatedJobs.length > 0 && [h('h3', t('Jobs')), relatedJobs.map(jobRow)],
       related.length > 0 && [h('h3', t('Tutorials')), online(), related.map(tutorial)],
       manuals.length > 0 && [h('h3', t('Workshop references')), manuals.map((x) => h('a.g-tutorial', {...away(x.url)}, [h('strong', words(x.title)), h('span', t('Archived {year} workshop reference. Confirm applicability before using the linked instructions.', {year: x.year}))]))],
@@ -131,5 +202,5 @@ export async function resources(app, go) {
         h('dt', t(fields[s.key])), h('dd', valueFor(s)), h('dd', source(s)),
       ])))];
   }
-  return {partDetail, jobDetail, tutorialList, specList, jobRow};
+  return {partDetail, jobDetail, tutorialList, jobList, source, list: shopping.list, specList: (id) => referenceBook.catalogue(specList, id)};
 }

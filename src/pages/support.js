@@ -7,7 +7,7 @@ import {DISCLAIMER} from './site.js';
 export const SUPPORT = {
   title: N('Help and contact'),
   blocks: [
-    ['p', N('{app} is a free 3D workshop guide for your phone. Tap the car at the top to switch between the Jaguar XK8 or XKR, MINI Cooper R50 and Porsche 911 Carrera 996.1. Diagnostics, torque tables and the service planner are specific to the Jaguar.')],
+    ['p', N('{app} is a free 3D workshop guide for your phone. Tap the car at the top to switch between the Jaguar XK8 or XKR, MINI Cooper R50 and Porsche 911 Carrera 996.1. Select a part, work through a job or check service dates. The available procedures and specifications depend on the car.')],
 
     ['h', N('Common questions')],
     ['ul', [

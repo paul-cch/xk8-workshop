@@ -121,8 +121,8 @@
       "url": "https://www.youtube.com/watch?v=rTi_l-RuPSw"
     },
     "service-book": {
-      "title": "MINI USA · 2004 Service and Warranty Information · pp. 5–9",
-      "url": "https://device.report/m/6f8354104737b2da2188ce6a190c966b8ed229e62788b4aba5b39030ddb2bb23.pdf"
+      "title": "BMW NA · MINI Service and Warranty Information 2004 · MD20-026 · pp. 3–9",
+      "url": "https://device.report/m/6f8354104737b2da2188ce6a190c966b8ed229e62788b4aba5b39030ddb2bb23.pdf#page=5"
     },
     "manual-oil-filter": {
       "title": "Operation CHARM · 2004 MINI Cooper · Oil Filter",
@@ -395,6 +395,10 @@
     "manual-compressor-hvac": {
       "title": "Operation CHARM · 2004 MINI Cooper · Compressor HVAC",
       "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Compressor%20HVAC/Service%20and%20Repair/Instructions%20For%20Compressor%20Replacement/"
+    },
+    "manual-transmission": {
+      "title": "MINI USA · 2003 Cooper, §7, p. 15 · R65",
+      "url": "https://www.press.bmwgroup.com/usa/article/attachment/T0018281EN_US/36007#page=15"
     }
   },
   "specs": [
@@ -927,7 +931,15 @@
         "bonnet-release"
       ],
       "src": "engine-map",
-      "conf": "official"
+      "conf": "official",
+      "stepParts": [
+        "engine",
+        "bonnet-catch",
+        "dipstick",
+        "washer",
+        "bonnet-catch"
+      ],
+      "tools": []
     },
     {
       "id": "front-wipers",
@@ -963,7 +975,15 @@
         "haynes-wipers"
       ],
       "src": "blade-diagrams",
-      "conf": "official"
+      "conf": "official",
+      "stepParts": [
+        "wiper-stalk",
+        "wiper",
+        "wiper",
+        "wiper",
+        "windscreen"
+      ],
+      "tools": []
     },
     {
       "id": "rear-blade",
@@ -995,7 +1015,14 @@
         "late-rear-wiper"
       ],
       "src": "blade-diagrams",
-      "conf": "official"
+      "conf": "official",
+      "stepParts": [
+        "boot",
+        "wiper",
+        "wiper",
+        "rear-window"
+      ],
+      "tools": []
     },
     {
       "id": "cabin-filter",
@@ -1033,7 +1060,20 @@
         "cabin-four-clips"
       ],
       "src": "cabin-photos",
-      "conf": "community"
+      "conf": "community",
+      "stepParts": [
+        "interior",
+        "cabin-filter",
+        "cabin-filter",
+        "cabin-filter",
+        "interior"
+      ],
+      "tools": [
+        [
+          "Torch",
+          "Lampe de poche"
+        ]
+      ]
     },
     {
       "id": "intake-filter",
@@ -1071,7 +1111,20 @@
         "engine-map"
       ],
       "src": "airbox-trq",
-      "conf": "specialist"
+      "conf": "specialist",
+      "stepParts": [
+        "intake-hose",
+        "air-lid",
+        "air-filter",
+        "air-filter",
+        "air-lid"
+      ],
+      "tools": [
+        [
+          "Driver matched to the lid screws",
+          "Tournevis adapté aux vis du couvercle"
+        ]
+      ]
     },
     {
       "id": "plate-light",
@@ -1079,7 +1132,7 @@
         "Check the number plate lights",
         "Contrôler l’éclairage de plaque"
       ],
-      "part": "lamps",
+      "part": "plate-light",
       "steps": [
         [
           "Park safely, leave the engine off and switch on the sidelights. Stand behind the stationary car.",
@@ -1099,7 +1152,13 @@
         "plate-bulb"
       ],
       "src": "plate-diagram",
-      "conf": "official"
+      "conf": "official",
+      "stepParts": [
+        "plate-light",
+        "plate-light",
+        "plate-light"
+      ],
+      "tools": []
     },
     {
       "id": "parcel-shelf",
@@ -1130,14 +1189,22 @@
         "shelf-diagram"
       ],
       "src": "shelf-diagram",
-      "conf": "official"
+      "conf": "official",
+      "stepParts": [
+        "boot",
+        "boot",
+        "luggage-floor",
+        "boot"
+      ],
+      "tools": []
     }
   ],
   "gaps": [
     "Dimensions are for the US 2004 Cooper hatchback. The 2005 US handbook lists a length of 3.635 m. Wheel options and regional equipment vary.",
     "The rear wiper arm, filter fasteners and replacement lamps can differ on individual cars. Match the installed fitting before ordering.",
     "Videos are selected by title and publisher description. YouTube confirmed the links and channels, but the footage has not been reviewed.",
-    "Workshop reference directory and code index are from an archived 2004 edition. Cross-model content exists in the archive. Confirm engine, transmission and ECU before applying any procedure. Reference links are online, and are not offline repair instructions."
+    "Workshop reference directory and code index are from an archived 2004 edition. Cross-model content exists in the archive. Confirm engine, transmission and ECU before applying any procedure. Reference links are online, and are not offline repair instructions.",
+    "Run uses one reference manual transmission and nominal driven tyre diameter. The range slider is illustrative. No clutch slip, tyre deflection or aerodynamic load is modelled."
   ],
   "manuals": [
     {
@@ -2885,8 +2952,8 @@
   ],
   "referenceYear": 2004,
   "serviceScope": [
-    "2004 US service booklet. Oil Service and Inspections follow the service indicator. Confirm other model years and markets in the vehicle’s booklet.",
-    "Carnet américain de 2004. Vidange et inspections selon l’indicateur de maintenance. Pour les autres millésimes et marchés, consultez le carnet de la voiture."
+    "2004 US service booklet. Oil Service and Inspections follow the indicator. US model years 2003 and 2005 use their own maintenance booklets. Check dates and intervals for other years and markets.",
+    "Carnet américain de 2004. Vidange et inspections selon l’indicateur. Les millésimes américains 2003 et 2005 suivent leur propre carnet. Vérifiez les dates et les intervalles pour les autres millésimes et marchés."
   ],
   "service": [
     {
@@ -2960,5 +3027,31 @@
       "conf": "official"
     }
   ],
-  "manualPublisher": "Operation CHARM"
+  "manualPublisher": "Operation CHARM",
+  "engineMotion": {
+    "strokeMm": 85.8,
+    "boreMm": 77,
+    "src": "motor",
+    "conf": "official"
+  },
+  "transmission": {
+    "name": "R65 5C39 · 2003",
+    "ratios": [
+      3.417,
+      1.947,
+      1.333,
+      1.054,
+      0.846
+    ],
+    "finalDrive": 3.94,
+    "src": "manual-transmission",
+    "conf": "official"
+  },
+  "drivenTyre": {
+    "widthMm": 175,
+    "aspect": 65,
+    "rimIn": 15,
+    "src": "base",
+    "conf": "specialist"
+  }
 }

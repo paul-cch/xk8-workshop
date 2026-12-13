@@ -126,7 +126,13 @@ export function buildBody(spec, add) {
       }));
       line('body', blue, sample(36, under), .006);
       const foot = u => mix(a * (axle + arch), a > 0 ? 2.18 : -2.25, u);
-      put('body', blue, grid(seg(24), seg(24), (u, v) => side(foot(u), v)));
+      // Keep the bumper return attached to its face all the way to the wheel cutout.
+      const corner = (u, v, lower) => {
+        const x = foot(u), seam = Math.min(shape(x, 1), a > 0 ? .472 : .61);
+        return flank(x, lower ? mix(seam, shape(x, 6), v) : mix(shape(x, 1), seam, v ** 1.65));
+      };
+      put('body', blue, grid(seg(24), seg(14), (u, v) => corner(u, v, false)));
+      put(a > 0 ? 'front-bumper' : 'rear-bumper', blue, grid(seg(24), seg(10), (u, v) => corner(u, v, true)));
     }
     const doorBottom = .906;
     for (const [id, left, right] of [
@@ -137,15 +143,15 @@ export function buildBody(spec, add) {
       const panel = (u, v) => side(mix(left(v), right(v), u), v);
       if (id === 'doors') {
         put(id, blue, grid(seg(28), seg(25), (u, v) => panel(u, v * doorBottom)));
-        put('body', blue, grid(seg(28), 4, (u, v) => panel(u, mix(doorBottom, 1, v))));
+        put('sill-cover', blue, grid(seg(28), 4, (u, v) => panel(u, mix(doorBottom, 1, v))));
       } else put(id, blue, grid(seg(10), seg(28), panel));
     }
     for (const lead of [false, true]) {
       line('doors', seal, sample(25, v => side(edge(v * doorBottom, lead), v * doorBottom)));
     }
     const rocker = u => mix(-axle + arch, axle - arch, u);
-    line('body', dark, sample(18, u => flank(rocker(u), .258)));
-    line('body', blue, sample(18, u => flank(rocker(u), .189)), .021);
+    line('sill-cover', dark, sample(18, u => flank(rocker(u), .258)));
+    line('sill-cover', blue, sample(18, u => flank(rocker(u), .189)), .021);
 
     // A single crown passes through the head and tail of the fastback. The edge
     // of each piece of glazing uses exactly the same sections as its surround.
@@ -157,21 +163,32 @@ export function buildBody(spec, add) {
       return [x, mix(shape(x, 4), railY(x), u ** 2.7), s * u * shape(x, 5)];
     }
     for (const [lo, hi, mat] of [[back, -.767, glass], [-.767, .062, blue], [.062, front, glass]]) {
-      const id = mat === glass ? 'glass' : 'body';
+      const id = mat === blue ? 'roof-panel' : lo === back ? 'rear-window' : 'windscreen';
       put(id, mat, grid(seg(24), seg(12), (u, v) => crown(mix(lo, hi, u), v)));
       if (mat === glass) {
-        for (const x of [lo, hi]) line(id, seal, sample(14, u => crown(x, u)), .009);
-        line(id, seal, sample(22, u => crown(mix(lo, hi, u), 1)), .012);
+        const surround = lo === back ? 'rear-window-seal' : 'screen-seal';
+        for (const x of [lo, hi]) line(surround, seal, sample(14, u => crown(x, u)), .009);
+        line(surround, seal, sample(22, u => crown(mix(lo, hi, u), 1)), .012);
       }
     }
+    // The two halves of each heater trace meet on the centreline.
+    const trace = (x, u) => {
+      const p = crown(x, u);
+      p[1] -= .002;
+      return p;
+    };
+    for (let i = 0; i < 12; i++) {
+      line('rear-demister', dark, sample(12, u => trace(-1.451 + i * .055, u * .914)), .00065);
+    }
+    line('rear-demister', dark, sample(12, t => trace(-1.47 + t * .644, .914)), .002);
     // Parked wipers lie on the curved glass at the base of the windscreen.
     const blade = u => {
       const p = crown(.693 - .037 * u, .037 + .877 * u);
       p[1] += .009;
       return p;
     };
-    line('glass', seal, sample(15, blade), .008);
-    line('glass', dark, [crown(front, s > 0 ? .149 : .848), blade(.49)], .005);
+    line('wiper', seal, sample(15, blade), .008);
+    line('wiper', dark, [crown(front, s > 0 ? .149 : .848), blade(.49)], .005);
     const quarter = profile([
       [-1.29, .91, .91], [-1.2, .896, .939], [-.96, .877, 1.005],
       [-.666, .873, 1.115], [-.36, .871, 1.186], [-.151, .87, 1.198],
@@ -190,13 +207,14 @@ export function buildBody(spec, add) {
       const pane = (x, v) => windowSide(x, mix(quarter(x, 1), quarter(x, 2), v));
       const xAt = u => mix(lo, hi, u);
       const n = seg(lo === -.568 ? 4 : 28);
-      put('glass', lo === -.568 ? seal : glass, grid(n, seg(12), (u, v) => pane(xAt(u), v)));
+      const id = lo === -.568 ? 'glass' : lo < -.568 ? 'quarter-glass' : 'door-glass';
+      put(id, lo === -.568 ? seal : glass, grid(n, seg(12), (u, v) => pane(xAt(u), v)));
       for (const k of [0, 1]) {
         put('body', blue, grid(n, 5, (u, v) => {
           const x = xAt(u);
           return windowSide(x, mix(skin(x, k)[1], quarter(x, k + 1), v));
         }));
-        line('glass', seal, sample(24, u => pane(xAt(u), k)), k ? .012 : .008);
+        line(k ? 'glass' : 'waist-seal', seal, sample(24, u => pane(xAt(u), k)), k ? .012 : .008);
       }
     }
 
@@ -237,7 +255,7 @@ export function buildBody(spec, add) {
       return p;
     }
     for (const x of [-2.25, 2.18]) {
-      put('body', blue, grid(seg(24), seg(24), (u, v) => {
+      put(x > 0 ? 'front-bumper' : 'rear-bumper', blue, grid(seg(24), seg(24), (u, v) => {
         const [, y, z] = side(x, v);
         const height = y + (deck(x, u * shape(x, 2))[1] - shape(x, 1)) * (1 - v);
         const p = face(x, height, abs(z) * u);
@@ -247,18 +265,18 @@ export function buildBody(spec, add) {
     }
     // Return each lower edge under the bumper. The dark valance stops either
     // side of the twin exhaust outlets.
-    put('body', dark, grid(32, 5, (u, v) => {
+    put('rear-valance', dark, grid(32, 5, (u, v) => {
       const z = .623 * u, cutout = smooth((.094 - abs(z - .505)) / .037);
       const drop = .091 * (1 - cutout) * (1 - smooth((z - .562) / .061));
       return face(-2.25, .269 - v * drop, z, -.005 - .008 * v);
     }));
-    put('body', dark, grid(seg(20), 5, (u, v) => {
+    put('front-valance', dark, grid(seg(20), 5, (u, v) => {
       const z = .642 * u;
       const [x, y] = face(2.18, .25, z);
       return [x - .326 * v, y - .029 * v, z * s];
     }));
-    line('body', blue, sample(26, u => face(2.18, .241, .641 * u)), .013);
-    line('body', blue, sample(26, u => face(-2.25, .303, .635 * u)), .009);
+    line('front-valance', blue, sample(26, u => face(2.18, .241, .641 * u)), .013);
+    line('rear-valance', blue, sample(26, u => face(-2.25, .303, .635 * u)), .009);
 
     // Twin low outboard radiator intakes and their horizontal fins.
     const scoop = (u, v, d = .009) => {
@@ -289,10 +307,10 @@ export function buildBody(spec, add) {
       const x = 1.659 + .451 * (.5 - .5 * cos(PI * u));
       return eye(x, mix(outline(x, 1), outline(x, 2), v), depth);
     };
-    put('lamps', chrome, grid(seg(36), seg(14), (u, v) => reflector(u, v)));
-    for (const v of [0, 1]) line('lamps', seal, sample(30, u => reflector(u, v)), .006);
-    function inset(mat, x, z, a, b, d) {
-      put('lamps', mat, grid(seg(30), 5, (u, v) =>
+    put('headlight', chrome, grid(seg(36), seg(14), (u, v) => reflector(u, v)));
+    for (const v of [0, 1]) line('headlight-seal', seal, sample(30, u => reflector(u, v)), .006);
+    function inset(mat, x, z, a, b, d, id = 'headlight') {
+      put(id, mat, grid(seg(30), 5, (u, v) =>
         eye(x + a * v * cos(2 * PI * u), z + b * v * sin(2 * PI * u), d + .009 * (1 - v * v))));
     }
     inset(dark, 1.845, .58, .156, .098, .016);
@@ -300,11 +318,15 @@ export function buildBody(spec, add) {
     inset(dark, 1.834, .578, .099, .078, .031);
     inset(lens, 1.834, .578, .089, .07, .035);
     inset(chrome, 1.833, .577, .046, .04, .044);
-    inset(dark, 1.976, .443, .061, .046, .016);
-    inset(chrome, 1.976, .443, .053, .042, .021);
+    inset(dark, 1.976, .443, .061, .046, .016, 'fog-light');
+    inset(chrome, 1.976, .443, .053, .042, .021, 'fog-light');
     put('lamps', amber, grid(seg(18), seg(10), (u, v) => reflector(.697 + .274 * u, .033 + .91 * v, .023)));
     line('lamps', dark, sample(14, u => reflector(.696, u, .025)), .003);
-    line('lamps', amber, sample(9, u => flank(1.55 + .165 * u, .569)), .015);
+    line('repeater-lamp', amber, sample(9, u => flank(1.55 + .165 * u, .569)), .015);
+    submit('headlight');
+    submit('headlight-seal');
+    submit('fog-light');
+    submit('repeater-lamp');
     submit('lamps');
     const rearLamp = (u, v, d = .008) => {
       const h = Math.sqrt(Math.max(0, 1 - (2 * u - 1) ** 8));
@@ -314,12 +336,17 @@ export function buildBody(spec, add) {
       if (u <= .75) return [a - d * t, b, c + d * s];
       return face(-2.25, y, mix(abs(c) + d, .421 + .01 * v, (u - .75) * 4), d);
     };
-    put('lamps', red, grid(40, 10, (u, v) => rearLamp(u, 2 * v - 1)));
-    for (const v of [-1, 1]) line('lamps', seal, sample(32, u => rearLamp(u, v)), .005);
-    put('lamps', lens, grid(32, 3, (u, v) => rearLamp(.11 + .8 * u, .245 + .462 * v, .015)));
+    put('tail-light', red, grid(40, 10, (u, v) => rearLamp(u, 2 * v - 1)));
+    for (const v of [-1, 1]) line('tail-seal', seal, sample(32, u => rearLamp(u, v)), .005);
+    put('tail-light', lens, grid(32, 3, (u, v) => rearLamp(.11 + .8 * u, .245 + .462 * v, .015)));
     line('body', dark, sample(24, u => flank(-1.477 - .748 * u, .61)), .0025);
-    submit('lamps');
+    submit('tail-light');
+    submit('tail-seal');
 
+    // One high-level lamp at the foot of the glass, another under the retractable spoiler.
+    line('high-stop', seal, sample(12, v => deck(-1.566, v * .228, .005)), .016);
+    line('high-stop', red, sample(12, v => deck(-1.574, v * .222, .014)), .011);
+    line('high-stop', red, sample(12, v => deck(-1.918, v * .222, -.022)), .012);
     // The fine slats travel with the opening rear engine cover.
     put('boot', seal, grid(16, 12, (u, v) => deck(-1.909 + .305 * u, .448 * v, .006)));
     for (let i = 0; i < 9; i++) {
@@ -329,23 +356,33 @@ export function buildBody(spec, add) {
     line('boot', blue, sample(15, v => deck(-1.921, v * .47, .013)), .014);
 
     // Pedestal mirror, recessed door pull and filler flap.
-    line('doors', seal, [[.43, .874, s * .727], [.387, .922, s * .812], [.339, .927, s * .871]], .027);
-    oval('doors', blue, [.329, .939, s * .879], [.086, .063, .115]);
-    oval('doors', seal, [.275, .94, s * .885], [.037, .055, .105]);
-    oval('doors', chrome, [.261, .941, s * .887], [.029, .048, .094]);
-    oval('doors', dark, flank(-.441, .71), [.099, .033, .012]);
-    oval('doors', blue, [-.437, .721, s * .847], [.084, .021, .017]);
-    submit('doors');
-    if (s > 0) line('body', dark, sample(32, u => flank(1.004 + .107 * cos(2 * PI * u), .784 + .046 * sin(2 * PI * u))).slice(0, -1), .002, true);
+    line('mirror-base', seal, [[.43, .874, s * .727], [.387, .922, s * .812], [.339, .927, s * .871]], .027);
+    oval('mirror', blue, [.329, .939, s * .879], [.086, .063, .115]);
+    oval('mirror', seal, [.275, .94, s * .885], [.037, .055, .105]);
+    oval('mirror-glass', chrome, [.261, .941, s * .887], [.029, .048, .094]);
+    oval('door-handle', dark, flank(-.441, .71), [.099, .033, .012]);
+    oval('door-handle', blue, [-.437, .721, s * .847], [.084, .021, .017]);
+    for (const id of ['mirror', 'mirror-base', 'mirror-glass', 'door-handle', 'doors', 'door-glass',
+      'quarter-glass', 'waist-seal', 'sill-cover']) submit(id);
+    if (s > 0) {
+      const flap = (u, r) => {
+        const p = flank(1.004 + .107 * r * cos(2 * PI * u), .784 + .046 * r * sin(2 * PI * u));
+        p[2] += .0018;
+        return p;
+      };
+      put('fuel-flap', blue, grid(32, 6, flap));
+      line('fuel-flap', dark, sample(32, u => flap(u, 1)).slice(0, -1), .002, true);
+    }
   }
-  line('glass', seal, [[.133, 1.221, 0], [.096, 1.151, 0]], .009);
-  put('glass', dark, box(.032, .066, .218, {bevel: .015, at: [.096, 1.145, 0]}));
-  put('glass', chrome, box(.006, .051, .202, {bevel: .002, at: [.08, 1.145, 0]}));
+  line('rear-view', seal, [[.133, 1.221, 0], [.096, 1.151, 0]], .009);
+  put('rear-view', dark, box(.032, .066, .218, {bevel: .015, at: [.096, 1.145, 0]}));
+  put('rear-view', chrome, box(.006, .051, .202, {bevel: .002, at: [.08, 1.145, 0]}));
 
   // Blank registration plates with slim dark plinths.
   for (const [x, y] of [[2.1575, .368], [-2.2265, .428]]) {
-    put('body', seal, box(.059, .13, .495, {bevel: .012, at: [x - Math.sign(x) * .012, y, 0]}));
-    put('body', chrome, box(.009, .108, .47, {bevel: .004, at: [x + Math.sign(x) * .018, y, 0]}));
+    put('number-plate', seal, box(.059, .13, .495, {bevel: .012, at: [x - Math.sign(x) * .012, y, 0]}));
+    put('number-plate', chrome, box(.009, .108, .47, {bevel: .004, at: [x + Math.sign(x) * .018, y, 0]}));
+    submit('number-plate');
   }
   for (const id of parts.keys()) submit(id);
 }

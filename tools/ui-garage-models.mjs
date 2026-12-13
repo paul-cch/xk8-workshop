@@ -50,6 +50,45 @@ try {
     await p.selectOption('.g-view', 'side');
     assert.equal(await p.inputValue('.g-view'), 'side');
     await p.selectOption('.g-view', 'focus');
+    await tap('[data-tab=run]');
+    await tap('.g-play .g-primary');
+    await p.fill('#g-rpm', '3000');
+    await tap('.seg-gear [data-v="3"]');
+    assert.equal(await p.locator('.g-play .g-primary').getAttribute('aria-pressed'), 'true');
+    await shot('running');
+    await tap('.g-play [data-v=drive]');
+    await shot('drive');
+    await tap('.g-play .g-primary');
+    await tap('.g-play [data-v=engine]');
+    await p.fill('.g-cycle input', '590');
+    assert.equal(await p.innerText('.g-cycle button[aria-pressed=true]'), 'Compression stroke');
+    assert.equal(await p.innerText('.g-cycle span'), '590°');
+    await tap('.g-cycle button');
+    assert.equal(await p.inputValue('.g-cycle input'), '90');
+    await tap('.g-play [data-v=chassis]');
+    await p.fill('.g-chassis input:first-of-type', '80');
+    await p.fill('.g-chassis input:last-of-type', '70');
+    await fits();
+    await shot('chassis');
+    await tap('.g-chassis button');
+    assert.equal(await p.inputValue('.g-chassis input:first-of-type'), '0');
+    await tap('[data-tab=jobs]');
+    const service = pack.id === 'r50' ? 'oil-filter' : 'oil-and-filter';
+    const oil = pack.jobs.find((j) => j.id === service);
+    await tap('[data-job=' + service + ']');
+    await tap('[data-fk=start]');
+    for (const [i, part] of oil.stepParts.entries()) {
+      if (i) await tap('[data-fk=next]');
+      assert.equal(await p.getAttribute('[data-lift]', 'data-lift'), part);
+      await fits();
+    }
+    await tap('[data-tab=parts]');
+    await tap('[data-part=oil-filter]');
+    await tap('[data-lift=oil-filter]');
+    assert.equal(await p.getAttribute('[data-lift]', 'aria-pressed'), 'true');
+    await shot('filter');
+    await tap('[data-lift=oil-filter]');
+    assert.equal(await p.getAttribute('[data-lift]', 'aria-pressed'), 'false');
     await tap('.g-options');
     await tap('.g-settings [data-v=fr]');
     await p.waitForSelector('html[lang=fr] .g-options');
@@ -63,12 +102,22 @@ try {
     for (const [width, height] of [[320, 640], [640, 360], [667, 375], [1190, 760]]) {
       await p.setViewportSize({width, height});
       await fits();
-      for (const tab of ['tutorials', 'diagnose', 'service']) {
+      for (const tab of ['run', 'specs', 'list', 'jobs', 'tutorials', 'diagnose', 'service']) {
         await tap('[data-tab=' + tab + ']');
         await fits();
+        if (tab === 'specs') {
+          await tap('.g-scroll [data-v=torques]');
+          await fits();
+        }
         if (tab === 'tutorials') {
           await tap('.g-scroll [data-v=manual]');
           assert.equal(await p.locator('.g-results .g-tutorial').count(), pack.manuals.length);
+        }
+        if (tab === 'service') {
+          await tap('.g-profile > summary');
+          await fits();
+          await tap('.g-scroll [data-v=buy]');
+          await fits();
         }
         if (width === 320) await shot(tab + '-large');
       }

@@ -1,0 +1,3987 @@
+{
+  "sources": {
+    "ref-classic-oil": {
+      "title": "Porsche Classic · 911 (996) · Motoroil",
+      "url": "https://www.porsche.com/uk/accessoriesandservice/classic/producthighlights/motoroil/"
+    },
+    "ref-1997": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Engine › Tightening torques for engine M96/01 › Crankshaft, Bearing Housing, Crankcase",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Engine/System%20Specifications/Tightening%20torques%20for%20engine%20M96%2F01/Crankshaft%2C%20Bearing%20Housing%2C%20Crankcase/"
+    },
+    "ref-1998": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Engine › Tightening torques for engine M96/01 › Cylinder Head",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Engine/System%20Specifications/Tightening%20torques%20for%20engine%20M96%2F01/Cylinder%20Head/"
+    },
+    "ref-1999": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Engine › Tightening torques for engine M96/01 › Accessories Sensors, Sending Units, Switches and Ancillaries",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Engine/System%20Specifications/Tightening%20torques%20for%20engine%20M96%2F01/Accessories%20Sensors%2C%20Sending%20Units%2C%20Switches%20and%20Ancillaries/"
+    },
+    "ref-2064": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Manual Transmission › Transaxle › Manual Transmission G96/00 › Tightening Torques",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Manual%20Transmission%2FTransaxle/System%20Specifications/Manual%20Transmission%20G96%2F00/Tightening%20Torques/"
+    },
+    "ref-1949": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Automatic Transmission › Transaxle › Tiptronic Transmission A96/00 › Tightening Torques",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Automatic%20Transmission%2FTransaxle/System%20Specifications/Tiptronic%20Transmission%20A96%2F00/Tightening%20Torques/"
+    },
+    "ref-1956": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Automatic Transmission › Transaxle › Fluid Pan, A/T",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Automatic%20Transmission%2FTransaxle/Fluid%20Pan%2C%20A%2FT/"
+    },
+    "ref-2116": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Steering and Suspension › Wheels and Tires › Wheel Stud › Lug Nut",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Steering%20and%20Suspension/Wheels%20and%20Tires/Wheel%20Stud%20%2F%20Lug%20Nut/"
+    },
+    "ref-2095": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Steering and Suspension › Suspension › Front Wheel Suspension",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Steering%20and%20Suspension/Suspension/System%20Specifications/Front%20Wheel%20Suspension/"
+    },
+    "ref-2096": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Steering and Suspension › Suspension › Rear Wheel Suspension",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Steering%20and%20Suspension/Suspension/System%20Specifications/Rear%20Wheel%20Suspension/"
+    },
+    "ref-1969": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Brakes and Traction Control › Tightening Torques For Brake Hydraulics",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Brakes%20and%20Traction%20Control/System%20Specifications/Tightening%20Torques%20For%20Brake%20Hydraulics/"
+    },
+    "ref-1970": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Brakes and Traction Control › Tightening Torques For Mechanical Brake System",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Brakes%20and%20Traction%20Control/System%20Specifications/Tightening%20Torques%20For%20Mechanical%20Brake%20System/"
+    },
+    "ref-2148": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Manual Transmission › Transaxle › Manual Transmission G96/30, G96/00",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Manual%20Transmission%2FTransaxle/System%20Specifications/Manual%20Transmission%20G96%2F30%2C%20G96%2F00/"
+    },
+    "ref-2172": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Manual Transmission › Transaxle › Fluid - M/T",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Manual%20Transmission%2FTransaxle/Fluid%20-%20M%2FT/"
+    },
+    "ref-2135": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Automatic Transmission › Transaxle › Transmission",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Automatic%20Transmission%2FTransaxle/System%20Specifications/Transmission/"
+    },
+    "ref-2133": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Entire Vehicle - General › Coupe › Cabriolet",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Entire%20Vehicle%20-%20General/Coupe%2FCabriolet/"
+    },
+    "ref-2163": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Automatic Transmission › Transaxle › Fluid - A/T",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Automatic%20Transmission%2FTransaxle/Fluid%20-%20A%2FT/"
+    },
+    "ref-2160": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Automatic Transmission › Transaxle › Rear-Axle Final Drive",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Automatic%20Transmission%2FTransaxle/System%20Specifications/Rear-Axle%20Final%20Drive/"
+    },
+    "ref-2170": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Fuel",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Fuel/"
+    },
+    "ref-2164": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Brake Fluid",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Brake%20Fluid/"
+    },
+    "ref-2165": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Clutch Fluid",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Clutch%20Fluid/"
+    },
+    "ref-2143": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Coolant › Coupe › Cabriolet",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Coolant/Coupe%2FCabriolet/"
+    },
+    "ref-2166": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Coolant",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Coolant/"
+    },
+    "ref-2174": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Refrigerant",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Refrigerant/"
+    },
+    "ref-2156": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Refrigerant",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Refrigerant/"
+    },
+    "ref-pet-92": {
+      "title": "Porsche PET · 996 · p. 92",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=92"
+    },
+    "ref-pet-69": {
+      "title": "Porsche PET · 996 · p. 69",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=69"
+    },
+    "ref-pet-72": {
+      "title": "Porsche PET · 996 · p. 72",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=72"
+    },
+    "ref-pet-42": {
+      "title": "Porsche PET · 996 · p. 42",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=42"
+    },
+    "ref-pet-75": {
+      "title": "Porsche PET · 996 · p. 75",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=75"
+    },
+    "ref-pet-86": {
+      "title": "Porsche PET · 996 · p. 86",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=86"
+    },
+    "ref-pet-90": {
+      "title": "Porsche PET · 996 · p. 90",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=90"
+    },
+    "ref-pet-94": {
+      "title": "Porsche PET · 996 · p. 94",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=94"
+    },
+    "ref-pet-96": {
+      "title": "Porsche PET · 996 · p. 96",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=96"
+    },
+    "ref-pet-98": {
+      "title": "Porsche PET · 996 · p. 98",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=98"
+    },
+    "ref-pet-117": {
+      "title": "Porsche PET · 996 · p. 117",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=117"
+    },
+    "ref-pet-106": {
+      "title": "Porsche PET · 996 · p. 106",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=106"
+    },
+    "ref-pet-188": {
+      "title": "Porsche PET · 996 · p. 188",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=188"
+    },
+    "ref-pet-273": {
+      "title": "Porsche PET · 996 · p. 273",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=273"
+    },
+    "ref-pet-277": {
+      "title": "Porsche PET · 996 · p. 277",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=277"
+    },
+    "ref-pet-274": {
+      "title": "Porsche PET · 996 · p. 274",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=274"
+    },
+    "ref-pet-278": {
+      "title": "Porsche PET · 996 · p. 278",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=278"
+    },
+    "ref-pet-600": {
+      "title": "Porsche PET · 996 · p. 600",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=600"
+    },
+    "ref-pet-694": {
+      "title": "Porsche PET · 996 · p. 694",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=694"
+    },
+    "ref-pet-39": {
+      "title": "Porsche PET · 996 · p. 39",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=39"
+    },
+    "ref-pet-49": {
+      "title": "Porsche PET · 996 · p. 49",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=49"
+    },
+    "ref-pet-50": {
+      "title": "Porsche PET · 996 · p. 50",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=50"
+    },
+    "ref-pet-130": {
+      "title": "Porsche PET · 996 · p. 130",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=130"
+    },
+    "ref-pet-132": {
+      "title": "Porsche PET · 996 · p. 132",
+      "url": "https://files.porsche.com/f/332100/aba723f296/kat021-e-996-05-katalog.pdf#page=132"
+    },
+    "ref-106": {
+      "title": "Operation CHARM · 996 Carrera 3.4 · 1999 · Maintenance › Tune-up and Engine Performance Checks › Spark Plug › Service and Repair › Coupe › Cabriolet",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Maintenance/Tune-up%20and%20Engine%20Performance%20Checks/Spark%20Plug/Service%20and%20Repair/Coupe%2FCabriolet/"
+    }
+  },
+  "torques": [
+    {
+      "id": "engine-oil-drain-plug-m18-1-5",
+      "title": [
+        "Engine oil drain plug, M18 × 1.5",
+        "Bouchon de vidange moteur, M18 × 1,5"
+      ],
+      "value": [
+        "50 Nm",
+        "50 Nm"
+      ],
+      "part": "oil-plug",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "oil-filter-to-crankcase-s80-3",
+      "title": [
+        "Oil filter to crankcase, S80 × 3",
+        "Filtre à huile sur carter moteur, S80 × 3"
+      ],
+      "value": [
+        "25 ± 1 Nm",
+        "25 ± 1 Nm"
+      ],
+      "part": "oil-filter",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "oil-pan-to-crankcase-m6",
+      "title": [
+        "Oil pan to crankcase, M6",
+        "Carter d’huile sur bloc, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "sump",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "oil-pickup-to-crankcase-m6",
+      "title": [
+        "Oil pickup to crankcase, M6",
+        "Crépine d’aspiration sur carter, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "oil-pump",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "oil-pressure-relief-plug-m20-1-5",
+      "title": [
+        "Oil pressure relief plug, M20 × 1.5",
+        "Bouchon du clapet de décharge d’huile, M20 × 1,5"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "oil-pump",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "bearing-carrier-bolts-m9-129",
+      "title": [
+        "Bearing carrier bolts, M9 × 129",
+        "Vis du porte-paliers, M9 × 129"
+      ],
+      "value": [
+        "25 Nm + 90°",
+        "25 Nm + 90°"
+      ],
+      "part": "crankshaft",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "oil-guide-on-bearing-carrier-microencapsulated-m6",
+      "title": [
+        "Oil guide on bearing carrier, microencapsulated M6",
+        "Déflecteur d’huile du porte-paliers, M6 préenduite"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "crankshaft",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "crankcase-to-bearing-carrier-extra-m9-160-or-95",
+      "title": [
+        "Crankcase to bearing carrier, extra M9 × 160 or 95",
+        "Carter sur porte-paliers, vis supplémentaires M9 × 160 ou 95"
+      ],
+      "value": [
+        "22 Nm",
+        "22 Nm"
+      ],
+      "part": "crankshaft",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "connecting-rod-bolts-m9-1-25",
+      "title": [
+        "Connecting rod bolts, M9 × 1.25",
+        "Vis de bielle, M9 × 1,25"
+      ],
+      "value": [
+        "20 Nm + 90°",
+        "20 Nm + 90°"
+      ],
+      "part": "connecting-rod",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "crankcase-halves-m6",
+      "title": [
+        "Crankcase halves, M6",
+        "Demi-carters moteur, M6"
+      ],
+      "value": [
+        "13 Nm",
+        "13 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "air-oil-separator-to-crankcase-m6",
+      "title": [
+        "Air-oil separator to crankcase, M6",
+        "Séparateur air-huile sur carter, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "ims-flange-to-case-original-microencapsulated-m6",
+      "title": [
+        "IMS flange to case, original microencapsulated M6",
+        "Bride d’arbre intermédiaire sur carter, M6 d’origine préenduite"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-1997",
+      "conf": "community",
+      "note": [
+        "Original M96/01 hardware only. Follow the timing and locking procedure.",
+        "Montage M96/01 d’origine uniquement. Respecter la procédure de calage et de blocage."
+      ]
+    },
+    {
+      "id": "original-ims-flange-locknut-m8-1",
+      "title": [
+        "Original IMS flange locknut, M8 × 1",
+        "Écrou frein d’origine de bride d’arbre intermédiaire, M8 × 1"
+      ],
+      "value": [
+        "13 Nm or 11 Nm with tool 9110",
+        "13 Nm ou 11 Nm avec l’outil 9110"
+      ],
+      "part": "engine",
+      "src": "ref-1997",
+      "conf": "community",
+      "note": [
+        "Original M96/01 hardware only. Follow the timing and locking procedure.",
+        "Montage M96/01 d’origine uniquement. Respecter la procédure de calage et de blocage."
+      ]
+    },
+    {
+      "id": "crankcase-chain-tensioner-m27-2",
+      "title": [
+        "Crankcase chain tensioner, M27 × 2",
+        "Tendeur de chaîne du carter, M27 × 2"
+      ],
+      "value": [
+        "80 Nm",
+        "80 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "piston-pin-access-plug-cylinders-4-6-m27-2",
+      "title": [
+        "Piston pin access plug, cylinders 4–6, M27 × 2",
+        "Bouchon d’accès aux axes de piston, cylindres 4–6, M27 × 2"
+      ],
+      "value": [
+        "80 Nm",
+        "80 Nm"
+      ],
+      "part": "piston",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "engine-carrier-to-engine-m10",
+      "title": [
+        "Engine carrier to engine, M10",
+        "Traverse moteur sur moteur, M10"
+      ],
+      "value": [
+        "46 Nm",
+        "46 Nm"
+      ],
+      "part": "engine-mount",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "coolant-guide-housing-to-crankcase-m10",
+      "title": [
+        "Coolant guide housing to crankcase, M10",
+        "Boîtier de circulation de liquide sur carter, M10"
+      ],
+      "value": [
+        "45 Nm",
+        "45 Nm"
+      ],
+      "part": "cooling",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "coolant-drain-plug-m10-1",
+      "title": [
+        "Coolant drain plug, M10 × 1",
+        "Bouchon de vidange du circuit de refroidissement, M10 × 1"
+      ],
+      "value": [
+        "10 +5 Nm",
+        "10 +5 Nm"
+      ],
+      "part": "cooling",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "water-pump-to-crankcase-m6",
+      "title": [
+        "Water pump to crankcase, M6",
+        "Pompe à eau sur carter, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "water-pump",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "crankshaft-belt-pulley-m16",
+      "title": [
+        "Crankshaft belt pulley, M16",
+        "Poulie de vilebrequin, M16"
+      ],
+      "value": [
+        "50 Nm + 90°",
+        "50 Nm + 90°"
+      ],
+      "part": "pulley",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "dual-mass-flywheel-m10-1-50-grade-12-9",
+      "title": [
+        "Dual-mass flywheel, M10 × 1 × 50, grade 12.9",
+        "Volant bimasse, M10 × 1 × 50, classe 12.9"
+      ],
+      "value": [
+        "25 Nm + 90°",
+        "25 Nm + 90°"
+      ],
+      "part": "flywheel",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "tiptronic-drive-plate-m10-1-25-grade-12-9",
+      "title": [
+        "Tiptronic drive plate, M10 × 1 × 25, grade 12.9",
+        "Plateau d’entraînement Tiptronic, M10 × 1 × 25, classe 12.9"
+      ],
+      "value": [
+        "25 Nm + 90°",
+        "25 Nm + 90°"
+      ],
+      "part": "flywheel",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "clutch-pressure-plate-on-dual-mass-flywheel-m8",
+      "title": [
+        "Clutch pressure plate on dual-mass flywheel, M8",
+        "Mécanisme d’embrayage sur volant bimasse, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "clutch",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "belt-tensioner-pulley-on-arm-m10",
+      "title": [
+        "Belt tensioner pulley on arm, M10",
+        "Galet tendeur de courroie sur bras, M10"
+      ],
+      "value": [
+        "60 Nm",
+        "60 Nm"
+      ],
+      "part": "idler",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "idler-1-to-crankcase-m10-145-grade-10-9",
+      "title": [
+        "Idler 1 to crankcase, M10 × 145 grade 10.9",
+        "Galet de renvoi 1 sur carter, M10 × 145 classe 10.9"
+      ],
+      "value": [
+        "65 Nm",
+        "65 Nm"
+      ],
+      "part": "idler",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "idler-1-to-crankcase-m10-145-grade-8-8",
+      "title": [
+        "Idler 1 to crankcase, M10 × 145 grade 8.8",
+        "Galet de renvoi 1 sur carter, M10 × 145 classe 8.8"
+      ],
+      "value": [
+        "46 Nm",
+        "46 Nm"
+      ],
+      "part": "idler",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "idler-2-on-pump-bracket-m8-55",
+      "title": [
+        "Idler 2 on pump bracket, M8 × 55",
+        "Galet de renvoi 2 sur support de pompe, M8 × 55"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "idler",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "alternator-pulley-m16-1-5",
+      "title": [
+        "Alternator pulley, M16 × 1.5",
+        "Poulie d’alternateur, M16 × 1,5"
+      ],
+      "value": [
+        "65 ± 5 Nm",
+        "65 ± 5 Nm"
+      ],
+      "part": "alternator",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "hydraulic-pump-pulley-m8-12",
+      "title": [
+        "Hydraulic pump pulley, M8 × 12",
+        "Poulie de pompe hydraulique, M8 × 12"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "steering-pump",
+      "src": "ref-1997",
+      "conf": "community"
+    },
+    {
+      "id": "head-bolts-m10-230-follow-diagram",
+      "title": [
+        "Head bolts, M10 × 230, follow diagram",
+        "Vis de culasse, M10 × 230, suivre le schéma"
+      ],
+      "value": [
+        "30 Nm → fully loosen → 20 Nm + 60° + 60°",
+        "30 Nm → desserrer entièrement → 20 Nm + 60° + 60°"
+      ],
+      "part": "head",
+      "src": "ref-1998",
+      "conf": "community",
+      "note": [
+        "Use the numbered 1–12 order in the linked cylinder head diagram.",
+        "Respecter l’ordre de 1 à 12 du schéma de culasse indiqué en source."
+      ]
+    },
+    {
+      "id": "head-oil-gallery-plug-m10-1",
+      "title": [
+        "Head oil gallery plug, M10 × 1",
+        "Bouchon du conduit d’huile de culasse, M10 × 1"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "head",
+      "src": "ref-1998",
+      "conf": "community"
+    },
+    {
+      "id": "chain-tensioner-in-head-m27-2",
+      "title": [
+        "Chain tensioner in head, M27 × 2",
+        "Tendeur de chaîne sur culasse, M27 × 2"
+      ],
+      "value": [
+        "80 Nm",
+        "80 Nm"
+      ],
+      "part": "head",
+      "src": "ref-1998",
+      "conf": "community"
+    },
+    {
+      "id": "tappet-carrier-to-head-m6",
+      "title": [
+        "Tappet carrier to head, M6",
+        "Porte-poussoirs sur culasse, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "valve",
+      "src": "ref-1998",
+      "conf": "community"
+    },
+    {
+      "id": "cam-bearing-saddles-to-head-m6",
+      "title": [
+        "Cam bearing saddles to head, M6",
+        "Paliers d’arbre à cames sur culasse, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "camshaft",
+      "src": "ref-1998",
+      "conf": "community"
+    },
+    {
+      "id": "camshaft-sprocket-and-plate-m6-15-grade-10-9",
+      "title": [
+        "Camshaft sprocket and plate, M6 × 15 grade 10.9",
+        "Pignon et plateau d’arbre à cames, M6 × 15 classe 10.9"
+      ],
+      "value": [
+        "14 Nm",
+        "14 Nm"
+      ],
+      "part": "camshaft",
+      "src": "ref-1998",
+      "conf": "community"
+    },
+    {
+      "id": "cam-cover-to-head-m6",
+      "title": [
+        "Cam cover to head, M6",
+        "Couvre-culasse sur culasse, M6"
+      ],
+      "value": [
+        "13 Nm",
+        "13 Nm"
+      ],
+      "part": "valve-cover",
+      "src": "ref-1998",
+      "conf": "community"
+    },
+    {
+      "id": "intake-runner-to-head-microencapsulated-m6",
+      "title": [
+        "Intake runner to head, microencapsulated M6",
+        "Conduit d’admission sur culasse, M6 préenduite"
+      ],
+      "value": [
+        "9.7 Nm",
+        "9,7 Nm"
+      ],
+      "part": "intake",
+      "src": "ref-1998",
+      "conf": "community"
+    },
+    {
+      "id": "scavenge-pump-to-head-m6",
+      "title": [
+        "Scavenge pump to head, M6",
+        "Pompe de retour d’huile sur culasse, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "oil-pump",
+      "src": "ref-1998",
+      "conf": "community"
+    },
+    {
+      "id": "oil-level-sender-m14-1-25",
+      "title": [
+        "Oil level sender, M14 × 1.25",
+        "Sonde de niveau d’huile, M14 × 1,25"
+      ],
+      "value": [
+        "20 Nm max.",
+        "20 Nm max."
+      ],
+      "part": "engine",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "knock-sensor-m8",
+      "title": [
+        "Knock sensor, M8",
+        "Capteur de cliquetis, M8"
+      ],
+      "value": [
+        "20 ± 2 Nm",
+        "20 ± 2 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "hall-sensor-microencapsulated-m6",
+      "title": [
+        "Hall sensor, microencapsulated M6",
+        "Capteur Hall, M6 préenduite"
+      ],
+      "value": [
+        "10 ± 0.5 Nm",
+        "10 ± 0,5 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "engine-speed-sensor-microencapsulated-m6",
+      "title": [
+        "Engine speed sensor, microencapsulated M6",
+        "Capteur de régime moteur, M6 préenduite"
+      ],
+      "value": [
+        "10 ± 0.5 Nm",
+        "10 ± 0,5 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "oil-pressure-switch-m14-1-5",
+      "title": [
+        "Oil pressure switch, M14 × 1.5",
+        "Manocontact d’huile, M14 × 1,5"
+      ],
+      "value": [
+        "25 ± 5 Nm",
+        "25 ± 5 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "lambda-sensor-on-catalyst-m18",
+      "title": [
+        "Lambda sensor on catalyst, M18",
+        "Sonde lambda sur catalyseur, M18"
+      ],
+      "value": [
+        "55 ± 5 Nm",
+        "55 ± 5 Nm"
+      ],
+      "part": "oxygen-sensor",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "secondary-air-non-return-valve-m22-1-5",
+      "title": [
+        "Secondary air non-return valve, M22 × 1.5",
+        "Clapet antiretour d’air secondaire, M22 × 1,5"
+      ],
+      "value": [
+        "32 Nm",
+        "32 Nm"
+      ],
+      "part": "exhaust",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "ntc-coolant-temperature-sensor-m14-1-5",
+      "title": [
+        "NTC coolant temperature sensor, M14 × 1.5",
+        "Sonde CTN du liquide de refroidissement, M14 × 1,5"
+      ],
+      "value": [
+        "25 ± 5 Nm",
+        "25 ± 5 Nm"
+      ],
+      "part": "cooling",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "starter-mounting-m10",
+      "title": [
+        "Starter mounting, M10",
+        "Fixation du démarreur, M10"
+      ],
+      "value": [
+        "45 Nm",
+        "45 Nm"
+      ],
+      "part": "starter",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "alternator-mounting-m10",
+      "title": [
+        "Alternator mounting, M10",
+        "Fixation de l’alternateur, M10"
+      ],
+      "value": [
+        "45 Nm",
+        "45 Nm"
+      ],
+      "part": "alternator",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "ignition-coil-to-cam-cover-m6",
+      "title": [
+        "Ignition coil to cam cover, M6",
+        "Bobine sur couvre-culasse, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "coil",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "steering-pump-to-bracket-m8",
+      "title": [
+        "Steering pump to bracket, M8",
+        "Pompe de direction sur support, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "steering-pump",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "pressure-line-to-steering-pump-m16",
+      "title": [
+        "Pressure line to steering pump, M16",
+        "Conduite de pression sur pompe de direction, M16"
+      ],
+      "value": [
+        "24 Nm",
+        "24 Nm"
+      ],
+      "part": "steering-pump",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "hydraulic-reservoir-to-steering-pump-m8",
+      "title": [
+        "Hydraulic reservoir to steering pump, M8",
+        "Réservoir hydraulique sur pompe de direction, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "steering-fluid",
+      "src": "ref-1999",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-fill-and-drain-plugs-m22",
+      "title": [
+        "G96/00 fill and drain plugs, M22",
+        "Bouchons de remplissage et de vidange G96/00, M22"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-to-engine-m12",
+      "title": [
+        "G96/00 to engine, M12",
+        "Boîte G96/00 sur moteur, M12"
+      ],
+      "value": [
+        "85 Nm",
+        "85 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-to-engine-m10",
+      "title": [
+        "G96/00 to engine, M10",
+        "Boîte G96/00 sur moteur, M10"
+      ],
+      "value": [
+        "45 Nm",
+        "45 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-reversing-switch-m12",
+      "title": [
+        "G96/00 reversing switch, M12",
+        "Contacteur de recul G96/00, M12"
+      ],
+      "value": [
+        "15 Nm",
+        "15 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-shift-cable-bracket-m10",
+      "title": [
+        "G96/00 shift cable bracket, M10",
+        "Support des câbles de commande G96/00, M10"
+      ],
+      "value": [
+        "45 Nm",
+        "45 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-half-shaft-to-gearbox-flange-m10",
+      "title": [
+        "G96/00 half-shaft to gearbox flange, M10",
+        "Demi-arbre sur bride de boîte G96/00, M10"
+      ],
+      "value": [
+        "81 Nm",
+        "81 Nm"
+      ],
+      "part": "shaft",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-clutch-slave-cylinder-m8",
+      "title": [
+        "G96/00 clutch slave cylinder, M8",
+        "Récepteur d’embrayage G96/00, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "clutch",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-release-bearing-guide-m8",
+      "title": [
+        "G96/00 release bearing guide, M8",
+        "Guide de butée d’embrayage G96/00, M8"
+      ],
+      "value": [
+        "24 Nm",
+        "24 Nm"
+      ],
+      "part": "clutch",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-release-fork-pivot-m8",
+      "title": [
+        "G96/00 release fork pivot, M8",
+        "Rotule de fourchette d’embrayage G96/00, M8"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "clutch",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-final-drive-cover-m8",
+      "title": [
+        "G96/00 final drive cover, M8",
+        "Couvercle de pont G96/00, M8"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "differential",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "g96-00-output-flange-to-limited-slip-differential-m10",
+      "title": [
+        "G96/00 output flange to limited-slip differential, M10",
+        "Bride de sortie sur différentiel autobloquant G96/00, M10"
+      ],
+      "value": [
+        "44 Nm",
+        "44 Nm"
+      ],
+      "part": "differential",
+      "src": "ref-2064",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-atf-pan-plug-m30",
+      "title": [
+        "A96/00 ATF pan plug, M30",
+        "Bouchon du carter ATF A96/00, M30"
+      ],
+      "value": [
+        "80 Nm",
+        "80 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-atf-pan-plug-m16",
+      "title": [
+        "A96/00 ATF pan plug, M16",
+        "Bouchon du carter ATF A96/00, M16"
+      ],
+      "value": [
+        "40 Nm",
+        "40 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-transmission-pan",
+      "title": [
+        "A96/00 transmission pan",
+        "Carter de boîte A96/00"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1956",
+      "conf": "community",
+      "note": [
+        "tighten diagonally in stages",
+        "serrer en croix par étapes"
+      ]
+    },
+    {
+      "id": "a96-00-atf-filter-to-valve-body-m5",
+      "title": [
+        "A96/00 ATF filter to valve body, M5",
+        "Filtre ATF sur bloc hydraulique A96/00, M5"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-valve-body-to-case-m6",
+      "title": [
+        "A96/00 valve body to case, M6",
+        "Bloc hydraulique sur carter A96/00, M6"
+      ],
+      "value": [
+        "8 Nm",
+        "8 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-input-speed-sensor-on-valve-body-m6",
+      "title": [
+        "A96/00 input speed sensor on valve body, M6",
+        "Capteur de régime d’entrée sur bloc hydraulique A96/00, M6"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-solenoids-to-valve-body-m5",
+      "title": [
+        "A96/00 solenoids to valve body, M5",
+        "Électrovannes sur bloc hydraulique A96/00, M5"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-speed-sensor-on-case-m6",
+      "title": [
+        "A96/00 speed sensor on case, M6",
+        "Capteur de régime sur carter A96/00, M6"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-multifunction-switch-m6",
+      "title": [
+        "A96/00 multifunction switch, M6",
+        "Contacteur multifonction A96/00, M6"
+      ],
+      "value": [
+        "8 Nm",
+        "8 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-spur-gear-housing-m8",
+      "title": [
+        "A96/00 spur gear housing, M8",
+        "Carter de pignon droit A96/00, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-torque-converter-to-drive-plate-m8",
+      "title": [
+        "A96/00 torque converter to drive plate, M8",
+        "Convertisseur sur plateau d’entraînement A96/00, M8"
+      ],
+      "value": [
+        "39 Nm",
+        "39 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-short-flange-shaft-to-differential-m8",
+      "title": [
+        "A96/00 short flange shaft to differential, M8",
+        "Arbre à bride court sur différentiel A96/00, M8"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "differential",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-final-drive-cover-m8",
+      "title": [
+        "A96/00 final drive cover, M8",
+        "Couvercle de pont A96/00, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "differential",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-plug-on-final-drive-cover-m18",
+      "title": [
+        "A96/00 plug on final drive cover, M18",
+        "Bouchon de couvercle de pont A96/00, M18"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "part": "differential",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-long-flange-shaft-support-m8",
+      "title": [
+        "A96/00 long flange shaft support, M8",
+        "Palier d’arbre à bride long A96/00, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "differential",
+      "src": "ref-1949",
+      "conf": "community"
+    },
+    {
+      "id": "wheel-bolts-factory-spherical-seats",
+      "title": [
+        "Wheel bolts, factory spherical seats",
+        "Vis de roue, portées sphériques d’origine"
+      ],
+      "value": [
+        "130 Nm",
+        "130 Nm"
+      ],
+      "part": "wheel-bolt",
+      "src": "ref-2116",
+      "conf": "community",
+      "note": [
+        "Thin Optimoly TA on thread, shank and under head only. Keep the wheel-facing seat dry.",
+        "Fine couche d’Optimoly TA sur filetage, tige et sous la tête uniquement. Garder la portée côté roue sèche."
+      ]
+    },
+    {
+      "id": "front-subframe-to-body-m14-1-5",
+      "title": [
+        "Front subframe to body, M14 × 1.5",
+        "Berceau avant sur caisse, M14 × 1,5"
+      ],
+      "value": [
+        "160 Nm",
+        "160 Nm"
+      ],
+      "part": "subframe-bolt",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-corner-plate-to-side-member-m10-1-5",
+      "title": [
+        "Front corner plate to side member, M10 × 1.5",
+        "Plaque d’angle avant sur longeron, M10 × 1,5"
+      ],
+      "value": [
+        "65 Nm",
+        "65 Nm"
+      ],
+      "part": "suspension",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-corner-plate-to-body-m12-1-5",
+      "title": [
+        "Front corner plate to body, M12 × 1.5",
+        "Plaque d’angle avant sur caisse, M12 × 1,5"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "suspension",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-corner-plate-with-diagonal-arm-to-body-m14-1-5",
+      "title": [
+        "Front corner plate with diagonal arm to body, M14 × 1.5",
+        "Plaque d’angle avant avec bras diagonal sur caisse, M14 × 1,5"
+      ],
+      "value": [
+        "160 Nm",
+        "160 Nm"
+      ],
+      "part": "suspension",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-diagonal-brace-at-body-and-side-member-m12-1-5",
+      "title": [
+        "Front diagonal brace at body and side member, M12 × 1.5",
+        "Renfort diagonal avant sur caisse et longeron, M12 × 1,5"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "suspension",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-arm-to-side-member-m12-1-5",
+      "title": [
+        "Front arm to side member, M12 × 1.5",
+        "Bras avant sur longeron, M12 × 1,5"
+      ],
+      "value": [
+        "120 Nm",
+        "120 Nm"
+      ],
+      "part": "control-arm",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-arm-to-diagonal-arm-m14-1-5",
+      "title": [
+        "Front arm to diagonal arm, M14 × 1.5",
+        "Bras avant sur bras diagonal, M14 × 1,5"
+      ],
+      "value": [
+        "160 Nm",
+        "160 Nm"
+      ],
+      "part": "control-arm",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-arm-ball-joint-to-upright-m12-1-5",
+      "title": [
+        "Front arm ball joint to upright, M12 × 1.5",
+        "Rotule de bras avant sur porte-fusée, M12 × 1,5"
+      ],
+      "value": [
+        "75 Nm",
+        "75 Nm"
+      ],
+      "part": "ball-joint",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-strut-to-upright-at-drop-link-m12-1-5",
+      "title": [
+        "Front strut to upright at drop link, M12 × 1.5",
+        "Jambe de force avant sur porte-fusée côté biellette, M12 × 1,5"
+      ],
+      "value": [
+        "85 Nm",
+        "85 Nm"
+      ],
+      "part": "damper",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-top-mount-to-body-m8",
+      "title": [
+        "Front top mount to body, M8",
+        "Coupelle avant sur caisse, M8"
+      ],
+      "value": [
+        "37 Nm",
+        "37 Nm"
+      ],
+      "part": "strut-top",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-top-mount-to-damper-rod-m14-1-5",
+      "title": [
+        "Front top mount to damper rod, M14 × 1.5",
+        "Coupelle avant sur tige d’amortisseur, M14 × 1,5"
+      ],
+      "value": [
+        "80 Nm",
+        "80 Nm"
+      ],
+      "part": "strut-top",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-brake-shield-to-upright-m6",
+      "title": [
+        "Front brake shield to upright, M6",
+        "Flasque de frein avant sur porte-fusée, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "brake-shield",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-disc-to-hub-m6",
+      "title": [
+        "Front disc to hub, M6",
+        "Disque avant sur moyeu, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "disc-screw",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-abs-sensor-to-upright-m6",
+      "title": [
+        "Front ABS sensor to upright, M6",
+        "Capteur ABS avant sur porte-fusée, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "speed-sensor",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-caliper-to-upright-new-bolts-m12-1-5",
+      "title": [
+        "Front caliper to upright, new bolts M12 × 1.5",
+        "Étrier avant sur porte-fusée, vis neuves M12 × 1,5"
+      ],
+      "value": [
+        "85 Nm",
+        "85 Nm"
+      ],
+      "part": "caliper-bolt",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-bearing-retainer-plate-m8",
+      "title": [
+        "Front bearing retainer plate, M8",
+        "Plaque de retenue du roulement avant, M8"
+      ],
+      "value": [
+        "37 Nm",
+        "37 Nm"
+      ],
+      "part": "bearing",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-hub-to-upright-m22-1-5",
+      "title": [
+        "Front hub to upright, M22 × 1.5",
+        "Moyeu avant sur porte-fusée, M22 × 1,5"
+      ],
+      "value": [
+        "460 Nm",
+        "460 Nm"
+      ],
+      "part": "hub",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-anti-roll-bar-to-side-member-m10-1-5",
+      "title": [
+        "Front anti-roll bar to side member, M10 × 1.5",
+        "Barre antiroulis avant sur longeron, M10 × 1,5"
+      ],
+      "value": [
+        "65 Nm",
+        "65 Nm"
+      ],
+      "part": "arb-clamp",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "front-link-to-anti-roll-bar-m10",
+      "title": [
+        "Front link to anti-roll bar, M10",
+        "Biellette sur barre antiroulis avant, M10"
+      ],
+      "value": [
+        "46 Nm",
+        "46 Nm"
+      ],
+      "part": "drop-link",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "track-rod-end-to-steering-arm-m12-1-5",
+      "title": [
+        "Track rod end to steering arm, M12 × 1.5",
+        "Rotule de direction sur levier, M12 × 1,5"
+      ],
+      "value": [
+        "75 Nm",
+        "75 Nm"
+      ],
+      "part": "tie-rod",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "column-joint-at-rack-new-fitted-bolt-m8",
+      "title": [
+        "Column joint at rack, new fitted bolt M8",
+        "Cardan de colonne sur crémaillère, vis ajustée neuve M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "column",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rack-on-crossmember-new-bolts-m10-1-5",
+      "title": [
+        "Rack on crossmember, new bolts M10 × 1.5",
+        "Crémaillère sur traverse, vis neuves M10 × 1,5"
+      ],
+      "value": [
+        "65 Nm",
+        "65 Nm"
+      ],
+      "part": "steering",
+      "src": "ref-2095",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-carrier-side-section-to-body-m12-1-5",
+      "title": [
+        "Rear carrier side section to body, M12 × 1.5",
+        "Élément latéral du berceau arrière sur caisse, M12 × 1,5"
+      ],
+      "value": [
+        "110 Nm",
+        "110 Nm"
+      ],
+      "part": "rear-suspension",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-carrier-studs-into-body-only-m12-1-5",
+      "title": [
+        "Rear carrier studs into body only, M12 × 1.5",
+        "Vissage des goujons du berceau arrière dans la caisse, M12 × 1,5"
+      ],
+      "value": [
+        "46 Nm",
+        "46 Nm"
+      ],
+      "part": "rear-suspension",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-subframe-aft-crossmember-m12-1-5",
+      "title": [
+        "Rear subframe aft crossmember, M12 × 1.5",
+        "Traverse arrière du berceau arrière, M12 × 1,5"
+      ],
+      "value": [
+        "110 Nm",
+        "110 Nm"
+      ],
+      "part": "rear-suspension",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-subframe-forward-crossmember-m10-1-5",
+      "title": [
+        "Rear subframe forward crossmember, M10 × 1.5",
+        "Traverse avant du berceau arrière, M10 × 1,5"
+      ],
+      "value": [
+        "65 Nm",
+        "65 Nm"
+      ],
+      "part": "rear-suspension",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-diagonal-brace-to-body-m10-1-5",
+      "title": [
+        "Rear diagonal brace to body, M10 × 1.5",
+        "Renfort diagonal arrière sur caisse, M10 × 1,5"
+      ],
+      "value": [
+        "65 Nm",
+        "65 Nm"
+      ],
+      "part": "rear-suspension",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-diagonal-brace-to-crossmember-m12-1-5",
+      "title": [
+        "Rear diagonal brace to crossmember, M12 × 1.5",
+        "Renfort diagonal arrière sur traverse, M12 × 1,5"
+      ],
+      "value": [
+        "110 Nm",
+        "110 Nm"
+      ],
+      "part": "rear-suspension",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-diagonal-brace-flanged-nut-at-side-section-m10-1-5",
+      "title": [
+        "Rear diagonal brace flanged nut at side section, M10 × 1.5",
+        "Écrou à embase du renfort diagonal arrière côté longeron, M10 × 1,5"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "rear-suspension",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-toe-link-to-upright-m12-1-5",
+      "title": [
+        "Rear toe link to upright, M12 × 1.5",
+        "Biellette de pincement arrière sur porte-fusée, M12 × 1,5"
+      ],
+      "value": [
+        "75 Nm",
+        "75 Nm"
+      ],
+      "part": "rear-control-arm",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-toe-eccentric-at-crossmember-m12-1-5",
+      "title": [
+        "Rear toe eccentric at crossmember, M12 × 1.5",
+        "Excentrique de pincement arrière sur traverse, M12 × 1,5"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "rear-control-arm",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-lower-arm-camber-eccentric-m12-1-5",
+      "title": [
+        "Rear lower arm camber eccentric, M12 × 1.5",
+        "Excentrique de carrossage du bras inférieur arrière, M12 × 1,5"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "rear-control-arm",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-lower-arm-to-upright-m12-1-5",
+      "title": [
+        "Rear lower arm to upright, M12 × 1.5",
+        "Bras inférieur arrière sur porte-fusée, M12 × 1,5"
+      ],
+      "value": [
+        "75 Nm",
+        "75 Nm"
+      ],
+      "part": "rear-control-arm",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-diagonal-arm-to-lower-arm-m14-1-5",
+      "title": [
+        "Rear diagonal arm to lower arm, M14 × 1.5",
+        "Bras diagonal arrière sur bras inférieur, M14 × 1,5"
+      ],
+      "value": [
+        "160 Nm",
+        "160 Nm"
+      ],
+      "part": "rear-control-arm",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-diagonal-arm-to-side-section-m14-1-5",
+      "title": [
+        "Rear diagonal arm to side section, M14 × 1.5",
+        "Bras diagonal arrière sur élément latéral, M14 × 1,5"
+      ],
+      "value": [
+        "180 Nm",
+        "180 Nm"
+      ],
+      "part": "rear-control-arm",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-upper-arms-3-and-4-both-ends-m12-1-5",
+      "title": [
+        "Rear upper arms 3 and 4, both ends, M12 × 1.5",
+        "Bras supérieurs arrière 3 et 4, aux deux extrémités, M12 × 1,5"
+      ],
+      "value": [
+        "110 Nm",
+        "110 Nm"
+      ],
+      "part": "rear-control-arm",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-wheel-bearing-retaining-cover-m8",
+      "title": [
+        "Rear wheel bearing retaining cover, M8",
+        "Couvercle de retenue du roulement arrière, M8"
+      ],
+      "value": [
+        "37 Nm",
+        "37 Nm"
+      ],
+      "part": "rear-bearing",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-hose-bracket-to-carrier-side-section-m6",
+      "title": [
+        "Rear hose bracket to carrier side section, M6",
+        "Support de flexible arrière sur élément latéral du berceau, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "rear-brake-hose",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-brake-shield-to-upright-m6",
+      "title": [
+        "Rear brake shield to upright, M6",
+        "Flasque de frein arrière sur porte-fusée, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "rear-brake-shield",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-abs-sensor-to-upright-m6",
+      "title": [
+        "Rear ABS sensor to upright, M6",
+        "Capteur ABS arrière sur porte-fusée, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "rear-speed-sensor",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-disc-to-hub-m6",
+      "title": [
+        "Rear disc to hub, M6",
+        "Disque arrière sur moyeu, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "rear-disc-screw",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-caliper-to-upright-new-bolts-m12-1-5",
+      "title": [
+        "Rear caliper to upright, new bolts M12 × 1.5",
+        "Étrier arrière sur porte-fusée, vis neuves M12 × 1,5"
+      ],
+      "value": [
+        "85 Nm",
+        "85 Nm"
+      ],
+      "part": "rear-caliper-bolt",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-top-mount-to-body-m10",
+      "title": [
+        "Rear top mount to body, M10",
+        "Coupelle arrière sur caisse, M10"
+      ],
+      "value": [
+        "46 Nm",
+        "46 Nm"
+      ],
+      "part": "rear-strut-top",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-damper-rod-to-mount-m12-1-5",
+      "title": [
+        "Rear damper rod to mount, M12 × 1.5",
+        "Tige d’amortisseur arrière sur coupelle, M12 × 1,5"
+      ],
+      "value": [
+        "58 Nm",
+        "58 Nm"
+      ],
+      "part": "rear-strut-top",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-strut-to-upright-m12-1-5",
+      "title": [
+        "Rear strut to upright, M12 × 1.5",
+        "Jambe de force arrière sur porte-fusée, M12 × 1,5"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "rear-damper",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-half-shaft-to-hub-m22-1-5",
+      "title": [
+        "Rear half-shaft to hub, M22 × 1.5",
+        "Demi-arbre arrière sur moyeu, M22 × 1,5"
+      ],
+      "value": [
+        "460 Nm",
+        "460 Nm"
+      ],
+      "part": "shaft",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-anti-roll-bar-on-subframe-m8",
+      "title": [
+        "Rear anti-roll bar on subframe, M8",
+        "Barre antiroulis arrière sur berceau, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "rear-arb-clamp",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "rear-drop-link-to-bar-and-strut-m10",
+      "title": [
+        "Rear drop link to bar and strut, M10",
+        "Biellette arrière sur barre et jambe de force, M10"
+      ],
+      "value": [
+        "46 Nm",
+        "46 Nm"
+      ],
+      "part": "rear-drop-link",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "engine-mount-to-body-m8",
+      "title": [
+        "Engine mount to body, M8",
+        "Support moteur sur caisse, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "engine-mount",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "engine-mount-to-carrier-m12-1-5",
+      "title": [
+        "Engine mount to carrier, M12 × 1.5",
+        "Support moteur sur traverse, M12 × 1,5"
+      ],
+      "value": [
+        "85 Nm",
+        "85 Nm"
+      ],
+      "part": "engine-mount",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "gearbox-support-to-body-m10-1-5",
+      "title": [
+        "Gearbox support to body, M10 × 1.5",
+        "Support de boîte sur caisse, M10 × 1,5"
+      ],
+      "value": [
+        "65 Nm",
+        "65 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "gearbox-support-stud-into-body-m10",
+      "title": [
+        "Gearbox support stud into body, M10",
+        "Goujon de support de boîte dans la caisse, M10"
+      ],
+      "value": [
+        "20 Nm",
+        "20 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "steering-pressure-line-coupling-15-mm-spanner",
+      "title": [
+        "Steering pressure line coupling, 15 mm spanner",
+        "Raccord de pression de direction, clé de 15 mm"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "part": "steering",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "steering-return-line-coupling-19-mm-spanner",
+      "title": [
+        "Steering return line coupling, 19 mm spanner",
+        "Raccord de retour de direction, clé de 19 mm"
+      ],
+      "value": [
+        "40 Nm",
+        "40 Nm"
+      ],
+      "part": "steering",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "clutch-hydraulic-coupling-15-mm-spanner",
+      "title": [
+        "Clutch hydraulic coupling, 15 mm spanner",
+        "Raccord hydraulique d’embrayage, clé de 15 mm"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "part": "clutch",
+      "src": "ref-2096",
+      "conf": "community",
+      "note": [
+        "Fit Dacromet-coated fasteners without grease.",
+        "Monter les fixations traitées au Dacromet sans graisse."
+      ]
+    },
+    {
+      "id": "caliper-crossover-pipe-m10-1",
+      "title": [
+        "Caliper crossover pipe, M10 × 1",
+        "Tube de liaison d’étrier, M10 × 1"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "part": "caliper",
+      "src": "ref-1969",
+      "conf": "community"
+    },
+    {
+      "id": "caliper-bleed-screw-m10-1",
+      "title": [
+        "Caliper bleed screw, M10 × 1",
+        "Vis de purge d’étrier, M10 × 1"
+      ],
+      "value": [
+        "8–12 Nm",
+        "8–12 Nm"
+      ],
+      "part": "bleed-screw",
+      "src": "ref-1969",
+      "conf": "community"
+    },
+    {
+      "id": "caliper-pressure-line-m10-1",
+      "title": [
+        "Caliper pressure line, M10 × 1",
+        "Conduite de pression sur étrier, M10 × 1"
+      ],
+      "value": [
+        "12–14 Nm",
+        "12–14 Nm"
+      ],
+      "part": "brake-line",
+      "src": "ref-1969",
+      "conf": "community"
+    },
+    {
+      "id": "brake-pipe-union-at-hose-m10-1",
+      "title": [
+        "Brake pipe union at hose, M10 × 1",
+        "Raccord de canalisation sur flexible de frein, M10 × 1"
+      ],
+      "value": [
+        "12–14 Nm",
+        "12–14 Nm"
+      ],
+      "part": "brake-hose",
+      "src": "ref-1969",
+      "conf": "community"
+    },
+    {
+      "id": "master-cylinder-to-servo-m14",
+      "title": [
+        "Master cylinder to servo, M14",
+        "Maître-cylindre sur servofrein, M14"
+      ],
+      "value": [
+        "49 Nm",
+        "49 Nm"
+      ],
+      "part": "master-cylinder",
+      "src": "ref-1969",
+      "conf": "community"
+    },
+    {
+      "id": "master-cylinder-brake-line-m10-1",
+      "title": [
+        "Master cylinder brake line, M10 × 1",
+        "Conduite sur maître-cylindre, M10 × 1"
+      ],
+      "value": [
+        "12–14 Nm",
+        "12–14 Nm"
+      ],
+      "part": "master-cylinder",
+      "src": "ref-1969",
+      "conf": "community"
+    },
+    {
+      "id": "master-cylinder-brake-line-m12-1",
+      "title": [
+        "Master cylinder brake line, M12 × 1",
+        "Conduite sur maître-cylindre, M12 × 1"
+      ],
+      "value": [
+        "20 Nm",
+        "20 Nm"
+      ],
+      "part": "master-cylinder",
+      "src": "ref-1969",
+      "conf": "community"
+    },
+    {
+      "id": "brake-proportioning-valve-union-m10-1",
+      "title": [
+        "Brake proportioning valve union, M10 × 1",
+        "Raccord du limiteur de freinage, M10 × 1"
+      ],
+      "value": [
+        "14 Nm",
+        "14 Nm"
+      ],
+      "part": "brakes",
+      "src": "ref-1969",
+      "conf": "community"
+    },
+    {
+      "id": "brake-hydraulic-unit-on-bracket-m8",
+      "title": [
+        "Brake hydraulic unit on bracket, M8",
+        "Bloc hydraulique de frein sur support, M8"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "part": "brakes",
+      "src": "ref-1969",
+      "conf": "community"
+    },
+    {
+      "id": "brake-hydraulic-unit-to-body-m6",
+      "title": [
+        "Brake hydraulic unit to body, M6",
+        "Bloc hydraulique de frein sur caisse, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "brakes",
+      "src": "ref-1969",
+      "conf": "community"
+    },
+    {
+      "id": "brake-unit-and-support-to-body-m8",
+      "title": [
+        "Brake unit and support to body, M8",
+        "Ensemble de freinage et support sur caisse, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "servo",
+      "src": "ref-1970",
+      "conf": "community"
+    },
+    {
+      "id": "parking-brake-console-to-body-m8",
+      "title": [
+        "Parking brake console to body, M8",
+        "Console de frein à main sur caisse, M8"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "handbrake",
+      "src": "ref-1970",
+      "conf": "community"
+    },
+    {
+      "id": "standard-new-spark-plug-m96-01",
+      "title": [
+        "Standard new spark plug, M96/01",
+        "Bougie neuve de série, M96/01"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "part": "spark-plug",
+      "src": "ref-106",
+      "conf": "community"
+    },
+    {
+      "id": "original-spark-plug-refitted-m96-01",
+      "title": [
+        "Original spark plug refitted, M96/01",
+        "Bougie d’origine remontée, M96/01"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "spark-plug",
+      "src": "ref-106",
+      "conf": "community"
+    },
+    {
+      "id": "heat-shields-over-ignition-coils",
+      "title": [
+        "Heat shields over ignition coils",
+        "Écrans thermiques des bobines d’allumage"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "coil",
+      "src": "ref-106",
+      "conf": "community"
+    }
+  ],
+  "fluids": [
+    {
+      "id": "engine-oil-porsche-classic-option-for-996",
+      "title": [
+        "Engine oil, Porsche Classic option for 996",
+        "Huile moteur, option Porsche Classic pour 996"
+      ],
+      "value": [
+        "Porsche Classic Motoroil SAE 5W-50",
+        "Porsche Classic Motoroil SAE 5W-50"
+      ],
+      "part": "engine",
+      "src": "ref-classic-oil",
+      "conf": "official"
+    },
+    {
+      "id": "g96-00-manual-gearbox-including-differential",
+      "title": [
+        "G96/00 manual gearbox including differential",
+        "Boîte manuelle G96/00 avec différentiel"
+      ],
+      "value": [
+        "2.7 L",
+        "2,7 L"
+      ],
+      "part": "gearbox",
+      "src": "ref-2148",
+      "conf": "community"
+    },
+    {
+      "id": "manual-transaxle-oil-service-listing",
+      "title": [
+        "Manual transaxle oil, service listing",
+        "Huile de boîte manuelle selon la fiche d’entretien"
+      ],
+      "value": [
+        "SAE 75W-90 · Mobilube PTX / Shell Transaxle",
+        "SAE 75W-90 · Mobilube PTX / Shell Transaxle"
+      ],
+      "part": "gearbox",
+      "src": "ref-2172",
+      "conf": "community"
+    },
+    {
+      "id": "tiptronic-atf-service-change-verify-final-level",
+      "title": [
+        "Tiptronic ATF service change, verify final level",
+        "Vidange ATF Tiptronic, contrôler le niveau final"
+      ],
+      "value": [
+        "3.5 L",
+        "3,5 L"
+      ],
+      "part": "gearbox",
+      "src": "ref-2135",
+      "conf": "community",
+      "note": [
+        "For a routine change only. Check the fluid temperature and level using the gearbox procedure.",
+        "Vidange courante uniquement. Contrôler la température et le niveau selon la procédure de la boîte."
+      ]
+    },
+    {
+      "id": "tiptronic-total-including-converter",
+      "title": [
+        "Tiptronic total including converter",
+        "Volume total Tiptronic avec convertisseur"
+      ],
+      "value": [
+        "≈ 9.5 L",
+        "≈ 9,5 L"
+      ],
+      "part": "gearbox",
+      "src": "ref-2133",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-tiptronic-atf-1999-2001",
+      "title": [
+        "A96/00 Tiptronic ATF, 1999–2001",
+        "ATF pour boîte Tiptronic A96/00, 1999–2001"
+      ],
+      "value": [
+        "Pentosin ATF-1 / Esso LT 71141",
+        "Pentosin ATF-1 / Esso LT 71141"
+      ],
+      "part": "gearbox",
+      "src": "ref-2163",
+      "conf": "community"
+    },
+    {
+      "id": "tiptronic-rear-final-drive-only-1999-2001",
+      "title": [
+        "Tiptronic rear final drive only, 1999–2001",
+        "Pont arrière Tiptronic seul, 1999–2001"
+      ],
+      "value": [
+        "SAE 75W-90 · Mobilube PTX / Shell Transaxle",
+        "SAE 75W-90 · Mobilube PTX / Shell Transaxle"
+      ],
+      "part": "differential",
+      "src": "ref-2160",
+      "conf": "community"
+    },
+    {
+      "id": "fuel-tank-usable-refill-including-reserve",
+      "title": [
+        "Fuel tank, usable refill including reserve",
+        "Réservoir de carburant, remplissage réserve comprise"
+      ],
+      "value": [
+        "≈ 64 L · 10 L reserve",
+        "≈ 64 L · réserve de 10 L"
+      ],
+      "part": "fuel",
+      "src": "ref-2133",
+      "conf": "community"
+    },
+    {
+      "id": "premium-unleaded-petrol",
+      "title": [
+        "Premium unleaded petrol",
+        "Essence super sans plomb"
+      ],
+      "value": [
+        "98 RON / 93 AKI · minimum 95 RON / 90 AKI",
+        "98 RON / 93 AKI · minimum 95 RON / 90 AKI"
+      ],
+      "part": "fuel",
+      "src": "ref-2170",
+      "conf": "community"
+    },
+    {
+      "id": "brake-fluid-and-renewal-interval",
+      "title": [
+        "Brake fluid and renewal interval",
+        "Liquide de frein et intervalle de remplacement"
+      ],
+      "value": [
+        "Super DOT 4 · 2 years",
+        "Super DOT 4 · 2 ans"
+      ],
+      "part": "brake-fluid",
+      "src": "ref-2164",
+      "conf": "community"
+    },
+    {
+      "id": "brake-reservoir-only-excludes-lines",
+      "title": [
+        "Brake reservoir only, excludes lines",
+        "Bocal de frein seul, hors canalisations"
+      ],
+      "value": [
+        "≈ 0.45 L",
+        "≈ 0,45 L"
+      ],
+      "part": "brake-fluid",
+      "src": "ref-2133",
+      "conf": "community"
+    },
+    {
+      "id": "manual-clutch-hydraulics",
+      "title": [
+        "Manual clutch hydraulics",
+        "Commande hydraulique d’embrayage manuel"
+      ],
+      "value": [
+        "DOT 4",
+        "DOT 4"
+      ],
+      "part": "clutch",
+      "src": "ref-2165",
+      "conf": "community"
+    },
+    {
+      "id": "complete-coolant-circuit-carrera",
+      "title": [
+        "Complete coolant circuit, Carrera",
+        "Circuit de refroidissement complet, Carrera"
+      ],
+      "value": [
+        "22.5 L",
+        "22,5 L"
+      ],
+      "part": "cooling",
+      "src": "ref-2143",
+      "conf": "community"
+    },
+    {
+      "id": "original-coolant-specification-verify-compatibility",
+      "title": [
+        "Original coolant specification, verify compatibility",
+        "Liquide de refroidissement d’origine, vérifier la compatibilité"
+      ],
+      "value": [
+        "Elf Glacelf Supra",
+        "Elf Glacelf Supra"
+      ],
+      "part": "cooling",
+      "src": "ref-2166",
+      "conf": "community"
+    },
+    {
+      "id": "washer-tank-capacity-varies-with-headlamp-washers",
+      "title": [
+        "Washer tank, capacity varies with headlamp washers",
+        "Réservoir de lave-glace, capacité selon présence de lave-phares"
+      ],
+      "value": [
+        "≈ 2.5 / 6.5 L",
+        "≈ 2,5 / 6,5 L"
+      ],
+      "part": "washer",
+      "src": "ref-2133",
+      "conf": "community"
+    },
+    {
+      "id": "power-steering-full-circuit",
+      "title": [
+        "Power steering full circuit",
+        "Circuit complet de direction assistée"
+      ],
+      "value": [
+        "1.27 L · Pentosin CHF 11 S",
+        "1,27 L · Pentosin CHF 11 S"
+      ],
+      "part": "steering-fluid",
+      "src": "ref-2133",
+      "conf": "community"
+    },
+    {
+      "id": "a-c-refrigerant-check-vehicle-label",
+      "title": [
+        "A/C refrigerant, check vehicle label",
+        "Réfrigérant de climatisation, vérifier l’étiquette du véhicule"
+      ],
+      "value": [
+        "R-134a",
+        "R-134a"
+      ],
+      "part": "compressor",
+      "src": "ref-2174",
+      "conf": "community"
+    },
+    {
+      "id": "a-c-charge-professional-service",
+      "title": [
+        "A/C charge, professional service",
+        "Charge de climatisation, intervention professionnelle"
+      ],
+      "value": [
+        "900 g",
+        "900 g"
+      ],
+      "part": "compressor",
+      "src": "ref-2156",
+      "conf": "community"
+    }
+  ],
+  "numbers": [
+    {
+      "id": "a96-00-pentosin-atf-1-1999-2001",
+      "title": [
+        "A96/00 Pentosin ATF-1, 1999–2001",
+        "Pentosin ATF-1 pour A96/00, 1999–2001"
+      ],
+      "value": [
+        "999.917.077.00",
+        "999.917.077.00"
+      ],
+      "part": "gearbox",
+      "src": "ref-2163",
+      "conf": "community"
+    },
+    {
+      "id": "a96-00-esso-lt-71141-1999-2001",
+      "title": [
+        "A96/00 Esso LT 71141, 1999–2001",
+        "Esso LT 71141 pour A96/00, 1999–2001"
+      ],
+      "value": [
+        "999.917.547.00",
+        "999.917.547.00"
+      ],
+      "part": "gearbox",
+      "src": "ref-2163",
+      "conf": "community"
+    },
+    {
+      "id": "manual-gearbox-shell-transaxle-1-l",
+      "title": [
+        "Manual gearbox Shell Transaxle, 1 L",
+        "Huile de boîte manuelle Shell Transaxle, 1 L"
+      ],
+      "value": [
+        "999.917.546.00",
+        "999.917.546.00"
+      ],
+      "part": "gearbox",
+      "src": "ref-2172",
+      "conf": "community"
+    },
+    {
+      "id": "manual-gearbox-mobilube-ptx-20-l",
+      "title": [
+        "Manual gearbox Mobilube PTX, 20 L",
+        "Huile de boîte manuelle Mobilube PTX, 20 L"
+      ],
+      "value": [
+        "000.043.204.20",
+        "000.043.204.20"
+      ],
+      "part": "gearbox",
+      "src": "ref-2172",
+      "conf": "community"
+    },
+    {
+      "id": "original-coolant-reference",
+      "title": [
+        "Original coolant reference",
+        "Référence du liquide de refroidissement d’origine"
+      ],
+      "value": [
+        "000.043.203.78",
+        "000.043.203.78"
+      ],
+      "part": "cooling",
+      "src": "ref-pet-92",
+      "conf": "official"
+    },
+    {
+      "id": "oil-filter-cartridge-through-2001-check-fitted-housing",
+      "title": [
+        "Oil filter cartridge, through 2001, check fitted housing",
+        "Cartouche de filtre à huile, jusqu’en 2001, vérifier le boîtier"
+      ],
+      "value": [
+        "996.107.225.52 / 996.107.225.53",
+        "996.107.225.52 / 996.107.225.53"
+      ],
+      "part": "oil-filter",
+      "src": "ref-pet-69",
+      "conf": "official"
+    },
+    {
+      "id": "oil-filter-body-pet-position-1",
+      "title": [
+        "Oil filter body, PET position 1",
+        "Corps du filtre à huile, repère PET 1"
+      ],
+      "value": [
+        "996.107.020.54",
+        "996.107.020.54"
+      ],
+      "part": "oil-housing",
+      "src": "ref-pet-69",
+      "conf": "official"
+    },
+    {
+      "id": "oil-filter-sealing-ring-pet-position-2",
+      "title": [
+        "Oil filter sealing ring, PET position 2",
+        "Joint du filtre à huile, repère PET 2"
+      ],
+      "value": [
+        "996.107.313.51",
+        "996.107.313.51"
+      ],
+      "part": "oil-housing",
+      "src": "ref-pet-69",
+      "conf": "official"
+    },
+    {
+      "id": "oil-suction-pipe",
+      "title": [
+        "Oil suction pipe",
+        "Tube d’aspiration d’huile"
+      ],
+      "value": [
+        "996.107.075.57",
+        "996.107.075.57"
+      ],
+      "part": "oil-pump",
+      "src": "ref-pet-69",
+      "conf": "official"
+    },
+    {
+      "id": "oil-pickup-o-ring-30-3-mm",
+      "title": [
+        "Oil pickup O-ring, 30 × 3 mm",
+        "Joint torique d’aspiration d’huile, 30 × 3 mm"
+      ],
+      "value": [
+        "999.707.375.40",
+        "999.707.375.40"
+      ],
+      "part": "oil-pump",
+      "src": "ref-pet-69",
+      "conf": "official"
+    },
+    {
+      "id": "crankcase-air-oil-separator-through-2001-check-revision",
+      "title": [
+        "Crankcase air-oil separator through 2001, check revision",
+        "Séparateur air-huile du reniflard jusqu’en 2001, vérifier la version"
+      ],
+      "value": [
+        "996.107.023.54 / 996.107.023.55",
+        "996.107.023.54 / 996.107.023.55"
+      ],
+      "part": "engine",
+      "src": "ref-pet-72",
+      "conf": "official"
+    },
+    {
+      "id": "separator-sealing-ring-pet-position-2",
+      "title": [
+        "Separator sealing ring, PET position 2",
+        "Joint de séparateur, repère PET 2"
+      ],
+      "value": [
+        "996.107.122.00",
+        "996.107.122.00"
+      ],
+      "part": "engine",
+      "src": "ref-pet-72",
+      "conf": "official"
+    },
+    {
+      "id": "belt-tensioner-assembly-position-2",
+      "title": [
+        "Belt tensioner assembly, position 2",
+        "Tendeur de courroie, repère 2"
+      ],
+      "value": [
+        "996.102.260.50",
+        "996.102.260.50"
+      ],
+      "part": "idler",
+      "src": "ref-pet-42",
+      "conf": "official"
+    },
+    {
+      "id": "belt-tensioner-arm",
+      "title": [
+        "Belt tensioner arm",
+        "Bras du tendeur de courroie"
+      ],
+      "value": [
+        "996.102.360.51",
+        "996.102.360.51"
+      ],
+      "part": "idler",
+      "src": "ref-pet-42",
+      "conf": "official"
+    },
+    {
+      "id": "idler-through-2001-pet-position-12",
+      "title": [
+        "Idler through 2001, PET position 12",
+        "Galet de renvoi jusqu’en 2001, repère PET 12"
+      ],
+      "value": [
+        "996.102.119.57",
+        "996.102.119.57"
+      ],
+      "part": "idler",
+      "src": "ref-pet-42",
+      "conf": "official"
+    },
+    {
+      "id": "idler-through-2001-pet-position-15",
+      "title": [
+        "Idler through 2001, PET position 15",
+        "Galet de renvoi jusqu’en 2001, repère PET 15"
+      ],
+      "value": [
+        "996.102.118.53",
+        "996.102.118.53"
+      ],
+      "part": "idler",
+      "src": "ref-pet-42",
+      "conf": "official"
+    },
+    {
+      "id": "m96-01-water-pump-check-revision",
+      "title": [
+        "M96.01 water pump, check revision",
+        "Pompe à eau M96.01, vérifier la version"
+      ],
+      "value": [
+        "996.106.011.55 / 996.106.011.56 / 996.106.011.57",
+        "996.106.011.55 / 996.106.011.56 / 996.106.011.57"
+      ],
+      "part": "water-pump",
+      "src": "ref-pet-75",
+      "conf": "official"
+    },
+    {
+      "id": "water-pump-seal",
+      "title": [
+        "Water pump seal",
+        "Joint de pompe à eau"
+      ],
+      "value": [
+        "996.106.340.51",
+        "996.106.340.51"
+      ],
+      "part": "water-pump",
+      "src": "ref-pet-75",
+      "conf": "official"
+    },
+    {
+      "id": "water-pump-bolts-m6-25-five-per-pump",
+      "title": [
+        "Water pump bolts M6 × 25, five per pump",
+        "Vis de pompe à eau M6 × 25, cinq par pompe"
+      ],
+      "value": [
+        "900.378.013.09",
+        "900.378.013.09"
+      ],
+      "part": "water-pump",
+      "src": "ref-pet-75",
+      "conf": "official"
+    },
+    {
+      "id": "water-pump-bolts-m6-30-two-per-pump",
+      "title": [
+        "Water pump bolts M6 × 30, two per pump",
+        "Vis de pompe à eau M6 × 30, deux par pompe"
+      ],
+      "value": [
+        "900.378.177.09",
+        "900.378.177.09"
+      ],
+      "part": "water-pump",
+      "src": "ref-pet-75",
+      "conf": "official"
+    },
+    {
+      "id": "thermostat-pet-position-5",
+      "title": [
+        "Thermostat, PET position 5",
+        "Thermostat, repère PET 5"
+      ],
+      "value": [
+        "996.106.013.59",
+        "996.106.013.59"
+      ],
+      "part": "thermostat",
+      "src": "ref-pet-75",
+      "conf": "official"
+    },
+    {
+      "id": "thermostat-insert",
+      "title": [
+        "Thermostat insert",
+        "Élément thermostatique"
+      ],
+      "value": [
+        "996.106.125.52",
+        "996.106.125.52"
+      ],
+      "part": "thermostat",
+      "src": "ref-pet-75",
+      "conf": "official"
+    },
+    {
+      "id": "thermostat-seal",
+      "title": [
+        "Thermostat seal",
+        "Joint de thermostat"
+      ],
+      "value": [
+        "996.106.326.50",
+        "996.106.326.50"
+      ],
+      "part": "thermostat",
+      "src": "ref-pet-75",
+      "conf": "official"
+    },
+    {
+      "id": "left-radiator-side-specific-version",
+      "title": [
+        "Left radiator, side-specific version",
+        "Radiateur gauche, version asymétrique"
+      ],
+      "value": [
+        "996.106.131.51",
+        "996.106.131.51"
+      ],
+      "part": "radiator",
+      "src": "ref-pet-86",
+      "conf": "official"
+    },
+    {
+      "id": "right-radiator-side-specific-version",
+      "title": [
+        "Right radiator, side-specific version",
+        "Radiateur droit, version asymétrique"
+      ],
+      "value": [
+        "996.106.132.51",
+        "996.106.132.51"
+      ],
+      "part": "radiator",
+      "src": "ref-pet-86",
+      "conf": "official"
+    },
+    {
+      "id": "centre-radiator-m249-tiptronic",
+      "title": [
+        "Centre radiator, M249 Tiptronic",
+        "Radiateur central, Tiptronic M249"
+      ],
+      "value": [
+        "996.106.037.51",
+        "996.106.037.51"
+      ],
+      "part": "radiator",
+      "src": "ref-pet-90",
+      "conf": "official"
+    },
+    {
+      "id": "side-radiator-fan-two-per-car",
+      "title": [
+        "Side radiator fan, two per car",
+        "Ventilateur de radiateur latéral, deux par voiture"
+      ],
+      "value": [
+        "996.624.135.00",
+        "996.624.135.00"
+      ],
+      "part": "fan",
+      "src": "ref-pet-86",
+      "conf": "official"
+    },
+    {
+      "id": "fan-series-resistor",
+      "title": [
+        "Fan series resistor",
+        "Résistance série du ventilateur"
+      ],
+      "value": [
+        "996.616.101.00",
+        "996.616.101.00"
+      ],
+      "part": "fan",
+      "src": "ref-pet-86",
+      "conf": "official"
+    },
+    {
+      "id": "expansion-tank-1999-2000-check-revision",
+      "title": [
+        "Expansion tank, 1999–2000, check revision",
+        "Vase d’expansion, 1999–2000, vérifier la version"
+      ],
+      "value": [
+        "996.106.147.55 / 996.106.147.56",
+        "996.106.147.55 / 996.106.147.56"
+      ],
+      "part": "coolant-tank",
+      "src": "ref-pet-92",
+      "conf": "official"
+    },
+    {
+      "id": "coolant-level-switch",
+      "title": [
+        "Coolant level switch",
+        "Contacteur de niveau de liquide de refroidissement"
+      ],
+      "value": [
+        "996.641.503.00",
+        "996.641.503.00"
+      ],
+      "part": "coolant-tank",
+      "src": "ref-pet-92",
+      "conf": "official"
+    },
+    {
+      "id": "coolant-bleed-valve",
+      "title": [
+        "Coolant bleed valve",
+        "Soupape de purge du circuit de refroidissement"
+      ],
+      "value": [
+        "996.106.347.01",
+        "996.106.347.01"
+      ],
+      "part": "coolant-tank",
+      "src": "ref-pet-92",
+      "conf": "official"
+    },
+    {
+      "id": "tank-cap-original-pet-listing-check-latest-revision",
+      "title": [
+        "Tank cap, original PET listing, check latest revision",
+        "Bouchon de vase, référence PET d’origine, vérifier la dernière version"
+      ],
+      "value": [
+        "996.106.447.01",
+        "996.106.447.01"
+      ],
+      "part": "coolant-cap",
+      "src": "ref-pet-92",
+      "conf": "official"
+    },
+    {
+      "id": "engine-air-filter-cartridge",
+      "title": [
+        "Engine air filter cartridge",
+        "Cartouche de filtre à air moteur"
+      ],
+      "value": [
+        "996.110.131.52",
+        "996.110.131.52"
+      ],
+      "part": "air-filter",
+      "src": "ref-pet-94",
+      "conf": "official"
+    },
+    {
+      "id": "air-flow-meter-o-ring",
+      "title": [
+        "Air flow meter O-ring",
+        "Joint torique de débitmètre"
+      ],
+      "value": [
+        "986.606.925.00",
+        "986.606.925.00"
+      ],
+      "part": "intake",
+      "src": "ref-pet-94",
+      "conf": "official"
+    },
+    {
+      "id": "throttle-body-gasket",
+      "title": [
+        "Throttle body gasket",
+        "Joint de boîtier papillon"
+      ],
+      "value": [
+        "996.110.310.50",
+        "996.110.310.50"
+      ],
+      "part": "throttle",
+      "src": "ref-pet-96",
+      "conf": "official"
+    },
+    {
+      "id": "idle-control-valve-cable-throttle-through-2001",
+      "title": [
+        "Idle control valve, cable throttle through 2001",
+        "Régulateur de ralenti, papillon à câble jusqu’en 2001"
+      ],
+      "value": [
+        "996.606.160.01",
+        "996.606.160.01"
+      ],
+      "part": "throttle",
+      "src": "ref-pet-96",
+      "conf": "official"
+    },
+    {
+      "id": "throttle-position-switch-cable-throttle",
+      "title": [
+        "Throttle position switch, cable throttle",
+        "Contacteur de papillon, commande par câble"
+      ],
+      "value": [
+        "996.606.116.00",
+        "996.606.116.00"
+      ],
+      "part": "throttle",
+      "src": "ref-pet-96",
+      "conf": "official"
+    },
+    {
+      "id": "fuel-pressure-regulator-through-2001",
+      "title": [
+        "Fuel pressure regulator through 2001",
+        "Régulateur de pression de carburant jusqu’en 2001"
+      ],
+      "value": [
+        "993.110.199.01",
+        "993.110.199.01"
+      ],
+      "part": "fuel-rail",
+      "src": "ref-pet-98",
+      "conf": "official"
+    },
+    {
+      "id": "injector-1999-2000",
+      "title": [
+        "Injector, 1999–2000",
+        "Injecteur, 1999–2000"
+      ],
+      "value": [
+        "996.606.120.01",
+        "996.606.120.01"
+      ],
+      "part": "injector",
+      "src": "ref-pet-98",
+      "conf": "official"
+    },
+    {
+      "id": "injector-o-ring-twelve-per-engine",
+      "title": [
+        "Injector O-ring, twelve per engine",
+        "Joint torique d’injecteur, douze par moteur"
+      ],
+      "value": [
+        "944.110.901.01",
+        "944.110.901.01"
+      ],
+      "part": "injector",
+      "src": "ref-pet-98",
+      "conf": "official"
+    },
+    {
+      "id": "injector-retaining-clip",
+      "title": [
+        "Injector retaining clip",
+        "Agrafe de maintien d’injecteur"
+      ],
+      "value": [
+        "996.110.113.52",
+        "996.110.113.52"
+      ],
+      "part": "injector",
+      "src": "ref-pet-98",
+      "conf": "official"
+    },
+    {
+      "id": "fuel-filter-through-2001-excluding-m339",
+      "title": [
+        "Fuel filter, through 2001 excluding M339",
+        "Filtre à carburant, jusqu’en 2001 hors M339"
+      ],
+      "value": [
+        "996.110.253.01",
+        "996.110.253.01"
+      ],
+      "part": "fuel-filter",
+      "src": "ref-pet-117",
+      "conf": "official"
+    },
+    {
+      "id": "engine-mount-two-per-car",
+      "title": [
+        "Engine mount, two per car",
+        "Support moteur, deux par voiture"
+      ],
+      "value": [
+        "993.375.049.06",
+        "993.375.049.06"
+      ],
+      "part": "engine-mount",
+      "src": "ref-pet-106",
+      "conf": "official"
+    },
+    {
+      "id": "engine-mount-locknut-m12-1-5",
+      "title": [
+        "Engine mount locknut, M12 × 1.5",
+        "Écrou frein de support moteur, M12 × 1,5"
+      ],
+      "value": [
+        "999.084.215.09",
+        "999.084.215.09"
+      ],
+      "part": "engine-mount",
+      "src": "ref-pet-106",
+      "conf": "official"
+    },
+    {
+      "id": "a96-00-tiptronic-transmission-pan",
+      "title": [
+        "A96.00 Tiptronic transmission pan",
+        "Carter de boîte Tiptronic A96.00"
+      ],
+      "value": [
+        "986.321.025.02",
+        "986.321.025.02"
+      ],
+      "part": "gearbox",
+      "src": "ref-pet-188",
+      "conf": "official"
+    },
+    {
+      "id": "a96-00-transmission-pan-gasket",
+      "title": [
+        "A96.00 transmission pan gasket",
+        "Joint de carter de boîte A96.00"
+      ],
+      "value": [
+        "986.397.016.00",
+        "986.397.016.00"
+      ],
+      "part": "gearbox",
+      "src": "ref-pet-188",
+      "conf": "official"
+    },
+    {
+      "id": "a96-00-tiptronic-atf-filter",
+      "title": [
+        "A96.00 Tiptronic ATF filter",
+        "Filtre ATF Tiptronic A96.00"
+      ],
+      "value": [
+        "996.307.403.00",
+        "996.307.403.00"
+      ],
+      "part": "gearbox",
+      "src": "ref-pet-188",
+      "conf": "official"
+    },
+    {
+      "id": "a96-00-transmission-pan-m16-plug",
+      "title": [
+        "A96.00 transmission pan M16 plug",
+        "Bouchon M16 du carter de boîte A96.00"
+      ],
+      "value": [
+        "986.397.013.00",
+        "986.397.013.00"
+      ],
+      "part": "gearbox",
+      "src": "ref-pet-188",
+      "conf": "official"
+    },
+    {
+      "id": "front-left-disc-standard-carrera",
+      "title": [
+        "Front left disc, standard Carrera",
+        "Disque avant gauche, Carrera de série"
+      ],
+      "value": [
+        "996.351.405.00 / 996.351.405.01",
+        "996.351.405.00 / 996.351.405.01"
+      ],
+      "part": "brakes",
+      "src": "ref-pet-273",
+      "conf": "official"
+    },
+    {
+      "id": "front-right-disc-standard-carrera",
+      "title": [
+        "Front right disc, standard Carrera",
+        "Disque avant droit, Carrera de série"
+      ],
+      "value": [
+        "996.351.406.00 / 996.351.406.01",
+        "996.351.406.00 / 996.351.406.01"
+      ],
+      "part": "brakes",
+      "src": "ref-pet-273",
+      "conf": "official"
+    },
+    {
+      "id": "rear-brake-disc-standard-carrera",
+      "title": [
+        "Rear brake disc, standard Carrera",
+        "Disque arrière, Carrera de série"
+      ],
+      "value": [
+        "996.352.401.03 / 996.352.401.04 / 996.352.401.05",
+        "996.352.401.03 / 996.352.401.04 / 996.352.401.05"
+      ],
+      "part": "rear-brakes",
+      "src": "ref-pet-277",
+      "conf": "official"
+    },
+    {
+      "id": "front-pad-set-standard-carrera",
+      "title": [
+        "Front pad set, standard Carrera",
+        "Jeu de plaquettes avant, Carrera de série"
+      ],
+      "value": [
+        "996.352.949.02 / 996.352.949.03",
+        "996.352.949.02 / 996.352.949.03"
+      ],
+      "part": "brake-pad",
+      "src": "ref-pet-274",
+      "conf": "official"
+    },
+    {
+      "id": "rear-pad-set-standard-carrera",
+      "title": [
+        "Rear pad set, standard Carrera",
+        "Jeu de plaquettes arrière, Carrera de série"
+      ],
+      "value": [
+        "996.352.939.03 / 986.352.939.10",
+        "996.352.939.03 / 986.352.939.10"
+      ],
+      "part": "rear-brake-pad",
+      "src": "ref-pet-278",
+      "conf": "official"
+    },
+    {
+      "id": "rear-pad-wear-sensor-standard-carrera",
+      "title": [
+        "Rear pad wear sensor, standard Carrera",
+        "Témoin d’usure arrière, Carrera de série"
+      ],
+      "value": [
+        "996.612.365.00",
+        "996.612.365.00"
+      ],
+      "part": "rear-brake-pad",
+      "src": "ref-pet-278",
+      "conf": "official"
+    },
+    {
+      "id": "cabin-filter-without-m571",
+      "title": [
+        "Cabin filter without M571",
+        "Filtre d’habitacle sans M571"
+      ],
+      "value": [
+        "996.572.219.01 / 996.572.219.02",
+        "996.572.219.01 / 996.572.219.02"
+      ],
+      "part": "cabin-filter",
+      "src": "ref-pet-600",
+      "conf": "official"
+    },
+    {
+      "id": "cabin-filter-with-m571",
+      "title": [
+        "Cabin filter with M571",
+        "Filtre d’habitacle avec M571"
+      ],
+      "value": [
+        "996.571.219.03",
+        "996.571.219.03"
+      ],
+      "part": "cabin-filter",
+      "src": "ref-pet-600",
+      "conf": "official"
+    },
+    {
+      "id": "cabin-filter-cover-left-hand-drive",
+      "title": [
+        "Cabin filter cover, left-hand drive",
+        "Couvercle de filtre d’habitacle, conduite à gauche"
+      ],
+      "value": [
+        "996.572.729.00",
+        "996.572.729.00"
+      ],
+      "part": "cabin-filter",
+      "src": "ref-pet-600",
+      "conf": "official"
+    },
+    {
+      "id": "cabin-filter-cover-right-hand-drive",
+      "title": [
+        "Cabin filter cover, right-hand drive",
+        "Couvercle de filtre d’habitacle, conduite à droite"
+      ],
+      "value": [
+        "996.572.729.02",
+        "996.572.729.02"
+      ],
+      "part": "cabin-filter",
+      "src": "ref-pet-600",
+      "conf": "official"
+    },
+    {
+      "id": "spark-plug-m96-01-six-per-engine",
+      "title": [
+        "Spark plug, M96.01, six per engine",
+        "Bougie d’allumage, M96.01, six par moteur"
+      ],
+      "value": [
+        "999.170.207.91",
+        "999.170.207.91"
+      ],
+      "part": "spark-plug",
+      "src": "ref-pet-694",
+      "conf": "official"
+    },
+    {
+      "id": "ignition-coil-m96-01-verify-accompanying-hardware-in-pet",
+      "title": [
+        "Ignition coil, M96.01, verify accompanying hardware in PET",
+        "Bobine, M96.01, vérifier la visserie associée dans le PET"
+      ],
+      "value": [
+        "997.602.107.00 / 997.602.107.02",
+        "997.602.107.00 / 997.602.107.02"
+      ],
+      "part": "coil",
+      "src": "ref-pet-694",
+      "conf": "official"
+    },
+    {
+      "id": "spark-plug-connector-m96-01",
+      "title": [
+        "Spark plug connector, M96.01",
+        "Embout de bougie, M96.01"
+      ],
+      "value": [
+        "996.602.103.01",
+        "996.602.103.01"
+      ],
+      "part": "ignition-wiring",
+      "src": "ref-pet-694",
+      "conf": "official"
+    },
+    {
+      "id": "engine-sump-drain-plug-m18-1-5",
+      "title": [
+        "Engine sump drain plug, M18 × 1.5",
+        "Bouchon de vidange moteur, M18 × 1,5"
+      ],
+      "value": [
+        "900.219.009.30",
+        "900.219.009.30"
+      ],
+      "part": "oil-plug",
+      "src": "ref-pet-39",
+      "conf": "official"
+    },
+    {
+      "id": "engine-drain-sealing-ring-18-24-mm",
+      "title": [
+        "Engine drain sealing ring, 18 × 24 mm",
+        "Joint du bouchon de vidange moteur, 18 × 24 mm"
+      ],
+      "value": [
+        "900.123.106.30",
+        "900.123.106.30"
+      ],
+      "part": "oil-plug",
+      "src": "ref-pet-39",
+      "conf": "official"
+    },
+    {
+      "id": "intake-valve-twelve-per-engine",
+      "title": [
+        "Intake valve, twelve per engine",
+        "Soupape d’admission, douze par moteur"
+      ],
+      "value": [
+        "996.105.111.52",
+        "996.105.111.52"
+      ],
+      "part": "valve",
+      "src": "ref-pet-49",
+      "conf": "official"
+    },
+    {
+      "id": "exhaust-valve-1999-2001",
+      "title": [
+        "Exhaust valve, 1999–2001",
+        "Soupape d’échappement, 1999–2001"
+      ],
+      "value": [
+        "996.105.247.00",
+        "996.105.247.00"
+      ],
+      "part": "valve",
+      "src": "ref-pet-49",
+      "conf": "official"
+    },
+    {
+      "id": "valve-stem-seal-twenty-four-per-engine",
+      "title": [
+        "Valve stem seal, twenty-four per engine",
+        "Joint de queue de soupape, vingt-quatre par moteur"
+      ],
+      "value": [
+        "996.105.115.52",
+        "996.105.115.52"
+      ],
+      "part": "valve",
+      "src": "ref-pet-49",
+      "conf": "official"
+    },
+    {
+      "id": "valve-spring-twenty-four-per-engine",
+      "title": [
+        "Valve spring, twenty-four per engine",
+        "Ressort de soupape, vingt-quatre par moteur"
+      ],
+      "value": [
+        "996.105.119.53",
+        "996.105.119.53"
+      ],
+      "part": "valve",
+      "src": "ref-pet-49",
+      "conf": "official"
+    },
+    {
+      "id": "valve-collet-two-per-valve",
+      "title": [
+        "Valve collet, two per valve",
+        "Demi-clavette, deux par soupape"
+      ],
+      "value": [
+        "996.105.123.51",
+        "996.105.123.51"
+      ],
+      "part": "valve",
+      "src": "ref-pet-49",
+      "conf": "official"
+    },
+    {
+      "id": "standard-head-gasket-cylinders-1-3-verify-engine-revision",
+      "title": [
+        "Standard head gasket, cylinders 1–3, verify engine revision",
+        "Joint de culasse standard, cylindres 1–3, vérifier la version du moteur"
+      ],
+      "value": [
+        "996.104.270.05",
+        "996.104.270.05"
+      ],
+      "part": "head",
+      "src": "ref-pet-50",
+      "conf": "official"
+    },
+    {
+      "id": "standard-head-gasket-cylinders-4-6-verify-engine-revision",
+      "title": [
+        "Standard head gasket, cylinders 4–6, verify engine revision",
+        "Joint de culasse standard, cylindres 4–6, vérifier la version du moteur"
+      ],
+      "value": [
+        "996.104.269.00",
+        "996.104.269.00"
+      ],
+      "part": "head",
+      "src": "ref-pet-50",
+      "conf": "official"
+    },
+    {
+      "id": "head-bolts-m10-230-check-revision",
+      "title": [
+        "Head bolts, M10 × 230, check revision",
+        "Vis de culasse, M10 × 230, vérifier la version"
+      ],
+      "value": [
+        "996.104.180.56 / 996.104.180.58",
+        "996.104.180.56 / 996.104.180.58"
+      ],
+      "part": "head",
+      "src": "ref-pet-50",
+      "conf": "official"
+    },
+    {
+      "id": "plug-tube-through-2001-pet-position-27",
+      "title": [
+        "Plug tube through 2001, PET position 27",
+        "Puits de bougie jusqu’en 2001, repère PET 27"
+      ],
+      "value": [
+        "996.105.325.52",
+        "996.105.325.52"
+      ],
+      "part": "spark-plug",
+      "src": "ref-pet-50",
+      "conf": "official"
+    },
+    {
+      "id": "plug-tube-seal-pet-position-28",
+      "title": [
+        "Plug tube seal, PET position 28",
+        "Joint de puits de bougie, repère PET 28"
+      ],
+      "value": [
+        "999.707.343.40",
+        "999.707.343.40"
+      ],
+      "part": "spark-plug",
+      "src": "ref-pet-50",
+      "conf": "official"
+    },
+    {
+      "id": "plug-tube-seal-pet-position-29",
+      "title": [
+        "Plug tube seal, PET position 29",
+        "Joint de puits de bougie, repère PET 29"
+      ],
+      "value": [
+        "999.707.215.40",
+        "999.707.215.40"
+      ],
+      "part": "spark-plug",
+      "src": "ref-pet-50",
+      "conf": "official"
+    },
+    {
+      "id": "clutch-release-fork-m96-01",
+      "title": [
+        "Clutch release fork, M96.01",
+        "Fourchette de débrayage, M96.01"
+      ],
+      "value": [
+        "996.116.712.02",
+        "996.116.712.02"
+      ],
+      "part": "clutch",
+      "src": "ref-pet-130",
+      "conf": "official"
+    },
+    {
+      "id": "clutch-release-bearing-verify-revision",
+      "title": [
+        "Clutch release bearing, verify revision",
+        "Butée d’embrayage, vérifier la version"
+      ],
+      "value": [
+        "996.116.080.03 / 996.116.080.04",
+        "996.116.080.03 / 996.116.080.04"
+      ],
+      "part": "clutch",
+      "src": "ref-pet-130",
+      "conf": "official"
+    },
+    {
+      "id": "pressure-plate-through-2001",
+      "title": [
+        "Pressure plate through 2001",
+        "Mécanisme d’embrayage jusqu’en 2001"
+      ],
+      "value": [
+        "996.116.027.02",
+        "996.116.027.02"
+      ],
+      "part": "clutch",
+      "src": "ref-pet-130",
+      "conf": "official"
+    },
+    {
+      "id": "release-bearing-sleeve",
+      "title": [
+        "Release bearing sleeve",
+        "Douille de guidage de butée"
+      ],
+      "value": [
+        "996.116.087.01",
+        "996.116.087.01"
+      ],
+      "part": "clutch",
+      "src": "ref-pet-130",
+      "conf": "official"
+    },
+    {
+      "id": "release-fork-pivot-through-1999",
+      "title": [
+        "Release fork pivot, through 1999",
+        "Rotule de fourchette, jusqu’en 1999"
+      ],
+      "value": [
+        "996.116.716.00",
+        "996.116.716.00"
+      ],
+      "part": "clutch",
+      "src": "ref-pet-130",
+      "conf": "official"
+    },
+    {
+      "id": "release-fork-pivot-2000-2001",
+      "title": [
+        "Release fork pivot, 2000–2001",
+        "Rotule de fourchette, 2000–2001"
+      ],
+      "value": [
+        "996.116.716.02",
+        "996.116.716.02"
+      ],
+      "part": "clutch",
+      "src": "ref-pet-130",
+      "conf": "official"
+    },
+    {
+      "id": "clutch-repair-kit-through-2001-check-pet-components",
+      "title": [
+        "Clutch repair kit through 2001, check PET components",
+        "Kit d’embrayage jusqu’en 2001, vérifier la composition dans le PET"
+      ],
+      "value": [
+        "996.116.911.00",
+        "996.116.911.00"
+      ],
+      "part": "clutch",
+      "src": "ref-pet-130",
+      "conf": "official"
+    },
+    {
+      "id": "g96-00-clutch-slave-cylinder",
+      "title": [
+        "G96.00 clutch slave cylinder",
+        "Récepteur d’embrayage G96.00"
+      ],
+      "value": [
+        "996.116.237.05",
+        "996.116.237.05"
+      ],
+      "part": "clutch",
+      "src": "ref-pet-132",
+      "conf": "official"
+    },
+    {
+      "id": "front-pad-wear-sensor-standard-carrera",
+      "title": [
+        "Front pad wear sensor, standard Carrera",
+        "Témoin d’usure avant, Carrera de série"
+      ],
+      "value": [
+        "996.612.365.00",
+        "996.612.365.00"
+      ],
+      "part": "brake-pad",
+      "src": "ref-pet-274",
+      "conf": "official"
+    },
+    {
+      "id": "front-caliper-bolt-m12-1-5-72-verify-length",
+      "title": [
+        "Front caliper bolt, M12 × 1.5 × 72, verify length",
+        "Vis d’étrier avant, M12 × 1,5 × 72, vérifier la longueur"
+      ],
+      "value": [
+        "999.067.041.09 / 999.067.041.01",
+        "999.067.041.09 / 999.067.041.01"
+      ],
+      "part": "caliper",
+      "src": "ref-pet-274",
+      "conf": "official"
+    },
+    {
+      "id": "rear-caliper-bolt-m12-1-5-72-verify-length",
+      "title": [
+        "Rear caliper bolt, M12 × 1.5 × 72, verify length",
+        "Vis d’étrier arrière, M12 × 1,5 × 72, vérifier la longueur"
+      ],
+      "value": [
+        "999.067.041.09 / 999.067.041.01",
+        "999.067.041.09 / 999.067.041.01"
+      ],
+      "part": "rear-caliper",
+      "src": "ref-pet-278",
+      "conf": "official"
+    }
+  ],
+  "gaps": [
+    "Reference vehicle is the 1999 Carrera 3.4 RWD. Confirm VIN, M96/01 engine and gearbox codes, hardware and current procedures before use. Torque values do not replace tightening sequences or renewal rules.",
+    "Oil refill quantities and Tiptronic final drive capacities differ across service documents, so confirm those quantities before refilling. Spark plug values use the specific M96/01 procedure for new and refitted plugs.",
+    "PET part numbers are catalogue references. Verify market, options, serial number breaks and supersessions before ordering."
+  ]
+}

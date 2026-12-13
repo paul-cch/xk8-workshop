@@ -1,16 +1,22 @@
-import {N, STAGE_LABEL, t} from '../i18n.js';
-import {maintenance, diagnostics} from './maintenance.js';
+import {N, STAGE_LABEL, fold, t} from '../i18n.js';
+import {maintenance} from './maintenance.js';
+import {icon} from '../ui/jobs.js';
+import {searchWorkshop} from './search.js';
+import {diagnostics, diagnosisFor} from './diagnosis.js';
+import {runPanel} from './run.js';
+import {handsFree} from '../ui/handsfree.js';
 import {APP_NAME} from '../brand.js';
 import {connectFeedback} from '../ui/feedback.js';
 import {firstNotice, openPrivacy} from '../ui/pages.js';
 import {GEAR, dialog, fill, h, seg, toast} from '../ui/widgets.js';
 import {garagePath} from './routes.js';
-import {edition, groups, partIds, partLabel, vehicleSpec} from './catalogue.js';
+import {edition, groupsFor, partsFor, partLabel, systemLabel, parentPart, partQuery, vehicleSpec} from './catalogue.js';
 import {chooser} from './chooser.js';
 import {button, linkRow, resources} from './resources.js';
 import {createViewer} from './viewer.js';
 
-const tabs = {parts: N('Parts'), jobs: N('Jobs'), tutorials: N('Tutorials'), specs: N('Specs'), diagnose: N('Diagnose'), service: N('Service')};
+const tabs = {parts: N('Parts'), run: N('Run it'), jobs: N('Jobs|garage tab'), diagnose: N('Diagnose'),
+  tutorials: N('Tutorials'), specs: N('Specs'), service: N('Service'), list: N('List')};
 const views = {hero: N('Overview'), front: N('Front'), side: N('Side'), rear: N('Rear'), top: N('Above'), under: N('Below')};
 const notice = N('Independent owner guide. The 3D model is illustrative. Check the manufacturer’s instructions for your exact car before working on it. Stop if a task is unsafe or unfamiliar.');
 
@@ -21,6 +27,9 @@ function settings(app) {
     seg({label: t('Language'), value: current.lang, className: 'seg-wide', options: [
       {value: 'en', label: 'English'}, {value: 'fr', label: 'Français'},
     ], onChange: async (lang) => { await app.setLang(lang); d.close(); }}),
+    seg({label: t('Torque units'), value: current.units, className: 'seg-wide', options: [
+      {value: 'nm', label: 'Nm'}, {value: 'lbft', label: 'lb ft'},
+    ], onChange: (units) => store.set({units})}),
     seg({label: t('Appearance'), value: current.theme, className: 'seg-wide', options: [
       {value: 'auto', label: t('Auto|appearance')}, {value: 'light', label: t('Light|appearance')}, {value: 'dark', label: t('Dark|appearance')},
     ], onChange: (theme) => store.set({theme})}),
@@ -33,6 +42,7 @@ function settings(app) {
 
 export async function mountGarage(app) {
   const {pack, store} = app;
+  const groups = groupsFor(pack), partIds = partsFor(pack);
   const root = document.getElementById('ui');
   const stage = document.getElementById('stage');
   const bar = h('header.g-bar'), tools = h('div.g-controls'), nav = h('nav.g-tabs');
@@ -42,13 +52,23 @@ export async function mountGarage(app) {
   const frame = h('main.g-frame', [h('div.g-studio', [bar, picture, tools]), sheet]);
   root.append(frame);
   let viewer = null, cut = false, amount = 0, camera = 'hero';
-  let tab = 'parts', item = null;
+  let tab = 'parts', item = null, step = 0;
   const base = '#/garage/' + pack.id + '/';
-  const path = () => base + tab + (item ? '/' + item : '');
+  const path = () => base + tab + (item ? '/' + item : '') + (step ? '/' + step : '');
   app.ui.path = path;
   app.disclaimer = notice;
-  const content = await resources(app, go);
-  const service = await maintenance(app);
+  function inspect(id) {
+    if (!viewer) return null;
+    const btn = button(t('Separate part'), () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      viewer.lift(id, on);
+      btn.setAttribute('aria-pressed', String(on));
+      fill(btn, on ? t('Return part') : t('Separate part'));
+    }, 'btn', {'aria-pressed': 'false', dataset: {lift: id}});
+    return btn;
+  }
+  const service = await maintenance(app, go);
+  const content = await resources(app, go, inspect, service.scope);
   const deviceDark = matchMedia('(prefers-color-scheme: dark)');
   function theme() {
     const s = store.get();
@@ -59,8 +79,15 @@ export async function mountGarage(app) {
   }
   function choose() {
     dialog({title: t('Your car'), className: 'g-switch', body: [chooser(app), h('p.g-hint',
-      t('Each car keeps its own progress. VIN lookup, torque tables and driving simulation are available for the Jaguar.'))]});
+      t('Each car keeps its own progress, shopping list and service records.'))]});
   }
+  const search = () => searchWorkshop(pack, go);
+  window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
+      e.preventDefault();
+      search();
+    }
+  });
   function controls() {
     const title = [pack.name, pack.series].join(' · ');
     document.title = title + ' — ' + APP_NAME;
@@ -74,12 +101,13 @@ export async function mountGarage(app) {
       bar.querySelector('.g-expand').focus({preventScroll: true});
     }, 'g-expand', {'aria-label': sheet.hidden ? t('Show workshop') : t('Enlarge model'), 'aria-expanded': String(sheet.hidden)});
     fill(bar, button([h('strong', pack.name + ' ▾'), h('small', [pack.series, ' · ', pack.years])], choose, 'g-car',
-      {'aria-label': t('Your car') + ' · ' + title}), expand, options);
+      {'aria-label': t('Your car') + ' · ' + title}),
+      button(icon('search'), search, 'g-open-search', {'aria-label': t('Search this car')}), expand, options);
     if (!viewer) {
       fill(tools, h('p.g-hint', t('3D is unavailable on this device. You can still use all the lists and checklists.')));
       return;
     }
-    const cameras = item ? {...views, focus: N('Close-up')} : views;
+    const cameras = item && (tab === 'parts' || tab === 'jobs') ? {...views, focus: N('Close-up')} : views;
     const view = h('select.g-view', {'aria-label': t('Camera view'), onchange: (e) => {
       camera = e.target.value;
       viewer.view(camera);
@@ -106,23 +134,39 @@ export async function mountGarage(app) {
       }, 'g-reset', {'aria-label': t('Reset view'), title: t('Reset view')}));
   }
   function list() {
-    if (tab === 'service') return service();
-    if (tab === 'diagnose') return diagnostics(pack);
-    if (tab === 'specs') return content.specList();
-    if (tab === 'tutorials') return content.tutorialList();
+    if (tab === 'service') return service.show();
+    if (tab === 'diagnose') return diagnostics(pack, go, item);
+    if (tab === 'run') return runPanel(pack, viewer, content.source);
+    if (tab === 'list') return content.list();
+    if (tab === 'specs') return [service.scope() && h('p.g-hint', service.scope()), content.specList(item)];
+    if (tab === 'tutorials') return content.tutorialList(item);
     if (tab === 'jobs') {
       const job = pack.jobs.find((j) => j.id === item);
-      if (job) return content.jobDetail(job);
-      return [h('h2', t('Jobs')), h('p.g-hint', t(notice)), pack.jobs.map(content.jobRow)];
+      if (job) return content.jobDetail(job, step);
+      return content.jobList();
     }
     if (item) return content.partDetail(item);
-    return [h('h2', edition(pack)), h('p.g-hint', viewer
+    const results = h('div');
+    const input = h('input.g-search', {type: 'search', placeholder: t('Search parts'), 'aria-label': t('Search parts'), oninput: update});
+    function update() {
+      const query = fold(input.value).trim();
+      const number = partQuery(query);
+      const rows = groups.flatMap(([name, ids]) => {
+        const matches = ids.filter((id) => fold(partLabel(pack, id)).includes(query) ||
+          (number && pack.numbers.some((r) => r.part === id && r.value.some((v) => partQuery(v).includes(number)))));
+        if (!matches.length) return [];
+        return [h('h3', t(name)), matches.map((id) => {
+          const parent = parentPart(id);
+          const extra = id === parent ? null : systemLabel(pack, parent);
+          return linkRow(partLabel(pack, id), extra, () => go('parts', id), {part: id});
+        })];
+      });
+      fill(results, rows.length ? rows : h('p', t('No matches')));
+    }
+    update();
+    return [h('h2', edition(pack)), input, h('p.g-hint', viewer
       ? t('Rotate the model or pick a part to see related jobs and tutorials. Positions are illustrative.')
-      : t('Pick a part to see related jobs and tutorials.')),
-    groups.map(([name, ids]) => [h('h3', t(name)), ids.map((id) => {
-      const count = pack.tutorials.filter((x) => x.part === id).length;
-      return linkRow(partLabel(pack, id), count ? t('Guides and videos · {n}', {n: count}) : null, () => go('parts', id), {part: id});
-    })])];
+      : t('Pick a part to see related jobs and tutorials.')), results];
   }
   function paint() {
     controls();
@@ -132,22 +176,35 @@ export async function mountGarage(app) {
     fill(panel, list());
     panel.scrollTop = 0;
   }
-  function go(next, id = null, push = true) {
+  function go(next, id = null, push = true, stepNumber = 0) {
+    if (tab === 'run') viewer?.run(0);
+    if (handsFree.on && (!stepNumber || next !== 'jobs' || item !== id)) handsFree.toggle(false);
     sheet.hidden = false;
     frame.classList.remove('g-big');
     tab = Object.hasOwn(tabs, next) ? next : 'parts';
     const job = tab === 'jobs' && pack.jobs.find((j) => j.id === id);
-    item = job ? job.id : tab === 'parts' && partIds.includes(id) ? id : null;
+    const part = tab === 'parts' && partIds.includes(id) ? id : null;
+    const selectable = {specs: [pack.torques, pack.fluids, pack.numbers], tutorials: [pack.tutorials, pack.manuals],
+      diagnose: [diagnosisFor(pack).symptoms, pack.diagnostics]};
+    const detail = id && selectable[tab]?.some((rows) => rows.some((r) => (r.code ?? r.id) === id));
+    item = job?.id ?? part ?? (detail ? id : null);
+    step = job && Number.isInteger(+stepNumber) && +stepNumber > 0 && +stepNumber <= job.steps.length ? +stepNumber : 0;
     if (push && location.hash !== path()) history.pushState(null, '', path());
-    camera = item ? 'focus' : 'hero';
-    viewer?.select(job?.part ?? item);
+    camera = job || part ? 'focus' : 'hero';
+    if (step || tab === 'run') {
+      amount = 0;
+      cut = false;
+      viewer?.explode(0);
+      viewer?.cutaway(false);
+    }
+    viewer?.select(step ? job.stepParts[step - 1] : job?.part ?? part);
     paint();
     if (push) panel.focus({preventScroll: true});
   }
   function restore() {
     const route = garagePath(location.hash);
     if (location.hash && route?.id !== pack.id) { location.reload(); return; }
-    go(route?.tab, route?.item, false);
+    go(route?.tab, route?.item, false, route?.step);
   }
   theme();
   if (!app.noGL) {
@@ -160,7 +217,8 @@ export async function mountGarage(app) {
   theme();
   deviceDark.addEventListener('change', theme);
   store.subscribe(theme, ['theme', 'garage']);
-  store.subscribe(paint, ['lang']);
+  store.subscribe(() => go(tab, item, false, step), ['lang', 'units']);
+  window.addEventListener('pagehide', () => { if (handsFree.on) handsFree.toggle(false); });
   store.subscribe((s) => { if (s.notice) toast(s.notice); }, ['notice']);
   window.addEventListener('hashchange', restore);
   connectFeedback(app);

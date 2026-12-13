@@ -9,7 +9,7 @@
     "build": "node tools/build.mjs",
     "mobile:sync": "node tools/app-name.mjs && node tools/build.mjs && cap sync",
     "test": "node tools/check.mjs validate-data test-core test-garage test-powertrain test-chassis test-feedback test-handsfree lift-check i18n-extract:--check i18n-check",
-    "test:ui": "node tools/check.mjs build ui-relaunch ui-inspection ui-feedback ui-garage ui-garage-models ui-job-picture ui-flows fr-flows sweep i18n-sweep iphone-flows ui-phone clip-check",
+    "test:ui": "node tools/check.mjs build ui-relaunch ui-inspection ui-feedback ui-garage garage-walk ui-garage-models ui-job-picture ui-flows fr-flows sweep i18n-sweep iphone-flows ui-phone clip-check",
     "test:jobs": "node tools/build.mjs && node tools/job-walk.mjs",
     "test:mobile": "node tools/check.mjs build ui-relaunch ui-inspection ui-feedback ui-garage",
     "shots": "node tools/build.mjs && node tools/shots.mjs",

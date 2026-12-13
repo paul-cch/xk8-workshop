@@ -2,6 +2,7 @@
 // npm run release:check runs the tests and builds first.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {packs as garage, partsFor} from '../src/garage/catalogue.js';
 import {APP_NAME} from '../src/brand.js';
 
 const root = new URL('../', import.meta.url);
@@ -71,14 +72,22 @@ for (const name of assets.filter((n) => n !== 'index.html')) assert.ok(!site.inc
 assert.ok(!text('dist-site/index.html').includes('workshop.js'), 'Workshop in site home page');
 const data = json('dist/workshop.json');
 const codes = new Set(data.dtc.items.map((r) => r.code)).size;
-const garage = ['mini', 'porsche'].map((name) => json('data/' + name + '.json'));
+
 const checklists = garage.flatMap((pack) => pack.jobs);
 const tutorials = garage.flatMap((pack) => pack.tutorials);
 const listing = text('docs/app-store/listing.md');
 const descriptions = [...listing.matchAll(/\*\*Description:\*\*\s+```\n([\s\S]*?)\n```/g)].map((m) => m[1]);
 assert.equal(descriptions.length, 2, 'Check the English and French descriptions');
 const [english, french] = descriptions;
+for (const description of descriptions) assert.ok([...description].length <= 4000, 'Shorten the store description');
+const coverage = text('docs/app-store/garage.md');
+for (const row of [
+  garage.map((p) => partsFor(p).length),
+  garage.map((p) => p.jobs.length + ' jobs, ' + p.jobs.reduce((n, j) => n + j.steps.length, 0) + ' steps'),
+  garage.map((p) => [p.torques.length, p.fluids.length, p.numbers.length].join(', ')),
+]) assert.ok(coverage.includes('| ' + row.join(' | ') + ' |'), 'Update vehicle coverage for ' + row.join(' / '));
 for (const [number, en, fr] of [
+  ...garage.map((p) => [partsFor(p).length, 'selectable', 'éléments']),
   [checklists.length, 'offline checklists', 'listes de contrôle hors ligne'],
   [tutorials.length, 'tutorial links', 'liens vers des tutoriels'],
   [tutorials.filter((t) => t.kind === 'video').length, 'videos', 'vidéos'],

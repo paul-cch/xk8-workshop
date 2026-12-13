@@ -355,6 +355,14 @@
     "manual-compressor-hvac": {
       "title": "Operation CHARM · 1999 Porsche 911 Carrera · Compressor HVAC",
       "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Heating%20and%20Air%20Conditioning/Compressor%20HVAC/Service%20and%20Repair/"
+    },
+    "engine-motion": {
+      "title": "Operation CHARM · 1999 Porsche 996 · M96/01 engine data",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Engine%2C%20Cooling%20and%20Exhaust/Engine/Specifications/Mechanical%20Specifications/Entire%20Vehicle%20-%20General/"
+    },
+    "manual-transmission": {
+      "title": "Operation CHARM · 1999 Porsche 996 · G96/00 and G96/01 ratios",
+      "url": "https://charm.li/Porsche/1999/911%20Carrera%20Coupe%20%28996%29%20F6-3.4L/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Application%20and%20ID/Technical%20Data%20%28G96%2F00%20and%20G96%2F01%29/"
     }
   },
   "specs": [
@@ -798,7 +806,14 @@
         "engine-film"
       ],
       "src": "catalogue",
-      "conf": "official"
+      "conf": "official",
+      "stepParts": [
+        "body",
+        "body",
+        "engine",
+        "engine"
+      ],
+      "tools": []
     },
     {
       "id": "pollen-filter",
@@ -835,7 +850,24 @@
         "pollen-fr"
       ],
       "src": "pollen",
-      "conf": "specialist"
+      "conf": "specialist",
+      "stepParts": [
+        "cabin-filter",
+        "bonnet-strut",
+        "battery",
+        "cabin-filter",
+        "bonnet"
+      ],
+      "tools": [
+        [
+          "T25 driver",
+          "Tournevis T25"
+        ],
+        [
+          "Vacuum cleaner",
+          "Aspirateur"
+        ]
+      ]
     },
     {
       "id": "engine-filter",
@@ -875,7 +907,21 @@
         "filter-film"
       ],
       "src": "filter",
-      "conf": "specialist"
+      "conf": "specialist",
+      "stepParts": [
+        "air-box",
+        "boot",
+        "air-lid",
+        "intake-hose",
+        "air-filter",
+        "air-lid"
+      ],
+      "tools": [
+        [
+          "Flat screwdriver",
+          "Tournevis plat"
+        ]
+      ]
     },
     {
       "id": "cooling-check",
@@ -903,7 +949,18 @@
         "cooling-film"
       ],
       "src": "buyers",
-      "conf": "official"
+      "conf": "official",
+      "stepParts": [
+        "grille",
+        "grille",
+        "radiator"
+      ],
+      "tools": [
+        [
+          "Torch",
+          "Lampe de poche"
+        ]
+      ]
     },
     {
       "id": "tyre-record",
@@ -930,7 +987,13 @@
         "summer"
       ],
       "src": "summer",
-      "conf": "official"
+      "conf": "official",
+      "stepParts": [
+        "tyre",
+        "tyre",
+        "wheels"
+      ],
+      "tools": []
     },
     {
       "id": "body-check",
@@ -959,7 +1022,13 @@
         "lamps-film"
       ],
       "src": "profile",
-      "conf": "official"
+      "conf": "official",
+      "stepParts": [
+        "headlight",
+        "mirror",
+        "boot"
+      ],
+      "tools": []
     },
     {
       "id": "service-file",
@@ -988,7 +1057,13 @@
         "buyers-film"
       ],
       "src": "buyers",
-      "conf": "official"
+      "conf": "official",
+      "stepParts": [
+        "body",
+        "interior",
+        "body"
+      ],
+      "tools": []
     }
   ],
   "gaps": [
@@ -996,7 +1071,8 @@
     "Power follows Porsche PET, Summary engines (220 kW). The same catalogue’s 2001 model summary and some secondary sources list 221 kW.",
     "FCP Euro’s filter guides list US Carrera models from 1999. Fitment on a 1998 car or a modified car needs confirmation.",
     "Films are selected from publisher metadata and chapter lists. Playback and individual frames have not been checked.",
-    "Workshop reference directory and code index are from an archived 1999 edition. Cross-model content exists in the archive. Confirm engine, transmission and ECU before applying any procedure. Reference links are online, and are not offline repair instructions."
+    "Workshop reference directory and code index are from an archived 1999 edition. Cross-model content exists in the archive. Confirm engine, transmission and ECU before applying any procedure. Reference links are online, and are not offline repair instructions.",
+    "Run uses one reference manual transmission and nominal driven tyre diameter. The range slider is illustrative. No clutch slip, tyre deflection or aerodynamic load is modelled."
   ],
   "manuals": [
     {
@@ -4247,5 +4323,32 @@
       "conf": "official"
     }
   ],
-  "manualPublisher": "Operation CHARM"
+  "manualPublisher": "Operation CHARM",
+  "engineMotion": {
+    "strokeMm": 78,
+    "boreMm": 96,
+    "src": "engine-motion",
+    "conf": "community"
+  },
+  "transmission": {
+    "name": "G96/00 · 1999",
+    "ratios": [
+      3.82,
+      2.2,
+      1.52,
+      1.22,
+      1.02,
+      0.84
+    ],
+    "finalDrive": 3.44,
+    "src": "manual-transmission",
+    "conf": "community"
+  },
+  "drivenTyre": {
+    "widthMm": 255,
+    "aspect": 40,
+    "rimIn": 17,
+    "src": "summer",
+    "conf": "official"
+  }
 }

@@ -40,7 +40,9 @@ Explore three cars in 3D. See what’s under the bodywork, follow offline checkl
 Cutaway Garage puts a working 3D car on your phone, so you can see how it goes together before you pick up a spanner.
 
 MINI AND PORSCHE
-Explore the 2002–2006 MINI Cooper R50 1.6 hatch and the 1998–2001 Porsche 911 Carrera 996.1 3.4 rear-wheel-drive coupé. Each car has 22 selectable assemblies, a cutaway and an exploded view. The two cars include 14 offline checklists and 45 tutorial links, including 28 videos. Search archived workshop and fault-code references, and save service dates and mileage separately for each car.
+Explore the 2002–2006 MINI Cooper R50 1.6 hatch with 433 selectable parts and assemblies, or the 1998–2001 Porsche 911 Carrera 996.1 3.4 rear-wheel-drive coupé with 443 selectable parts and assemblies. Follow a piston through four strokes, change gear and move the steering and suspension. Each model has a cutaway and an exploded view.
+
+Together they include 96 offline checklists and 121 tutorial links, including 74 videos. Search fault codes and symptoms, look up torques and fluids, or add tools and parts to your list. Set the year and market to see available service intervals. Save a separate buying inspection.
 
 JAGUAR WORKSHOP
 The following repair, simulation, fault-finding and upkeep features cover the Jaguar XK8 and XKR (X100), built from 1996 to 2006. Choose the engine, body and year to see the details for your car.
@@ -62,7 +64,7 @@ The service schedule for your mileage, fluids and capacities, 363 torque figures
 
 MADE FOR THE GARAGE
 - Works with no connection. Films, external links and feedback need internet access. Some speech services also need a connection.
-- On the Jaguar, hands-free reads each step aloud, for when your hands are dirty.
+- Hands-free reads each step aloud, for when your hands are dirty.
 - Large text, dark mode, Nm or lb ft.
 - Share a job card as a PDF.
 - English and French.
@@ -113,7 +115,9 @@ Explorez trois voitures en 3D. Regardez sous la carrosserie, suivez les fiches h
 Avec Cutaway Garage, explorez votre voiture en 3D sur votre téléphone avant de sortir les outils.
 
 MINI ET PORSCHE
-Découvrez la MINI Cooper R50 1,6 l de 2002 à 2006 et la Porsche 911 Carrera 996.1 3,4 l, coupé à propulsion de 1998 à 2001. Chaque modèle propose 22 ensembles sélectionnables, une vue en coupe et un éclaté. Pour ces deux voitures, vous disposez de 14 listes de contrôle hors ligne et de 45 liens vers des tutoriels, dont 28 vidéos. Recherchez des références d’atelier et des codes défaut dans les archives, puis enregistrez les dates et kilométrages d’entretien séparément pour chaque voiture.
+Explorez la MINI Cooper R50 1,6 l de 2002 à 2006 et ses 433 éléments sélectionnables, ou la Porsche 911 Carrera 996.1 3,4 l, coupé à propulsion de 1998 à 2001, et ses 443 éléments sélectionnables. Suivez un piston pendant les quatre temps, changez de rapport et actionnez la direction et les suspensions. Chaque modèle propose une vue en coupe et un éclaté.
+
+Ces deux voitures disposent de 96 listes de contrôle hors ligne et de 121 liens vers des tutoriels, dont 74 vidéos. Recherchez un code défaut ou un symptôme, vérifiez les couples et les fluides ou ajoutez des pièces et des outils à votre liste. Sélectionnez le millésime et le marché pour afficher les échéances disponibles. Enregistrez un contrôle avant achat séparément.
 
 ATELIER JAGUAR
 Les fonctions de réparation, simulation, diagnostic et entretien ci-dessous concernent les Jaguar XK8 et XKR (X100) produites de 1996 à 2006. Choisissez la motorisation, la carrosserie et l’année pour afficher les informations correspondant à votre modèle.
@@ -135,7 +139,7 @@ Le plan d'entretien selon votre kilométrage, les fluides et les capacités, 363
 
 FAITE POUR LE GARAGE
 - Fonctionne sans connexion. Les vidéos, les liens externes et l’envoi de commentaires nécessitent une connexion, tout comme certains services vocaux.
-- Sur la Jaguar, le mode mains libres lit chaque étape à voix haute, quand vos mains sont sales.
+- Le mode mains libres lit chaque étape à voix haute, quand vos mains sont sales.
 - Grand texte, mode sombre, Nm ou lb ft.
 - Partagez une fiche d'intervention en PDF.
 - En français et en anglais.

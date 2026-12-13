@@ -6,13 +6,15 @@ The models, checklists and English and French text work offline. External films 
 | Vehicle | In the app |
 |---|---|
 | Jaguar XK8 and XKR (X100) | 397 modelled parts, 43 repair jobs, diagnostics, service planning and torque tables |
-| MINI Cooper (R50, 2002–2006) | 1.6 hatch, 22 selectable assemblies, seven checklists, 16 videos and nine guides or references |
-| Porsche 911 Carrera (996.1, 1998–2001) | 3.4 rear-wheel-drive coupé, 22 selectable assemblies, seven checklists, 12 videos and eight guides or references |
+| MINI Cooper (R50, 2002–2006) | 1.6 hatch, 433 selectable parts and assemblies, 46 jobs, 41 videos and 28 guides |
+| Porsche 911 Carrera (996.1, 1998–2001) | 3.4 rear-wheel-drive coupé, 443 selectable parts and assemblies, 50 jobs, 33 videos and 19 guides |
 
-Both also include searchable archived workshop references, fault-code indexes and service records.
+In the MINI or 911, choose **Run it** to follow a piston through all four strokes, select a gear or move
+the steering and suspension. Search by fault code, part number or symptom. Open a job to follow its steps in
+3D, listen hands-free, collect the tools and share a PDF. Enter the car’s year, market and odometer in
+**Service** for applicable maintenance reminders. A buying inspection keeps a candidate’s details separate.
 
-On the MINI and Porsche, tap the engine to find related tasks, use Cutaway to see the drivetrain, or open
-Tutorials to filter by video or guide. [Vehicle coverage and sources](docs/app-store/garage.md) describes the limits.
+[Vehicle coverage and sources](docs/app-store/garage.md) explains the editions and limitations.
 
 ## Jaguar workshop
 
@@ -38,8 +40,8 @@ English or French, and works without a connection.
 This is an unofficial owner resource created with AI assistance. It is independent of Jaguar, MINI and Porsche. Check safety-critical values against a
 factory source before relying on them. You work on your car at your own risk.
 
-Every value shows its source and a confidence level. Nearly all torques come from Jaguar's own technical data. Part numbers
-are weaker, and missing values stay blank rather than guessed. The gaps are in
+The reference tables identify their sources. Nearly all Jaguar torques come from Jaguar's own technical data.
+Check the edition, applicability and full procedure before using a figure. See the Jaguar research gaps in
 [docs/research-summary.md](docs/research-summary.md). No mechanic has read the plain-language advice, no French reader has
 read the French, and the linked films were chosen from their titles and captions, not watched. If you find a wrong value, please open an issue with your source.
 

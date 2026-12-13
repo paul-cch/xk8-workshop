@@ -1,0 +1,4525 @@
+{
+  "sources": {
+    "ref-wheels": {
+      "title": "MINI USA · 2004 · p. 120",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=122"
+    },
+    "ref-6989": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Spark Plug",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Spark%20Plug/"
+    },
+    "ref-6924": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Engine › Engine Torque Specification",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Engine/System%20Specifications/Engine%20Torque%20Specification/"
+    },
+    "ref-7012": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Transmission and Drivetrain › Clutch, M/T",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Clutch%2C%20M%2FT/System%20Specifications/"
+    },
+    "ref-7034": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Transmission and Drivetrain › Manual Transmission › Transaxle › Drain Plug, M/T",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Manual%20Transmission%2FTransaxle/Drain%20Plug%2C%20M%2FT/"
+    },
+    "ref-7030": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Transmission and Drivetrain › Drive Axles, Bearings and Joints",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Transmission%20and%20Drivetrain/Drive%20Axles%2C%20Bearings%20and%20Joints/"
+    },
+    "ref-7006": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Steering and Suspension › Suspension › Tightening",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Steering%20and%20Suspension/Suspension/Tightening/"
+    },
+    "ref-7001": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Steering and Suspension › Steering › Tightening",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Steering%20and%20Suspension/Steering/System%20Specifications/Tightening/"
+    },
+    "ref-6958": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Front Door › 41 51 Front Door (s)",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Front%20Door/System%20Specifications/41%2051%20Front%20Door%20%28s%29/"
+    },
+    "ref-6983": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Mirrors",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Mirrors/"
+    },
+    "ref-6969": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Hood › 41 61 Engine Bonnet › Hood",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Hood/System%20Specifications/41%2061%20Engine%20Bonnet%2FHood/"
+    },
+    "ref-6970": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Hood › 51 23 Hood › Bonnet Locks",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Hood/System%20Specifications/51%2023%20Hood%2FBonnet%20Locks/"
+    },
+    "ref-7037": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Trunk › Liftgate › 41 62 Rear Lid",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Trunk%20%2F%20Liftgate/System%20Specifications/41%2062%20Rear%20Lid/"
+    },
+    "ref-7038": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Trunk › Liftgate › 51 24 Rear Lid Locks",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Trunk%20%2F%20Liftgate/System%20Specifications/51%2024%20Rear%20Lid%20Locks/"
+    },
+    "ref-6959": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Front Door › 51 21 Front Door Locks",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Front%20Door/System%20Specifications/51%2021%20Front%20Door%20Locks/"
+    },
+    "ref-6960": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Front Door › Front Door Panel",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Front%20Door/Front%20Door%20Panel/"
+    },
+    "ref-7043": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Windows › Front Door Window Motor",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Windows/Front%20Door%20Window%20Motor/"
+    },
+    "ref-7008": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Sunroof › Moonroof",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Sunroof%20%2F%20Moonroof/"
+    },
+    "ref-6985": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Rear Bumper",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Rear%20Bumper/"
+    },
+    "ref-6984": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Radiator Support",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Radiator%20Support/"
+    },
+    "ref-6918": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Brakes and Traction Control › Brake Pedal Assy",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Brakes%20and%20Traction%20Control/Brake%20Pedal%20Assy/"
+    },
+    "ref-capacities": {
+      "title": "MINI USA · 2004 · p. 135",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=137"
+    },
+    "ref-7075": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Engine Oil",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Engine%20Oil/"
+    },
+    "ref-dipstick": {
+      "title": "MINI USA · 2004 · p. 149",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=151"
+    },
+    "ref-7072": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Coolant › Coolant",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Coolant/Coolant/"
+    },
+    "ref-7064": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Manual Transmission › Transaxle",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Manual%20Transmission%2FTransaxle/System%20Specifications/"
+    },
+    "ref-7077": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Manual Transmission › Transaxle",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Manual%20Transmission%2FTransaxle/System%20Specifications/"
+    },
+    "ref-7070": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Continuously Variable Transmission › Transaxle, CVT",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Continuously%20Variable%20Transmission%2FTransaxle%2C%20CVT/System%20Specifications/"
+    },
+    "ref-7068": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Brake Fluid",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Brake%20Fluid/"
+    },
+    "ref-7079": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Power Steering Fluid",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Power%20Steering%20Fluid/"
+    },
+    "ref-fuel": {
+      "title": "MINI USA · 2004 · p. 85",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2004_Owners_Manual_Hardtop.pdf#page=87"
+    },
+    "ref-7080": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Refrigerant",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Refrigerant/"
+    },
+    "ref-7066": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Refrigerant",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Capacity%20Specifications/Refrigerant/"
+    },
+    "ref-7081": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Refrigerant Oil",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Fluid%20Type%20Specifications/Refrigerant%20Oil/"
+    },
+    "ref-ehps": {
+      "title": "MINI USA · SI M32 02 15 · 15V660 · p. 6",
+      "url": "https://static.nhtsa.gov/odi/rcl/2015/RCRIT-15V660-0097.pdf#page=6"
+    },
+    "ref-oil-cap": {
+      "title": "MINI USA · Crankcase pressure · W10 · p. 4",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2018/MC-10145327-9999.pdf#page=4"
+    },
+    "ref-spark": {
+      "title": "RealOEM · R50 W10 · 12 12 9 071 003",
+      "url": "https://www.realoem.com/bmw/enUS/partxref?diagId=12_3313&id=AU51-EUR---E46-BMW-318ti&mg=12&q=12129071003&series=R50&sg=05"
+    },
+    "ref-coil": {
+      "title": "Emiauto · R50 RC31 · 12 13 7 510 738",
+      "url": "https://www.emiauto.eu/en/engine-electrical/28213-genuine-mini-ignition-coil-12137510738.html"
+    },
+    "ref-ignition": {
+      "title": "OutMotoring · R50 · 2002–06 · Ignition leads",
+      "url": "https://www.outmotoring.com/spark-plug-wire.html"
+    },
+    "ref-air-early": {
+      "title": "RealOEM · R50 RC31 · 13 0916",
+      "url": "https://www.realoem.com/bmw/enUS/showparts?diagId=13_0916&id=RC31-EUR---R50-Mini-Cooper"
+    },
+    "ref-air-late": {
+      "title": "RealOEM · R50 RC31 · 13 1121",
+      "url": "https://www.realoem.com/bmw/enUS/showparts?diagId=13_1121&id=RC31-EUR-09_2000_R50_Mini_Cooper"
+    },
+    "ref-brake-service": {
+      "title": "RealOEM · R50 RC31 · 02 0049",
+      "url": "https://www.realoem.com/bmw/enUS/showparts?diagId=02_0049&id=RC31-EUR---R50-Mini-Cooper"
+    },
+    "ref-mini-11427512446": {
+      "title": "MINI UK · R50 · RC31/RC32 · 11 42 7 512 446",
+      "url": "https://shop.mini.co.uk/product/genuine-set-oil-filter-element-11-42-7-512-446"
+    },
+    "ref-mini-11121485838": {
+      "title": "MINI UK · R50 · RC31/RC32 · 11 12 1 485 838",
+      "url": "https://shop.mini.co.uk/product/genuine-profile-cylinder-head-valve-cover-gasket-11-12-1-485-838"
+    },
+    "ref-mini-11537829959": {
+      "title": "MINI UK · R50 · RC31/RC32 · 11 53 7 829 959",
+      "url": "https://shop.mini.co.uk/product/genuine-engine-rp-thermostat-housing-replacement-spare-part-11-53-7-829-959"
+    },
+    "ref-mini-11537596787": {
+      "title": "MINI UK · R50 · RC31 · 11 53 7 596 787",
+      "url": "https://shop.mini.co.uk/product/genuine-cooling-system-thermostat-with-gasket-11-53-7-596-787"
+    },
+    "ref-mini-64319257505": {
+      "title": "MINI UK · R50 · RC31 · 64 31 9 257 505",
+      "url": "https://shop.mini.co.uk/product/genuine-microfilter-activated-carbon-container-cabin-air-filter-64-31-9-257-505"
+    },
+    "ref-mini-11531486703": {
+      "title": "MINI UK · R50 · RC31 · 11 53 1 486 703",
+      "url": "https://shop.mini.co.uk/product/genuine-engine-cooling-radiator-cap-expansion-tank-cover-11-53-1-486-703"
+    },
+    "ref-mini-17127515494": {
+      "title": "MINI UK · R50 · RC31 · 17 12 7 515 494",
+      "url": "https://shop.mini.co.uk/product/genuine-expansion-tank-connection-piece-replacement-spare-17-12-7-515-494"
+    },
+    "ref-mini-17127535899": {
+      "title": "MINI UK · R50 · RC31/RC32 · 17 12 7 535 899",
+      "url": "https://shop.mini.co.uk/product/genuine-coolant-hose-pipe-line-replacement-spare-part-17-12-7-535-899"
+    },
+    "ref-mini-11517513062": {
+      "title": "MINI UK · R50 · RC31/RC32 · 11 51 7 513 062",
+      "url": "https://shop.mini.co.uk/product/genuine-rp-coolant-water-pump-assembly-engine-mechanical-11-51-7-513-062"
+    },
+    "ref-mini-17107535902": {
+      "title": "MINI UK · R50 · RC31 · 17 10 7 535 902",
+      "url": "https://shop.mini.co.uk/product/genuine-radiator-engine-cooling-assembly-68-9x19x55-8cm-17-10-7-535-902"
+    },
+    "ref-mini-23117515839": {
+      "title": "MINI UK · R50 · RC31/RC32 · 23 11 7 515 839",
+      "url": "https://shop.mini.co.uk/product/genuine-clutch-release-arm-fork---release-lever-23-11-7-515-839"
+    },
+    "ref-mini-23110530904": {
+      "title": "MINI UK · R50 · RC31/RC32 · 23 11 0 530 904",
+      "url": "https://shop.mini.co.uk/product/genuine-bush-bearing-clutch-release-shaft-bushing-23-11-0-530-904"
+    },
+    "ref-mini-23120530909": {
+      "title": "MINI UK · R50 · RC31/RC32 · 23 12 0 530 909",
+      "url": "https://shop.mini.co.uk/product/genuine-bush-bearing-for-transmission-top-clutch-release-fork-23-12-0-530-909"
+    },
+    "ref-mini-16117193382": {
+      "title": "MINI UK · R50 · RC31/RC32 · 16 11 7 193 382",
+      "url": "https://shop.mini.co.uk/product/genuine-petrol-filler-cap-for-fuel-tank-carbon-canister-16-11-7-193-382"
+    },
+    "ref-mini-16146757196": {
+      "title": "MINI UK · R50 · RC31/RC32 · 16 14 6 757 196",
+      "url": "https://shop.mini.co.uk/product/genuine-fuel-filter-element-16-14-6-757-196"
+    },
+    "ref-mini-16111500998": {
+      "title": "MINI UK · R50 · RC31/RC32 · 16 11 1 500 998",
+      "url": "https://shop.mini.co.uk/product/genuine-fuel-tank-holding-strap-replacement-spare-parts-16-11-1-500-998"
+    },
+    "ref-mini-82122210098": {
+      "title": "MINI UK · R50 · RC31/RC32 · 82 12 2 210 098",
+      "url": "https://shop.mini.co.uk/product/genuine-exhaust-tailpipe-trim-tip-finisher-chrome-r50-r52-82-12-2-210-098"
+    },
+    "ref-mini-33416786552": {
+      "title": "MINI UK · R50 · RC31/RC32 · 33 41 6 786 552",
+      "url": "https://shop.mini.co.uk/product/genuine-rear-suspension-right-o-s-or-left-n-s-wheel-bearing-hub-33-41-6-786-552"
+    },
+    "ref-mini-31222318454": {
+      "title": "MINI UK · R50 · RC31/RC32 · 31 22 2 318 454",
+      "url": "https://shop.mini.co.uk/product/genuine-front-wheel-bearing-service-kit-31-22-2-318-454"
+    },
+    "ref-mini-31106773005": {
+      "title": "MINI UK · R50 · RC31/RC32 · 31 10 6 773 005",
+      "url": "https://shop.mini.co.uk/product/genuine-hex-axle-nut-flange-lock-nut-for-wheel-bearing-31-10-6-773-005"
+    },
+    "ref-mini-34216762871": {
+      "title": "MINI UK · R50 · RC31/RC32 · 34 21 6 762 871",
+      "url": "https://shop.mini.co.uk/product/genuine-brake-pads-repair-kit-braking-fits-r52-r50-r53-34216762871"
+    },
+    "ref-mini-33326768726": {
+      "title": "MINI UK · R50 · RC31 · 33 32 6 768 726",
+      "url": "https://shop.mini.co.uk/product/genuine-suspension-lower-wishbone-trailing-control-arm-33-32-6-768-726"
+    },
+    "ref-mini-31126757562": {
+      "title": "MINI UK · R50 · RC31/RC32 · 31 12 6 757 562",
+      "url": "https://shop.mini.co.uk/product/genuine-wishbone-bracket-rubber-mount-right-o-s-driver-side-31-12-6-757-562"
+    },
+    "ref-mini-33531495714": {
+      "title": "MINI UK · R50 · RC31 · 33 53 1 495 714",
+      "url": "https://shop.mini.co.uk/product/genuine-rear-upper-spring-strut-pad-mount-mounting-suspension-33-53-1-495-714"
+    },
+    "ref-mini-32416781745": {
+      "title": "MINI UK · R50 · RC31/RC32 · 32 41 6 781 745",
+      "url": "https://shop.mini.co.uk/product/genuine-power-steering-pressure-hose-return-pipe-32-41-6-781-745"
+    },
+    "ref-mini-32416781786": {
+      "title": "MINI UK · R50 · RC31/RC32 · 32 41 6 781 786",
+      "url": "https://shop.mini.co.uk/product/genuine-hydro-steering-box-oil-pipe-pressure-return-hose-assy-32-41-6-781-786"
+    },
+    "ref-mini-36101508367": {
+      "title": "MINI UK · R50 · RC31/RC32 · 36 10 1 508 367",
+      "url": "https://shop.mini.co.uk/product/genuine-space-saver-emergency-spare-wheel---tyre-115-70r15-90m-36-10-1-508-367"
+    },
+    "ref-mini-36116768498": {
+      "title": "MINI UK · R50 · RC31 · 36 11 6 768 498",
+      "url": "https://shop.mini.co.uk/product/genuine-15--inch-light-alloy-wheel-5-star-spooler-r100-silver-36-11-6-768-498"
+    },
+    "ref-mini-36116769411": {
+      "title": "MINI UK · R50 · RC31/RC32 · 36 11 6 769 411",
+      "url": "https://shop.mini.co.uk/product/genuine-17--inch-light-alloy-wheel-crown-spoke-r104-silver-36-11-6-769-411"
+    },
+    "ref-mini-36116773800": {
+      "title": "MINI UK · R50 · RC31/RC32 · 36 11 6 773 800",
+      "url": "https://shop.mini.co.uk/product/genuine-17--inch-light-alloy-wheel-night-spoke-r106-black-36-11-6-773-800"
+    },
+    "ref-mini-36116787710": {
+      "title": "MINI UK · R50 · RC31 · 36 11 6 787 710",
+      "url": "https://shop.mini.co.uk/product/genuine-17--light-alloy-wheel-web-spoke-composite-r98-black-36-11-6-787-710"
+    },
+    "ref-mini-36116778427": {
+      "title": "MINI UK · R50 · RC31 · 36 11 6 778 427",
+      "url": "https://shop.mini.co.uk/product/genuine-17--inch-light-alloy-wheel-double-spoke-r99-polished-36-11-6-778-427"
+    },
+    "ref-mini-67636932013": {
+      "title": "MINI UK · R50 · RC31 · 67 63 6 932 013",
+      "url": "https://shop.mini.co.uk/product/genuine-rear-window-windscreen-windshield-wiper-motor-67-63-6-932-013"
+    },
+    "ref-mini-61627129283": {
+      "title": "MINI UK · R50 · RC31 · 61 62 7 129 283",
+      "url": "https://shop.mini.co.uk/product/genuine-rear-window-wiper-motor-grommet-fits-r60-r50-r53-r56-61627129283"
+    },
+    "ref-mini-61627129282": {
+      "title": "MINI UK · R50 · RC31/RC32 · 61 62 7 129 282",
+      "url": "https://shop.mini.co.uk/product/genuine-window-windscreen-wiper-arm-trim-cover-rear-window-61-62-7-129-282"
+    },
+    "ref-mini-67128377429": {
+      "title": "MINI UK · R50 · RC31/RC32 · 67 12 8 377 429",
+      "url": "https://shop.mini.co.uk/product/genuine-windshield-washer-pump-connects-to-the-reservoir-tank-67-12-8-377-429"
+    },
+    "ref-mini-61627129279": {
+      "title": "MINI UK · R50 · RC31 · 61 62 7 129 279",
+      "url": "https://shop.mini.co.uk/product/genuine-rear-windscreen-windshield-window-wiper-arm-cleaning-61-62-7-129-279"
+    },
+    "ref-mini-61612156548": {
+      "title": "MINI UK · R50 · RC31 · 61 61 2 156 548",
+      "url": "https://shop.mini.co.uk/product/genuine-front-windscreen-standard-metal-wiper-blades-set-61-61-2-156-548"
+    },
+    "ref-mini-61627079943": {
+      "title": "MINI UK · R50 · RC31 · 61 62 7 079 943",
+      "url": "https://shop.mini.co.uk/product/genuine-rear-window-windscreen-wiper-blade-61-62-7-079-943"
+    },
+    "ref-mini-51717132471": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 71 7 132 471",
+      "url": "https://shop.mini.co.uk/product/genuine-rear-trunk-lid-gasket-seal-boot-hatch-tailgate-spare-51-71-7-132-471"
+    },
+    "ref-mini-51242754528": {
+      "title": "MINI UK · R50 · RC31 · 51 24 2 754 528",
+      "url": "https://shop.mini.co.uk/product/genuine-rear-trunk-lid-lock-boot-hatch-tailgate-replacement-51-24-2-754-528"
+    },
+    "ref-mini-63120137303": {
+      "title": "MINI UK · R50 · RC31/RC32 · 63 12 0 137 303",
+      "url": "https://shop.mini.co.uk/product/genuine-high-beam-headlight-headlamp-63-12-0-137-303"
+    },
+    "ref-mini-63120137304": {
+      "title": "MINI UK · R50 · RC31/RC32 · 63 12 0 137 304",
+      "url": "https://shop.mini.co.uk/product/genuine-headlight-retrofit-kit-installing-set---mounting-parts-63-12-0-137-304"
+    },
+    "ref-mini-63126922155": {
+      "title": "MINI UK · R50 · RC31/RC32 · 63 12 6 922 155",
+      "url": "https://shop.mini.co.uk/product/genuine-left-passenger-side-ns-headlight-cover-chromium-plated-63-12-6-922-155"
+    },
+    "ref-mini-51337071669": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 33 7 071 669",
+      "url": "https://shop.mini.co.uk/product/genuine-left-outer-door-seal-gasket-weather-strip-weatherstrip-51-33-7-071-669"
+    },
+    "ref-mini-51337050534": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 33 7 050 534",
+      "url": "https://shop.mini.co.uk/product/genuine-front-door-seal-gasket-between-door-and-entrance-51-33-7-050-534"
+    },
+    "ref-mini-54107039721": {
+      "title": "MINI UK · R50 · RC31 · 54 10 7 039 721",
+      "url": "https://shop.mini.co.uk/product/genuine-lift-up-slide-back-sunroof-glass-gasket-seal-sun-roof-54-10-7-039-721"
+    },
+    "ref-mini-51112311958": {
+      "title": "MINI UK · R50 · RC31 · 51 11 2 311 958",
+      "url": "https://shop.mini.co.uk/product/genuine-front-spoiler-mounting-parts-set-value-line-replacement-51-11-2-311-958"
+    },
+    "ref-mini-51147026184": {
+      "title": "MINI UK · R50 · RC31 · 51 14 7 026 184",
+      "url": "https://shop.mini.co.uk/product/genuine-front-emblem-lettering-chrome-51-14-7-026-184"
+    },
+    "ref-mini-07131481910": {
+      "title": "MINI UK · R50 · RC31/RC32 · 07 13 1 481 910",
+      "url": "https://shop.mini.co.uk/product/genuine-center-console-clip-07-13-1-481-910"
+    },
+    "ref-mini-25117542279": {
+      "title": "MINI UK · R50 · RC31/RC32 · 25 11 7 542 279",
+      "url": "https://shop.mini.co.uk/product/genuine-gear-shift-stick-knob-leather-chrome-5-speed-25-11-7-542-279"
+    },
+    "ref-mini-25110393568": {
+      "title": "MINI UK · R50 · RC31/RC32 · 25 11 0 393 568",
+      "url": "https://shop.mini.co.uk/product/genuine-gearshift-lever-boot---mounting-black-25-11-0-393-568"
+    },
+    "ref-mini-63147165870": {
+      "title": "MINI UK · R50 · RC31 · 63 14 7 165 870",
+      "url": "https://shop.mini.co.uk/product/genuine-front-right-driver-side-os-side-marker-light-lamp-63-14-7-165-870"
+    },
+    "ref-mini-51137133845": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 13 7 133 845",
+      "url": "https://shop.mini.co.uk/product/genuine-front-grille-trim-ring-replacement-spare-part-51-13-7-133-845"
+    },
+    "ref-mini-51117032900": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 11 7 032 900",
+      "url": "https://shop.mini.co.uk/product/genuine-front-decorative-trim-strip-chrome-replacement-spare-51-11-7-032-900"
+    },
+    "ref-mini-51217040547": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 21 7 040 547",
+      "url": "https://shop.mini.co.uk/product/genuine-front-door-locking-system-sealing-grommet-replacement-51-21-7-040-547"
+    },
+    "ref-mini-51131505866": {
+      "title": "MINI UK · R50 · RC31 · 51 13 1 505 866",
+      "url": "https://shop.mini.co.uk/product/genuine-wheel-arch-trim-cover-for-fender-front-right-o-s--black-51-13-1-505-866"
+    },
+    "ref-mini-51131505867": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 13 1 505 867",
+      "url": "https://shop.mini.co.uk/product/genuine-wheel-arch-trim-cover-for-fender-front-left-n-s--black-51-13-1-505-867"
+    },
+    "ref-mini-51200556767": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 20 0 556 767",
+      "url": "https://shop.mini.co.uk/product/genuine-front-door-rotary-latch-lock-right-o-s-driver-side-51-20-0-556-767"
+    },
+    "ref-mini-65316958554": {
+      "title": "MINI UK · R50 · RC31/RC32 · 65 31 6 958 554",
+      "url": "https://shop.mini.co.uk/product/genuine-trunk-bonnet---boot-lid-ground-earth-strap-wire--wiring-65-31-6-958-554"
+    },
+    "ref-mini-51167192476": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 16 7 192 476",
+      "url": "https://shop.mini.co.uk/product/genuine-right-driver-side-os-exterior-door-wing-mirror-black-51-16-7-192-476"
+    },
+    "ref-mini-51167030632": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 16 7 030 632",
+      "url": "https://shop.mini.co.uk/product/genuine-right-driver-side-os-offside-wing-mirror-cover-black-51-16-7-030-632"
+    },
+    "ref-mini-51167123295": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 16 7 123 295",
+      "url": "https://shop.mini.co.uk/product/genuine-left-passenger-side-ns-wing-mirror-cover-chrome-51-16-7-123-295"
+    },
+    "ref-mini-25167513247": {
+      "title": "MINI UK · R50 · RC31/RC32 · 25 16 7 513 247",
+      "url": "https://shop.mini.co.uk/product/genuine-gear-selector-lever-handle-knob-leather-chrome-ring-25-16-7-513-247"
+    },
+    "ref-mini-51167131186": {
+      "title": "MINI UK · R50 · RC31/RC32 · 51 16 7 131 186",
+      "url": "https://shop.mini.co.uk/product/genuine-gearshift-lever-boot-trim-ring-chrome-replacement-spare-51-16-7-131-186"
+    },
+    "ref-mini-23117545082": {
+      "title": "MINI UK · R50 · RC31/RC32 · 23 11 7 545 082",
+      "url": "https://shop.mini.co.uk/product/genuine-transmission-differential-output-shaft-oil-seal-sealing-23-11-7-545-082"
+    },
+    "ref-mini-23001502525": {
+      "title": "MINI UK · R50 · RC31/RC32 · 23 00 1 502 525",
+      "url": "https://shop.mini.co.uk/product/genuine-cover-plate-for-top-gearbox-shaft-seal-rear-drive-shaft-23-00-1-502-525"
+    },
+    "ref-6974": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Ignition Coil",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Ignition%20Coil/"
+    },
+    "ref-7009": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Throttle Body",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Throttle%20Body/"
+    },
+    "ref-6962": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Fuel Pump",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Fuel%20Pump/"
+    },
+    "ref-6991": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Starting and Charging › Alternator",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Starting%20and%20Charging/Alternator/"
+    },
+    "ref-6992": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Starting and Charging › Battery",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Starting%20and%20Charging/Battery/"
+    },
+    "ref-6993": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Starting and Charging › Starter Motor",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Starting%20and%20Charging/Starter%20Motor/"
+    },
+    "ref-7044": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Wiper and Washer Systems › 61 61 Windshield Wipers",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Wiper%20and%20Washer%20Systems/61%2061%20Windshield%20Wipers/"
+    },
+    "ref-7045": {
+      "title": "Operation CHARM · R50 W10 · 2004 · Wiper and Washer Systems › 61 62 Tailgate Window Wiper",
+      "url": "https://charm.li/Mini/2004/Cooper%20%28R50%29%20L4-1.6L%20%28W10%29/Repair%20and%20Diagnosis/Specifications/Mechanical%20Specifications/Wiper%20and%20Washer%20Systems/61%2062%20Tailgate%20Window%20Wiper/"
+    }
+  },
+  "torques": [
+    {
+      "id": "wheel-bolts-diagonal-sequence",
+      "title": [
+        "Wheel bolts, diagonal sequence",
+        "Vis de roue, serrage en croix"
+      ],
+      "value": [
+        "120 Nm",
+        "120 Nm"
+      ],
+      "part": "wheel-bolt",
+      "src": "ref-wheels",
+      "conf": "official"
+    },
+    {
+      "id": "spark-plug-m14-1-25-dry-threads",
+      "title": [
+        "Spark plug, M14 × 1.25, dry threads",
+        "Bougie, M14 × 1,25, filetage sec"
+      ],
+      "value": [
+        "27 Nm",
+        "27 Nm"
+      ],
+      "part": "spark-plug",
+      "src": "ref-6989",
+      "conf": "community"
+    },
+    {
+      "id": "drain-plug-m14-16",
+      "title": [
+        "Drain plug, M14 × 16",
+        "Bouchon de vidange, M14 × 16"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "oil-plug",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "oil-filter-cap-3-inch",
+      "title": [
+        "Oil filter cap, 3¼ inch",
+        "Couvercle du filtre à huile, 3¼ pouces"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "oil-filter",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "filter-housing-to-engine-block-m8",
+      "title": [
+        "Filter housing to engine block, M8",
+        "Support de filtre à huile sur bloc, M8"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "part": "oil-housing",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "oil-pressure-switch-3-8-inch",
+      "title": [
+        "Oil pressure switch, 3/8 inch",
+        "Manocontact d’huile, 3/8 pouce"
+      ],
+      "value": [
+        "20 Nm",
+        "20 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "sump-to-bearing-support-m8",
+      "title": [
+        "Sump to bearing support, M8",
+        "Carter inférieur sur palier, M8"
+      ],
+      "value": [
+        "31 Nm",
+        "31 Nm"
+      ],
+      "part": "sump",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "oil-strainer-to-bearing-bracket-m6",
+      "title": [
+        "Oil strainer to bearing bracket, M6",
+        "Crépine sur support de palier, M6"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "part": "oil-pump",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "sump-exhaust-side-m8",
+      "title": [
+        "Sump, exhaust side, M8",
+        "Carter inférieur côté échappement, M8"
+      ],
+      "value": [
+        "31 Nm",
+        "31 Nm"
+      ],
+      "part": "sump",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "oil-pump-cover-inside-timing-case-m8",
+      "title": [
+        "Oil pump cover inside timing case, M8",
+        "Couvercle de pompe à huile dans le carter de distribution, M8"
+      ],
+      "value": [
+        "18 Nm",
+        "18 Nm"
+      ],
+      "part": "oil-pump",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "oil-suction-tube-to-block-m6",
+      "title": [
+        "Oil suction tube to block, M6",
+        "Tube d’aspiration d’huile sur bloc, M6"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "part": "oil-pump",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "dipstick-mounting-m10",
+      "title": [
+        "Dipstick mounting, M10",
+        "Fixation de jauge, M10"
+      ],
+      "value": [
+        "50 Nm",
+        "50 Nm"
+      ],
+      "part": "dipstick",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "dipstick-mounting-m8",
+      "title": [
+        "Dipstick mounting, M8",
+        "Fixation de jauge, M8"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "dipstick",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "cam-cover-to-cylinder-head",
+      "title": [
+        "Cam cover to cylinder head",
+        "Couvre-culasse sur culasse"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "part": "valve-cover",
+      "src": "ref-6924",
+      "conf": "community",
+      "note": [
+        "Follow the W10 workshop sequence in two passes.",
+        "Suivre l’ordre de serrage du W10 en deux passes."
+      ]
+    },
+    {
+      "id": "cylinder-head-sealing-plug",
+      "title": [
+        "Cylinder head sealing plug",
+        "Bouchon d’obturation de culasse"
+      ],
+      "value": [
+        "18 Nm",
+        "18 Nm"
+      ],
+      "part": "head",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "crankcase-breather-valve-on-cover",
+      "title": [
+        "Crankcase breather valve on cover",
+        "Soupape de reniflard sur couvre-culasse"
+      ],
+      "value": [
+        "7 Nm",
+        "7 Nm"
+      ],
+      "part": "valve-cover",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "rocker-shaft-to-bearing-cap-m8",
+      "title": [
+        "Rocker shaft to bearing cap, M8",
+        "Axe de culbuteurs sur chapeau de palier, M8"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "part": "valve",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "crankshaft-trigger-wheel-m6",
+      "title": [
+        "Crankshaft trigger wheel, M6",
+        "Roue phonique de vilebrequin, M6"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "part": "crankshaft",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "timing-case-cover-m6",
+      "title": [
+        "Timing case cover, M6",
+        "Couvercle de distribution, M6"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "timing-case-to-block-oval-head-m8",
+      "title": [
+        "Timing case to block, oval head M8",
+        "Carter de distribution sur bloc, tête bombée M8"
+      ],
+      "value": [
+        "18 Nm",
+        "18 Nm"
+      ],
+      "part": "engine",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "engine-support-to-block",
+      "title": [
+        "Engine support to block",
+        "Support moteur sur bloc"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "engine-mount",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "upper-stabiliser-bracket-at-body",
+      "title": [
+        "Upper stabiliser bracket at body",
+        "Support du tirant supérieur côté caisse"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "engine-mount",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "upper-stabiliser-bracket-at-engine-mount",
+      "title": [
+        "Upper stabiliser bracket at engine mount",
+        "Support du tirant supérieur côté moteur"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "engine-mount",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "lower-stabiliser-at-sump-support",
+      "title": [
+        "Lower stabiliser at sump support",
+        "Tirant inférieur côté support de carter"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "engine-mount",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "lower-stabiliser-at-front-axle",
+      "title": [
+        "Lower stabiliser at front axle",
+        "Tirant inférieur côté train avant"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "engine-mount",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "stabiliser-bracket-to-sump",
+      "title": [
+        "Stabiliser bracket to sump",
+        "Support de tirant sur carter inférieur"
+      ],
+      "value": [
+        "45 Nm",
+        "45 Nm"
+      ],
+      "part": "engine-mount",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "crankshaft-damper-new-m12-screw",
+      "title": [
+        "Crankshaft damper, new M12 screw",
+        "Poulie amortisseuse, vis M12 neuve"
+      ],
+      "value": [
+        "115 Nm",
+        "115 Nm"
+      ],
+      "part": "pulley",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "belt-tensioner-to-block-m6",
+      "title": [
+        "Belt tensioner to block, M6",
+        "Tendeur de courroie sur bloc, M6"
+      ],
+      "value": [
+        "9 Nm",
+        "9 Nm"
+      ],
+      "part": "idler",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "intake-manifold-to-head-m8",
+      "title": [
+        "Intake manifold to head, M8",
+        "Collecteur d’admission sur culasse, M8"
+      ],
+      "value": [
+        "26 Nm",
+        "26 Nm"
+      ],
+      "part": "intake",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "intake-guide-tube-retaining-screw-m10",
+      "title": [
+        "Intake guide tube retaining screw, M10",
+        "Fixation du tube de guidage d’admission, M10"
+      ],
+      "value": [
+        "55 Nm",
+        "55 Nm"
+      ],
+      "part": "intake",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "water-pump-to-block-m8",
+      "title": [
+        "Water pump to block, M8",
+        "Pompe à eau sur bloc, M8"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "part": "water-pump",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "pump-cover-m5",
+      "title": [
+        "Pump cover, M5",
+        "Couvercle de pompe à eau, M5"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "part": "water-pump",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "water-connector-to-block-m6",
+      "title": [
+        "Water connector to block, M6",
+        "Raccord d’eau sur bloc, M6"
+      ],
+      "value": [
+        "8 Nm",
+        "8 Nm"
+      ],
+      "part": "hoses",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "water-pipe-to-block-m6",
+      "title": [
+        "Water pipe to block, M6",
+        "Conduite d’eau sur bloc, M6"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "part": "hoses",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "coolant-pipe-to-head-m8",
+      "title": [
+        "Coolant pipe to head, M8",
+        "Conduite de refroidissement sur culasse, M8"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "hoses",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "thermostat-to-head-m6",
+      "title": [
+        "Thermostat to head, M6",
+        "Thermostat sur culasse, M6"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "part": "thermostat",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "coolant-plug-in-block",
+      "title": [
+        "Coolant plug in block",
+        "Bouchon de liquide de refroidissement du bloc"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "cooling",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "expansion-tank-nut-m6",
+      "title": [
+        "Expansion tank nut, M6",
+        "Écrou du vase d’expansion, M6"
+      ],
+      "value": [
+        "5 Nm",
+        "5 Nm"
+      ],
+      "part": "coolant-tank",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "fan-blade-retaining-nut",
+      "title": [
+        "Fan blade retaining nut",
+        "Écrou de fixation de l’hélice"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "part": "fan",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "fan-motor-to-housing",
+      "title": [
+        "Fan motor to housing",
+        "Moteur du ventilateur sur carénage"
+      ],
+      "value": [
+        "5 Nm",
+        "5 Nm"
+      ],
+      "part": "fan",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "automatic-transmission-cooler-to-radiator",
+      "title": [
+        "Automatic transmission cooler to radiator",
+        "Échangeur de boîte automatique sur radiateur"
+      ],
+      "value": [
+        "4 Nm",
+        "4 Nm"
+      ],
+      "part": "radiator",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "manifold-shield-to-head-m8-20",
+      "title": [
+        "Manifold shield to head, M8 × 20",
+        "Écran de collecteur sur culasse, M8 × 20"
+      ],
+      "value": [
+        "13 Nm",
+        "13 Nm"
+      ],
+      "part": "manifold",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "exhaust-manifold-m8-30",
+      "title": [
+        "Exhaust manifold, M8 × 30",
+        "Collecteur d’échappement, M8 × 30"
+      ],
+      "value": [
+        "24 Nm",
+        "24 Nm"
+      ],
+      "part": "manifold",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "lambda-sensors-m18-1-5",
+      "title": [
+        "Lambda sensors, M18 × 1.5",
+        "Sondes lambda, M18 × 1,5"
+      ],
+      "value": [
+        "39 Nm",
+        "39 Nm"
+      ],
+      "part": "oxygen-sensor",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "lambda-sensor-bracket-to-head-m8",
+      "title": [
+        "Lambda sensor bracket to head, M8",
+        "Support de sonde lambda sur culasse, M8"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "oxygen-sensor",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "rear-silencer-clamp-m8",
+      "title": [
+        "Rear silencer clamp, M8",
+        "Collier du silencieux arrière, M8"
+      ],
+      "value": [
+        "15 Nm",
+        "15 Nm"
+      ],
+      "part": "silencer",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "exhaust-to-manifold-new-m10-nuts-copper-paste",
+      "title": [
+        "Exhaust to manifold, new M10 nuts, copper paste",
+        "Échappement sur collecteur, écrous M10 neufs, pâte au cuivre"
+      ],
+      "value": [
+        "60 Nm",
+        "60 Nm"
+      ],
+      "part": "manifold",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "exhaust-reinforcement-plate-to-body",
+      "title": [
+        "Exhaust reinforcement plate to body",
+        "Plaque de renfort d’échappement sur caisse"
+      ],
+      "value": [
+        "14 Nm",
+        "14 Nm"
+      ],
+      "part": "exhaust",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "rubber-support-to-reinforcement-plate-m6",
+      "title": [
+        "Rubber support to reinforcement plate, M6",
+        "Silentbloc sur plaque de renfort, M6"
+      ],
+      "value": [
+        "9 Nm",
+        "9 Nm"
+      ],
+      "part": "exhaust",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "exhaust-vibration-damper-to-bracket",
+      "title": [
+        "Exhaust vibration damper to bracket",
+        "Amortisseur de vibrations d’échappement sur support"
+      ],
+      "value": [
+        "21 Nm",
+        "21 Nm"
+      ],
+      "part": "exhaust",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "rear-silencer-cover",
+      "title": [
+        "Rear silencer cover",
+        "Cache de silencieux arrière"
+      ],
+      "value": [
+        "2.5 Nm",
+        "2,5 Nm"
+      ],
+      "part": "silencer",
+      "src": "ref-6924",
+      "conf": "community"
+    },
+    {
+      "id": "manual-gearbox-to-engine-m12",
+      "title": [
+        "Manual gearbox to engine, M12",
+        "Boîte manuelle sur moteur, M12"
+      ],
+      "value": [
+        "85 Nm",
+        "85 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-7012",
+      "conf": "community"
+    },
+    {
+      "id": "bellhousing-closing-plate-m6",
+      "title": [
+        "Bellhousing closing plate, M6",
+        "Plaque de fermeture de cloche, M6"
+      ],
+      "value": [
+        "9 Nm",
+        "9 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-7012",
+      "conf": "community"
+    },
+    {
+      "id": "clutch-to-flywheel-m7",
+      "title": [
+        "Clutch to flywheel, M7",
+        "Embrayage sur volant moteur, M7"
+      ],
+      "value": [
+        "20 Nm",
+        "20 Nm"
+      ],
+      "part": "clutch",
+      "src": "ref-7012",
+      "conf": "community"
+    },
+    {
+      "id": "clutch-slave-cylinder-to-bracket-m8",
+      "title": [
+        "Clutch slave cylinder to bracket, M8",
+        "Récepteur d’embrayage sur support, M8"
+      ],
+      "value": [
+        "24 Nm",
+        "24 Nm"
+      ],
+      "part": "clutch",
+      "src": "ref-7012",
+      "conf": "community"
+    },
+    {
+      "id": "r50-early-manual-gearbox-drain-plug",
+      "title": [
+        "R50 early manual gearbox drain plug",
+        "Bouchon de vidange de boîte manuelle R50 de première monte"
+      ],
+      "value": [
+        "32–40 Nm",
+        "32–40 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-7034",
+      "conf": "community",
+      "note": [
+        "Check for the early R65 five-speed gearbox before use.",
+        "Vérifier la présence de la boîte R65 à cinq rapports de première série."
+      ]
+    },
+    {
+      "id": "r50-early-manual-gearbox-filler-plug",
+      "title": [
+        "R50 early manual gearbox filler plug",
+        "Bouchon de remplissage de boîte manuelle R50 de première monte"
+      ],
+      "value": [
+        "20–30 Nm",
+        "20–30 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-7034",
+      "conf": "community",
+      "note": [
+        "Check for the early R65 five-speed gearbox before use.",
+        "Vérifier la présence de la boîte R65 à cinq rapports de première série."
+      ]
+    },
+    {
+      "id": "manual-gearbox-guide-sleeve-m5-12",
+      "title": [
+        "Manual gearbox guide sleeve, M5 × 12",
+        "Douille de guidage de boîte manuelle, M5 × 12"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-7034",
+      "conf": "community",
+      "note": [
+        "Check for the early R65 five-speed gearbox before use.",
+        "Vérifier la présence de la boîte R65 à cinq rapports de première série."
+      ]
+    },
+    {
+      "id": "fifth-gear-cover",
+      "title": [
+        "Fifth gear cover",
+        "Couvercle de cinquième vitesse"
+      ],
+      "value": [
+        "27 Nm",
+        "27 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-7034",
+      "conf": "community",
+      "note": [
+        "Check for the early R65 five-speed gearbox before use.",
+        "Vérifier la présence de la boîte R65 à cinq rapports de première série."
+      ]
+    },
+    {
+      "id": "gear-cable-stop-bracket-m8",
+      "title": [
+        "Gear cable stop bracket, M8",
+        "Support de butée de câble de sélection, M8"
+      ],
+      "value": [
+        "22 Nm",
+        "22 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-7034",
+      "conf": "community",
+      "note": [
+        "Check for the early R65 five-speed gearbox before use.",
+        "Vérifier la présence de la boîte R65 à cinq rapports de première série."
+      ]
+    },
+    {
+      "id": "manual-transmission-support-to-case",
+      "title": [
+        "Manual transmission support to case",
+        "Support de boîte manuelle sur carter"
+      ],
+      "value": [
+        "38 Nm",
+        "38 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-7034",
+      "conf": "community",
+      "note": [
+        "Check for the early R65 five-speed gearbox before use.",
+        "Vérifier la présence de la boîte R65 à cinq rapports de première série."
+      ]
+    },
+    {
+      "id": "manual-gearbox-upper-mounting-bolts",
+      "title": [
+        "Manual gearbox upper mounting bolts",
+        "Vis du support supérieur de boîte manuelle"
+      ],
+      "value": [
+        "66 Nm",
+        "66 Nm"
+      ],
+      "part": "gearbox",
+      "src": "ref-7034",
+      "conf": "community",
+      "note": [
+        "Check for the early R65 five-speed gearbox before use.",
+        "Vérifier la présence de la boîte R65 à cinq rapports de première série."
+      ]
+    },
+    {
+      "id": "r65-or-ecvt-front-hub-new-staked-nut-m22-1-5",
+      "title": [
+        "R65 or ECVT front hub, new staked nut M22 × 1.5",
+        "Moyeu avant R65 ou ECVT, écrou à mater neuf M22 × 1,5"
+      ],
+      "value": [
+        "182 Nm",
+        "182 Nm"
+      ],
+      "part": "hub",
+      "src": "ref-7030",
+      "conf": "community"
+    },
+    {
+      "id": "driveshaft-bearing-to-sump-m8-1-25",
+      "title": [
+        "Driveshaft bearing to sump, M8 × 1.25",
+        "Palier de transmission sur carter, M8 × 1,25"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "shaft",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-bush-housing-to-subframe-m14-1-5-80",
+      "title": [
+        "Front bush housing to subframe, M14 × 1.5 × 80",
+        "Palier élastique avant sur berceau, M14 × 1,5 × 80"
+      ],
+      "value": [
+        "165 Nm",
+        "165 Nm"
+      ],
+      "part": "arm-bush",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-bush-housing-to-body-m10",
+      "title": [
+        "Front bush housing to body, M10",
+        "Palier élastique avant sur caisse, M10"
+      ],
+      "value": [
+        "59 Nm + 90° ± 15°",
+        "59 Nm + 90° ± 15°"
+      ],
+      "part": "arm-bush",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "stone-guard-to-front-subframe-m6",
+      "title": [
+        "Stone guard to front subframe, M6",
+        "Pare-pierres sur berceau avant, M6"
+      ],
+      "value": [
+        "7 Nm",
+        "7 Nm"
+      ],
+      "part": "suspension",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "outer-ball-joint-to-arm-new-m12-1-5-nut",
+      "title": [
+        "Outer ball joint to arm, new M12 × 1.5 nut",
+        "Rotule extérieure sur bras, écrou M12 × 1,5 neuf"
+      ],
+      "value": [
+        "56 Nm",
+        "56 Nm"
+      ],
+      "part": "ball-joint",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "outer-joint-to-knuckle-new-microencapsulated-m10-20-class-10-9",
+      "title": [
+        "Outer joint to knuckle, new microencapsulated M10 × 20, class 10.9",
+        "Rotule extérieure sur pivot, vis freinée neuve M10 × 20, classe 10,9"
+      ],
+      "value": [
+        "56 Nm",
+        "56 Nm"
+      ],
+      "part": "ball-joint",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "inner-joint-to-arm-new-m14-1-5-nut",
+      "title": [
+        "Inner joint to arm, new M14 × 1.5 nut",
+        "Rotule intérieure sur bras, écrou neuf M14 × 1,5"
+      ],
+      "value": [
+        "80 Nm",
+        "80 Nm"
+      ],
+      "part": "ball-joint",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "inner-joint-to-front-subframe-m12-1-5",
+      "title": [
+        "Inner joint to front subframe, M12 × 1.5",
+        "Rotule intérieure sur berceau avant, M12 × 1,5"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "ball-joint",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-strut-to-knuckle-m12-1-5-60",
+      "title": [
+        "Front strut to knuckle, M12 × 1.5 × 60",
+        "Jambe de force avant sur pivot, M12 × 1,5 × 60"
+      ],
+      "value": [
+        "81 Nm",
+        "81 Nm"
+      ],
+      "part": "damper",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-strut-mount-to-body-new-m8-1-25-nut",
+      "title": [
+        "Front strut mount to body, new M8 × 1.25 nut",
+        "Coupelle avant sur caisse, écrou neuf M8 × 1,25"
+      ],
+      "value": [
+        "34 Nm",
+        "34 Nm"
+      ],
+      "part": "strut-top",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-strut-mount-to-rod-new-m12-or-m14-1-5-nut",
+      "title": [
+        "Front strut mount to rod, new M12 or M14 × 1.5 nut",
+        "Coupelle avant sur tige, écrou neuf M12 ou M14 × 1,5"
+      ],
+      "value": [
+        "64 Nm",
+        "64 Nm"
+      ],
+      "part": "strut-top",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-stabiliser-link-to-bar-new-m10-1-5-hardware",
+      "title": [
+        "Front stabiliser link to bar, new M10 × 1.5 hardware",
+        "Biellette avant sur barre stabilisatrice, fixation neuve M10 × 1,5"
+      ],
+      "value": [
+        "56 Nm",
+        "56 Nm"
+      ],
+      "part": "drop-link",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-lateral-link-to-trailing-arm-m12-1-5",
+      "title": [
+        "Rear lateral link to trailing arm, M12 × 1.5",
+        "Biellette transversale arrière sur bras longitudinal, M12 × 1,5"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "rear-control-arm",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-lateral-link-to-subframe-m12-1-5",
+      "title": [
+        "Rear lateral link to subframe, M12 × 1.5",
+        "Biellette transversale arrière sur berceau, M12 × 1,5"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "rear-control-arm",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-bush-to-trailing-arm-m14-1-5-100",
+      "title": [
+        "Rear bush to trailing arm, M14 × 1.5 × 100",
+        "Silentbloc arrière sur bras longitudinal, M14 × 1,5 × 100"
+      ],
+      "value": [
+        "165 Nm",
+        "165 Nm"
+      ],
+      "part": "rear-arm-bush",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-bush-housing-to-body-m12-1-5-66",
+      "title": [
+        "Rear bush housing to body, M12 × 1.5 × 66",
+        "Palier élastique arrière sur caisse, M12 × 1,5 × 66"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "rear-arm-bush",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-subframe-inner-bolts-m12-1-5-66",
+      "title": [
+        "Rear subframe inner bolts, M12 × 1.5 × 66",
+        "Berceau arrière, vis intérieures M12 × 1,5 × 66"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "rear-subframe-bolt",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-subframe-outer-bolts-m12-1-5-132",
+      "title": [
+        "Rear subframe outer bolts, M12 × 1.5 × 132",
+        "Berceau arrière, vis extérieures M12 × 1,5 × 132"
+      ],
+      "value": [
+        "100 Nm",
+        "100 Nm"
+      ],
+      "part": "rear-subframe-bolt",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-damper-to-trailing-arm-m14-1-5",
+      "title": [
+        "Rear damper to trailing arm, M14 × 1.5",
+        "Amortisseur arrière sur bras longitudinal, M14 × 1,5"
+      ],
+      "value": [
+        "140 Nm",
+        "140 Nm"
+      ],
+      "part": "rear-damper",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-damper-mount-to-body-m10-1-5",
+      "title": [
+        "Rear damper mount to body, M10 × 1.5",
+        "Coupelle arrière sur caisse, M10 × 1,5"
+      ],
+      "value": [
+        "56 Nm",
+        "56 Nm"
+      ],
+      "part": "rear-strut-top",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-mount-to-rod-new-m10-1-nut",
+      "title": [
+        "Rear mount to rod, new M10 × 1 nut",
+        "Coupelle arrière sur tige, écrou neuf M10 × 1"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "part": "rear-strut-top",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-link-to-stabiliser-new-m10-1-5-nut",
+      "title": [
+        "Rear link to stabiliser, new M10 × 1.5 nut",
+        "Biellette arrière sur barre stabilisatrice, écrou neuf M10 × 1,5"
+      ],
+      "value": [
+        "56 Nm",
+        "56 Nm"
+      ],
+      "part": "rear-drop-link",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-stabiliser-clamps-to-subframe-m8",
+      "title": [
+        "Rear stabiliser clamps to subframe, M8",
+        "Brides de barre stabilisatrice arrière sur berceau, M8"
+      ],
+      "value": [
+        "19 Nm",
+        "19 Nm"
+      ],
+      "part": "rear-anti-roll-bar",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-hub-to-knuckle-m10",
+      "title": [
+        "Front hub to knuckle, M10",
+        "Moyeu avant sur pivot, M10"
+      ],
+      "value": [
+        "56 Nm",
+        "56 Nm"
+      ],
+      "part": "hub",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-bearing-unit-to-trailing-arm-m10-35",
+      "title": [
+        "Rear bearing unit to trailing arm, M10 × 35",
+        "Palier arrière sur bras longitudinal, M10 × 35"
+      ],
+      "value": [
+        "56 Nm",
+        "56 Nm"
+      ],
+      "part": "rear-bearing",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rack-to-subframe-m10-45",
+      "title": [
+        "Rack to subframe, M10 × 45",
+        "Crémaillère sur berceau, M10 × 45"
+      ],
+      "value": [
+        "56 Nm",
+        "56 Nm"
+      ],
+      "part": "steering",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "track-rod-end-to-knuckle-new-m10-1-25-locknut",
+      "title": [
+        "Track rod end to knuckle, new M10 × 1.25 locknut",
+        "Rotule de direction sur pivot, écrou autofreiné neuf M10 × 1,25"
+      ],
+      "value": [
+        "52 Nm",
+        "52 Nm"
+      ],
+      "part": "tie-rod",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "track-rod-locknut-m14-1-5",
+      "title": [
+        "Track rod locknut, M14 × 1.5",
+        "Contre-écrou de biellette de direction, M14 × 1,5"
+      ],
+      "value": [
+        "63 Nm",
+        "63 Nm"
+      ],
+      "part": "tie-rod",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "lower-steering-joint-new-m8-clamp-nut",
+      "title": [
+        "Lower steering joint, new M8 clamp nut",
+        "Cardan inférieur de direction, écrou de serrage M8 neuf"
+      ],
+      "value": [
+        "22 Nm",
+        "22 Nm"
+      ],
+      "part": "column",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "column-to-crossbeam-m8",
+      "title": [
+        "Column to crossbeam, M8",
+        "Colonne de direction sur traverse, M8"
+      ],
+      "value": [
+        "22 Nm",
+        "22 Nm"
+      ],
+      "part": "column",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "upper-steering-joint-new-m8-clamp-bolt",
+      "title": [
+        "Upper steering joint, new M8 clamp bolt",
+        "Cardan supérieur de direction, vis de serrage M8 neuve"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "part": "column",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "steering-pump-bracket-to-subframe-m8",
+      "title": [
+        "Steering pump bracket to subframe, M8",
+        "Support de pompe de direction sur berceau, M8"
+      ],
+      "value": [
+        "19 Nm",
+        "19 Nm"
+      ],
+      "part": "steering-pump",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "high-pressure-line-to-pump-m8-1-25-20",
+      "title": [
+        "High-pressure line to pump, M8 × 1.25 × 20",
+        "Conduite haute pression sur pompe, M8 × 1,25 × 20"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "steering-pump",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "pressure-line-at-rack-m14-banjo",
+      "title": [
+        "Pressure line at rack, M14 banjo",
+        "Conduite haute pression sur crémaillère, banjo M14"
+      ],
+      "value": [
+        "34 Nm",
+        "34 Nm"
+      ],
+      "part": "steering",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "return-line-at-rack-m16-banjo",
+      "title": [
+        "Return line at rack, M16 banjo",
+        "Retour sur crémaillère, banjo M16"
+      ],
+      "value": [
+        "40 Nm",
+        "40 Nm"
+      ],
+      "part": "steering",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "pump-to-rubber-mount-m6-nut",
+      "title": [
+        "Pump to rubber mount, M6 nut",
+        "Pompe sur silentbloc, écrou M6"
+      ],
+      "value": [
+        "8 ± 1 Nm",
+        "8 ± 1 Nm"
+      ],
+      "part": "steering-pump",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "pump-to-bracket-m8-torx",
+      "title": [
+        "Pump to bracket, M8 Torx",
+        "Pompe sur support, Torx M8"
+      ],
+      "value": [
+        "10 ± 1 Nm",
+        "10 ± 1 Nm"
+      ],
+      "part": "steering-pump",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "steering-fan-new-m8-nut",
+      "title": [
+        "Steering fan, new M8 nut",
+        "Ventilateur de direction, écrou neuf M8"
+      ],
+      "value": [
+        "19 Nm",
+        "19 Nm"
+      ],
+      "part": "steering-pump",
+      "src": "ref-7001",
+      "conf": "community"
+    },
+    {
+      "id": "bleed-screw",
+      "title": [
+        "Bleed screw",
+        "Vis de purge"
+      ],
+      "value": [
+        "12–16 Nm",
+        "12–16 Nm"
+      ],
+      "part": "bleed-screw",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-disc-to-hub-m10-13-clean-dry-faces",
+      "title": [
+        "Front disc to hub, M10 × 13, clean dry faces",
+        "Disque avant sur moyeu, M10 × 13, portées propres et sèches"
+      ],
+      "value": [
+        "27 Nm",
+        "27 Nm"
+      ],
+      "part": "disc-screw",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-caliper-to-knuckle-m12-1-5",
+      "title": [
+        "Front caliper to knuckle, M12 × 1.5",
+        "Étrier avant sur pivot, M12 × 1,5"
+      ],
+      "value": [
+        "110 Nm",
+        "110 Nm"
+      ],
+      "part": "caliper-bolt",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-dust-shield-to-knuckle-m6-10",
+      "title": [
+        "Front dust shield to knuckle, M6 × 10",
+        "Flasque avant sur pivot, M6 × 10"
+      ],
+      "value": [
+        "8 Nm",
+        "8 Nm"
+      ],
+      "part": "brake-shield",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-hose-at-caliper-m10-1-5-banjo",
+      "title": [
+        "Front hose at caliper, M10 × 1.5 banjo",
+        "Flexible avant sur étrier, banjo M10 × 1,5"
+      ],
+      "value": [
+        "40 Nm",
+        "40 Nm"
+      ],
+      "part": "brake-hose",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-abs-sensor-to-knuckle",
+      "title": [
+        "Front ABS sensor to knuckle",
+        "Capteur ABS avant sur pivot"
+      ],
+      "value": [
+        "8 Nm",
+        "8 Nm"
+      ],
+      "part": "speed-sensor",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "front-pipe-to-hose-union",
+      "title": [
+        "Front pipe to hose union",
+        "Raccord de conduite sur flexible avant"
+      ],
+      "value": [
+        "14 Nm",
+        "14 Nm"
+      ],
+      "part": "brake-hose",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-disc-to-hub-torx-m10-13",
+      "title": [
+        "Rear disc to hub, Torx M10 × 13",
+        "Disque arrière sur moyeu, Torx M10 × 13"
+      ],
+      "value": [
+        "27 Nm",
+        "27 Nm"
+      ],
+      "part": "rear-disc-screw",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-caliper-to-trailing-arm-m10",
+      "title": [
+        "Rear caliper to trailing arm, M10",
+        "Étrier arrière sur bras longitudinal, M10"
+      ],
+      "value": [
+        "65 Nm",
+        "65 Nm"
+      ],
+      "part": "rear-caliper-bolt",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-hose-at-caliper-m12-1-banjo",
+      "title": [
+        "Rear hose at caliper, M12 × 1 banjo",
+        "Flexible arrière sur étrier, banjo M12 × 1"
+      ],
+      "value": [
+        "40–50 Nm",
+        "40–50 Nm"
+      ],
+      "part": "rear-brake-hose",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "rear-pipe-to-hose-union",
+      "title": [
+        "Rear pipe to hose union",
+        "Raccord de conduite sur flexible arrière"
+      ],
+      "value": [
+        "14 Nm",
+        "14 Nm"
+      ],
+      "part": "rear-brake-hose",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "master-cylinder-to-servo",
+      "title": [
+        "Master cylinder to servo",
+        "Maître-cylindre sur servofrein"
+      ],
+      "value": [
+        "21 Nm",
+        "21 Nm"
+      ],
+      "part": "master-cylinder",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "fluid-reservoir-to-master-cylinder",
+      "title": [
+        "Fluid reservoir to master cylinder",
+        "Réservoir sur maître-cylindre"
+      ],
+      "value": [
+        "3.5 Nm",
+        "3,5 Nm"
+      ],
+      "part": "brake-fluid",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "servo-to-bulkhead-new-nuts",
+      "title": [
+        "Servo to bulkhead, new nuts",
+        "Servofrein sur tablier, écrous neufs"
+      ],
+      "value": [
+        "21.4 Nm",
+        "21,4 Nm"
+      ],
+      "part": "servo",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "parking-brake-lever-to-body-m8",
+      "title": [
+        "Parking brake lever to body, M8",
+        "Levier de frein de stationnement sur caisse, M8"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "handbrake",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "parking-brake-to-subframe-m6",
+      "title": [
+        "Parking brake to subframe, M6",
+        "Frein de stationnement sur berceau, M6"
+      ],
+      "value": [
+        "8.5 Nm",
+        "8,5 Nm"
+      ],
+      "part": "brakes",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "abs-controller-to-hydraulic-block",
+      "title": [
+        "ABS controller to hydraulic block",
+        "Calculateur ABS sur bloc hydraulique"
+      ],
+      "value": [
+        "5 Nm",
+        "5 Nm"
+      ],
+      "part": "abs-module",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "abs-bracket-to-hydraulic-block",
+      "title": [
+        "ABS bracket to hydraulic block",
+        "Support ABS sur bloc hydraulique"
+      ],
+      "value": [
+        "8 Nm",
+        "8 Nm"
+      ],
+      "part": "abs-block",
+      "src": "ref-7006",
+      "conf": "community"
+    },
+    {
+      "id": "door-to-hinge-m8-nut",
+      "title": [
+        "Door to hinge, M8 nut",
+        "Porte sur charnière, écrou M8"
+      ],
+      "value": [
+        "20 Nm",
+        "20 Nm"
+      ],
+      "part": "doors",
+      "src": "ref-6958",
+      "conf": "community"
+    },
+    {
+      "id": "door-mirror-m6-65",
+      "title": [
+        "Door mirror, M6 × 65",
+        "Rétroviseur de porte, M6 × 65"
+      ],
+      "value": [
+        "8 Nm",
+        "8 Nm"
+      ],
+      "part": "mirror",
+      "src": "ref-6983",
+      "conf": "community"
+    },
+    {
+      "id": "centre-console-to-body-nuts",
+      "title": [
+        "Centre console to body, nuts",
+        "Console centrale sur caisse, écrous"
+      ],
+      "value": [
+        "2.6 Nm",
+        "2,6 Nm"
+      ],
+      "part": "interior",
+      "src": "ref-6983",
+      "conf": "community"
+    },
+    {
+      "id": "armrest-to-bracket",
+      "title": [
+        "Armrest to bracket",
+        "Accoudoir sur support"
+      ],
+      "value": [
+        "4.5 Nm",
+        "4,5 Nm"
+      ],
+      "part": "interior",
+      "src": "ref-6983",
+      "conf": "community"
+    },
+    {
+      "id": "bonnet-to-hinge-m8-class-8-8",
+      "title": [
+        "Bonnet to hinge, M8 class 8.8",
+        "Capot sur charnière, M8 classe 8,8"
+      ],
+      "value": [
+        "18.5 Nm",
+        "18,5 Nm"
+      ],
+      "part": "bonnet",
+      "src": "ref-6969",
+      "conf": "community"
+    },
+    {
+      "id": "bonnet-hinge-to-body-m8-class-8-8",
+      "title": [
+        "Bonnet hinge to body, M8 class 8.8",
+        "Charnière de capot sur caisse, M8 classe 8,8"
+      ],
+      "value": [
+        "18.5 Nm",
+        "18,5 Nm"
+      ],
+      "part": "bonnet",
+      "src": "ref-6969",
+      "conf": "community"
+    },
+    {
+      "id": "bonnet-catch-to-side-member",
+      "title": [
+        "Bonnet catch to side member",
+        "Verrou de capot sur longeron"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "bonnet",
+      "src": "ref-6970",
+      "conf": "community"
+    },
+    {
+      "id": "tailgate-to-hinge-m6-22",
+      "title": [
+        "Tailgate to hinge, M6 × 22",
+        "Hayon sur charnière, M6 × 22"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "boot",
+      "src": "ref-7037",
+      "conf": "community"
+    },
+    {
+      "id": "tailgate-hinge-to-body-m8-20-class-10-9",
+      "title": [
+        "Tailgate hinge to body, M8 × 20 class 10.9",
+        "Charnière de hayon sur caisse, M8 × 20 classe 10,9"
+      ],
+      "value": [
+        "20 Nm",
+        "20 Nm"
+      ],
+      "part": "boot",
+      "src": "ref-7037",
+      "conf": "community"
+    },
+    {
+      "id": "tailgate-latch-to-body",
+      "title": [
+        "Tailgate latch to body",
+        "Serrure de hayon sur caisse"
+      ],
+      "value": [
+        "9 Nm",
+        "9 Nm"
+      ],
+      "part": "boot",
+      "src": "ref-7038",
+      "conf": "community"
+    },
+    {
+      "id": "striker-to-tailgate",
+      "title": [
+        "Striker to tailgate",
+        "Gâche sur hayon"
+      ],
+      "value": [
+        "9 Nm",
+        "9 Nm"
+      ],
+      "part": "boot",
+      "src": "ref-7038",
+      "conf": "community"
+    },
+    {
+      "id": "exterior-door-handle",
+      "title": [
+        "Exterior door handle",
+        "Poignée de porte extérieure"
+      ],
+      "value": [
+        "4 Nm",
+        "4 Nm"
+      ],
+      "part": "door-handle",
+      "src": "ref-6959",
+      "conf": "community"
+    },
+    {
+      "id": "door-striker-to-body",
+      "title": [
+        "Door striker to body",
+        "Gâche de porte sur caisse"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "doors",
+      "src": "ref-6959",
+      "conf": "community"
+    },
+    {
+      "id": "door-lock-barrel",
+      "title": [
+        "Door lock barrel",
+        "Barillet de porte"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "part": "doors",
+      "src": "ref-6959",
+      "conf": "community"
+    },
+    {
+      "id": "latch-assembly-to-door",
+      "title": [
+        "Latch assembly to door",
+        "Serrure sur porte"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "part": "doors",
+      "src": "ref-6959",
+      "conf": "community"
+    },
+    {
+      "id": "locking-lever-to-latch",
+      "title": [
+        "Locking lever to latch",
+        "Levier de verrouillage sur serrure"
+      ],
+      "value": [
+        "3 Nm",
+        "3 Nm"
+      ],
+      "part": "doors",
+      "src": "ref-6959",
+      "conf": "community"
+    },
+    {
+      "id": "check-strap-to-a-pillar",
+      "title": [
+        "Check strap to A-pillar",
+        "Tirant de porte sur montant avant"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "part": "doors",
+      "src": "ref-6959",
+      "conf": "community"
+    },
+    {
+      "id": "check-strap-to-door",
+      "title": [
+        "Check strap to door",
+        "Tirant de porte sur porte"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "doors",
+      "src": "ref-6959",
+      "conf": "community"
+    },
+    {
+      "id": "door-trim-panel",
+      "title": [
+        "Door trim panel",
+        "Panneau de garniture de porte"
+      ],
+      "value": [
+        "3 Nm",
+        "3 Nm"
+      ],
+      "part": "doors",
+      "src": "ref-6960",
+      "conf": "community"
+    },
+    {
+      "id": "window-regulator-to-inner-door",
+      "title": [
+        "Window regulator to inner door",
+        "Lève-vitre sur panneau intérieur de porte"
+      ],
+      "value": [
+        "3 Nm",
+        "3 Nm"
+      ],
+      "part": "glass",
+      "src": "ref-7043",
+      "conf": "community"
+    },
+    {
+      "id": "window-rail-upper-fixing-m6-10",
+      "title": [
+        "Window rail upper fixing, M6 × 10",
+        "Fixation haute de glissière, M6 × 10"
+      ],
+      "value": [
+        "7 Nm",
+        "7 Nm"
+      ],
+      "part": "glass",
+      "src": "ref-7043",
+      "conf": "community"
+    },
+    {
+      "id": "window-rail-lower-fixing-m6-20",
+      "title": [
+        "Window rail lower fixing, M6 × 20",
+        "Fixation basse de glissière, M6 × 20"
+      ],
+      "value": [
+        "7 Nm",
+        "7 Nm"
+      ],
+      "part": "glass",
+      "src": "ref-7043",
+      "conf": "community"
+    },
+    {
+      "id": "sunroof-glass-to-mechanism-new-screws",
+      "title": [
+        "Sunroof glass to mechanism, new screws",
+        "Vitre du toit ouvrant sur mécanisme, vis neuves"
+      ],
+      "value": [
+        "4 Nm",
+        "4 Nm"
+      ],
+      "part": "glass",
+      "src": "ref-7008",
+      "conf": "community"
+    },
+    {
+      "id": "sunroof-front-and-centre-fixings-m6-15",
+      "title": [
+        "Sunroof front and centre fixings, M6 × 15",
+        "Fixations avant et centrales du toit ouvrant, M6 × 15"
+      ],
+      "value": [
+        "5 Nm",
+        "5 Nm"
+      ],
+      "part": "glass",
+      "src": "ref-7008",
+      "conf": "community"
+    },
+    {
+      "id": "rear-bumper-carrier-m8-25",
+      "title": [
+        "Rear bumper carrier, M8 × 25",
+        "Traverse de pare-chocs arrière, M8 × 25"
+      ],
+      "value": [
+        "12.5 Nm",
+        "12,5 Nm"
+      ],
+      "part": "body",
+      "src": "ref-6985",
+      "conf": "community"
+    },
+    {
+      "id": "fog-lamp-on-front-module",
+      "title": [
+        "Fog lamp on front module",
+        "Antibrouillard sur module avant"
+      ],
+      "value": [
+        "1.5 Nm",
+        "1,5 Nm"
+      ],
+      "part": "lamps",
+      "src": "ref-6984",
+      "conf": "community"
+    },
+    {
+      "id": "horn-on-front-module",
+      "title": [
+        "Horn on front module",
+        "Avertisseur sur module avant"
+      ],
+      "value": [
+        "8 Nm",
+        "8 Nm"
+      ],
+      "part": "lamps",
+      "src": "ref-6984",
+      "conf": "community"
+    },
+    {
+      "id": "accelerator-pedal-module-to-body",
+      "title": [
+        "Accelerator pedal module to body",
+        "Module de pédale d’accélérateur sur caisse"
+      ],
+      "value": [
+        "19 Nm",
+        "19 Nm"
+      ],
+      "part": "interior",
+      "src": "ref-6918",
+      "conf": "community"
+    },
+    {
+      "id": "accelerator-travel-stop",
+      "title": [
+        "Accelerator travel stop",
+        "Butée de pédale d’accélérateur"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "interior",
+      "src": "ref-6918",
+      "conf": "community"
+    },
+    {
+      "id": "inner-main-bearing-bolts-m10-new-washed-and-oiled",
+      "title": [
+        "Inner main bearing bolts, M10, new, washed and oiled",
+        "Vis intérieures de palier, M10, neuves, nettoyées et huilées"
+      ],
+      "value": [
+        "60 Nm",
+        "60 Nm"
+      ],
+      "part": "crankshaft",
+      "src": "ref-6924",
+      "conf": "community",
+      "note": [
+        "Consult the full engine assembly procedure before tightening.",
+        "Consulter la procédure d’assemblage complète du moteur avant de serrer."
+      ]
+    },
+    {
+      "id": "outer-main-bearing-bolts-m8-new-washed-and-oiled",
+      "title": [
+        "Outer main bearing bolts, M8, new, washed and oiled",
+        "Vis extérieures de palier, M8, neuves, nettoyées et huilées"
+      ],
+      "value": [
+        "35 Nm",
+        "35 Nm"
+      ],
+      "part": "crankshaft",
+      "src": "ref-6924",
+      "conf": "community",
+      "note": [
+        "Consult the full engine assembly procedure before tightening.",
+        "Consulter la procédure d’assemblage complète du moteur avant de serrer."
+      ]
+    },
+    {
+      "id": "connecting-rod-bolts-m8-replace",
+      "title": [
+        "Connecting rod bolts, M8, replace",
+        "Vis de bielle M8, à remplacer"
+      ],
+      "value": [
+        "20 Nm + 90°",
+        "20 Nm + 90°"
+      ],
+      "part": "connecting-rod",
+      "src": "ref-6924",
+      "conf": "community",
+      "note": [
+        "Consult the full engine assembly procedure before tightening.",
+        "Consulter la procédure d’assemblage complète du moteur avant de serrer."
+      ]
+    },
+    {
+      "id": "coil-pack-to-cam-cover-m6",
+      "title": [
+        "Coil pack to cam cover, M6",
+        "Bloc bobine sur couvre-culasse, M6"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "part": "coil",
+      "src": "ref-6974",
+      "conf": "community"
+    },
+    {
+      "id": "throttle-body-to-intake-manifold-m6-50",
+      "title": [
+        "Throttle body to intake manifold, M6 × 50",
+        "Boîtier papillon sur collecteur d’admission, M6 × 50"
+      ],
+      "value": [
+        "9 Nm",
+        "9 Nm"
+      ],
+      "part": "throttle",
+      "src": "ref-7009",
+      "conf": "community"
+    },
+    {
+      "id": "fuel-pump-metal-sealing-ring",
+      "title": [
+        "Fuel pump metal sealing ring",
+        "Bague d’étanchéité métallique de pompe à carburant"
+      ],
+      "value": [
+        "35 Nm",
+        "35 Nm"
+      ],
+      "part": "fuel-pump",
+      "src": "ref-6962",
+      "conf": "community"
+    },
+    {
+      "id": "alternator-to-engine-block-m8",
+      "title": [
+        "Alternator to engine block, M8",
+        "Alternateur sur bloc moteur, M8"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "part": "alternator",
+      "src": "ref-6991",
+      "conf": "community"
+    },
+    {
+      "id": "feed-cable-on-alternator-stud-m6",
+      "title": [
+        "Feed cable on alternator stud, M6",
+        "Câble d’alimentation sur goujon d’alternateur, M6"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "alternator",
+      "src": "ref-6991",
+      "conf": "community"
+    },
+    {
+      "id": "positive-and-negative-battery-terminals-m6",
+      "title": [
+        "Positive and negative battery terminals, M6",
+        "Cosses positive et négative de la batterie, M6"
+      ],
+      "value": [
+        "5 Nm",
+        "5 Nm"
+      ],
+      "part": "terminals",
+      "src": "ref-6992",
+      "conf": "community"
+    },
+    {
+      "id": "earth-lead-to-bulkhead-m8",
+      "title": [
+        "Earth lead to bulkhead, M8",
+        "Câble de masse sur tablier, M8"
+      ],
+      "value": [
+        "19 Nm",
+        "19 Nm"
+      ],
+      "part": "terminals",
+      "src": "ref-6992",
+      "conf": "community"
+    },
+    {
+      "id": "top-battery-strap-m6",
+      "title": [
+        "Top battery strap, M6",
+        "Bride supérieure de batterie, M6"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "part": "battery-clamp",
+      "src": "ref-6992",
+      "conf": "community"
+    },
+    {
+      "id": "battery-box-mountings",
+      "title": [
+        "Battery box mountings",
+        "Fixations du bac à batterie"
+      ],
+      "value": [
+        "8 Nm",
+        "8 Nm"
+      ],
+      "part": "battery",
+      "src": "ref-6992",
+      "conf": "community"
+    },
+    {
+      "id": "starter-heat-shield-m6",
+      "title": [
+        "Starter heat shield, M6",
+        "Écran thermique du démarreur, M6"
+      ],
+      "value": [
+        "9 Nm",
+        "9 Nm"
+      ],
+      "part": "starter",
+      "src": "ref-6993",
+      "conf": "community"
+    },
+    {
+      "id": "alternator-lead-at-starter",
+      "title": [
+        "Alternator lead at starter",
+        "Câble d’alternateur sur démarreur"
+      ],
+      "value": [
+        "14 Nm",
+        "14 Nm"
+      ],
+      "part": "starter",
+      "src": "ref-6993",
+      "conf": "community"
+    },
+    {
+      "id": "engine-loom-to-starter-solenoid",
+      "title": [
+        "Engine loom to starter solenoid",
+        "Faisceau moteur sur solénoïde du démarreur"
+      ],
+      "value": [
+        "8 Nm",
+        "8 Nm"
+      ],
+      "part": "starter",
+      "src": "ref-6993",
+      "conf": "community"
+    },
+    {
+      "id": "starter-motor-to-gearbox",
+      "title": [
+        "Starter motor to gearbox",
+        "Démarreur sur boîte de vitesses"
+      ],
+      "value": [
+        "85 Nm",
+        "85 Nm"
+      ],
+      "part": "starter",
+      "src": "ref-6993",
+      "conf": "community"
+    },
+    {
+      "id": "front-wiper-arm-m8",
+      "title": [
+        "Front wiper arm, M8",
+        "Bras d’essuie-glace avant, M8"
+      ],
+      "value": [
+        "18 Nm",
+        "18 Nm"
+      ],
+      "part": "wiper",
+      "src": "ref-7044",
+      "conf": "community"
+    },
+    {
+      "id": "front-wiper-motor-assembly-to-bulkhead",
+      "title": [
+        "Front wiper motor assembly to bulkhead",
+        "Ensemble moteur d’essuie-glace avant sur tablier"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "wiper",
+      "src": "ref-7044",
+      "conf": "community"
+    },
+    {
+      "id": "washer-tank-mountings",
+      "title": [
+        "Washer tank mountings",
+        "Fixations du réservoir de lave-glace"
+      ],
+      "value": [
+        "4 Nm",
+        "4 Nm"
+      ],
+      "part": "washer",
+      "src": "ref-7044",
+      "conf": "community"
+    },
+    {
+      "id": "rear-wiper-arm-m8",
+      "title": [
+        "Rear wiper arm, M8",
+        "Bras d’essuie-glace arrière, M8"
+      ],
+      "value": [
+        "13 Nm",
+        "13 Nm"
+      ],
+      "part": "wiper",
+      "src": "ref-7045",
+      "conf": "community"
+    },
+    {
+      "id": "rear-wiper-motor-m6-30",
+      "title": [
+        "Rear wiper motor, M6 × 30",
+        "Moteur d’essuie-glace arrière, M6 × 30"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "part": "wiper",
+      "src": "ref-7045",
+      "conf": "community"
+    }
+  ],
+  "fluids": [
+    {
+      "id": "engine-oil-with-new-filter-us-2004",
+      "title": [
+        "Engine oil with new filter, US 2004",
+        "Huile moteur avec filtre neuf, États-Unis 2004"
+      ],
+      "value": [
+        "4.5 L",
+        "4,5 L"
+      ],
+      "part": "engine",
+      "src": "ref-capacities",
+      "conf": "official"
+    },
+    {
+      "id": "engine-oil-grade-in-2004-archive",
+      "title": [
+        "Engine oil grade in 2004 archive",
+        "Viscosité d’huile moteur de l’archive 2004"
+      ],
+      "value": [
+        "MINI synthetic SAE 5W-30",
+        "Huile synthétique MINI SAE 5W-30"
+      ],
+      "part": "engine",
+      "src": "ref-7075",
+      "conf": "community"
+    },
+    {
+      "id": "oil-from-minimum-to-maximum-mark",
+      "title": [
+        "Oil from minimum to maximum mark",
+        "Écart entre repères mini et maxi"
+      ],
+      "value": [
+        "≈ 1 L",
+        "≈ 1 L"
+      ],
+      "part": "dipstick",
+      "src": "ref-dipstick",
+      "conf": "official"
+    },
+    {
+      "id": "cooling-system-including-heater-us-2004-handbook",
+      "title": [
+        "Cooling system including heater, US 2004 handbook",
+        "Circuit de refroidissement avec chauffage, notice américaine 2004"
+      ],
+      "value": [
+        "5.3 L",
+        "5,3 L"
+      ],
+      "part": "cooling",
+      "src": "ref-capacities",
+      "conf": "official"
+    },
+    {
+      "id": "coolant-concentrate-and-water",
+      "title": [
+        "Coolant concentrate and water",
+        "Antigel concentré et eau"
+      ],
+      "value": [
+        "50/50 · maximum 60% concentrate",
+        "50/50 · maximum 60 % de concentré"
+      ],
+      "part": "cooling",
+      "src": "ref-7072",
+      "conf": "community",
+      "note": [
+        "Do not mix incompatible coolants. Verify the product and water specification.",
+        "Éviter tout mélange de liquides incompatibles. Vérifier les spécifications du produit et de l’eau."
+      ]
+    },
+    {
+      "id": "manual-gs5-65-bh-sh-before-july-2004-change",
+      "title": [
+        "Manual GS5-65 BH/SH, before July 2004 change",
+        "Boîte manuelle GS5-65 BH/SH, avant la modification de juillet 2004"
+      ],
+      "value": [
+        "2.0 L",
+        "2,0 L"
+      ],
+      "part": "gearbox",
+      "src": "ref-7064",
+      "conf": "community"
+    },
+    {
+      "id": "manual-gs5-52-bg-from-july-2004-change",
+      "title": [
+        "Manual GS5-52 BG, from July 2004 change",
+        "Boîte manuelle GS5-52 BG, à partir de la modification de juillet 2004"
+      ],
+      "value": [
+        "1.7 L",
+        "1,7 L"
+      ],
+      "part": "gearbox",
+      "src": "ref-7064",
+      "conf": "community"
+    },
+    {
+      "id": "early-manual-r65-five-speeds",
+      "title": [
+        "Early manual R65, five speeds",
+        "Boîte manuelle R65 à cinq rapports, première série"
+      ],
+      "value": [
+        "Texaco MTF94",
+        "Texaco MTF94"
+      ],
+      "part": "gearbox",
+      "src": "ref-7077",
+      "conf": "community"
+    },
+    {
+      "id": "later-getrag-252-five-speed",
+      "title": [
+        "Later Getrag 252 five-speed",
+        "Boîte Getrag 252 à cinq rapports, seconde série"
+      ],
+      "value": [
+        "MTF LT-3",
+        "MTF LT-3"
+      ],
+      "part": "gearbox",
+      "src": "ref-7077",
+      "conf": "community"
+    },
+    {
+      "id": "ecvt-automatic-gearbox",
+      "title": [
+        "ECVT automatic gearbox",
+        "Boîte automatique ECVT"
+      ],
+      "value": [
+        "Esso EZL 799",
+        "Esso EZL 799"
+      ],
+      "part": "gearbox",
+      "src": "ref-7070",
+      "conf": "community"
+    },
+    {
+      "id": "brake-fluid-dsc-without-precharge-pump",
+      "title": [
+        "Brake fluid, DSC without precharge pump",
+        "Liquide de frein, DSC sans pompe de précharge"
+      ],
+      "value": [
+        "Low-viscosity DOT 4 only",
+        "DOT 4 basse viscosité uniquement"
+      ],
+      "part": "brake-fluid",
+      "src": "ref-7068",
+      "conf": "community"
+    },
+    {
+      "id": "brake-fluid-other-configurations",
+      "title": [
+        "Brake fluid, other configurations",
+        "Liquide de frein, autres configurations"
+      ],
+      "value": [
+        "DOT 4 or low-viscosity DOT 4",
+        "DOT 4 ou DOT 4 basse viscosité"
+      ],
+      "part": "brake-fluid",
+      "src": "ref-7068",
+      "conf": "community"
+    },
+    {
+      "id": "hydraulic-steering-fluid",
+      "title": [
+        "Hydraulic steering fluid",
+        "Fluide de direction assistée"
+      ],
+      "value": [
+        "Pentosin CHF 11 S",
+        "Pentosin CHF 11 S"
+      ],
+      "part": "steering-fluid",
+      "src": "ref-7079",
+      "conf": "community"
+    },
+    {
+      "id": "us-unleaded-petrol-aki-rating",
+      "title": [
+        "US unleaded petrol, AKI rating",
+        "Essence sans plomb américaine, indice AKI"
+      ],
+      "value": [
+        "≥ 91 AKI",
+        "≥ 91 AKI"
+      ],
+      "part": "fuel",
+      "src": "ref-fuel",
+      "conf": "official"
+    },
+    {
+      "id": "fuel-capacity-including-reserve",
+      "title": [
+        "Fuel capacity including reserve",
+        "Contenance du réservoir, réserve incluse"
+      ],
+      "value": [
+        "≈ 50 L",
+        "≈ 50 L"
+      ],
+      "part": "fuel",
+      "src": "ref-fuel",
+      "conf": "official"
+    },
+    {
+      "id": "fuel-reserve",
+      "title": [
+        "Fuel reserve",
+        "Réserve de carburant"
+      ],
+      "value": [
+        "≈ 8 L",
+        "≈ 8 L"
+      ],
+      "part": "fuel",
+      "src": "ref-fuel",
+      "conf": "official"
+    },
+    {
+      "id": "windscreen-washer",
+      "title": [
+        "Windscreen washer",
+        "Lave-glace avant"
+      ],
+      "value": [
+        "≈ 2 L",
+        "≈ 2 L"
+      ],
+      "part": "washer",
+      "src": "ref-capacities",
+      "conf": "official"
+    },
+    {
+      "id": "optional-headlight-washer",
+      "title": [
+        "Optional headlight washer",
+        "Lave-projecteurs en option"
+      ],
+      "value": [
+        "≈ 2.5 L",
+        "≈ 2,5 L"
+      ],
+      "part": "washer",
+      "src": "ref-capacities",
+      "conf": "official"
+    },
+    {
+      "id": "air-conditioning-refrigerant-confirm-vehicle-label",
+      "title": [
+        "Air conditioning refrigerant, confirm vehicle label",
+        "Fluide frigorigène, vérifier l’étiquette du véhicule"
+      ],
+      "value": [
+        "R134a",
+        "R134a"
+      ],
+      "part": "compressor",
+      "src": "ref-7080",
+      "conf": "community"
+    },
+    {
+      "id": "air-conditioning-charge-professional-service",
+      "title": [
+        "Air conditioning charge, professional service",
+        "Charge de climatisation, intervention professionnelle"
+      ],
+      "value": [
+        "415 ± 10 g",
+        "415 ± 10 g"
+      ],
+      "part": "compressor",
+      "src": "ref-7066",
+      "conf": "community"
+    },
+    {
+      "id": "compressor-lubricant-for-r134a",
+      "title": [
+        "Compressor lubricant for R134a",
+        "Lubrifiant de compresseur pour R134a"
+      ],
+      "value": [
+        "PAG",
+        "PAG"
+      ],
+      "part": "compressor",
+      "src": "ref-7081",
+      "conf": "community"
+    }
+  ],
+  "numbers": [
+    {
+      "id": "assist-pump-us-campaign-15v660",
+      "title": [
+        "Assist pump, US campaign 15V660",
+        "Pompe de direction, rappel américain 15V660"
+      ],
+      "value": [
+        "32 41 6 882 269",
+        "32 41 6 882 269"
+      ],
+      "part": "steering-pump",
+      "src": "ref-ehps",
+      "conf": "official",
+      "note": [
+        "Check campaign eligibility by VIN. Affected cars require a dealer inspection.",
+        "Vérifier le rappel avec le VIN. Faire contrôler les véhicules concernés en concession."
+      ]
+    },
+    {
+      "id": "pump-fan-and-guard-us-campaign-15v660",
+      "title": [
+        "Pump fan and guard, US campaign 15V660",
+        "Ventilateur de pompe et grille, rappel américain 15V660"
+      ],
+      "value": [
+        "32 41 6 882 330",
+        "32 41 6 882 330"
+      ],
+      "part": "steering-pump",
+      "src": "ref-ehps",
+      "conf": "official",
+      "note": [
+        "Check campaign eligibility by VIN. Affected cars require a dealer inspection.",
+        "Vérifier le rappel avec le VIN. Faire contrôler les véhicules concernés en concession."
+      ]
+    },
+    {
+      "id": "supplementary-r50-loom-us-campaign-15v660",
+      "title": [
+        "Supplementary R50 loom, US campaign 15V660",
+        "Faisceau additionnel R50, rappel américain 15V660"
+      ],
+      "value": [
+        "12 42 7 530 354",
+        "12 42 7 530 354"
+      ],
+      "part": "steering-pump",
+      "src": "ref-ehps",
+      "conf": "official",
+      "note": [
+        "Check campaign eligibility by VIN. Affected cars require a dealer inspection.",
+        "Vérifier le rappel avec le VIN. Faire contrôler les véhicules concernés en concession."
+      ]
+    },
+    {
+      "id": "sealing-washer-us-campaign-15v660",
+      "title": [
+        "Sealing washer, US campaign 15V660",
+        "Rondelle d’étanchéité, rappel américain 15V660"
+      ],
+      "value": [
+        "07 11 9 906 463",
+        "07 11 9 906 463"
+      ],
+      "part": "steering-pump",
+      "src": "ref-ehps",
+      "conf": "official",
+      "note": [
+        "Check campaign eligibility by VIN. Affected cars require a dealer inspection.",
+        "Vérifier le rappel avec le VIN. Faire contrôler les véhicules concernés en concession."
+      ]
+    },
+    {
+      "id": "pump-o-ring-us-campaign-15v660",
+      "title": [
+        "Pump O-ring, US campaign 15V660",
+        "Joint torique de pompe, rappel américain 15V660"
+      ],
+      "value": [
+        "32 41 6 762 724",
+        "32 41 6 762 724"
+      ],
+      "part": "steering-pump",
+      "src": "ref-ehps",
+      "conf": "official",
+      "note": [
+        "Check campaign eligibility by VIN. Affected cars require a dealer inspection.",
+        "Vérifier le rappel avec le VIN. Faire contrôler les véhicules concernés en concession."
+      ]
+    },
+    {
+      "id": "internal-torx-m8-20-us-campaign-15v660",
+      "title": [
+        "Internal Torx M8 × 20, US campaign 15V660",
+        "Vis Torx creux M8 × 20, rappel américain 15V660"
+      ],
+      "value": [
+        "32 41 6 754 507",
+        "32 41 6 754 507"
+      ],
+      "part": "steering-pump",
+      "src": "ref-ehps",
+      "conf": "official",
+      "note": [
+        "Check campaign eligibility by VIN. Affected cars require a dealer inspection.",
+        "Vérifier le rappel avec le VIN. Faire contrôler les véhicules concernés en concession."
+      ]
+    },
+    {
+      "id": "chf-11-s-1-l-us-campaign-15v660",
+      "title": [
+        "CHF 11 S, 1 L, US campaign 15V660",
+        "CHF 11 S, 1 L, rappel américain 15V660"
+      ],
+      "value": [
+        "83 29 0 429 576",
+        "83 29 0 429 576"
+      ],
+      "part": "steering-fluid",
+      "src": "ref-ehps",
+      "conf": "official",
+      "note": [
+        "Check campaign eligibility by VIN. Affected cars require a dealer inspection.",
+        "Vérifier le rappel avec le VIN. Faire contrôler les véhicules concernés en concession."
+      ]
+    },
+    {
+      "id": "coolant-concentrate-us-gallon",
+      "title": [
+        "Coolant concentrate, US gallon",
+        "Concentré de liquide de refroidissement, gallon américain"
+      ],
+      "value": [
+        "82 14 0 031 133",
+        "82 14 0 031 133"
+      ],
+      "part": "cooling",
+      "src": "ref-7072",
+      "conf": "community",
+      "note": [
+        "Do not mix incompatible coolants. Verify the product and water specification.",
+        "Éviter tout mélange de liquides incompatibles. Vérifier les spécifications du produit et de l’eau."
+      ]
+    },
+    {
+      "id": "w10-oil-filler-cap-unmodified-us-bulletin",
+      "title": [
+        "W10 oil filler cap, unmodified, US bulletin",
+        "Bouchon d’huile W10 non modifié, bulletin américain"
+      ],
+      "value": [
+        "11 12 1 486 686",
+        "11 12 1 486 686"
+      ],
+      "part": "oil-cap",
+      "src": "ref-oil-cap",
+      "conf": "official",
+      "note": [
+        "Use an intact cap. The modified cap shown in the bulletin is a test tool only.",
+        "Utiliser un bouchon intact. Le bouchon modifié du bulletin sert uniquement au diagnostic."
+      ]
+    },
+    {
+      "id": "ngk-bkr6equp-original-discontinued-reference-rc31-rc32-rc33",
+      "title": [
+        "NGK BKR6EQUP, original discontinued reference, RC31/RC32/RC33",
+        "NGK BKR6EQUP, ancienne référence arrêtée, RC31/RC32/RC33"
+      ],
+      "value": [
+        "12 12 9 071 003",
+        "12 12 9 071 003"
+      ],
+      "part": "spark-plug",
+      "src": "ref-spark",
+      "conf": "specialist"
+    },
+    {
+      "id": "ignition-coil-pack-ece-rc31",
+      "title": [
+        "Ignition coil pack, ECE RC31",
+        "Bloc de bobines d’allumage, ECE RC31"
+      ],
+      "value": [
+        "12 13 7 510 738",
+        "12 13 7 510 738"
+      ],
+      "part": "coil",
+      "src": "ref-coil",
+      "conf": "specialist"
+    },
+    {
+      "id": "ignition-lead-cylinder-1-us-r50",
+      "title": [
+        "Ignition lead, cylinder 1, US R50",
+        "Câble d’allumage, cylindre 1, R50 USA"
+      ],
+      "value": [
+        "12 12 7 513 032",
+        "12 12 7 513 032"
+      ],
+      "part": "ignition-wiring",
+      "src": "ref-ignition",
+      "conf": "specialist"
+    },
+    {
+      "id": "ignition-lead-cylinder-2-us-r50",
+      "title": [
+        "Ignition lead, cylinder 2, US R50",
+        "Câble d’allumage, cylindre 2, R50 USA"
+      ],
+      "value": [
+        "12 12 7 513 033",
+        "12 12 7 513 033"
+      ],
+      "part": "ignition-wiring",
+      "src": "ref-ignition",
+      "conf": "specialist"
+    },
+    {
+      "id": "ignition-lead-cylinder-3-us-r50",
+      "title": [
+        "Ignition lead, cylinder 3, US R50",
+        "Câble d’allumage, cylindre 3, R50 USA"
+      ],
+      "value": [
+        "12 12 7 513 034",
+        "12 12 7 513 034"
+      ],
+      "part": "ignition-wiring",
+      "src": "ref-ignition",
+      "conf": "specialist"
+    },
+    {
+      "id": "ignition-lead-cylinder-4-us-r50",
+      "title": [
+        "Ignition lead, cylinder 4, US R50",
+        "Câble d’allumage, cylindre 4, R50 USA"
+      ],
+      "value": [
+        "12 12 7 513 035",
+        "12 12 7 513 035"
+      ],
+      "part": "ignition-wiring",
+      "src": "ref-ignition",
+      "conf": "specialist"
+    },
+    {
+      "id": "standard-air-filter-before-july-2004-or-later-automatic-ece-rc31",
+      "title": [
+        "Standard air filter, before July 2004 or later automatic, ECE RC31",
+        "Filtre à air standard avant juillet 2004 ou boîte automatique ultérieure, ECE RC31"
+      ],
+      "value": [
+        "13 72 1 477 840",
+        "13 72 1 477 840"
+      ],
+      "part": "air-filter",
+      "src": "ref-air-early",
+      "conf": "specialist",
+      "note": [
+        "Standard airbox only. Excludes the John Cooper Works tuning kit.",
+        "Boîtier de série uniquement. Hors kit de préparation John Cooper Works."
+      ]
+    },
+    {
+      "id": "cold-climate-filter-s842a-early-airbox-or-later-automatic-ece-rc31",
+      "title": [
+        "Cold-climate filter S842A, early airbox or later automatic, ECE RC31",
+        "Filtre climat froid S842A, ancien boîtier ou boîte automatique ultérieure, ECE RC31"
+      ],
+      "value": [
+        "13 72 7 520 855",
+        "13 72 7 520 855"
+      ],
+      "part": "air-filter",
+      "src": "ref-air-early",
+      "conf": "specialist",
+      "note": [
+        "Standard airbox only. Excludes the John Cooper Works tuning kit.",
+        "Boîtier de série uniquement. Hors kit de préparation John Cooper Works."
+      ]
+    },
+    {
+      "id": "airbox-rubber-boot-diagram-13-0916-ece-rc31",
+      "title": [
+        "Airbox rubber boot, diagram 13 0916, ECE RC31",
+        "Manchon de boîtier de filtre à air, plan 13 0916, ECE RC31"
+      ],
+      "value": [
+        "13 72 1 477 839",
+        "13 72 1 477 839"
+      ],
+      "part": "intake-hose",
+      "src": "ref-air-early",
+      "conf": "specialist",
+      "note": [
+        "Standard airbox only. Excludes the John Cooper Works tuning kit.",
+        "Boîtier de série uniquement. Hors kit de préparation John Cooper Works."
+      ]
+    },
+    {
+      "id": "standard-air-filter-manual-from-july-2004-ece-rc31",
+      "title": [
+        "Standard air filter, manual from July 2004, ECE RC31",
+        "Filtre à air standard, boîte manuelle dès juillet 2004, ECE RC31"
+      ],
+      "value": [
+        "13 72 7 529 261",
+        "13 72 7 529 261"
+      ],
+      "part": "air-filter",
+      "src": "ref-air-late",
+      "conf": "specialist"
+    },
+    {
+      "id": "cold-climate-filter-s842a-manual-from-july-2004-ece-rc31",
+      "title": [
+        "Cold-climate filter S842A, manual from July 2004, ECE RC31",
+        "Filtre climat froid S842A, boîte manuelle dès juillet 2004, ECE RC31"
+      ],
+      "value": [
+        "13 72 7 529 264",
+        "13 72 7 529 264"
+      ],
+      "part": "air-filter",
+      "src": "ref-air-late",
+      "conf": "specialist"
+    },
+    {
+      "id": "airbox-spacer-bush-manual-from-july-2004-ece-rc31",
+      "title": [
+        "Airbox spacer bush, manual from July 2004, ECE RC31",
+        "Entretoise de boîtier de filtre à air, boîte manuelle dès juillet 2004, ECE RC31"
+      ],
+      "value": [
+        "13 72 1 498 674",
+        "13 72 1 498 674"
+      ],
+      "part": "air-box",
+      "src": "ref-air-late",
+      "conf": "specialist"
+    },
+    {
+      "id": "airbox-grommet-manual-from-july-2004-ece-rc31",
+      "title": [
+        "Airbox grommet, manual from July 2004, ECE RC31",
+        "Silentbloc de boîtier de filtre à air, boîte manuelle dès juillet 2004, ECE RC31"
+      ],
+      "value": [
+        "13 72 0 944 696",
+        "13 72 0 944 696"
+      ],
+      "part": "air-box",
+      "src": "ref-air-late",
+      "conf": "specialist"
+    },
+    {
+      "id": "vented-brake-disc-276-22-before-july-2006-ece-rc31",
+      "title": [
+        "Vented brake disc 276 × 22, before July 2006, ECE RC31",
+        "Disque ventilé 276 × 22, avant juillet 2006, ECE RC31"
+      ],
+      "value": [
+        "34 11 1 502 891",
+        "34 11 1 502 891"
+      ],
+      "part": "brakes",
+      "src": "ref-brake-service",
+      "conf": "specialist"
+    },
+    {
+      "id": "disc-retaining-screw-torx-m10-13-ece-rc31",
+      "title": [
+        "Disc retaining screw, Torx M10 × 13, ECE RC31",
+        "Vis de maintien de disque, Torx M10 × 13, ECE RC31"
+      ],
+      "value": [
+        "07 13 6 772 426",
+        "07 13 6 772 426"
+      ],
+      "part": "brakes",
+      "src": "ref-brake-service",
+      "conf": "specialist"
+    },
+    {
+      "id": "engine-oil-filter-kit-confirm-housing-by-vin-ece-rc31-rc32",
+      "title": [
+        "Engine oil filter kit, confirm housing by VIN · ECE RC31/RC32",
+        "Kit filtre à huile moteur, vérifier le boîtier avec le VIN · ECE RC31/RC32"
+      ],
+      "value": [
+        "11 42 7 512 446",
+        "11 42 7 512 446"
+      ],
+      "part": "oil-filter",
+      "src": "ref-mini-11427512446",
+      "conf": "official"
+    },
+    {
+      "id": "cam-cover-profile-gasket-ece-rc31-rc32",
+      "title": [
+        "Cam cover profile gasket · ECE RC31/RC32",
+        "Joint profilé de couvre-culasse · ECE RC31/RC32"
+      ],
+      "value": [
+        "11 12 1 485 838",
+        "11 12 1 485 838"
+      ],
+      "part": "valve-cover",
+      "src": "ref-mini-11121485838",
+      "conf": "official"
+    },
+    {
+      "id": "replacement-thermostat-housing-ece-rc31-rc32",
+      "title": [
+        "Replacement thermostat housing · ECE RC31/RC32",
+        "Boîtier de thermostat de rechange · ECE RC31/RC32"
+      ],
+      "value": [
+        "11 53 7 829 959",
+        "11 53 7 829 959"
+      ],
+      "part": "thermostat",
+      "src": "ref-mini-11537829959",
+      "conf": "official",
+      "note": [
+        "Use with thermostat and gasket 11 53 7 596 787.",
+        "Associer au thermostat avec joint 11 53 7 596 787."
+      ]
+    },
+    {
+      "id": "thermostat-with-seal-ece-rc31",
+      "title": [
+        "Thermostat with seal · ECE RC31",
+        "Thermostat avec joint · ECE RC31"
+      ],
+      "value": [
+        "11 53 7 596 787",
+        "11 53 7 596 787"
+      ],
+      "part": "thermostat",
+      "src": "ref-mini-11537596787",
+      "conf": "official"
+    },
+    {
+      "id": "activated-carbon-cabin-filter-ece-rc31",
+      "title": [
+        "Activated carbon cabin filter · ECE RC31",
+        "Filtre d’habitacle à charbon actif · ECE RC31"
+      ],
+      "value": [
+        "64 31 9 257 505",
+        "64 31 9 257 505"
+      ],
+      "part": "cabin-filter",
+      "src": "ref-mini-64319257505",
+      "conf": "official"
+    },
+    {
+      "id": "cooling-system-pressure-cap-confirm-fitted-neck-ece-rc31",
+      "title": [
+        "Cooling system pressure cap, confirm fitted neck · ECE RC31",
+        "Bouchon taré du circuit de refroidissement, vérifier le col · ECE RC31"
+      ],
+      "value": [
+        "11 53 1 486 703",
+        "11 53 1 486 703"
+      ],
+      "part": "coolant-cap",
+      "src": "ref-mini-11531486703",
+      "conf": "official"
+    },
+    {
+      "id": "expansion-tank-hose-connector-ece-rc31",
+      "title": [
+        "Expansion tank hose connector · ECE RC31",
+        "Raccord de vase d’expansion · ECE RC31"
+      ],
+      "value": [
+        "17 12 7 515 494",
+        "17 12 7 515 494"
+      ],
+      "part": "coolant-tank",
+      "src": "ref-mini-17127515494",
+      "conf": "official"
+    },
+    {
+      "id": "coolant-hose-diagram-position-16-ece-rc31-rc32",
+      "title": [
+        "Coolant hose, diagram position 16 · ECE RC31/RC32",
+        "Durite de liquide de refroidissement, repère 16 · ECE RC31/RC32"
+      ],
+      "value": [
+        "17 12 7 535 899",
+        "17 12 7 535 899"
+      ],
+      "part": "hoses",
+      "src": "ref-mini-17127535899",
+      "conf": "official"
+    },
+    {
+      "id": "replacement-water-pump-ece-rc31-rc32",
+      "title": [
+        "Replacement water pump · ECE RC31/RC32",
+        "Pompe à eau de rechange · ECE RC31/RC32"
+      ],
+      "value": [
+        "11 51 7 513 062",
+        "11 51 7 513 062"
+      ],
+      "part": "water-pump",
+      "src": "ref-mini-11517513062",
+      "conf": "official"
+    },
+    {
+      "id": "radiator-check-gearbox-and-dimensions-ece-rc31",
+      "title": [
+        "Radiator, check gearbox and dimensions · ECE RC31",
+        "Radiateur, vérifier la boîte et les dimensions · ECE RC31"
+      ],
+      "value": [
+        "17 10 7 535 902",
+        "17 10 7 535 902"
+      ],
+      "part": "radiator",
+      "src": "ref-mini-17107535902",
+      "conf": "official",
+      "note": [
+        "From July 2004, without air conditioning. Excludes options 0534, 0530, 0823, 0807 and 0838.",
+        "Dès juillet 2004, sans climatisation. Hors options 0534, 0530, 0823, 0807 et 0838."
+      ]
+    },
+    {
+      "id": "release-fork-manual-through-june-2004-ece-rc31-rc32",
+      "title": [
+        "Release fork, manual through June 2004 · ECE RC31/RC32",
+        "Fourchette d’embrayage, boîte manuelle jusqu’en juin 2004 · ECE RC31/RC32"
+      ],
+      "value": [
+        "23 11 7 515 839",
+        "23 11 7 515 839"
+      ],
+      "part": "clutch",
+      "src": "ref-mini-23117515839",
+      "conf": "official"
+    },
+    {
+      "id": "clutch-release-shaft-bush-diagram-position-6-ece-rc31-rc32",
+      "title": [
+        "Clutch release shaft bush, diagram position 6 · ECE RC31/RC32",
+        "Bague d’axe de débrayage, repère 6 · ECE RC31/RC32"
+      ],
+      "value": [
+        "23 11 0 530 904",
+        "23 11 0 530 904"
+      ],
+      "part": "clutch",
+      "src": "ref-mini-23110530904",
+      "conf": "official"
+    },
+    {
+      "id": "upper-fork-bush-manual-through-june-2004-ece-rc31-rc32",
+      "title": [
+        "Upper fork bush, manual through June 2004 · ECE RC31/RC32",
+        "Bague supérieure de fourchette, boîte manuelle jusqu’en juin 2004 · ECE RC31/RC32"
+      ],
+      "value": [
+        "23 12 0 530 909",
+        "23 12 0 530 909"
+      ],
+      "part": "clutch",
+      "src": "ref-mini-23120530909",
+      "conf": "official"
+    },
+    {
+      "id": "petrol-filler-cap-except-0802-ece-rc31-rc32",
+      "title": [
+        "Petrol filler cap except 0802 · ECE RC31/RC32",
+        "Bouchon de réservoir d’essence hors 0802 · ECE RC31/RC32"
+      ],
+      "value": [
+        "16 11 7 193 382",
+        "16 11 7 193 382"
+      ],
+      "part": "filler-neck",
+      "src": "ref-mini-16117193382",
+      "conf": "official"
+    },
+    {
+      "id": "fuel-filter-element-from-march-2002-ece-rc31-rc32",
+      "title": [
+        "Fuel filter element from March 2002 · ECE RC31/RC32",
+        "Cartouche de filtre à essence dès mars 2002 · ECE RC31/RC32"
+      ],
+      "value": [
+        "16 14 6 757 196",
+        "16 14 6 757 196"
+      ],
+      "part": "fuel-filter",
+      "src": "ref-mini-16146757196",
+      "conf": "official"
+    },
+    {
+      "id": "fuel-tank-strap-through-june-2004-ece-rc31-rc32",
+      "title": [
+        "Fuel tank strap through June 2004 · ECE RC31/RC32",
+        "Sangle de réservoir jusqu’en juin 2004 · ECE RC31/RC32"
+      ],
+      "value": [
+        "16 11 1 500 998",
+        "16 11 1 500 998"
+      ],
+      "part": "fuel",
+      "src": "ref-mini-16111500998",
+      "conf": "official"
+    },
+    {
+      "id": "chrome-tailpipe-trim-accessory-ece-rc31-rc32",
+      "title": [
+        "Chrome tailpipe trim, accessory · ECE RC31/RC32",
+        "Embout d’échappement chromé, accessoire · ECE RC31/RC32"
+      ],
+      "value": [
+        "82 12 2 210 098",
+        "82 12 2 210 098"
+      ],
+      "part": "tailpipe",
+      "src": "ref-mini-82122210098",
+      "conf": "official"
+    },
+    {
+      "id": "rear-wheel-hub-with-bearing-either-side-ece-rc31-rc32",
+      "title": [
+        "Rear wheel hub with bearing, either side · ECE RC31/RC32",
+        "Moyeu arrière avec roulement, des deux côtés · ECE RC31/RC32"
+      ],
+      "value": [
+        "33 41 6 786 552",
+        "33 41 6 786 552"
+      ],
+      "part": "rear-hub",
+      "src": "ref-mini-33416786552",
+      "conf": "official"
+    },
+    {
+      "id": "front-wheel-bearing-service-kit-ece-rc31-rc32",
+      "title": [
+        "Front wheel bearing service kit · ECE RC31/RC32",
+        "Kit de roulement de roue avant · ECE RC31/RC32"
+      ],
+      "value": [
+        "31 22 2 318 454",
+        "31 22 2 318 454"
+      ],
+      "part": "bearing",
+      "src": "ref-mini-31222318454",
+      "conf": "official"
+    },
+    {
+      "id": "wheel-bearing-flange-nut-check-installed-driveshaft-ece-rc31-rc32",
+      "title": [
+        "Wheel bearing flange nut, check installed driveshaft · ECE RC31/RC32",
+        "Écrou à embase de roulement, vérifier le demi-arbre · ECE RC31/RC32"
+      ],
+      "value": [
+        "31 10 6 773 005",
+        "31 10 6 773 005"
+      ],
+      "part": "hub",
+      "src": "ref-mini-31106773005",
+      "conf": "official"
+    },
+    {
+      "id": "brake-pad-repair-kit-verify-caliper-type-ece-rc31-rc32",
+      "title": [
+        "Brake pad repair kit, verify caliper type · ECE RC31/RC32",
+        "Kit de plaquettes de frein, vérifier le type d’étrier · ECE RC31/RC32"
+      ],
+      "value": [
+        "34 21 6 762 871",
+        "34 21 6 762 871"
+      ],
+      "part": "brake-pad",
+      "src": "ref-mini-34216762871",
+      "conf": "official"
+    },
+    {
+      "id": "rear-lower-suspension-arm-ece-rc31",
+      "title": [
+        "Rear lower suspension arm · ECE RC31",
+        "Bras inférieur de suspension arrière · ECE RC31"
+      ],
+      "value": [
+        "33 32 6 768 726",
+        "33 32 6 768 726"
+      ],
+      "part": "rear-control-arm",
+      "src": "ref-mini-33326768726",
+      "conf": "official"
+    },
+    {
+      "id": "front-right-wishbone-rubber-mount-ece-rc31-rc32",
+      "title": [
+        "Front right wishbone rubber mount · ECE RC31/RC32",
+        "Silentbloc de triangle avant droit · ECE RC31/RC32"
+      ],
+      "value": [
+        "31 12 6 757 562",
+        "31 12 6 757 562"
+      ],
+      "part": "arm-bush",
+      "src": "ref-mini-31126757562",
+      "conf": "official"
+    },
+    {
+      "id": "upper-rear-spring-pad-ece-rc31",
+      "title": [
+        "Upper rear spring pad · ECE RC31",
+        "Semelle supérieure de ressort arrière · ECE RC31"
+      ],
+      "value": [
+        "33 53 1 495 714",
+        "33 53 1 495 714"
+      ],
+      "part": "rear-spring",
+      "src": "ref-mini-33531495714",
+      "conf": "official"
+    },
+    {
+      "id": "steering-fluid-line-diagram-position-11-ece-rc31-rc32",
+      "title": [
+        "Steering fluid line, diagram position 11 · ECE RC31/RC32",
+        "Conduite de direction, repère 11 · ECE RC31/RC32"
+      ],
+      "value": [
+        "32 41 6 781 745",
+        "32 41 6 781 745"
+      ],
+      "part": "steering",
+      "src": "ref-mini-32416781745",
+      "conf": "official"
+    },
+    {
+      "id": "hydraulic-steering-rack-pipe-assembly-ece-rc31-rc32",
+      "title": [
+        "Hydraulic steering rack pipe assembly · ECE RC31/RC32",
+        "Ensemble de conduites hydrauliques de crémaillère · ECE RC31/RC32"
+      ],
+      "value": [
+        "32 41 6 781 786",
+        "32 41 6 781 786"
+      ],
+      "part": "steering",
+      "src": "ref-mini-32416781786",
+      "conf": "official"
+    },
+    {
+      "id": "compact-spare-115-70-r15-90m-check-brake-clearance-ece-rc31-rc32",
+      "title": [
+        "Compact spare, 115/70 R15 90M, check brake clearance · ECE RC31/RC32",
+        "Roue de secours galette, 115/70 R15 90M, vérifier le dégagement des freins · ECE RC31/RC32"
+      ],
+      "value": [
+        "36 10 1 508 367",
+        "36 10 1 508 367"
+      ],
+      "part": "tyre",
+      "src": "ref-mini-36101508367",
+      "conf": "official"
+    },
+    {
+      "id": "15-inch-alloy-wheel-r100-ece-rc31",
+      "title": [
+        "15-inch alloy wheel R100 · ECE RC31",
+        "Jante alliage R100 de 15 pouces · ECE RC31"
+      ],
+      "value": [
+        "36 11 6 768 498",
+        "36 11 6 768 498"
+      ],
+      "part": "wheels",
+      "src": "ref-mini-36116768498",
+      "conf": "official"
+    },
+    {
+      "id": "17-inch-alloy-wheel-r104-silver-ece-rc31-rc32",
+      "title": [
+        "17-inch alloy wheel R104, silver · ECE RC31/RC32",
+        "Jante alliage R104 de 17 pouces, argent · ECE RC31/RC32"
+      ],
+      "value": [
+        "36 11 6 769 411",
+        "36 11 6 769 411"
+      ],
+      "part": "wheels",
+      "src": "ref-mini-36116769411",
+      "conf": "official"
+    },
+    {
+      "id": "17-inch-alloy-wheel-r106-black-ece-rc31-rc32",
+      "title": [
+        "17-inch alloy wheel R106, black · ECE RC31/RC32",
+        "Jante alliage R106 de 17 pouces, noir · ECE RC31/RC32"
+      ],
+      "value": [
+        "36 11 6 773 800",
+        "36 11 6 773 800"
+      ],
+      "part": "wheels",
+      "src": "ref-mini-36116773800",
+      "conf": "official"
+    },
+    {
+      "id": "17-inch-alloy-wheel-r98-black-ece-rc31",
+      "title": [
+        "17-inch alloy wheel R98, black · ECE RC31",
+        "Jante alliage R98 de 17 pouces, noir · ECE RC31"
+      ],
+      "value": [
+        "36 11 6 787 710",
+        "36 11 6 787 710"
+      ],
+      "part": "wheels",
+      "src": "ref-mini-36116787710",
+      "conf": "official"
+    },
+    {
+      "id": "17-inch-r99-option-0zv3-from-july-2004-ece-rc31",
+      "title": [
+        "17-inch R99, option 0ZV3 from July 2004 · ECE RC31",
+        "Jante R99 de 17 pouces, option 0ZV3 dès juillet 2004 · ECE RC31"
+      ],
+      "value": [
+        "36 11 6 778 427",
+        "36 11 6 778 427"
+      ],
+      "part": "wheels",
+      "src": "ref-mini-36116778427",
+      "conf": "official"
+    },
+    {
+      "id": "rear-wiper-motor-ece-rc31",
+      "title": [
+        "Rear wiper motor · ECE RC31",
+        "Moteur d’essuie-glace arrière · ECE RC31"
+      ],
+      "value": [
+        "67 63 6 932 013",
+        "67 63 6 932 013"
+      ],
+      "part": "wiper",
+      "src": "ref-mini-67636932013",
+      "conf": "official"
+    },
+    {
+      "id": "rear-wiper-motor-grommet-ece-rc31",
+      "title": [
+        "Rear wiper motor grommet · ECE RC31",
+        "Passe-fil du moteur d’essuie-glace arrière · ECE RC31"
+      ],
+      "value": [
+        "61 62 7 129 283",
+        "61 62 7 129 283"
+      ],
+      "part": "wiper",
+      "src": "ref-mini-61627129283",
+      "conf": "official"
+    },
+    {
+      "id": "rear-wiper-arm-cover-ece-rc31-rc32",
+      "title": [
+        "Rear wiper arm cover · ECE RC31/RC32",
+        "Cache de bras d’essuie-glace arrière · ECE RC31/RC32"
+      ],
+      "value": [
+        "61 62 7 129 282",
+        "61 62 7 129 282"
+      ],
+      "part": "wiper",
+      "src": "ref-mini-61627129282",
+      "conf": "official"
+    },
+    {
+      "id": "screen-washer-pump-through-december-2004-ece-rc31-rc32",
+      "title": [
+        "Screen washer pump through December 2004 · ECE RC31/RC32",
+        "Pompe de lave-glace jusqu’en décembre 2004 · ECE RC31/RC32"
+      ],
+      "value": [
+        "67 12 8 377 429",
+        "67 12 8 377 429"
+      ],
+      "part": "washer",
+      "src": "ref-mini-67128377429",
+      "conf": "official"
+    },
+    {
+      "id": "rear-wiper-arm-from-july-2004-ece-rc31",
+      "title": [
+        "Rear wiper arm from July 2004 · ECE RC31",
+        "Bras d’essuie-glace arrière dès juillet 2004 · ECE RC31"
+      ],
+      "value": [
+        "61 62 7 129 279",
+        "61 62 7 129 279"
+      ],
+      "part": "wiper",
+      "src": "ref-mini-61627129279",
+      "conf": "official"
+    },
+    {
+      "id": "front-wiper-set-standard-metal-type-ece-rc31",
+      "title": [
+        "Front wiper set, standard metal type · ECE RC31",
+        "Balais avant à armature métallique · ECE RC31"
+      ],
+      "value": [
+        "61 61 2 156 548",
+        "61 61 2 156 548"
+      ],
+      "part": "wiper",
+      "src": "ref-mini-61612156548",
+      "conf": "official"
+    },
+    {
+      "id": "rear-wiper-blade-ece-rc31",
+      "title": [
+        "Rear wiper blade · ECE RC31",
+        "Balai d’essuie-glace arrière · ECE RC31"
+      ],
+      "value": [
+        "61 62 7 079 943",
+        "61 62 7 079 943"
+      ],
+      "part": "wiper",
+      "src": "ref-mini-61627079943",
+      "conf": "official"
+    },
+    {
+      "id": "tailgate-weatherstrip-ece-rc31-rc32",
+      "title": [
+        "Tailgate weatherstrip · ECE RC31/RC32",
+        "Joint d’étanchéité de hayon · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 71 7 132 471",
+        "51 71 7 132 471"
+      ],
+      "part": "boot",
+      "src": "ref-mini-51717132471",
+      "conf": "official"
+    },
+    {
+      "id": "tailgate-lock-ece-rc31",
+      "title": [
+        "Tailgate lock · ECE RC31",
+        "Serrure de hayon · ECE RC31"
+      ],
+      "value": [
+        "51 24 2 754 528",
+        "51 24 2 754 528"
+      ],
+      "part": "boot",
+      "src": "ref-mini-51242754528",
+      "conf": "official"
+    },
+    {
+      "id": "auxiliary-high-beam-lamp-verify-mounting-kit-ece-rc31-rc32",
+      "title": [
+        "Auxiliary high beam lamp, verify mounting kit · ECE RC31/RC32",
+        "Feu de route additionnel, vérifier le kit de montage · ECE RC31/RC32"
+      ],
+      "value": [
+        "63 12 0 137 303",
+        "63 12 0 137 303"
+      ],
+      "part": "headlight",
+      "src": "ref-mini-63120137303",
+      "conf": "official"
+    },
+    {
+      "id": "auxiliary-headlamp-installation-kit-ece-rc31-rc32",
+      "title": [
+        "Auxiliary headlamp installation kit · ECE RC31/RC32",
+        "Kit de montage de phares additionnels · ECE RC31/RC32"
+      ],
+      "value": [
+        "63 12 0 137 304",
+        "63 12 0 137 304"
+      ],
+      "part": "headlight",
+      "src": "ref-mini-63120137304",
+      "conf": "official"
+    },
+    {
+      "id": "chrome-left-headlamp-trim-with-washers-ece-rc31-rc32",
+      "title": [
+        "Chrome left headlamp trim, with washers · ECE RC31/RC32",
+        "Enjoliveur de phare gauche chromé, avec lave-phares · ECE RC31/RC32"
+      ],
+      "value": [
+        "63 12 6 922 155",
+        "63 12 6 922 155"
+      ],
+      "part": "headlight",
+      "src": "ref-mini-63126922155",
+      "conf": "official"
+    },
+    {
+      "id": "outer-left-door-weatherstrip-ece-rc31-rc32",
+      "title": [
+        "Outer left door weatherstrip · ECE RC31/RC32",
+        "Joint extérieur de porte gauche · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 33 7 071 669",
+        "51 33 7 071 669"
+      ],
+      "part": "doors",
+      "src": "ref-mini-51337071669",
+      "conf": "official"
+    },
+    {
+      "id": "front-door-aperture-seal-ece-rc31-rc32",
+      "title": [
+        "Front door aperture seal · ECE RC31/RC32",
+        "Joint d’encadrement de porte avant · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 33 7 050 534",
+        "51 33 7 050 534"
+      ],
+      "part": "doors",
+      "src": "ref-mini-51337050534",
+      "conf": "official"
+    },
+    {
+      "id": "sliding-glass-sunroof-seal-ece-rc31",
+      "title": [
+        "Sliding glass sunroof seal · ECE RC31",
+        "Joint de toit ouvrant vitré coulissant · ECE RC31"
+      ],
+      "value": [
+        "54 10 7 039 721",
+        "54 10 7 039 721"
+      ],
+      "part": "glass",
+      "src": "ref-mini-54107039721",
+      "conf": "official"
+    },
+    {
+      "id": "front-spoiler-mounting-kit-ece-rc31",
+      "title": [
+        "Front spoiler mounting kit · ECE RC31",
+        "Kit de fixation du spoiler avant · ECE RC31"
+      ],
+      "value": [
+        "51 11 2 311 958",
+        "51 11 2 311 958"
+      ],
+      "part": "body",
+      "src": "ref-mini-51112311958",
+      "conf": "official"
+    },
+    {
+      "id": "front-chrome-emblem-ece-rc31",
+      "title": [
+        "Front chrome emblem · ECE RC31",
+        "Emblème avant chromé · ECE RC31"
+      ],
+      "value": [
+        "51 14 7 026 184",
+        "51 14 7 026 184"
+      ],
+      "part": "bonnet",
+      "src": "ref-mini-51147026184",
+      "conf": "official"
+    },
+    {
+      "id": "centre-console-clip-ece-rc31-rc32",
+      "title": [
+        "Centre console clip · ECE RC31/RC32",
+        "Agrafe de console centrale · ECE RC31/RC32"
+      ],
+      "value": [
+        "07 13 1 481 910",
+        "07 13 1 481 910"
+      ],
+      "part": "interior",
+      "src": "ref-mini-07131481910",
+      "conf": "official"
+    },
+    {
+      "id": "five-speed-gear-knob-leather-and-chrome-verify-trim-ece-rc31-rc32",
+      "title": [
+        "Five-speed gear knob, leather and chrome, verify trim · ECE RC31/RC32",
+        "Pommeau cinq vitesses, cuir et chrome, vérifier la finition · ECE RC31/RC32"
+      ],
+      "value": [
+        "25 11 7 542 279",
+        "25 11 7 542 279"
+      ],
+      "part": "gear-lever",
+      "src": "ref-mini-25117542279",
+      "conf": "official",
+      "note": [
+        "From September 2004, with option 0253 or 0255. Excludes 02TB and 0205.",
+        "Dès septembre 2004, avec option 0253 ou 0255. Hors 02TB et 0205."
+      ]
+    },
+    {
+      "id": "gear-lever-gaiter-with-support-black-ece-rc31-rc32",
+      "title": [
+        "Gear lever gaiter with support, black · ECE RC31/RC32",
+        "Soufflet de levier de vitesses avec support, noir · ECE RC31/RC32"
+      ],
+      "value": [
+        "25 11 0 393 568",
+        "25 11 0 393 568"
+      ],
+      "part": "gear-lever",
+      "src": "ref-mini-25110393568",
+      "conf": "official"
+    },
+    {
+      "id": "front-right-side-marker-lamp-ece-rc31",
+      "title": [
+        "Front right side marker lamp · ECE RC31",
+        "Feu de position latéral avant droit · ECE RC31"
+      ],
+      "value": [
+        "63 14 7 165 870",
+        "63 14 7 165 870"
+      ],
+      "part": "lamps",
+      "src": "ref-mini-63147165870",
+      "conf": "official"
+    },
+    {
+      "id": "bonnet-grille-trim-ring-ece-rc31-rc32",
+      "title": [
+        "Bonnet grille trim ring · ECE RC31/RC32",
+        "Entourage de grille de capot · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 13 7 133 845",
+        "51 13 7 133 845"
+      ],
+      "part": "grille",
+      "src": "ref-mini-51137133845",
+      "conf": "official"
+    },
+    {
+      "id": "front-chrome-trim-strip-position-5-ece-rc31-rc32",
+      "title": [
+        "Front chrome trim strip, position 5 · ECE RC31/RC32",
+        "Baguette chromée avant, repère 5 · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 11 7 032 900",
+        "51 11 7 032 900"
+      ],
+      "part": "body",
+      "src": "ref-mini-51117032900",
+      "conf": "official"
+    },
+    {
+      "id": "front-door-lock-sealing-grommet-ece-rc31-rc32",
+      "title": [
+        "Front door lock sealing grommet · ECE RC31/RC32",
+        "Joint du mécanisme de serrure avant · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 21 7 040 547",
+        "51 21 7 040 547"
+      ],
+      "part": "doors",
+      "src": "ref-mini-51217040547",
+      "conf": "official"
+    },
+    {
+      "id": "front-right-wheel-arch-trim-black-ece-rc31",
+      "title": [
+        "Front right wheel arch trim, black · ECE RC31",
+        "Élargisseur d’aile avant droit, noir · ECE RC31"
+      ],
+      "value": [
+        "51 13 1 505 866",
+        "51 13 1 505 866"
+      ],
+      "part": "wheel-arch",
+      "src": "ref-mini-51131505866",
+      "conf": "official"
+    },
+    {
+      "id": "front-left-wheel-arch-trim-black-ece-rc31-rc32",
+      "title": [
+        "Front left wheel arch trim, black · ECE RC31/RC32",
+        "Élargisseur d’aile avant gauche, noir · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 13 1 505 867",
+        "51 13 1 505 867"
+      ],
+      "part": "wheel-arch",
+      "src": "ref-mini-51131505867",
+      "conf": "official"
+    },
+    {
+      "id": "right-door-latch-verify-lock-version-ece-rc31-rc32",
+      "title": [
+        "Right door latch, verify lock version · ECE RC31/RC32",
+        "Serrure de porte droite, vérifier la version · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 20 0 556 767",
+        "51 20 0 556 767"
+      ],
+      "part": "doors",
+      "src": "ref-mini-51200556767",
+      "conf": "official"
+    },
+    {
+      "id": "lid-earth-strap-radio-option-0657-or-0687-ece-rc31-rc32",
+      "title": [
+        "Lid earth strap, radio option 0657 or 0687 · ECE RC31/RC32",
+        "Tresse de masse du volet, option radio 0657 ou 0687 · ECE RC31/RC32"
+      ],
+      "value": [
+        "65 31 6 958 554",
+        "65 31 6 958 554"
+      ],
+      "part": "boot",
+      "src": "ref-mini-65316958554",
+      "conf": "official"
+    },
+    {
+      "id": "folding-right-mirror-option-0313-black-ece-rc31-rc32",
+      "title": [
+        "Folding right mirror, option 0313, black · ECE RC31/RC32",
+        "Rétroviseur droit rabattable, option 0313, noir · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 16 7 192 476",
+        "51 16 7 192 476"
+      ],
+      "part": "mirror",
+      "src": "ref-mini-51167192476",
+      "conf": "official"
+    },
+    {
+      "id": "right-mirror-cover-black-ece-rc31-rc32",
+      "title": [
+        "Right mirror cover, black · ECE RC31/RC32",
+        "Coque de rétroviseur droit, noire · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 16 7 030 632",
+        "51 16 7 030 632"
+      ],
+      "part": "mirror",
+      "src": "ref-mini-51167030632",
+      "conf": "official"
+    },
+    {
+      "id": "left-mirror-cover-chrome-ece-rc31-rc32",
+      "title": [
+        "Left mirror cover, chrome · ECE RC31/RC32",
+        "Coque de rétroviseur gauche, chromée · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 16 7 123 295",
+        "51 16 7 123 295"
+      ],
+      "part": "mirror",
+      "src": "ref-mini-51167123295",
+      "conf": "official"
+    },
+    {
+      "id": "gear-selector-knob-automatic-option-0205-ece-rc31-rc32",
+      "title": [
+        "Gear selector knob, automatic option 0205 · ECE RC31/RC32",
+        "Pommeau de sélecteur, boîte automatique option 0205 · ECE RC31/RC32"
+      ],
+      "value": [
+        "25 16 7 513 247",
+        "25 16 7 513 247"
+      ],
+      "part": "gear-lever",
+      "src": "ref-mini-25167513247",
+      "conf": "official"
+    },
+    {
+      "id": "gear-lever-gaiter-trim-chrome-ece-rc31-rc32",
+      "title": [
+        "Gear lever gaiter trim, chrome · ECE RC31/RC32",
+        "Entourage de soufflet de levier, chromé · ECE RC31/RC32"
+      ],
+      "value": [
+        "51 16 7 131 186",
+        "51 16 7 131 186"
+      ],
+      "part": "gear-lever",
+      "src": "ref-mini-51167131186",
+      "conf": "official"
+    },
+    {
+      "id": "gearbox-output-shaft-seal-verify-transmission-code-ece-rc31-rc32",
+      "title": [
+        "Gearbox output shaft seal, verify transmission code · ECE RC31/RC32",
+        "Joint de sortie de boîte, vérifier le code de boîte · ECE RC31/RC32"
+      ],
+      "value": [
+        "23 11 7 545 082",
+        "23 11 7 545 082"
+      ],
+      "part": "differential",
+      "src": "ref-mini-23117545082",
+      "conf": "official"
+    },
+    {
+      "id": "gearbox-shaft-cover-plate-through-june-2004-ece-rc31-rc32",
+      "title": [
+        "Gearbox shaft cover plate, through June 2004 · ECE RC31/RC32",
+        "Plaque de fermeture d’arbre de boîte, jusqu’en juin 2004 · ECE RC31/RC32"
+      ],
+      "value": [
+        "23 00 1 502 525",
+        "23 00 1 502 525"
+      ],
+      "part": "gearbox",
+      "src": "ref-mini-23001502525",
+      "conf": "official"
+    }
+  ],
+  "gaps": [
+    "Service data is for the US 2004 Cooper R50 W10. ECE part references are labelled separately by model code. Verify the production date, gearbox code, installed fastener and full repair procedure before applying any value. Torque references do not replace tightening sequences or renewal rules.",
+    "The 2004 US owner booklet and service archive disagree on CVT volume and coolant capacity. No CVT volume is presented. The 2004 US handbook figure for coolant is identified by edition.",
+    "Excluded ambiguous or conflicting values for timing hardware, front and rear brake guide bolts (rear guide torque differs between the torque table and the pad procedure) and reservoir mounts. Historic part numbers need a VIN and supersession check."
+  ]
+}
