@@ -2,7 +2,7 @@ import {N, STAGE_LABEL, fold, t} from '../i18n.js';
 import {maintenance} from './maintenance.js';
 import {icon} from '../ui/jobs.js';
 import {searchWorkshop} from './search.js';
-import {diagnostics, diagnosisFor} from './diagnosis.js';
+import {diagnostics} from './diagnosis.js';
 import {runPanel} from './run.js';
 import {handsFree} from '../ui/handsfree.js';
 import {APP_NAME} from '../brand.js';
@@ -53,18 +53,21 @@ export async function mountGarage(app) {
   root.append(frame);
   let viewer = null, cut = false, amount = 0, camera = 'hero';
   let tab = 'parts', item = null, step = 0;
+  let page = {};
   const base = '#/garage/' + pack.id + '/';
   const path = () => base + tab + (item ? '/' + item : '') + (step ? '/' + step : '');
   app.ui.path = path;
   app.disclaimer = notice;
   function inspect(id) {
     if (!viewer) return null;
-    const btn = button(t('Separate part'), () => {
-      const on = btn.getAttribute('aria-pressed') !== 'true';
-      viewer.lift(id, on);
-      btn.setAttribute('aria-pressed', String(on));
-      fill(btn, on ? t('Return part') : t('Separate part'));
-    }, 'btn', {'aria-pressed': 'false', dataset: {lift: id}});
+    const label = () => page.lifted ? t('Return part') : t('Separate part');
+    const btn = button(label(), () => {
+      page.lifted = !page.lifted;
+      viewer.lift(id, page.lifted);
+      camera = 'focus';
+      btn.setAttribute('aria-pressed', String(page.lifted));
+      fill(btn, label());
+    }, 'btn', {'aria-pressed': String(!!page.lifted), dataset: {lift: id}});
     return btn;
   }
   const service = await maintenance(app, go);
@@ -94,6 +97,12 @@ export async function mountGarage(app) {
     stage.setAttribute('aria-label', t(STAGE_LABEL));
     const options = button(null, () => settings(app), 'g-options', {'aria-label': t('Settings'), title: t('Settings')});
     options.innerHTML = GEAR;
+    frame.classList.toggle('g-guided', !!step);
+    if (step) {
+      fill(bar, options);
+      fill(tools);
+      return;
+    }
     const expand = viewer && button(h('span', {'aria-hidden': 'true'}), () => {
       sheet.hidden = !sheet.hidden;
       frame.classList.toggle('g-big', sheet.hidden);
@@ -134,9 +143,9 @@ export async function mountGarage(app) {
       }, 'g-reset', {'aria-label': t('Reset view'), title: t('Reset view')}));
   }
   function list() {
-    if (tab === 'service') return service.show();
+    if (tab === 'service') return service.show(page);
     if (tab === 'diagnose') return diagnostics(pack, go, item);
-    if (tab === 'run') return runPanel(pack, viewer, content.source);
+    if (tab === 'run') return runPanel(pack, viewer, content.source, page);
     if (tab === 'list') return content.list();
     if (tab === 'specs') return [service.scope() && h('p.g-hint', service.scope()), content.specList(item)];
     if (tab === 'tutorials') return content.tutorialList(item);
@@ -176,20 +185,38 @@ export async function mountGarage(app) {
     fill(panel, list());
     panel.scrollTop = 0;
   }
+  // Changing settings is not navigation. Keep the rig, history and active page intact.
+  function repaint(_, changed) {
+    if (!changed.has('lang') && !['specs', 'parts', 'jobs'].includes(tab)) return;
+    const top = panel.scrollTop;
+    const filter = panel.querySelector('.g-filters [aria-pressed=true], .g-diag-filters [aria-pressed=true]')?.dataset.v;
+    const search = panel.querySelector('.g-search');
+    const expanded = [...panel.querySelectorAll('details.g-box')].map((el) => el.open);
+    paint();
+    if (filter) panel.querySelector(`[data-v="${filter}"][aria-pressed=false]`)?.click();
+    const input = panel.querySelector('.g-search');
+    if (input && search && search.value !== search.defaultValue) {
+      input.value = search.value;
+      input.dispatchEvent(new Event('input'));
+    }
+    panel.querySelectorAll('details.g-box').forEach((el, i) => { el.open = !!expanded[i]; });
+    panel.scrollTop = top;
+  }
   function go(next, id = null, push = true, stepNumber = 0) {
     if (tab === 'run') viewer?.run(0);
     if (handsFree.on && (!stepNumber || next !== 'jobs' || item !== id)) handsFree.toggle(false);
     sheet.hidden = false;
     frame.classList.remove('g-big');
+    page = {};
     tab = Object.hasOwn(tabs, next) ? next : 'parts';
     const job = tab === 'jobs' && pack.jobs.find((j) => j.id === id);
     const part = tab === 'parts' && partIds.includes(id) ? id : null;
     const selectable = {specs: [pack.torques, pack.fluids, pack.numbers], tutorials: [pack.tutorials, pack.manuals],
-      diagnose: [diagnosisFor(pack).symptoms, pack.diagnostics]};
+      diagnose: [pack.diagnosis.symptoms, pack.diagnostics]};
     const detail = id && selectable[tab]?.some((rows) => rows.some((r) => (r.code ?? r.id) === id));
     item = job?.id ?? part ?? (detail ? id : null);
     step = job && Number.isInteger(+stepNumber) && +stepNumber > 0 && +stepNumber <= job.steps.length ? +stepNumber : 0;
-    if (push && location.hash !== path()) history.pushState(null, '', path());
+    if (push && location.hash !== path()) history.pushState({withinWorkshop: true}, '', path());
     camera = job || part ? 'focus' : 'hero';
     if (step || tab === 'run') {
       amount = 0;
@@ -197,7 +224,7 @@ export async function mountGarage(app) {
       viewer?.explode(0);
       viewer?.cutaway(false);
     }
-    viewer?.select(step ? job.stepParts[step - 1] : job?.part ?? part);
+    viewer?.select(step ? job.steps[step - 1].part : job?.part ?? part);
     paint();
     if (push) panel.focus({preventScroll: true});
   }
@@ -208,7 +235,11 @@ export async function mountGarage(app) {
   }
   theme();
   if (!app.noGL) {
-    try { viewer = createViewer(stage, vehicleSpec(pack), (id) => go('parts', id)); }
+    try {
+      viewer = createViewer(stage, vehicleSpec(pack), (id) => {
+        if (id || (tab === 'parts' && item)) go('parts', id);
+      });
+    }
     catch (error) { console.error(error); }
   }
   frame.classList.toggle('g-flat', !viewer);
@@ -217,7 +248,7 @@ export async function mountGarage(app) {
   theme();
   deviceDark.addEventListener('change', theme);
   store.subscribe(theme, ['theme', 'garage']);
-  store.subscribe(() => go(tab, item, false, step), ['lang', 'units']);
+  store.subscribe(repaint, ['lang', 'units']);
   window.addEventListener('pagehide', () => { if (handsFree.on) handsFree.toggle(false); });
   store.subscribe((s) => { if (s.notice) toast(s.notice); }, ['notice']);
   window.addEventListener('hashchange', restore);

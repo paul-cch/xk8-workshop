@@ -2,7 +2,8 @@
 // npm run release:check runs the tests and builds first.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {packs as garage, partsFor} from '../src/garage/catalogue.js';
+import {packs as garage} from './garage-data.mjs';
+import {partsFor} from '../src/garage/catalogue.js';
 import {APP_NAME} from '../src/brand.js';
 
 const root = new URL('../', import.meta.url);
@@ -52,7 +53,8 @@ for (const kind of ['full-backup-content', 'cloud-backup', 'device-transfer']) {
 }
 console.log(`${APP_NAME} ${version}, iOS build ${build}, Android versionCode ${code}`);
 
-const assets = ['fr.js', 'index.html', 'licenses.txt', 'workshop.js', 'workshop.json'];
+const assets = [...garage.map((p) => p.id + '.json'), 'fr.js', 'fr-ui.js', 'index.html', 'licenses.txt', 'workshop.js', 'workshop.json'].sort();
+for (const pack of garage) assert.deepEqual(json('dist/' + pack.id + '.json'), pack);
 assert.deepEqual(fs.readdirSync(new URL('dist/', root)).sort(), assets);
 assert.ok(text('dist/licenses.txt').includes(text('LICENSE')), 'Missing app licence');
 for (const dir of [ios, android + '/assets']) {

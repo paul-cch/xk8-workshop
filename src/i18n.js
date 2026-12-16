@@ -84,19 +84,19 @@ export function useLanguage(next, dictionary = dict) {
   syncDocument();
 }
 
-// fr.js is built by tools/build.mjs and sets window.__xk8fr.
+// The garage records carry both languages. Only the Jaguar needs the full data dictionary.
 // eslint-disable-next-line no-undef
-const FR_FILE = `fr.js${typeof __FR_VERSION__ === 'string' ? `?v=${__FR_VERSION__}` : ''}`;
+const FR_VERSION = typeof __FR_VERSION__ === 'string' ? `?v=${__FR_VERSION__}` : '';
 let loading = null;
 
 /** Resolves true once the French dictionary is here, false if it cannot be had. A failure can be tried again. */
-export function loadFrench() {
+export function loadFrench({uiOnly = false} = {}) {
   if (dict) return Promise.resolve(true);
   if (typeof document === 'undefined') return Promise.resolve(false);
   loading ??= new Promise((done) => {
     if (window.__xk8fr) { done(true); return; }
     const s = document.createElement('script');
-    s.src = FR_FILE;
+    s.src = (uiOnly ? 'fr-ui.js' : 'fr.js') + FR_VERSION;
     s.onload = () => done(!!window.__xk8fr);
     s.onerror = () => { s.remove(); done(false); };
     document.head.append(s);

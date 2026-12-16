@@ -8,14 +8,10 @@ import {engineFamilies, engineLabels} from './engine-labels.js';
 import {bodyFamilies, bodyLabels} from './body-detail.js';
 import {cabinFamilies, cabinLabels} from './cabin-detail.js';
 import {N, isFrench, t, fold} from '../i18n.js';
-import {enrich} from './editions.js';
-import {carKey, garagePath} from './routes.js';
-import mini from '../../data/mini.json' with {type: 'json'};
-import porsche from '../../data/porsche.json' with {type: 'json'};
+import {carKey, garageIds, garagePath} from './routes.js';
 
 // Keep the printed catalogue format, allow typing a reference without its separators.
 export const partQuery = (s) => fold(s).replace(/[.\s-]/g, '');
-export const packs = [mini, porsche].map(enrich);
 export {carKey, checkKey} from './routes.js';
 export const words = (pair) => Array.isArray(pair) ? pair[isFrench() ? 1 : 0] : pair;
 
@@ -191,11 +187,11 @@ export function vehicleSpec(pack) {
 }
 
 // Older Jaguar links must still open the Jaguar even after a switch. Links never change the saved vehicle.
-export async function currentPack(storage, url) {
+export async function currentPackId(storage, url) {
   let id = url.searchParams.get('car');
   if (url.hash) id = garagePath(url.hash)?.id;
   else if (!id) {
     try { id = await storage.getItem(carKey); } catch { /* first launch can continue without preferences */ }
   }
-  return packs.find((p) => p.id === id);
+  return garageIds.includes(id) ? id : undefined;
 }

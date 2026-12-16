@@ -10,7 +10,9 @@ export async function connectAndroidBack() {
     const dialog = [...document.querySelectorAll('dialog[open]')].at(-1);
     if (dialog?.getAttribute('closedby') === 'none') await App.minimizeApp();
     else if (dialog) dialog.close();
-    else if (canGoBack) history.back();
+    // location.replace switches cars but Android can still see the previous document.
+    // Only a page pushed inside this workshop has a safe predecessor.
+    else if (canGoBack && history.state?.withinWorkshop) history.back();
     else await App.minimizeApp();
   });
 }

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {APP, launch} from './app.mjs';
 
-const browser = await launch(chromium);
+const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 try {
   const page = await browser.newPage({
     viewport: {width: 390, height: 664}, deviceScaleFactor: 2, hasTouch: true, isMobile: true, reducedMotion: 'reduce',

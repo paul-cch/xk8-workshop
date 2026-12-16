@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {APP, SAVED, launch, seed, sharedPdf} from './app.mjs';
-import {packs, partsFor} from '../src/garage/catalogue.js';
+import {packs} from './garage-data.mjs';
+import {partsFor} from '../src/garage/catalogue.js';
 
 const browser = await launch(chromium, {args: ['--disable-webgl']});
 try {
@@ -17,6 +18,11 @@ try {
   });
   await seed(c, {chosen: true, variant: {engine: '4.2', induction: 'sc', body: 'coupe', my: 2004, market: 'uk'}});
   const p = await c.newPage();
+  const files = [];
+  p.on('request', (request) => {
+    const file = new URL(request.url()).pathname.slice(1);
+    if (file.endsWith('.json') || file.startsWith('fr')) files.push(file);
+  });
   let report;
   await p.route('https://xk8.paulcouach.com/api/feedback', (r) => {
     report = r.request().postDataJSON();
@@ -32,8 +38,12 @@ try {
   };
   await p.goto(APP);
   await p.waitForFunction(() => window.__xk8);
+  assert.deepEqual(files.splice(0), ['workshop.json']);
   for (const pack of packs) {
+    files.length = 0;
     await select(pack.id);
+    assert.deepEqual(files, [pack.id + '.json'], 'only the active workshop is loaded');
+    assert.equal(await p.evaluate(() => history.state?.withinWorkshop), undefined, 'Back stops at the car switch');
     assert.equal(await p.locator('[data-part=gear-sixth]').count(), pack.id === '996' ? 1 : 0);
     assert.equal(await p.locator('[data-part=ims-bearing]').count(), pack.id === '996' ? 1 : 0);
     assert.equal(await p.locator('[data-part=tmap-sensor]').count(), pack.id === 'r50' ? 1 : 0);
@@ -59,6 +69,7 @@ try {
     await tap('[data-part=engine]');
     assert.ok(await p.locator('.g-tutorial').count());
     await tap('[data-tab=jobs]');
+    assert.equal(await p.evaluate(() => history.state?.withinWorkshop), true);
     assert.equal(await p.locator('[data-job]').count(), pack.jobs.length);
     await tap('[data-job]');
     const step = p.locator('.g-step input').first();
@@ -144,6 +155,20 @@ try {
   await tap('[data-tab=service]');
   await tap('.g-scroll [data-v=buy]');
   await p.locator('.g-buying textarea').fill('Independent inspection');
+  await tap('.g-buying details summary');
+  await p.selectOption('.g-buying [name=market]', 'us');
+  const lookup = p.locator('.g-buying input[type=text]');
+  await lookup.fill('WP0AA2999YS600000');
+  await lookup.press('Enter');
+  assert.equal(await p.inputValue('.g-buying [name=year]'), '2000');
+  assert.equal(await p.evaluate((key) => JSON.parse(localStorage.getItem(key)).inspection, SAVED + '-service-996'), undefined);
+  await tap('.g-options');
+  await tap('.g-settings [data-v=fr]');
+  await p.waitForSelector('html[lang=fr] .g-buying:visible');
+  assert.equal(await p.inputValue('.g-buying textarea'), 'Independent inspection');
+  await tap('.g-options');
+  await tap('.g-settings [data-v=en]');
+  await p.waitForSelector('html[lang=en] .g-buying:visible');
   await tap('.g-buying [type=submit]');
   await p.locator('.g-buying [role=status]').filter({hasText: 'Saved'}).waitFor();
   await tap('.g-scroll [data-v=plan]');
@@ -164,10 +189,20 @@ try {
   await p.goto(APP);
   await p.locator('.g-car').waitFor();
   assert.ok((await p.innerText('.g-car')).includes('911'));
+  await p.fill('.g-search', 'Piston');
+  files.length = 0;
   await tap('.g-options');
   await tap('.g-settings [data-v=fr]');
   await p.waitForSelector('html[lang=fr] .g-car');
+  assert.deepEqual(files, ['fr-ui.js']);
+  assert.equal(await p.inputValue('.g-search'), 'Piston');
+  await p.evaluate((key) => localStorage.setItem(key, JSON.stringify([{id: 'tool/Torch', done: true}])), SAVED + '-supplies-r50');
   await select('r50');
+  await tap('[data-tab=list]');
+  assert.equal(await p.isChecked('.g-supply input'), true);
+  assert.equal(await p.innerText('.g-supply span'), packs[0].jobs.find((j) => j.id === 'cabin-filter').tools[0].text[1]);
+  await p.uncheck('.g-supply input');
+  await p.waitForFunction((key) => JSON.parse(localStorage.getItem(key))[0].id === 'tool/torch', SAVED + '-supplies-r50');
   await tap('[data-tab=jobs]');
   assert.ok((await p.innerText('.g-scroll')).includes(packs[0].jobs[0].title[1]));
   await tap('[data-job]');

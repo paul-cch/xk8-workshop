@@ -179,7 +179,8 @@ export function connectHash(st, win = window, onLang = null) {
     const next = formatHash(s);
     if (next === last || next === win.location.hash) return;
     const push = changed.has('mode') || changed.has('job') || changed.has('variant');
-    win.history[push ? 'pushState' : 'replaceState'](null, '', next);
+    if (push) win.history.pushState({withinWorkshop: true}, '', next);
+    else win.history.replaceState(win.history.state, '', next);
     last = next;
   };
   win.addEventListener('hashchange', apply);

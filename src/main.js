@@ -1,5 +1,5 @@
 // Boot only: load the data, build the stage and the car, wire the frame loop, hand over to the UI.
-import {currentPack} from './garage/catalogue.js';
+import {currentPackId} from './garage/catalogue.js';
 import {mountGarage} from './garage/workshop.js';
 import * as THREE from 'three';
 import {applies, carDims, data, forVariant, jobSteps, loadData, setProvenanceCar, specFor, translateData} from './data.js';
@@ -31,10 +31,10 @@ const say = (text) => { const n = document.querySelector('#boot .boot-text'); if
 let langTurn = 0;
 async function setLang(next) {
   const turn = ++langTurn;
-  const ok = next !== 'fr' || await loadFrench();
+  const ok = next !== 'fr' || await loadFrench({uiOnly: !data.parts});
   if (turn !== langTurn) return; // a later press won
   const lang = ok ? next : 'en';
-  if (lang !== getLang()) { useLanguage(lang); translateData(); }
+  if (lang !== getLang()) { useLanguage(lang); if (data.parts) translateData(); }
   store.set({lang, ...(ok ? null : {notice: t('French could not be loaded, so the app stays in English.')})});
 }
 
@@ -62,25 +62,24 @@ async function boot() {
   setDetail(matchMedia('(pointer: coarse)').matches ? 0.6 : 1);
   await connectAndroidBack();
   storage = await workshopStorage();
-  const pack = await currentPack(storage, new URL(location.href));
-  const surfaces = pack ? null : startSurfaces(globalThis.__xk8SurfaceWorker);
-  await loadData();
+  const id = await currentPackId(storage, new URL(location.href));
+  const surfaces = id ? null : startSurfaces(globalThis.__xk8SurfaceWorker);
+  const [loaded] = await Promise.all([loadData(id), connectStorage(store, storage), !id && loadPlan(storage)]);
   mark('data');
-  registry.setData(data.parts);
-  await Promise.all([connectStorage(store, storage), loadPlan(storage)]);
   // The loading screen comes up before the phone's store can be read, so it reads these two from here: see LOADER in tools/build.mjs.
   const forLoader = (s) => { try { localStorage.setItem('xk8-boot', JSON.stringify({lang: s.lang, theme: s.theme})); } catch { /* the next launch opens in English, in the device's look */ } };
   forLoader(store.get());
   store.subscribe(forLoader, ['lang', 'theme']);
   const wanted = parseHash(location.hash).lang ?? store.get().lang;
-  if (pack) {
+  if (id) {
     await setLang(wanted);
-    await mountGarage({store, storage, pack, setLang, ui: {}, noGL: !canDraw()});
+    await mountGarage({store, storage, pack: loaded, setLang, ui: {}, noGL: !canDraw()});
     const cover = document.getElementById('boot');
     cover.classList.add('gone');
     setTimeout(() => cover.remove(), 500);
     return;
   }
+  registry.setData(data.parts);
   connectHash(store, window, setLang);
   await setLang(wanted);
 

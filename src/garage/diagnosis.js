@@ -3,17 +3,14 @@ import {fold, t} from '../i18n.js';
 import {fill, h, seg} from '../ui/widgets.js';
 import {partLabel, words} from './catalogue.js';
 import {button, linkRow} from './resources.js';
-import mini from '../../data/r50-diagnosis.json' with {type: 'json'};
-import porsche from '../../data/996-diagnosis.json' with {type: 'json'};
 
-export const diagnosisFor = (pack) => pack.id === '996' ? porsche : mini;
 const normal = (s) => fold(s).replace(/[^a-z0-9]+/g, ' ').trim();
 const ignore = new Set(['a', 'an', 'the', 'i', 'my', 'is', 'on', 'ma', 'mon', 'la', 'le', 'les', 'du', 'de', 'des', 'un', 'une', 'ne', 'pas', 'est', 'en', 'je', 'me', 'se', 's', 'l', 'd']);
 const search = (text, tokens) => tokens.every((x) => normal(text).includes(x));
 const external = (url) => ({href: url, target: '_blank', rel: 'noopener noreferrer'});
 
 export function diagnostics(pack, go, selected) {
-  const {groups, codes, symptoms, sources} = diagnosisFor(pack);
+  const {groups, codes, symptoms, sources} = pack.diagnosis;
   let limit = 40, mode = 'all';
   const list = h('div.g-codes'), routes = h('div.g-symptoms');
   const status = h('p.g-hint', {role: 'status'});

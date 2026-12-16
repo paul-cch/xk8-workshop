@@ -201,7 +201,7 @@ export function applyPose(result, registry, state, dt, sight = null) {
         moved = true;
       }
       inst.rig.position.set(inst.cur[0], inst.cur[1], inst.cur[2]);
-      const own = lead !== p && p.look !== 'accent' && p.look !== 'hover' ? lead.look : p.look;
+      const own = p.look === 'accent' || p.look === 'marked' || p.look === 'hover' ? p.look : lead.look;
       const look = away || (sight?.has(inst) && own !== 'accent' && own !== 'marked') ? 'ghost' : own;
       const accentGhost = look === 'ghost' && !away && result.focus.includes(part.id);
       if (inst.look !== look || inst.accentGhost !== accentGhost) {

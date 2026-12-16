@@ -905,26 +905,46 @@
       ],
       "part": "engine",
       "steps": [
-        [
-          "Park securely, switch off and let the engine cool. This is a visual check. Leave all caps closed.",
-          "Stationnez la voiture en sécurité, coupez le moteur et laissez-le refroidir. Pour ce contrôle visuel, laissez tous les bouchons fermés."
-        ],
-        [
-          "Use the release inside the car, then the catch under the bonnet. Check the bonnet stays up before looking inside.",
-          "Actionnez la commande intérieure puis le loquet sous le capot. Vérifiez que le capot tient ouvert avant de vous pencher."
-        ],
-        [
-          "Find the battery and the oil filler cap. Look for the dipstick handle lower down in front of the engine.",
-          "Repérez la batterie et le bouchon de remplissage d’huile. Cherchez la poignée de la jauge plus bas, devant le moteur."
-        ],
-        [
-          "Identify the screenwash symbol. Cars with headlamp washers may have another washer reservoir. Keep both distinct from the coolant tank.",
-          "Repérez le pictogramme du lave-glace. Les modèles avec lave-phares peuvent avoir un autre réservoir de lavage. Distinguez-les du vase d’expansion."
-        ],
-        [
-          "Clear the opening, close the bonnet and check that it has latched securely.",
-          "Dégagez le passage, fermez le capot puis vérifiez son verrouillage."
-        ]
+        {
+          "id": "0",
+          "part": "engine",
+          "text": [
+            "Park securely, switch off and let the engine cool. This is a visual check. Leave all caps closed.",
+            "Stationnez la voiture en sécurité, coupez le moteur et laissez-le refroidir. Pour ce contrôle visuel, laissez tous les bouchons fermés."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "bonnet-catch",
+          "text": [
+            "Use the release inside the car, then the catch under the bonnet. Check the bonnet stays up before looking inside.",
+            "Actionnez la commande intérieure puis le loquet sous le capot. Vérifiez que le capot tient ouvert avant de vous pencher."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "dipstick",
+          "text": [
+            "Find the battery and the oil filler cap. Look for the dipstick handle lower down in front of the engine.",
+            "Repérez la batterie et le bouchon de remplissage d’huile. Cherchez la poignée de la jauge plus bas, devant le moteur."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "washer",
+          "text": [
+            "Identify the screenwash symbol. Cars with headlamp washers may have another washer reservoir. Keep both distinct from the coolant tank.",
+            "Repérez le pictogramme du lave-glace. Les modèles avec lave-phares peuvent avoir un autre réservoir de lavage. Distinguez-les du vase d’expansion."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "bonnet-catch",
+          "text": [
+            "Clear the opening, close the bonnet and check that it has latched securely.",
+            "Dégagez le passage, fermez le capot puis vérifiez son verrouillage."
+          ]
+        }
       ],
       "tutorials": [
         "engine-map",
@@ -932,13 +952,6 @@
       ],
       "src": "engine-map",
       "conf": "official",
-      "stepParts": [
-        "engine",
-        "bonnet-catch",
-        "dipstick",
-        "washer",
-        "bonnet-catch"
-      ],
       "tools": []
     },
     {
@@ -949,26 +962,46 @@
       ],
       "part": "glass",
       "steps": [
-        [
-          "Park the wipers and switch the ignition off. Lay out the correct replacement for each side. Work on one arm at a time.",
-          "Laissez les essuie-glaces revenir au repos et coupez le contact. Préparez le bon balai pour chaque côté. Procédez bras par bras."
-        ],
-        [
-          "Lift and support the arm so it cannot spring back against the glass. Tilt the blade to expose the spring catch.",
-          "Relevez et maintenez le bras pour éviter qu’il ne retombe sur le pare-brise. Inclinez le balai pour dégager le ressort de retenue."
-        ],
-        [
-          "On the hooked arm, press the catch and slide the blade towards the glass to free it. Lift the blade past the hook. Stop if the fitting differs.",
-          "Sur le bras à crochet, appuyez sur la languette et faites coulisser le balai vers le pare-brise. Dégagez-le par le haut. Si la fixation diffère, arrêtez-vous."
-        ],
-        [
-          "Slide the matching blade onto the hook until it clicks. Check it holds, lower the arm gently and repeat on the other side.",
-          "Engagez le balai adapté dans le crochet jusqu’au déclic. Vérifiez sa tenue, reposez doucement le bras et passez à l’autre côté."
-        ],
-        [
-          "With both blades down and hands clear, try a sweep on wet glass. Check for streaks or contact with the trim.",
-          "Les deux balais en place et les mains à l’écart, faites un essai sur le pare-brise mouillé. Vérifiez l’absence de traces et de contact avec les garnitures."
-        ]
+        {
+          "id": "0",
+          "part": "wiper-stalk",
+          "text": [
+            "Park the wipers and switch the ignition off. Lay out the correct replacement for each side. Work on one arm at a time.",
+            "Laissez les essuie-glaces revenir au repos et coupez le contact. Préparez le bon balai pour chaque côté. Procédez bras par bras."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "wiper",
+          "text": [
+            "Lift and support the arm so it cannot spring back against the glass. Tilt the blade to expose the spring catch.",
+            "Relevez et maintenez le bras pour éviter qu’il ne retombe sur le pare-brise. Inclinez le balai pour dégager le ressort de retenue."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "wiper",
+          "text": [
+            "On the hooked arm, press the catch and slide the blade towards the glass to free it. Lift the blade past the hook. Stop if the fitting differs.",
+            "Sur le bras à crochet, appuyez sur la languette et faites coulisser le balai vers le pare-brise. Dégagez-le par le haut. Si la fixation diffère, arrêtez-vous."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "wiper",
+          "text": [
+            "Slide the matching blade onto the hook until it clicks. Check it holds, lower the arm gently and repeat on the other side.",
+            "Engagez le balai adapté dans le crochet jusqu’au déclic. Vérifiez sa tenue, reposez doucement le bras et passez à l’autre côté."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "windscreen",
+          "text": [
+            "With both blades down and hands clear, try a sweep on wet glass. Check for streaks or contact with the trim.",
+            "Les deux balais en place et les mains à l’écart, faites un essai sur le pare-brise mouillé. Vérifiez l’absence de traces et de contact avec les garnitures."
+          ]
+        }
       ],
       "tutorials": [
         "blade-diagrams",
@@ -976,13 +1009,6 @@
       ],
       "src": "blade-diagrams",
       "conf": "official",
-      "stepParts": [
-        "wiper-stalk",
-        "wiper",
-        "wiper",
-        "wiper",
-        "windscreen"
-      ],
       "tools": []
     },
     {
@@ -993,22 +1019,38 @@
       ],
       "part": "glass",
       "steps": [
-        [
-          "Leave the rear wiper at rest and turn off the ignition. Match the replacement to the pivot on the fitted arm.",
-          "Laissez l’essuie-glace arrière au repos et coupez le contact. Comparez la fixation du nouveau balai au pivot du bras en place."
-        ],
-        [
-          "Hold the arm away from the glass. Turn the blade towards the rear of the car until it reaches its stop.",
-          "Maintenez le bras écarté de la vitre. Faites pivoter le balai vers l’arrière de la voiture jusqu’à la butée."
-        ],
-        [
-          "On the push-fit pivot, press the blade against the stop to release it. If it resists, check the fitting before going further.",
-          "Sur le pivot à emboîtement, appuyez le balai contre la butée pour le déclipser. En cas de résistance, vérifiez le montage avant de poursuivre."
-        ],
-        [
-          "Press the replacement into the pivot. Check it stays attached, lower the arm gently and test on wet glass with hands clear.",
-          "Emboîtez le nouveau balai sur le pivot. Vérifiez sa tenue, reposez doucement le bras et testez sur la vitre mouillée, les mains à l’écart."
-        ]
+        {
+          "id": "0",
+          "part": "boot",
+          "text": [
+            "Leave the rear wiper at rest and turn off the ignition. Match the replacement to the pivot on the fitted arm.",
+            "Laissez l’essuie-glace arrière au repos et coupez le contact. Comparez la fixation du nouveau balai au pivot du bras en place."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "wiper",
+          "text": [
+            "Hold the arm away from the glass. Turn the blade towards the rear of the car until it reaches its stop.",
+            "Maintenez le bras écarté de la vitre. Faites pivoter le balai vers l’arrière de la voiture jusqu’à la butée."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "wiper",
+          "text": [
+            "On the push-fit pivot, press the blade against the stop to release it. If it resists, check the fitting before going further.",
+            "Sur le pivot à emboîtement, appuyez le balai contre la butée pour le déclipser. En cas de résistance, vérifiez le montage avant de poursuivre."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "rear-window",
+          "text": [
+            "Press the replacement into the pivot. Check it stays attached, lower the arm gently and test on wet glass with hands clear.",
+            "Emboîtez le nouveau balai sur le pivot. Vérifiez sa tenue, reposez doucement le bras et testez sur la vitre mouillée, les mains à l’écart."
+          ]
+        }
       ],
       "tutorials": [
         "blade-diagrams",
@@ -1016,12 +1058,6 @@
       ],
       "src": "blade-diagrams",
       "conf": "official",
-      "stepParts": [
-        "boot",
-        "wiper",
-        "wiper",
-        "rear-window"
-      ],
       "tools": []
     },
     {
@@ -1032,26 +1068,46 @@
       ],
       "part": "interior",
       "steps": [
-        [
-          "Switch the fan and ignition off. Shine a light under the glovebox from the passenger footwell. Find the long filter cover.",
-          "Coupez la ventilation et le contact. Éclairez le dessous de la boîte à gants depuis le plancher passager. Repérez le long couvercle du filtre."
-        ],
-        [
-          "Check how the cover is fixed. On the three-clip version, support the cover and free the rear clip, then the front pair. Stop if the mounting differs.",
-          "Vérifiez la fixation. Sur la version à trois clips, soutenez le couvercle puis libérez le clip arrière et les deux clips avant. Si le montage diffère, arrêtez-vous."
-        ],
-        [
-          "Note which way the airflow arrow points. Grip the filter by its lower edge and ease it out along the guides.",
-          "Notez le sens de la flèche du débit d’air. Saisissez le bord inférieur du filtre et faites-le glisser hors des glissières."
-        ],
-        [
-          "Compare the new filter with the old one. On this housing the airflow arrow points down towards the footwell. Check the markings on your filter.",
-          "Comparez le filtre neuf avec l’ancien. Sur ce boîtier, la flèche du débit d’air pointe vers le plancher. Vérifiez le marquage du filtre."
-        ],
-        [
-          "Guide both edges into their tracks without folding the pleats. Refit the cover and check every clip holds.",
-          "Engagez les deux bords dans les glissières sans écraser les plis. Remettez le couvercle et vérifiez chaque clip."
-        ]
+        {
+          "id": "0",
+          "part": "interior",
+          "text": [
+            "Switch the fan and ignition off. Shine a light under the glovebox from the passenger footwell. Find the long filter cover.",
+            "Coupez la ventilation et le contact. Éclairez le dessous de la boîte à gants depuis le plancher passager. Repérez le long couvercle du filtre."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "cabin-filter",
+          "text": [
+            "Check how the cover is fixed. On the three-clip version, support the cover and free the rear clip, then the front pair. Stop if the mounting differs.",
+            "Vérifiez la fixation. Sur la version à trois clips, soutenez le couvercle puis libérez le clip arrière et les deux clips avant. Si le montage diffère, arrêtez-vous."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "cabin-filter",
+          "text": [
+            "Note which way the airflow arrow points. Grip the filter by its lower edge and ease it out along the guides.",
+            "Notez le sens de la flèche du débit d’air. Saisissez le bord inférieur du filtre et faites-le glisser hors des glissières."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "cabin-filter",
+          "text": [
+            "Compare the new filter with the old one. On this housing the airflow arrow points down towards the footwell. Check the markings on your filter.",
+            "Comparez le filtre neuf avec l’ancien. Sur ce boîtier, la flèche du débit d’air pointe vers le plancher. Vérifiez le marquage du filtre."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "interior",
+          "text": [
+            "Guide both edges into their tracks without folding the pleats. Refit the cover and check every clip holds.",
+            "Engagez les deux bords dans les glissières sans écraser les plis. Remettez le couvercle et vérifiez chaque clip."
+          ]
+        }
       ],
       "tutorials": [
         "cabin-photos",
@@ -1061,18 +1117,14 @@
       ],
       "src": "cabin-photos",
       "conf": "community",
-      "stepParts": [
-        "interior",
-        "cabin-filter",
-        "cabin-filter",
-        "cabin-filter",
-        "interior"
-      ],
       "tools": [
-        [
-          "Torch",
-          "Lampe de poche"
-        ]
+        {
+          "id": "torch",
+          "text": [
+            "Torch",
+            "Lampe de poche"
+          ]
+        }
       ]
     },
     {
@@ -1083,26 +1135,46 @@
       ],
       "part": "intake",
       "steps": [
-        [
-          "With the engine off and cold, open the bonnet securely. Follow the wide intake hose to the airbox. These steps cover a standard screw-down lid.",
-          "Moteur coupé et froid, ouvrez le capot et vérifiez sa tenue. Suivez la grosse durite d’admission jusqu’à la boîte à air. Ces étapes concernent un couvercle d’origine vissé."
-        ],
-        [
-          "Check the screw heads before choosing a driver. Loosen the lid screws and lift gently. Stop if the hose pulls tight or anything else holds the lid.",
-          "Vérifiez les empreintes avant de choisir le tournevis. Desserrez les vis du couvercle et soulevez-le doucement. Arrêtez-vous si la durite se tend ou si le couvercle reste retenu."
-        ],
-        [
-          "Note how the filter sits. Lift it by the frame and keep dirt out of the open intake. Compare the shape and seal of the replacement.",
-          "Repérez la position du filtre. Soulevez-le par son cadre sans laisser tomber de saletés dans l’admission. Comparez la forme et le joint du filtre neuf."
-        ],
-        [
-          "Seat the filter squarely. Run a finger around the edge to check the seal lies flat before lowering the lid.",
-          "Placez le filtre bien à plat. Faites le tour du joint avec le doigt pour vérifier son appui avant de reposer le couvercle."
-        ],
-        [
-          "Refit the fasteners. Check the lid sits evenly and the hose is secure. Remove tools and close the bonnet securely.",
-          "Resserrez les fixations. Vérifiez que le couvercle repose uniformément et que la durite tient bien. Retirez les outils et verrouillez le capot."
-        ]
+        {
+          "id": "0",
+          "part": "intake-hose",
+          "text": [
+            "With the engine off and cold, open the bonnet securely. Follow the wide intake hose to the airbox. These steps cover a standard screw-down lid.",
+            "Moteur coupé et froid, ouvrez le capot et vérifiez sa tenue. Suivez la grosse durite d’admission jusqu’à la boîte à air. Ces étapes concernent un couvercle d’origine vissé."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "air-lid",
+          "text": [
+            "Check the screw heads before choosing a driver. Loosen the lid screws and lift gently. Stop if the hose pulls tight or anything else holds the lid.",
+            "Vérifiez les empreintes avant de choisir le tournevis. Desserrez les vis du couvercle et soulevez-le doucement. Arrêtez-vous si la durite se tend ou si le couvercle reste retenu."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "air-filter",
+          "text": [
+            "Note how the filter sits. Lift it by the frame and keep dirt out of the open intake. Compare the shape and seal of the replacement.",
+            "Repérez la position du filtre. Soulevez-le par son cadre sans laisser tomber de saletés dans l’admission. Comparez la forme et le joint du filtre neuf."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "air-filter",
+          "text": [
+            "Seat the filter squarely. Run a finger around the edge to check the seal lies flat before lowering the lid.",
+            "Placez le filtre bien à plat. Faites le tour du joint avec le doigt pour vérifier son appui avant de reposer le couvercle."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "air-lid",
+          "text": [
+            "Refit the fasteners. Check the lid sits evenly and the hose is secure. Remove tools and close the bonnet securely.",
+            "Resserrez les fixations. Vérifiez que le couvercle repose uniformément et que la durite tient bien. Retirez les outils et verrouillez le capot."
+          ]
+        }
       ],
       "tutorials": [
         "airbox-trq",
@@ -1112,18 +1184,14 @@
       ],
       "src": "airbox-trq",
       "conf": "specialist",
-      "stepParts": [
-        "intake-hose",
-        "air-lid",
-        "air-filter",
-        "air-filter",
-        "air-lid"
-      ],
       "tools": [
-        [
-          "Driver matched to the lid screws",
-          "Tournevis adapté aux vis du couvercle"
-        ]
+        {
+          "id": "driver-matched-to-the-lid-screws",
+          "text": [
+            "Driver matched to the lid screws",
+            "Tournevis adapté aux vis du couvercle"
+          ]
+        }
       ]
     },
     {
@@ -1134,18 +1202,30 @@
       ],
       "part": "plate-light",
       "steps": [
-        [
-          "Park safely, leave the engine off and switch on the sidelights. Stand behind the stationary car.",
-          "Stationnez en sécurité, laissez le moteur coupé et allumez les feux de position. Placez-vous derrière la voiture à l’arrêt."
-        ],
-        [
-          "Look under the tailgate trim above the number plate. Check for dark areas on the plate and note which lamp is dim or out.",
-          "Regardez sous la garniture du hayon, au-dessus de la plaque. Repérez les zones sombres et notez quel feu éclaire faiblement ou reste éteint."
-        ],
-        [
-          "Switch the lights off. Compare the lamp cover with the manual drawing before buying a bulb. Leave damaged fittings or wiring to a garage.",
-          "Éteignez les feux. Comparez le cache au schéma du manuel avant d’acheter une ampoule. Confiez au garage toute fixation ou tout câblage endommagé."
-        ]
+        {
+          "id": "0",
+          "part": "plate-light",
+          "text": [
+            "Park safely, leave the engine off and switch on the sidelights. Stand behind the stationary car.",
+            "Stationnez en sécurité, laissez le moteur coupé et allumez les feux de position. Placez-vous derrière la voiture à l’arrêt."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "plate-light",
+          "text": [
+            "Look under the tailgate trim above the number plate. Check for dark areas on the plate and note which lamp is dim or out.",
+            "Regardez sous la garniture du hayon, au-dessus de la plaque. Repérez les zones sombres et notez quel feu éclaire faiblement ou reste éteint."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "plate-light",
+          "text": [
+            "Switch the lights off. Compare the lamp cover with the manual drawing before buying a bulb. Leave damaged fittings or wiring to a garage.",
+            "Éteignez les feux. Comparez le cache au schéma du manuel avant d’acheter une ampoule. Confiez au garage toute fixation ou tout câblage endommagé."
+          ]
+        }
       ],
       "tutorials": [
         "plate-diagram",
@@ -1153,11 +1233,6 @@
       ],
       "src": "plate-diagram",
       "conf": "official",
-      "stepParts": [
-        "plate-light",
-        "plate-light",
-        "plate-light"
-      ],
       "tools": []
     },
     {
@@ -1168,34 +1243,44 @@
       ],
       "part": "boot",
       "steps": [
-        [
-          "Empty the shelf, open the tailgate fully and check that it stays up. Find the straps that lift the shelf.",
-          "Videz la plage arrière, ouvrez complètement le hayon et vérifiez qu’il tient ouvert. Repérez les cordons qui soulèvent la plage."
-        ],
-        [
-          "Support the shelf with one hand and unhook its straps from the tailgate. Leave the seat latches alone.",
-          "Soutenez la plage d’une main et décrochez ses cordons du hayon. Laissez les dossiers de siège verrouillés."
-        ],
-        [
-          "Draw the shelf straight out towards you through the boot opening. Store it securely before loading.",
-          "Tirez la plage vers vous dans l’axe du coffre. Rangez-la en lieu sûr avant de charger."
-        ],
-        [
-          "When refitting, seat the shelf in its supports and reconnect the straps. Check it rises freely with the tailgate. Keep hard or heavy objects off it.",
-          "Au remontage, replacez la plage sur ses supports et raccrochez les cordons. Vérifiez qu’elle se relève librement avec le hayon. N’y posez aucun objet dur ou lourd."
-        ]
+        {
+          "id": "0",
+          "part": "boot",
+          "text": [
+            "Empty the shelf, open the tailgate fully and check that it stays up. Find the straps that lift the shelf.",
+            "Videz la plage arrière, ouvrez complètement le hayon et vérifiez qu’il tient ouvert. Repérez les cordons qui soulèvent la plage."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "boot",
+          "text": [
+            "Support the shelf with one hand and unhook its straps from the tailgate. Leave the seat latches alone.",
+            "Soutenez la plage d’une main et décrochez ses cordons du hayon. Laissez les dossiers de siège verrouillés."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "luggage-floor",
+          "text": [
+            "Draw the shelf straight out towards you through the boot opening. Store it securely before loading.",
+            "Tirez la plage vers vous dans l’axe du coffre. Rangez-la en lieu sûr avant de charger."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "boot",
+          "text": [
+            "When refitting, seat the shelf in its supports and reconnect the straps. Check it rises freely with the tailgate. Keep hard or heavy objects off it.",
+            "Au remontage, replacez la plage sur ses supports et raccrochez les cordons. Vérifiez qu’elle se relève librement avec le hayon. N’y posez aucun objet dur ou lourd."
+          ]
+        }
       ],
       "tutorials": [
         "shelf-diagram"
       ],
       "src": "shelf-diagram",
       "conf": "official",
-      "stepParts": [
-        "boot",
-        "boot",
-        "luggage-floor",
-        "boot"
-      ],
       "tools": []
     }
   ],

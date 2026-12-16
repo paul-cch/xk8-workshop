@@ -273,6 +273,11 @@ const inst = reg.get('wheels.front-wheel').instances[0];
 applyPose(jp, reg, inJob, 0, new Set([inst])); // ...except what is on the sightline to the work
 assert.equal(inst.meshes[0].material, lookMaterial('ghost', materials.rubber));
 assert.equal(inst.meshes[0].layers.mask, 1 << 2, 'ghosts leave the pick and AO layers');
+inst.follows = 'engine.sump-pan';
+jp.parts.get('wheels.front-wheel').look = 'marked';
+applyPose(jp, reg, inJob, 0, new Set([inst]));
+assert.equal(inst.look, 'marked', 'a marked follower stays solid behind its label');
+inst.follows = null;
 applyPose(pose(base, clk, poseCtx), reg, base, 0);
 assert.equal(inst.meshes[0].material, materials.rubber, 'look restored');
 assert.equal(inst.meshes[0].layers.mask, 1);

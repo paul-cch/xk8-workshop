@@ -11,13 +11,13 @@ const strokes = {
   compression: [N('Compression stroke'), N('The piston compresses the charge before ignition.')],
 };
 
-export function runPanel(pack, viewer, source) {
+export function runPanel(pack, viewer, source, page) {
   const {transmission: box, engineMotion} = pack;
-  let mode = 'engine', gear = 1, scale = 1 / 40, running = false;
+  let {mode = 'engine', gear = 1, scale = 1 / 40, running = false} = page;
   const dial = h('output.g-revs', {for: 'g-rpm'});
   const metrics = h('dl.g-gauges');
   const row = (title, value) => h('div', [h('dt', title), h('dd', value)]);
-  const track = h('input', {id: 'g-rpm', type: 'range', min: 800, max: 6000, step: 50, value: 1500, oninput: update});
+  const track = h('input', {id: 'g-rpm', type: 'range', min: 800, max: 6000, step: 50, value: page.rpm ?? 1500, oninput: update});
   const start = h('button.btn.g-primary', {type: 'button', onclick: () => { running = !running; update(); }});
 
   // Read the actual crank position, including on slower phones. Scrubbing freezes the selected pose.
@@ -48,9 +48,9 @@ export function runPanel(pack, viewer, source) {
     }
     if (running) raf = requestAnimationFrame(() => { if (cycle.isConnected) readCycle(); });
   }
-  const slider = (title) => h('input', {type: 'range', min: -100, max: 100, step: 1, value: 0,
+  const slider = (title, value = 0) => h('input', {type: 'range', min: -100, max: 100, step: 1, value,
     'aria-label': title, oninput: update});
-  const steer = slider(t('Steering')), travel = slider(t('Suspension travel'));
+  const steer = slider(t('Steering'), page.steer), travel = slider(t('Suspension travel'), page.travel);
   const caption = (left, right) => h('div.g-axis', [h('span', left), h('span', right)]);
   const chassis = h('section.g-chassis', [
     h('h3', t('Steering')), steer, caption(t('Left'), t('Right')),
@@ -61,6 +61,7 @@ export function runPanel(pack, viewer, source) {
   const content = h('div');
   function update() {
     cancelAnimationFrame(raf);
+    Object.assign(page, {mode, gear, scale, running, rpm: +track.value, steer: +steer.value, travel: +travel.value});
     if (mode === 'chassis') {
       viewer.chassis(+steer.value / 100, +travel.value / 100);
       return;
@@ -86,7 +87,7 @@ export function runPanel(pack, viewer, source) {
   const gears = seg({label: t('Gear'), value: String(gear), className: 'seg-gear',
     options: box.ratios.map((_, i) => ({value: String(i + 1), label: String(i + 1)})),
     onChange: (v) => { gear = Number(v); update(); }});
-  const speed = seg({label: t('Playback speed'), value: '40', className: 'seg-wide',
+  const speed = seg({label: t('Playback speed'), value: String(1 / scale), className: 'seg-wide',
     options: [80, 40, 20].map((s) => ({value: String(s), label: '1/' + s + ' ×'})),
     onChange: (v) => { scale = 1 / Number(v); update(); }});
   const throttle = h('label.g-throttle', [t('Engine speed'), dial, track]);

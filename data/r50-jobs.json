@@ -243,38 +243,54 @@
         "r50-handbook-101"
       ],
       "tools": [
-        [
-          "Lint-free cloth",
-          "Chiffon non pelucheux"
-        ],
-        [
-          "Approved engine oil and funnel",
-          "Huile moteur homologuée et entonnoir"
-        ]
+        {
+          "id": "lint-free-cloth",
+          "text": [
+            "Lint-free cloth",
+            "Chiffon non pelucheux"
+          ]
+        },
+        {
+          "id": "approved-engine-oil-and-funnel",
+          "text": [
+            "Approved engine oil and funnel",
+            "Huile moteur homologuée et entonnoir"
+          ]
+        }
       ],
       "steps": [
-        [
-          "After a normal drive, park on level ground, secure the car and switch off. Wait about 5 minutes. Avoid hot surfaces.",
-          "Après un trajet normal, garez-vous à plat, immobilisez la voiture et coupez le moteur. Attendez environ 5 minutes. Évitez les surfaces chaudes."
-        ],
-        [
-          "Remove and wipe the dipstick. Seat it fully and withdraw it again. Read both faces in good light.",
-          "Sortez et essuyez la jauge. Enfoncez-la à fond puis ressortez-la. Lisez les deux faces sous un bon éclairage."
-        ],
-        [
-          "Below minimum, add approved oil in small amounts through the oil filler. The gap between marks is roughly 1 litre. Never add that amount blindly.",
-          "Sous le minimum, versez peu à peu de l’huile homologuée par l’orifice de remplissage. L’écart entre les repères vaut environ 1 litre. Ne versez jamais cette quantité à l’aveugle."
-        ],
-        [
-          "Allow the oil to settle. Repeat the reading and stop within the marks. Have any excess removed before starting. Secure the filler cap and dipstick.",
-          "Laissez l’huile redescendre. Répétez la mesure et restez entre les repères. Faites retirer tout excédent avant de démarrer. Remettez le bouchon et la jauge."
-        ]
-      ],
-      "stepParts": [
-        "engine",
-        "dipstick",
-        "oil-cap",
-        "dipstick"
+        {
+          "id": "0",
+          "part": "engine",
+          "text": [
+            "After a normal drive, park on level ground, secure the car and switch off. Wait about 5 minutes. Avoid hot surfaces.",
+            "Après un trajet normal, garez-vous à plat, immobilisez la voiture et coupez le moteur. Attendez environ 5 minutes. Évitez les surfaces chaudes."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "dipstick",
+          "text": [
+            "Remove and wipe the dipstick. Seat it fully and withdraw it again. Read both faces in good light.",
+            "Sortez et essuyez la jauge. Enfoncez-la à fond puis ressortez-la. Lisez les deux faces sous un bon éclairage."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "oil-cap",
+          "text": [
+            "Below minimum, add approved oil in small amounts through the oil filler. The gap between marks is roughly 1 litre. Never add that amount blindly.",
+            "Sous le minimum, versez peu à peu de l’huile homologuée par l’orifice de remplissage. L’écart entre les repères vaut environ 1 litre. Ne versez jamais cette quantité à l’aveugle."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "dipstick",
+          "text": [
+            "Allow the oil to settle. Repeat the reading and stop within the marks. Have any excess removed before starting. Secure the filler cap and dipstick.",
+            "Laissez l’huile redescendre. Répétez la mesure et restez entre les repères. Faites retirer tout excédent avant de démarrer. Remettez le bouchon et la jauge."
+          ]
+        }
       ],
       "tutorials": [
         "engine-map"
@@ -290,38 +306,54 @@
       "src": "r50-workshop-248",
       "conf": "community",
       "tools": [
-        [
-          "Hose clip tool",
-          "Pince à colliers"
-        ],
-        [
-          "Matching duct and clips",
-          "Conduit et colliers adaptés"
-        ]
+        {
+          "id": "hose-clip-tool",
+          "text": [
+            "Hose clip tool",
+            "Pince à colliers"
+          ]
+        },
+        {
+          "id": "matching-duct-and-clips",
+          "text": [
+            "Matching duct and clips",
+            "Conduit et colliers adaptés"
+          ]
+        }
       ],
       "steps": [
-        [
-          "With the engine cold and ignition off, trace the duct from the air cleaner to the throttle body. Photograph the breather branch and clip positions.",
-          "Moteur froid et contact coupé, suivez le conduit du filtre à air au boîtier papillon. Photographiez le raccord du reniflard et les colliers."
-        ],
-        [
-          "Release the clip at each end. Ease the duct clear of both spigots without straining the breather. Keep dirt out of the open intake.",
-          "Libérez le collier à chaque extrémité. Dégagez le conduit des deux embouts sans tirer sur le reniflard. Protégez l’admission des impuretés."
-        ],
-        [
-          "Release the small breather clip and separate its hose. Inspect the underside of the bellows, both lips and the breather connection for splits.",
-          "Libérez le petit collier du reniflard et séparez sa durite. Cherchez des fissures sous le soufflet, sur les deux lèvres et sur le raccord."
-        ],
-        [
-          "Reconnect the breather and clip. Remove any protective covers, seat both ends fully and secure the main clips. Check that the duct is not twisted.",
-          "Rebranchez le reniflard et son collier. Retirez les protections, emboîtez les deux extrémités à fond et serrez les colliers principaux. Vérifiez que le conduit reste droit."
-        ]
-      ],
-      "stepParts": [
-        "intake-hose",
-        "air-box",
-        "intake-hose",
-        "intake-hose"
+        {
+          "id": "0",
+          "part": "intake-hose",
+          "text": [
+            "With the engine cold and ignition off, trace the duct from the air cleaner to the throttle body. Photograph the breather branch and clip positions.",
+            "Moteur froid et contact coupé, suivez le conduit du filtre à air au boîtier papillon. Photographiez le raccord du reniflard et les colliers."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "air-box",
+          "text": [
+            "Release the clip at each end. Ease the duct clear of both spigots without straining the breather. Keep dirt out of the open intake.",
+            "Libérez le collier à chaque extrémité. Dégagez le conduit des deux embouts sans tirer sur le reniflard. Protégez l’admission des impuretés."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "intake-hose",
+          "text": [
+            "Release the small breather clip and separate its hose. Inspect the underside of the bellows, both lips and the breather connection for splits.",
+            "Libérez le petit collier du reniflard et séparez sa durite. Cherchez des fissures sous le soufflet, sur les deux lèvres et sur le raccord."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "intake-hose",
+          "text": [
+            "Reconnect the breather and clip. Remove any protective covers, seat both ends fully and secure the main clips. Check that the duct is not twisted.",
+            "Rebranchez le reniflard et son collier. Retirez les protections, emboîtez les deux extrémités à fond et serrez les colliers principaux. Vérifiez que le conduit reste droit."
+          ]
+        }
       ],
       "tutorials": [
         "airbox-autodoc"
@@ -337,47 +369,69 @@
       "src": "r50-workshop-247",
       "conf": "community",
       "tools": [
-        [
-          "Socket set",
-          "Jeu de douilles"
-        ],
-        [
-          "Low-range torque wrench",
-          "Clé dynamométrique pour faibles couples"
-        ],
-        [
-          "Clip pliers",
-          "Pince à colliers"
-        ]
+        {
+          "id": "socket-set",
+          "text": [
+            "Socket set",
+            "Jeu de douilles"
+          ]
+        },
+        {
+          "id": "low-range-torque-wrench",
+          "text": [
+            "Low-range torque wrench",
+            "Clé dynamométrique pour faibles couples"
+          ]
+        },
+        {
+          "id": "clip-pliers",
+          "text": [
+            "Clip pliers",
+            "Pince à colliers"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Turn the ignition off. Identify the box mounting bolts, the wiring clips and the clamp on the outlet pipe. Leave the lid attached.",
-          "Coupez le contact. Repérez les vis de fixation du boîtier, les agrafes du faisceau et le collier du tuyau de sortie. Laissez le couvercle en place."
-        ],
-        [
-          "Undo the outlet clamp, separate the pipe and protect the opening. Undo the mounting bolts while supporting the box.",
-          "Desserrez le collier de sortie, déboîtez le tuyau et protégez son ouverture. Dévissez les fixations en soutenant le boîtier."
-        ],
-        [
-          "Free the loom clip and the connector retainer. Lift the housing clear, checking for wiring still attached underneath.",
-          "Libérez l’agrafe du faisceau et le support du connecteur. Soulevez le boîtier en vérifiant qu’aucun fil ne reste fixé dessous."
-        ],
-        [
-          "Seat the housing on its mounts. Restore both clips, start the original bolts by hand and tighten to 7–10 Nm on this mounting.",
-          "Replacez le boîtier sur ses supports. Réengagez les agrafes puis vissez à la main et serrez à 7–10 Nm pour ce montage."
-        ],
-        [
-          "Remove the protection and refit the outlet pipe. Check the clamp grips behind the lip and no cable is trapped.",
-          "Retirez la protection puis reposez le tuyau de sortie. Vérifiez que le collier porte derrière le bourrelet et qu’aucun fil n’est pincé."
-        ]
-      ],
-      "stepParts": [
-        "air-box",
-        "intake-hose",
-        "air-box",
-        "air-box",
-        "intake-hose"
+        {
+          "id": "0",
+          "part": "air-box",
+          "text": [
+            "Turn the ignition off. Identify the box mounting bolts, the wiring clips and the clamp on the outlet pipe. Leave the lid attached.",
+            "Coupez le contact. Repérez les vis de fixation du boîtier, les agrafes du faisceau et le collier du tuyau de sortie. Laissez le couvercle en place."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "intake-hose",
+          "text": [
+            "Undo the outlet clamp, separate the pipe and protect the opening. Undo the mounting bolts while supporting the box.",
+            "Desserrez le collier de sortie, déboîtez le tuyau et protégez son ouverture. Dévissez les fixations en soutenant le boîtier."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "air-box",
+          "text": [
+            "Free the loom clip and the connector retainer. Lift the housing clear, checking for wiring still attached underneath.",
+            "Libérez l’agrafe du faisceau et le support du connecteur. Soulevez le boîtier en vérifiant qu’aucun fil ne reste fixé dessous."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "air-box",
+          "text": [
+            "Seat the housing on its mounts. Restore both clips, start the original bolts by hand and tighten to 7–10 Nm on this mounting.",
+            "Replacez le boîtier sur ses supports. Réengagez les agrafes puis vissez à la main et serrez à 7–10 Nm pour ce montage."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "intake-hose",
+          "text": [
+            "Remove the protection and refit the outlet pipe. Check the clamp grips behind the lip and no cable is trapped.",
+            "Retirez la protection puis reposez le tuyau de sortie. Vérifiez que le collier porte derrière le bourrelet et qu’aucun fil n’est pincé."
+          ]
+        }
       ],
       "tutorials": [
         "airbox-trq"
@@ -393,43 +447,62 @@
       "src": "r50-workshop-258",
       "conf": "community",
       "tools": [
-        [
-          "Plug socket suitable for the deep wells, MINI 12-1-171 or equivalent",
-          "Douille pour puits profonds, MINI 12-1-171 ou équivalent"
-        ],
-        [
-          "Torque wrench and correct plugs",
-          "Clé dynamométrique et bougies adaptées"
-        ]
+        {
+          "id": "plug-socket-suitable-for-the-deep-wells-mini-12-1-171-or-equivalent",
+          "text": [
+            "Plug socket suitable for the deep wells, MINI 12-1-171 or equivalent",
+            "Douille pour puits profonds, MINI 12-1-171 ou équivalent"
+          ]
+        },
+        {
+          "id": "torque-wrench-and-correct-plugs",
+          "text": [
+            "Torque wrench and correct plugs",
+            "Clé dynamométrique et bougies adaptées"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Work on a cold engine with the key removed. Check plug fitment for the engine and label the leads before disturbing them.",
-          "Travaillez moteur froid, clé retirée. Vérifiez la référence des bougies pour ce moteur et repérez les fils avant de les déplacer."
-        ],
-        [
-          "Work one cylinder at a time. Hold the long plug boot, release it without pulling the cable and remove loose debris around the well.",
-          "Procédez cylindre par cylindre. Saisissez le long capuchon, dégagez-le sans tirer sur le câble et ôtez les débris autour du puits."
-        ],
-        [
-          "Use a socket that clears the tube. Loosen the plug and lift it straight out. Stop if the plug binds or the socket catches on the tube.",
-          "Utilisez une douille qui passe librement dans le tube. Desserrez la bougie et sortez-la dans l’axe. Arrêtez si la bougie résiste ou si la douille coince."
-        ],
-        [
-          "Check the seat and thread reach against the replacement. Start it by hand without forcing. Tighten the specified W10 plug to 27 Nm.",
-          "Comparez la portée et la longueur filetée avec la bougie neuve. Engagez-la à la main sans forcer. Serrez la bougie prescrite pour le W10 à 27 Nm."
-        ],
-        [
-          "Seat the boot firmly, then repeat on the remaining cylinders. Verify lead order and routing before starting. Stop if the engine misfires.",
-          "Emboîtez bien le capuchon puis répétez sur les autres cylindres. Contrôlez l’ordre et le passage des fils avant de démarrer. Coupez en cas de ratés."
-        ]
-      ],
-      "stepParts": [
-        "engine",
-        "ignition-wiring",
-        "spark-plug",
-        "spark-plug",
-        "ignition-wiring"
+        {
+          "id": "0",
+          "part": "engine",
+          "text": [
+            "Work on a cold engine with the key removed. Check plug fitment for the engine and label the leads before disturbing them.",
+            "Travaillez moteur froid, clé retirée. Vérifiez la référence des bougies pour ce moteur et repérez les fils avant de les déplacer."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "ignition-wiring",
+          "text": [
+            "Work one cylinder at a time. Hold the long plug boot, release it without pulling the cable and remove loose debris around the well.",
+            "Procédez cylindre par cylindre. Saisissez le long capuchon, dégagez-le sans tirer sur le câble et ôtez les débris autour du puits."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "spark-plug",
+          "text": [
+            "Use a socket that clears the tube. Loosen the plug and lift it straight out. Stop if the plug binds or the socket catches on the tube.",
+            "Utilisez une douille qui passe librement dans le tube. Desserrez la bougie et sortez-la dans l’axe. Arrêtez si la bougie résiste ou si la douille coince."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "spark-plug",
+          "text": [
+            "Check the seat and thread reach against the replacement. Start it by hand without forcing. Tighten the specified W10 plug to 27 Nm.",
+            "Comparez la portée et la longueur filetée avec la bougie neuve. Engagez-la à la main sans forcer. Serrez la bougie prescrite pour le W10 à 27 Nm."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "ignition-wiring",
+          "text": [
+            "Seat the boot firmly, then repeat on the remaining cylinders. Verify lead order and routing before starting. Stop if the engine misfires.",
+            "Emboîtez bien le capuchon puis répétez sur les autres cylindres. Contrôlez l’ordre et le passage des fils avant de démarrer. Coupez en cas de ratés."
+          ]
+        }
       ],
       "tutorials": [
         "film-spark-plugs"
@@ -448,38 +521,54 @@
         "r50-workshop-619"
       ],
       "tools": [
-        [
-          "Approved premixed coolant",
-          "Liquide de refroidissement homologué prêt à l’emploi"
-        ],
-        [
-          "Gloves and safety glasses",
-          "Gants et lunettes de protection"
-        ]
+        {
+          "id": "approved-premixed-coolant",
+          "text": [
+            "Approved premixed coolant",
+            "Liquide de refroidissement homologué prêt à l’emploi"
+          ]
+        },
+        {
+          "id": "gloves-and-safety-glasses",
+          "text": [
+            "Gloves and safety glasses",
+            "Gants et lunettes de protection"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Park level, switch off and wait until completely cold. Read the translucent reservoir before opening anything. A hot system can scald you.",
-          "Garez-vous à plat, coupez le moteur et laissez refroidir complètement. Lisez le niveau par transparence avant toute ouverture. Un circuit chaud peut vous ébouillanter."
-        ],
-        [
-          "If the tank is empty, the car overheated or the level keeps falling, leave the engine off and arrange a leak check.",
-          "Si le vase est vide, si le moteur a surchauffé ou si le niveau baisse à répétition, laissez le moteur arrêté et faites rechercher une fuite."
-        ],
-        [
-          "On the Cooper with the tabbed cap, lift the tab slowly. Stop if pressure escapes. Use only the matching approved coolant mixture.",
-          "Sur la Cooper à bouchon à languette, soulevez lentement la languette. Arrêtez si une pression se libère. Utilisez uniquement le mélange homologué compatible."
-        ],
-        [
-          "Fill slowly to the cold maximum, close the cap securely and clean any spillage. Recheck cold after the next journey.",
-          "Remplissez lentement jusqu’au maximum à froid, refermez bien et essuyez toute trace. Vérifiez de nouveau à froid après le trajet suivant."
-        ]
-      ],
-      "stepParts": [
-        "coolant-tank",
-        "hoses",
-        "coolant-cap",
-        "coolant-tank"
+        {
+          "id": "0",
+          "part": "coolant-tank",
+          "text": [
+            "Park level, switch off and wait until completely cold. Read the translucent reservoir before opening anything. A hot system can scald you.",
+            "Garez-vous à plat, coupez le moteur et laissez refroidir complètement. Lisez le niveau par transparence avant toute ouverture. Un circuit chaud peut vous ébouillanter."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "hoses",
+          "text": [
+            "If the tank is empty, the car overheated or the level keeps falling, leave the engine off and arrange a leak check.",
+            "Si le vase est vide, si le moteur a surchauffé ou si le niveau baisse à répétition, laissez le moteur arrêté et faites rechercher une fuite."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "coolant-cap",
+          "text": [
+            "On the Cooper with the tabbed cap, lift the tab slowly. Stop if pressure escapes. Use only the matching approved coolant mixture.",
+            "Sur la Cooper à bouchon à languette, soulevez lentement la languette. Arrêtez si une pression se libère. Utilisez uniquement le mélange homologué compatible."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "coolant-tank",
+          "text": [
+            "Fill slowly to the cold maximum, close the cap securely and clean any spillage. Recheck cold after the next journey.",
+            "Remplissez lentement jusqu’au maximum à froid, refermez bien et essuyez toute trace. Vérifiez de nouveau à froid après le trajet suivant."
+          ]
+        }
       ],
       "tutorials": [
         "engine-map"
@@ -495,43 +584,62 @@
       "src": "r50-workshop-621",
       "conf": "community",
       "tools": [
-        [
-          "MINI 17-0-100 test kit and matching neck and cap adapters",
-          "Coffret de contrôle MINI 17-0-100 et adaptateurs pour goulotte et bouchon"
-        ],
-        [
-          "Eye protection and gloves",
-          "Lunettes de protection et gants"
-        ]
+        {
+          "id": "mini-17-0-100-test-kit-and-matching-neck-and-cap-adapters",
+          "text": [
+            "MINI 17-0-100 test kit and matching neck and cap adapters",
+            "Coffret de contrôle MINI 17-0-100 et adaptateurs pour goulotte et bouchon"
+          ]
+        },
+        {
+          "id": "eye-protection-and-gloves",
+          "text": [
+            "Eye protection and gloves",
+            "Lunettes de protection et gants"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Workshop test for a fully cold W10. Identify the pressure cap on the filler neck. Do not pressurise the plastic overflow tank.",
-          "Essai en atelier sur W10 entièrement froid. Repérez le bouchon taré de la goulotte. Ne mettez pas le réservoir de trop-plein en plastique sous pression."
-        ],
-        [
-          "Remove the pressure cap and secure the correct tester adapter to the neck. Verify the connection seals before pumping.",
-          "Retirez le bouchon taré et fixez l’adaptateur approprié à la goulotte. Vérifiez l’étanchéité du raccord avant de pomper."
-        ],
-        [
-          "Bring the circuit to 1.5 bar with the hand pump. Wait about 2 minutes. A drop above 0.1 bar calls for investigation. Check the adapter as well as the car.",
-          "Portez le circuit à 1,5 bar avec la pompe manuelle. Attendez environ 2 minutes. Une chute supérieure à 0,1 bar impose un contrôle. Vérifiez aussi l’adaptateur."
-        ],
-        [
-          "Release all pressure through the tester before disconnecting. Test the cap separately on the cap adapter. The W10 opening range is 0.95–1.24 bar.",
-          "Déchargez toute la pression par le contrôleur avant de le débrancher. Testez séparément le bouchon sur son adaptateur. La plage d’ouverture du W10 est de 0,95 à 1,24 bar."
-        ],
-        [
-          "Depressurise again, restore the cap and check the level. Repair any leak or out-of-range cap before returning the car to service.",
-          "Dépressurisez de nouveau, remontez le bouchon et contrôlez le niveau. Corrigez toute fuite ou tout défaut du bouchon avant de remettre la voiture en service."
-        ]
-      ],
-      "stepParts": [
-        "cooling",
-        "hoses",
-        "radiator",
-        "cooling",
-        "coolant-tank"
+        {
+          "id": "0",
+          "part": "cooling",
+          "text": [
+            "Workshop test for a fully cold W10. Identify the pressure cap on the filler neck. Do not pressurise the plastic overflow tank.",
+            "Essai en atelier sur W10 entièrement froid. Repérez le bouchon taré de la goulotte. Ne mettez pas le réservoir de trop-plein en plastique sous pression."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "hoses",
+          "text": [
+            "Remove the pressure cap and secure the correct tester adapter to the neck. Verify the connection seals before pumping.",
+            "Retirez le bouchon taré et fixez l’adaptateur approprié à la goulotte. Vérifiez l’étanchéité du raccord avant de pomper."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "radiator",
+          "text": [
+            "Bring the circuit to 1.5 bar with the hand pump. Wait about 2 minutes. A drop above 0.1 bar calls for investigation. Check the adapter as well as the car.",
+            "Portez le circuit à 1,5 bar avec la pompe manuelle. Attendez environ 2 minutes. Une chute supérieure à 0,1 bar impose un contrôle. Vérifiez aussi l’adaptateur."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "cooling",
+          "text": [
+            "Release all pressure through the tester before disconnecting. Test the cap separately on the cap adapter. The W10 opening range is 0.95–1.24 bar.",
+            "Déchargez toute la pression par le contrôleur avant de le débrancher. Testez séparément le bouchon sur son adaptateur. La plage d’ouverture du W10 est de 0,95 à 1,24 bar."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "coolant-tank",
+          "text": [
+            "Depressurise again, restore the cap and check the level. Repair any leak or out-of-range cap before returning the car to service.",
+            "Dépressurisez de nouveau, remontez le bouchon et contrôlez le niveau. Corrigez toute fuite ou tout défaut du bouchon avant de remettre la voiture en service."
+          ]
+        }
       ],
       "tutorials": [
         "engine-map"
@@ -552,71 +660,108 @@
         "r50-handbook-101"
       ],
       "tools": [
-        [
-          "Workshop lift or rated stands and chocks",
-          "Pont ou chandelles homologuées et cales"
-        ],
-        [
-          "Drain tray, gloves and goggles",
-          "Bac de vidange, gants et lunettes"
-        ],
-        [
-          "Cap socket, drain socket and torque wrench",
-          "Douilles pour couvercle et bouchon, clé dynamométrique"
-        ],
-        [
-          "Approved oil, filter, seal and new drain plug with seal",
-          "Huile homologuée, filtre, joint et bouchon de vidange neuf avec joint"
-        ]
+        {
+          "id": "workshop-lift-or-rated-stands-and-chocks",
+          "text": [
+            "Workshop lift or rated stands and chocks",
+            "Pont ou chandelles homologuées et cales"
+          ]
+        },
+        {
+          "id": "drain-tray-gloves-and-goggles",
+          "text": [
+            "Drain tray, gloves and goggles",
+            "Bac de vidange, gants et lunettes"
+          ]
+        },
+        {
+          "id": "cap-socket-drain-socket-and-torque-wrench",
+          "text": [
+            "Cap socket, drain socket and torque wrench",
+            "Douilles pour couvercle et bouchon, clé dynamométrique"
+          ]
+        },
+        {
+          "id": "approved-oil-filter-seal-and-new-drain-plug-with-seal",
+          "text": [
+            "Approved oil, filter, seal and new drain plug with seal",
+            "Huile homologuée, filtre, joint et bouchon de vidange neuf avec joint"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Check the oil specification, refill quantity and filter kit against your W10. Secure the car on firm level ground. Stop the engine and let hot parts cool.",
-          "Vérifiez l’huile, le volume de remplissage et le kit de filtration pour votre W10. Immobilisez la voiture sur un sol dur et plat. Coupez le moteur et laissez refroidir les pièces chaudes."
-        ],
-        [
-          "Check the filler cap will open. Protect the alternator and drive belt from spills. Clean around the filter before disturbing its cover.",
-          "Vérifiez que le bouchon de remplissage s’ouvre. Protégez l’alternateur et la courroie contre les projections. Nettoyez le pourtour du filtre avant de desserrer le couvercle."
-        ],
-        [
-          "Ease the cover loose slowly. Let oil return to the sump before lifting the cartridge into a tray. Keep the spring and plastic guide in the W10 cap. Stop if either is missing.",
-          "Desserrez lentement le couvercle. Laissez l’huile revenir au carter avant de déposer la cartouche dans un bac. Conservez le ressort et le guide plastique du couvercle W10. Arrêtez si une pièce manque."
-        ],
-        [
-          "Replace the element and ring. Oil the new ring lightly and seat it in its dedicated groove. Start the cover squarely by hand. Tighten the original cover to 25 Nm.",
-          "Remplacez la cartouche et le joint. Huilez légèrement le joint neuf et placez-le dans sa gorge. Engagez le couvercle droit à la main. Serrez le couvercle d’origine à 25 Nm."
-        ],
-        [
-          "Use approved lifting points and secure supports for access below. Never work under a jack alone. Identify the engine sump before placing the tray beneath its drain.",
-          "Utilisez les points de levage prescrits et des appuis sûrs pour accéder au dessous. Ne travaillez jamais sous un simple cric. Identifiez le carter moteur puis placez le bac sous sa vidange."
-        ],
-        [
-          "Remove the drain plug and let the oil drain. Clean the seat and start a new plug with its seal by hand. The standard M14 × 16 plug takes 25 Nm. Check any different fitting separately.",
-          "Déposez le bouchon et laissez couler l’huile. Nettoyez la portée et engagez à la main le bouchon neuf muni de son joint. Le montage standard M14 × 16 se serre à 25 Nm. Vérifiez toute autre fixation séparément."
-        ],
-        [
-          "Lower the car level. Remove all protective covers. Fill gradually, checking the dipstick before starting. Replace the filler cap and dipstick.",
-          "Remettez la voiture à plat. Enlevez toutes les protections. Remplissez progressivement en vérifiant la jauge avant de démarrer. Remettez le bouchon et la jauge."
-        ],
-        [
-          "Start briefly outdoors. Stop immediately for an oil pressure warning that stays on or a leak. Switch off and check the filter and drain plug safely.",
-          "Démarrez brièvement à l’extérieur. Coupez immédiatement si le témoin de pression reste allumé ou si une fuite apparaît. Moteur arrêté, contrôlez le filtre et le bouchon en sécurité."
-        ],
-        [
-          "Recheck the level after the oil settles. Correct it without exceeding maximum. Recheck after the first drive and take the used oil and filter to a collection point.",
-          "Vérifiez le niveau après décantation. Rectifiez sans dépasser le maximum. Contrôlez après le premier trajet et portez l’huile et le filtre usagés en déchèterie."
-        ]
-      ],
-      "stepParts": [
-        "engine",
-        "oil-cap",
-        "oil-housing",
-        "oil-filter-seal",
-        "sump",
-        "oil-plug",
-        "oil-cap",
-        "oil-filter",
-        "dipstick"
+        {
+          "id": "0",
+          "part": "engine",
+          "text": [
+            "Check the oil specification, refill quantity and filter kit against your W10. Secure the car on firm level ground. Stop the engine and let hot parts cool.",
+            "Vérifiez l’huile, le volume de remplissage et le kit de filtration pour votre W10. Immobilisez la voiture sur un sol dur et plat. Coupez le moteur et laissez refroidir les pièces chaudes."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "oil-cap",
+          "text": [
+            "Check the filler cap will open. Protect the alternator and drive belt from spills. Clean around the filter before disturbing its cover.",
+            "Vérifiez que le bouchon de remplissage s’ouvre. Protégez l’alternateur et la courroie contre les projections. Nettoyez le pourtour du filtre avant de desserrer le couvercle."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "oil-housing",
+          "text": [
+            "Ease the cover loose slowly. Let oil return to the sump before lifting the cartridge into a tray. Keep the spring and plastic guide in the W10 cap. Stop if either is missing.",
+            "Desserrez lentement le couvercle. Laissez l’huile revenir au carter avant de déposer la cartouche dans un bac. Conservez le ressort et le guide plastique du couvercle W10. Arrêtez si une pièce manque."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "oil-filter-seal",
+          "text": [
+            "Replace the element and ring. Oil the new ring lightly and seat it in its dedicated groove. Start the cover squarely by hand. Tighten the original cover to 25 Nm.",
+            "Remplacez la cartouche et le joint. Huilez légèrement le joint neuf et placez-le dans sa gorge. Engagez le couvercle droit à la main. Serrez le couvercle d’origine à 25 Nm."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "sump",
+          "text": [
+            "Use approved lifting points and secure supports for access below. Never work under a jack alone. Identify the engine sump before placing the tray beneath its drain.",
+            "Utilisez les points de levage prescrits et des appuis sûrs pour accéder au dessous. Ne travaillez jamais sous un simple cric. Identifiez le carter moteur puis placez le bac sous sa vidange."
+          ]
+        },
+        {
+          "id": "5",
+          "part": "oil-plug",
+          "text": [
+            "Remove the drain plug and let the oil drain. Clean the seat and start a new plug with its seal by hand. The standard M14 × 16 plug takes 25 Nm. Check any different fitting separately.",
+            "Déposez le bouchon et laissez couler l’huile. Nettoyez la portée et engagez à la main le bouchon neuf muni de son joint. Le montage standard M14 × 16 se serre à 25 Nm. Vérifiez toute autre fixation séparément."
+          ]
+        },
+        {
+          "id": "6",
+          "part": "oil-cap",
+          "text": [
+            "Lower the car level. Remove all protective covers. Fill gradually, checking the dipstick before starting. Replace the filler cap and dipstick.",
+            "Remettez la voiture à plat. Enlevez toutes les protections. Remplissez progressivement en vérifiant la jauge avant de démarrer. Remettez le bouchon et la jauge."
+          ]
+        },
+        {
+          "id": "7",
+          "part": "oil-filter",
+          "text": [
+            "Start briefly outdoors. Stop immediately for an oil pressure warning that stays on or a leak. Switch off and check the filter and drain plug safely.",
+            "Démarrez brièvement à l’extérieur. Coupez immédiatement si le témoin de pression reste allumé ou si une fuite apparaît. Moteur arrêté, contrôlez le filtre et le bouchon en sécurité."
+          ]
+        },
+        {
+          "id": "8",
+          "part": "dipstick",
+          "text": [
+            "Recheck the level after the oil settles. Correct it without exceeding maximum. Recheck after the first drive and take the used oil and filter to a collection point.",
+            "Vérifiez le niveau après décantation. Rectifiez sans dépasser le maximum. Contrôlez après le premier trajet et portez l’huile et le filtre usagés en déchèterie."
+          ]
+        }
       ],
       "tutorials": [
         "film-oil-service"
@@ -632,38 +777,54 @@
       "src": "r50-workshop-254-0",
       "conf": "community",
       "tools": [
-        [
-          "Matching ignition lead",
-          "Fil d’allumage adapté"
-        ],
-        [
-          "Cable labels",
-          "Étiquettes de repérage"
-        ]
+        {
+          "id": "matching-ignition-lead",
+          "text": [
+            "Matching ignition lead",
+            "Fil d’allumage adapté"
+          ]
+        },
+        {
+          "id": "cable-labels",
+          "text": [
+            "Cable labels",
+            "Étiquettes de repérage"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Switch the ignition off and let the engine cool. Photograph the coil terminals. Label both ends of the damaged lead before releasing either.",
-          "Coupez le contact et laissez refroidir. Photographiez les sorties de la bobine. Étiquetez les deux extrémités du fil endommagé avant de les libérer."
-        ],
-        [
-          "Grip each boot rather than the wire. Release the lead from the coil, its routing clips and the plug well. Leave the other leads in place.",
-          "Prenez chaque capuchon sans tirer sur le fil. Libérez le fil côté bobine, puis des guides et du puits de bougie. Laissez les autres fils en place."
-        ],
-        [
-          "Compare boot shape and length. Follow the original path, keeping the cable clear of heat and moving parts. Feel each end click home.",
-          "Comparez la forme des embouts et la longueur. Suivez le trajet d’origine à l’écart de la chaleur et des pièces mobiles. Vérifiez l’encliquetage aux deux extrémités."
-        ],
-        [
-          "Check both endpoints against the photo before starting. Keep hands clear with the ignition on. Stop if the engine runs unevenly.",
-          "Contrôlez les deux branchements sur la photo avant de démarrer. Gardez les mains à distance une fois le contact mis. Coupez si le moteur tourne mal."
-        ]
-      ],
-      "stepParts": [
-        "coil",
-        "spark-plug",
-        "ignition-wiring",
-        "engine"
+        {
+          "id": "0",
+          "part": "coil",
+          "text": [
+            "Switch the ignition off and let the engine cool. Photograph the coil terminals. Label both ends of the damaged lead before releasing either.",
+            "Coupez le contact et laissez refroidir. Photographiez les sorties de la bobine. Étiquetez les deux extrémités du fil endommagé avant de les libérer."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "spark-plug",
+          "text": [
+            "Grip each boot rather than the wire. Release the lead from the coil, its routing clips and the plug well. Leave the other leads in place.",
+            "Prenez chaque capuchon sans tirer sur le fil. Libérez le fil côté bobine, puis des guides et du puits de bougie. Laissez les autres fils en place."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "ignition-wiring",
+          "text": [
+            "Compare boot shape and length. Follow the original path, keeping the cable clear of heat and moving parts. Feel each end click home.",
+            "Comparez la forme des embouts et la longueur. Suivez le trajet d’origine à l’écart de la chaleur et des pièces mobiles. Vérifiez l’encliquetage aux deux extrémités."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "engine",
+          "text": [
+            "Check both endpoints against the photo before starting. Keep hands clear with the ignition on. Stop if the engine runs unevenly.",
+            "Contrôlez les deux branchements sur la photo avant de démarrer. Gardez les mains à distance une fois le contact mis. Coupez si le moteur tourne mal."
+          ]
+        }
       ],
       "tutorials": [
         "film-spark-plugs"
@@ -682,43 +843,62 @@
         "r50-workshop-254-0"
       ],
       "tools": [
-        [
-          "Torque wrench and sockets",
-          "Clé dynamométrique et douilles"
-        ],
-        [
-          "Labels and matching coil pack",
-          "Étiquettes et bloc de bobines adapté"
-        ]
+        {
+          "id": "torque-wrench-and-sockets",
+          "text": [
+            "Torque wrench and sockets",
+            "Clé dynamométrique et douilles"
+          ]
+        },
+        {
+          "id": "labels-and-matching-coil-pack",
+          "text": [
+            "Labels and matching coil pack",
+            "Étiquettes et bloc de bobines adapté"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Confirm the coil fault before ordering. Switch off, remove the key and label each lead by its terminal. Photograph the routing.",
-          "Confirmez la défaillance de la bobine avant la commande. Coupez le contact, retirez la clé et repérez chaque fil sur sa borne. Photographiez le passage des fils."
-        ],
-        [
-          "Release the electrical plug at its catch. Free the ignition leads by their boots and move them aside without crossing them.",
-          "Déverrouillez le connecteur électrique. Débranchez les fils par les capuchons et écartez-les sans les croiser."
-        ],
-        [
-          "Remove the coil fasteners. Keep the sleeves and rubber insulators in order as you lift the pack. Renew damaged isolators.",
-          "Déposez les vis de bobine. Gardez les entretoises et les isolants en caoutchouc dans l’ordre en soulevant le bloc. Remplacez les isolants abîmés."
-        ],
-        [
-          "Locate the new pack on its insulators, start the fasteners evenly and tighten to 12 Nm on the specified W10 assembly.",
-          "Positionnez le bloc neuf sur ses isolants, engagez les vis uniformément et serrez à 12 Nm pour le montage W10 indiqué."
-        ],
-        [
-          "Reconnect the plug and each labelled lead. Check every boot is seated. Test outdoors and switch off if a misfire persists.",
-          "Rebranchez le connecteur et chaque fil repéré. Vérifiez tous les capuchons. Essayez à l’extérieur et coupez si les ratés persistent."
-        ]
-      ],
-      "stepParts": [
-        "coil",
-        "coil",
-        "engine",
-        "coil",
-        "spark-plug"
+        {
+          "id": "0",
+          "part": "coil",
+          "text": [
+            "Confirm the coil fault before ordering. Switch off, remove the key and label each lead by its terminal. Photograph the routing.",
+            "Confirmez la défaillance de la bobine avant la commande. Coupez le contact, retirez la clé et repérez chaque fil sur sa borne. Photographiez le passage des fils."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "coil",
+          "text": [
+            "Release the electrical plug at its catch. Free the ignition leads by their boots and move them aside without crossing them.",
+            "Déverrouillez le connecteur électrique. Débranchez les fils par les capuchons et écartez-les sans les croiser."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "engine",
+          "text": [
+            "Remove the coil fasteners. Keep the sleeves and rubber insulators in order as you lift the pack. Renew damaged isolators.",
+            "Déposez les vis de bobine. Gardez les entretoises et les isolants en caoutchouc dans l’ordre en soulevant le bloc. Remplacez les isolants abîmés."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "coil",
+          "text": [
+            "Locate the new pack on its insulators, start the fasteners evenly and tighten to 12 Nm on the specified W10 assembly.",
+            "Positionnez le bloc neuf sur ses isolants, engagez les vis uniformément et serrez à 12 Nm pour le montage W10 indiqué."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "spark-plug",
+          "text": [
+            "Reconnect the plug and each labelled lead. Check every boot is seated. Test outdoors and switch off if a misfire persists.",
+            "Rebranchez le connecteur et chaque fil repéré. Vérifiez tous les capuchons. Essayez à l’extérieur et coupez si les ratés persistent."
+          ]
+        }
       ],
       "tutorials": [
         "film-spark-plugs"
@@ -737,43 +917,62 @@
         "r50-workshop-248"
       ],
       "tools": [
-        [
-          "Socket set and torque wrench",
-          "Douilles et clé dynamométrique"
-        ],
-        [
-          "Clip pliers and new throttle seal",
-          "Pince à colliers et joint de papillon neuf"
-        ]
+        {
+          "id": "socket-set-and-torque-wrench",
+          "text": [
+            "Socket set and torque wrench",
+            "Douilles et clé dynamométrique"
+          ]
+        },
+        {
+          "id": "clip-pliers-and-new-throttle-seal",
+          "text": [
+            "Clip pliers and new throttle seal",
+            "Pince à colliers et joint de papillon neuf"
+          ]
+        }
       ],
       "steps": [
-        [
-          "With the ignition off and key removed, check the replacement ring against the intake manifold fitting. This procedure retains the original throttle body.",
-          "Contact coupé et clé retirée, vérifiez que le joint neuf convient au collecteur. Cette opération conserve le boîtier papillon d’origine."
-        ],
-        [
-          "Loosen both duct clamps and free the breather branch. Remove the duct without letting debris enter the throttle opening.",
-          "Desserrez les deux colliers du conduit et libérez le reniflard. Déposez le conduit sans introduire de débris dans le papillon."
-        ],
-        [
-          "Unlock the electrical connector. Support the body while removing its screws. Lift it away and remove the old ring without scratching the seat.",
-          "Déverrouillez le connecteur. Soutenez le boîtier et retirez ses vis. Écartez-le puis retirez l’ancien joint sans rayer la portée."
-        ],
-        [
-          "Clean both mating faces, fit the new ring flat and refit the body. Tighten the original screws evenly to 9 Nm. Keep fingers away from the throttle plate.",
-          "Nettoyez les portées, posez le joint neuf bien à plat et remontez le boîtier. Serrez uniformément les vis d’origine à 9 Nm. Éloignez les doigts du volet."
-        ],
-        [
-          "Reconnect the plug, breather and duct. Check for leaks and unstable idle. A replacement throttle body also needs the EMS2000 adaptations reset with diagnostic equipment.",
-          "Rebranchez la prise, le reniflard et le conduit. Vérifiez l’étanchéité et le ralenti. En cas de changement du boîtier, réinitialisez aussi les adaptations EMS2000 avec l’outil de diagnostic."
-        ]
-      ],
-      "stepParts": [
-        "throttle",
-        "intake-hose",
-        "throttle",
-        "throttle-seal",
-        "intake-hose"
+        {
+          "id": "0",
+          "part": "throttle",
+          "text": [
+            "With the ignition off and key removed, check the replacement ring against the intake manifold fitting. This procedure retains the original throttle body.",
+            "Contact coupé et clé retirée, vérifiez que le joint neuf convient au collecteur. Cette opération conserve le boîtier papillon d’origine."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "intake-hose",
+          "text": [
+            "Loosen both duct clamps and free the breather branch. Remove the duct without letting debris enter the throttle opening.",
+            "Desserrez les deux colliers du conduit et libérez le reniflard. Déposez le conduit sans introduire de débris dans le papillon."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "throttle",
+          "text": [
+            "Unlock the electrical connector. Support the body while removing its screws. Lift it away and remove the old ring without scratching the seat.",
+            "Déverrouillez le connecteur. Soutenez le boîtier et retirez ses vis. Écartez-le puis retirez l’ancien joint sans rayer la portée."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "throttle-seal",
+          "text": [
+            "Clean both mating faces, fit the new ring flat and refit the body. Tighten the original screws evenly to 9 Nm. Keep fingers away from the throttle plate.",
+            "Nettoyez les portées, posez le joint neuf bien à plat et remontez le boîtier. Serrez uniformément les vis d’origine à 9 Nm. Éloignez les doigts du volet."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "intake-hose",
+          "text": [
+            "Reconnect the plug, breather and duct. Check for leaks and unstable idle. A replacement throttle body also needs the EMS2000 adaptations reset with diagnostic equipment.",
+            "Rebranchez la prise, le reniflard et le conduit. Vérifiez l’étanchéité et le ralenti. En cas de changement du boîtier, réinitialisez aussi les adaptations EMS2000 avec l’outil de diagnostic."
+          ]
+        }
       ],
       "tutorials": [
         "airbox-autodoc"
@@ -792,47 +991,69 @@
         "r50-workshop-619"
       ],
       "tools": [
-        [
-          "Gloves, goggles and catch tray",
-          "Gants, lunettes et bac de récupération"
-        ],
-        [
-          "Hose clip pliers and low-range torque wrench",
-          "Pince à colliers et clé dynamométrique pour faibles couples"
-        ],
-        [
-          "Matching tank and approved coolant",
-          "Vase compatible et liquide homologué"
-        ]
+        {
+          "id": "gloves-goggles-and-catch-tray",
+          "text": [
+            "Gloves, goggles and catch tray",
+            "Gants, lunettes et bac de récupération"
+          ]
+        },
+        {
+          "id": "hose-clip-pliers-and-low-range-torque-wrench",
+          "text": [
+            "Hose clip pliers and low-range torque wrench",
+            "Pince à colliers et clé dynamométrique pour faibles couples"
+          ]
+        },
+        {
+          "id": "matching-tank-and-approved-coolant",
+          "text": [
+            "Matching tank and approved coolant",
+            "Vase compatible et liquide homologué"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Wait for a completely cold engine. Compare the replacement tank, mounting feet and hose connection with the car. Catch the old coolant safely.",
-          "Attendez le refroidissement complet du moteur. Comparez le vase neuf, ses pieds et le raccord de durite avec ceux de la voiture. Recueillez le liquide en sécurité."
-        ],
-        [
-          "Mark the hose route from the filler neck and detach it. Protect the connection against dirt and keep fluid away from belts and electrical parts.",
-          "Repérez le trajet de la durite depuis la goulotte et débranchez-la. Protégez le raccord des impuretés et gardez le liquide loin des courroies et des pièces électriques."
-        ],
-        [
-          "Remove the retaining nut. Lift the tank out of both lower mountings. Check the supports and hose for damage before fitting the new tank.",
-          "Retirez l’écrou de retenue. Soulevez le vase pour le dégager des deux appuis inférieurs. Examinez les supports et la durite avant de poser le vase neuf."
-        ],
-        [
-          "Engage both mounts before tightening the original nut to 5 Nm. Refit the hose securely, clear of sharp edges and moving components.",
-          "Engagez les deux appuis avant de serrer l’écrou d’origine à 5 Nm. Fixez la durite loin des arêtes et des organes mobiles."
-        ],
-        [
-          "Restore the cold level with fresh approved coolant. If the circuit drained, have it filled and bled before starting. Check the connections for leaks and dispose of the old fluid.",
-          "Rétablissez le niveau à froid avec du liquide neuf homologué. Si le circuit s’est vidé, faites-le remplir et purger avant de démarrer. Contrôlez les raccords et faites recycler le liquide usagé."
-        ]
-      ],
-      "stepParts": [
-        "coolant-tank",
-        "hoses",
-        "coolant-tank",
-        "coolant-tank",
-        "cooling"
+        {
+          "id": "0",
+          "part": "coolant-tank",
+          "text": [
+            "Wait for a completely cold engine. Compare the replacement tank, mounting feet and hose connection with the car. Catch the old coolant safely.",
+            "Attendez le refroidissement complet du moteur. Comparez le vase neuf, ses pieds et le raccord de durite avec ceux de la voiture. Recueillez le liquide en sécurité."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "hoses",
+          "text": [
+            "Mark the hose route from the filler neck and detach it. Protect the connection against dirt and keep fluid away from belts and electrical parts.",
+            "Repérez le trajet de la durite depuis la goulotte et débranchez-la. Protégez le raccord des impuretés et gardez le liquide loin des courroies et des pièces électriques."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "coolant-tank",
+          "text": [
+            "Remove the retaining nut. Lift the tank out of both lower mountings. Check the supports and hose for damage before fitting the new tank.",
+            "Retirez l’écrou de retenue. Soulevez le vase pour le dégager des deux appuis inférieurs. Examinez les supports et la durite avant de poser le vase neuf."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "coolant-tank",
+          "text": [
+            "Engage both mounts before tightening the original nut to 5 Nm. Refit the hose securely, clear of sharp edges and moving components.",
+            "Engagez les deux appuis avant de serrer l’écrou d’origine à 5 Nm. Fixez la durite loin des arêtes et des organes mobiles."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "cooling",
+          "text": [
+            "Restore the cold level with fresh approved coolant. If the circuit drained, have it filled and bled before starting. Check the connections for leaks and dispose of the old fluid.",
+            "Rétablissez le niveau à froid avec du liquide neuf homologué. Si le circuit s’est vidé, faites-le remplir et purger avant de démarrer. Contrôlez les raccords et faites recycler le liquide usagé."
+          ]
+        }
       ],
       "tutorials": [
         "engine-map"
@@ -848,47 +1069,69 @@
       "src": "r50-workshop-3041-0",
       "conf": "community",
       "tools": [
-        [
-          "Rigid bonnet support and helper",
-          "Béquille rigide de capot et aide d’une autre personne"
-        ],
-        [
-          "Small flat screwdriver and safety glasses",
-          "Petit tournevis plat et lunettes de protection"
-        ],
-        [
-          "Correct replacement strut",
-          "Vérin de rechange adapté"
-        ]
+        {
+          "id": "rigid-bonnet-support-and-helper",
+          "text": [
+            "Rigid bonnet support and helper",
+            "Béquille rigide de capot et aide d’une autre personne"
+          ]
+        },
+        {
+          "id": "small-flat-screwdriver-and-safety-glasses",
+          "text": [
+            "Small flat screwdriver and safety glasses",
+            "Petit tournevis plat et lunettes de protection"
+          ]
+        },
+        {
+          "id": "correct-replacement-strut",
+          "text": [
+            "Correct replacement strut",
+            "Vérin de rechange adapté"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Have a helper raise and hold the bonnet. Fit a stable independent support at full opening before touching either gas strut. Never rely on the remaining strut.",
-          "Faites soulever et tenir le capot par une autre personne. Placez un appui indépendant stable en pleine ouverture avant de toucher aux vérins. Ne comptez jamais sur le vérin restant."
-        ],
-        [
-          "Note which end carries the cylinder. Release any cable clip from the strut without pulling the wiring.",
-          "Repérez le côté du cylindre. Libérez toute agrafe de câble sur le vérin sans tirer sur le faisceau."
-        ],
-        [
-          "Support the strut. Move the spring clip towards the socket end just enough to release the ball joint. Repeat at the other end. Never dismantle the pressurised cylinder.",
-          "Maintenez le vérin. Faites coulisser le ressort vers l’extrémité de la douille juste assez pour libérer la rotule. Répétez à l’autre bout. Ne démontez jamais le cylindre sous pression."
-        ],
-        [
-          "Fit the replacement in its original orientation. Confirm both sockets and clips lock and restore the cable holder. Keep the bonnet supported until both ends are secure.",
-          "Montez le vérin dans le sens d’origine. Vérifiez le verrouillage des deux rotules et agrafes et remettez le support de câble. Gardez le capot étayé jusqu’au verrouillage complet."
-        ],
-        [
-          "With the helper still holding the bonnet, remove the prop. Test the travel slowly from the side. Refit the support if the bonnet drops.",
-          "Avec l’aide de la personne qui tient le capot, retirez la béquille. Testez lentement le mouvement depuis le côté. Replacez l’appui si le capot descend."
-        ]
-      ],
-      "stepParts": [
-        "bonnet",
-        "bonnet-strut",
-        "bonnet-strut",
-        "bonnet-strut",
-        "bonnet-strut"
+        {
+          "id": "0",
+          "part": "bonnet",
+          "text": [
+            "Have a helper raise and hold the bonnet. Fit a stable independent support at full opening before touching either gas strut. Never rely on the remaining strut.",
+            "Faites soulever et tenir le capot par une autre personne. Placez un appui indépendant stable en pleine ouverture avant de toucher aux vérins. Ne comptez jamais sur le vérin restant."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "bonnet-strut",
+          "text": [
+            "Note which end carries the cylinder. Release any cable clip from the strut without pulling the wiring.",
+            "Repérez le côté du cylindre. Libérez toute agrafe de câble sur le vérin sans tirer sur le faisceau."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "bonnet-strut",
+          "text": [
+            "Support the strut. Move the spring clip towards the socket end just enough to release the ball joint. Repeat at the other end. Never dismantle the pressurised cylinder.",
+            "Maintenez le vérin. Faites coulisser le ressort vers l’extrémité de la douille juste assez pour libérer la rotule. Répétez à l’autre bout. Ne démontez jamais le cylindre sous pression."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "bonnet-strut",
+          "text": [
+            "Fit the replacement in its original orientation. Confirm both sockets and clips lock and restore the cable holder. Keep the bonnet supported until both ends are secure.",
+            "Montez le vérin dans le sens d’origine. Vérifiez le verrouillage des deux rotules et agrafes et remettez le support de câble. Gardez le capot étayé jusqu’au verrouillage complet."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "bonnet-strut",
+          "text": [
+            "With the helper still holding the bonnet, remove the prop. Test the travel slowly from the side. Refit the support if the bonnet drops.",
+            "Avec l’aide de la personne qui tient le capot, retirez la béquille. Testez lentement le mouvement depuis le côté. Replacez l’appui si le capot descend."
+          ]
+        }
       ],
       "tutorials": [
         "bonnet-release"
@@ -907,34 +1150,47 @@
         "r50-workshop-1700"
       ],
       "tools": [
-        [
-          "Ignition key",
-          "Clé de contact"
-        ]
+        {
+          "id": "ignition-key",
+          "text": [
+            "Ignition key",
+            "Clé de contact"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Park securely and close both doors. Keep hands and obstructions out of the closing paths.",
-          "Stationnez en sécurité et fermez les deux portes. Écartez les mains et tout obstacle du trajet des vitres."
-        ],
-        [
-          "Turn the key to position 1. Use the switches to raise both windows until fully closed.",
-          "Tournez la clé en position 1. Relevez complètement les deux vitres avec leurs interrupteurs."
-        ],
-        [
-          "Hold both switches upwards together for about 1 second. Release and switch off.",
-          "Maintenez ensemble les deux interrupteurs vers le haut pendant environ 1 seconde. Relâchez puis coupez le contact."
-        ],
-        [
-          "Open each door slowly. Verify the glass drops clear and seats again on closing. Stop if it catches the seal.",
-          "Ouvrez lentement chaque porte. Vérifiez que la vitre descend puis remonte à la fermeture. Arrêtez si elle accroche le joint."
-        ]
-      ],
-      "stepParts": [
-        "window-switch",
-        "door-glass",
-        "window-switch",
-        "window-regulator"
+        {
+          "id": "0",
+          "part": "window-switch",
+          "text": [
+            "Park securely and close both doors. Keep hands and obstructions out of the closing paths.",
+            "Stationnez en sécurité et fermez les deux portes. Écartez les mains et tout obstacle du trajet des vitres."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "door-glass",
+          "text": [
+            "Turn the key to position 1. Use the switches to raise both windows until fully closed.",
+            "Tournez la clé en position 1. Relevez complètement les deux vitres avec leurs interrupteurs."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "window-switch",
+          "text": [
+            "Hold both switches upwards together for about 1 second. Release and switch off.",
+            "Maintenez ensemble les deux interrupteurs vers le haut pendant environ 1 seconde. Relâchez puis coupez le contact."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "window-regulator",
+          "text": [
+            "Open each door slowly. Verify the glass drops clear and seats again on closing. Stop if it catches the seal.",
+            "Ouvrez lentement chaque porte. Vérifiez que la vitre descend puis remonte à la fermeture. Arrêtez si elle accroche le joint."
+          ]
+        }
       ],
       "tutorials": []
     },
@@ -951,34 +1207,47 @@
         "r50-handbook-32"
       ],
       "tools": [
-        [
-          "Allen key matching the roof drive",
-          "Clé Allen adaptée à l’entraînement du toit"
-        ]
+        {
+          "id": "allen-key-matching-the-roof-drive",
+          "text": [
+            "Allen key matching the roof drive",
+            "Clé Allen adaptée à l’entraînement du toit"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Park and remove the key. Only use the manual drive after an electrical failure. A jammed or crooked panel needs a specialist.",
-          "Stationnez et retirez la clé. Réservez la commande manuelle aux pannes électriques. Un panneau coincé ou de travers exige un spécialiste."
-        ],
-        [
-          "Identify the overhead drive access. On the later trim, slide the cover towards the cabin. On the early clock version, move the clock inward and support it.",
-          "Repérez l’accès au mécanisme dans le pavillon. Sur la finition récente, faites glisser le cache vers l’habitacle. Sur la première version, poussez l’horloge vers l’intérieur et soutenez-la."
-        ],
-        [
-          "Clear the whole opening. Engage the hex key fully and turn gently in the direction that closes the panel. Stop at any unexpected resistance.",
-          "Dégagez toute l’ouverture. Engagez la clé à fond et tournez doucement dans le sens de la fermeture. Arrêtez à la moindre résistance anormale."
-        ],
-        [
-          "Check the glass sits flush, remove the tool and refit the trim. Have the electrical fault checked before opening again.",
-          "Vérifiez que le verre affleure, retirez l’outil puis reposez la garniture. Faites contrôler la panne électrique avant de rouvrir."
-        ]
-      ],
-      "stepParts": [
-        "roof-switch",
-        "sunroof-drive",
-        "sunroof-drive",
-        "sunroof-guide"
+        {
+          "id": "0",
+          "part": "roof-switch",
+          "text": [
+            "Park and remove the key. Only use the manual drive after an electrical failure. A jammed or crooked panel needs a specialist.",
+            "Stationnez et retirez la clé. Réservez la commande manuelle aux pannes électriques. Un panneau coincé ou de travers exige un spécialiste."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "sunroof-drive",
+          "text": [
+            "Identify the overhead drive access. On the later trim, slide the cover towards the cabin. On the early clock version, move the clock inward and support it.",
+            "Repérez l’accès au mécanisme dans le pavillon. Sur la finition récente, faites glisser le cache vers l’habitacle. Sur la première version, poussez l’horloge vers l’intérieur et soutenez-la."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "sunroof-drive",
+          "text": [
+            "Clear the whole opening. Engage the hex key fully and turn gently in the direction that closes the panel. Stop at any unexpected resistance.",
+            "Dégagez toute l’ouverture. Engagez la clé à fond et tournez doucement dans le sens de la fermeture. Arrêtez à la moindre résistance anormale."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "sunroof-guide",
+          "text": [
+            "Check the glass sits flush, remove the tool and refit the trim. Have the electrical fault checked before opening again.",
+            "Vérifiez que le verre affleure, retirez l’outil puis reposez la garniture. Faites contrôler la panne électrique avant de rouvrir."
+          ]
+        }
       ],
       "tutorials": []
     },
@@ -995,34 +1264,47 @@
         "r50-handbook-29"
       ],
       "tools": [
-        [
-          "Torch for the rear bench area",
-          "Lampe pour éclairer la banquette"
-        ]
+        {
+          "id": "torch-for-the-rear-bench-area",
+          "text": [
+            "Torch for the rear bench area",
+            "Lampe pour éclairer la banquette"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Secure the parked hatchback. Keep someone outside to control the tailgate and make sure there is room for it to rise.",
-          "Immobilisez la berline. Demandez à une personne de retenir le hayon depuis l’extérieur et vérifiez le dégagement au-dessus."
-        ],
-        [
-          "From the cabin, lift the rear seat cushion and locate the manual release ring. Leave the wiring underneath untouched.",
-          "Depuis l’habitacle, relevez l’assise arrière et repérez l’anneau de secours. Ne touchez pas au câblage sous la banquette."
-        ],
-        [
-          "Pull the ring and let the helper lift the hatch. Avoid forcing a jammed handle or a latch that remains locked.",
-          "Tirez l’anneau puis laissez votre aide soulever le hayon. Ne forcez ni une poignée coincée ni une serrure qui reste verrouillée."
-        ],
-        [
-          "Reseat the cushion with the belts clear. Confirm the hatch latches securely before driving and arrange repair of the electrical release.",
-          "Remettez l’assise en dégageant les ceintures. Vérifiez le verrouillage du hayon avant de rouler puis faites réparer la commande électrique."
-        ]
-      ],
-      "stepParts": [
-        "boot",
-        "rear-seats",
-        "boot-catch",
-        "rear-seats"
+        {
+          "id": "0",
+          "part": "boot",
+          "text": [
+            "Secure the parked hatchback. Keep someone outside to control the tailgate and make sure there is room for it to rise.",
+            "Immobilisez la berline. Demandez à une personne de retenir le hayon depuis l’extérieur et vérifiez le dégagement au-dessus."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "rear-seats",
+          "text": [
+            "From the cabin, lift the rear seat cushion and locate the manual release ring. Leave the wiring underneath untouched.",
+            "Depuis l’habitacle, relevez l’assise arrière et repérez l’anneau de secours. Ne touchez pas au câblage sous la banquette."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "boot-catch",
+          "text": [
+            "Pull the ring and let the helper lift the hatch. Avoid forcing a jammed handle or a latch that remains locked.",
+            "Tirez l’anneau puis laissez votre aide soulever le hayon. Ne forcez ni une poignée coincée ni une serrure qui reste verrouillée."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "rear-seats",
+          "text": [
+            "Reseat the cushion with the belts clear. Confirm the hatch latches securely before driving and arrange repair of the electrical release.",
+            "Remettez l’assise en dégageant les ceintures. Vérifiez le verrouillage du hayon avant de rouler puis faites réparer la commande électrique."
+          ]
+        }
       ],
       "tutorials": []
     },
@@ -1036,38 +1318,54 @@
       "src": "r50-handbook-05-135",
       "conf": "official",
       "tools": [
-        [
-          "Plastic fuse puller",
-          "Pince à fusibles en plastique"
-        ],
-        [
-          "Matching spare fuse",
-          "Fusible identique de rechange"
-        ]
+        {
+          "id": "plastic-fuse-puller",
+          "text": [
+            "Plastic fuse puller",
+            "Pince à fusibles en plastique"
+          ]
+        },
+        {
+          "id": "matching-spare-fuse",
+          "text": [
+            "Matching spare fuse",
+            "Fusible identique de rechange"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Switch off the affected equipment and ignition. Release the side cover on the left of the footwell for the cabin fuse chart and plastic puller.",
-          "Éteignez l’équipement concerné et coupez le contact. Ouvrez le cache latéral à gauche du repose-pieds pour accéder au plan et à la pince."
-        ],
-        [
-          "For an engine-bay circuit, locate the clipped box beside the Cooper battery. Use the diagram inside the actual lid to identify the circuit.",
-          "Pour un circuit du compartiment moteur, repérez le boîtier à clips près de la batterie de la Cooper. Identifiez le circuit sur le plan à l’intérieur du couvercle."
-        ],
-        [
-          "Extract the suspect fuse with the puller. Replace a blown fuse only with the same type, colour and current rating. Never bridge it.",
-          "Extrayez le fusible suspect avec la pince. Remplacez un fusible grillé uniquement par le même type, de couleur et de calibre identiques. Ne le shuntez jamais."
-        ],
-        [
-          "Close the covers and test the circuit once. If the replacement blows, leave that circuit off for electrical diagnosis.",
-          "Refermez les caches et faites un essai. Si le fusible neuf grille, laissez ce circuit hors tension et faites rechercher la panne."
-        ]
-      ],
-      "stepParts": [
-        "cabin-fuses",
-        "fuse-box",
-        "cabin-fuses",
-        "interior"
+        {
+          "id": "0",
+          "part": "cabin-fuses",
+          "text": [
+            "Switch off the affected equipment and ignition. Release the side cover on the left of the footwell for the cabin fuse chart and plastic puller.",
+            "Éteignez l’équipement concerné et coupez le contact. Ouvrez le cache latéral à gauche du repose-pieds pour accéder au plan et à la pince."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "fuse-box",
+          "text": [
+            "For an engine-bay circuit, locate the clipped box beside the Cooper battery. Use the diagram inside the actual lid to identify the circuit.",
+            "Pour un circuit du compartiment moteur, repérez le boîtier à clips près de la batterie de la Cooper. Identifiez le circuit sur le plan à l’intérieur du couvercle."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "cabin-fuses",
+          "text": [
+            "Extract the suspect fuse with the puller. Replace a blown fuse only with the same type, colour and current rating. Never bridge it.",
+            "Extrayez le fusible suspect avec la pince. Remplacez un fusible grillé uniquement par le même type, de couleur et de calibre identiques. Ne le shuntez jamais."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "interior",
+          "text": [
+            "Close the covers and test the circuit once. If the replacement blows, leave that circuit off for electrical diagnosis.",
+            "Refermez les caches et faites un essai. Si le fusible neuf grille, laissez ce circuit hors tension et faites rechercher la panne."
+          ]
+        }
       ],
       "tutorials": [
         "engine-map"
@@ -1083,38 +1381,54 @@
       "src": "r50-handbook-05-110",
       "conf": "official",
       "tools": [
-        [
-          "Premixed screenwash suitable for the temperature",
-          "Lave-glace prêt à l’emploi adapté à la température"
-        ],
-        [
-          "Clean funnel",
-          "Entonnoir propre"
-        ]
+        {
+          "id": "premixed-screenwash-suitable-for-the-temperature",
+          "text": [
+            "Premixed screenwash suitable for the temperature",
+            "Lave-glace prêt à l’emploi adapté à la température"
+          ]
+        },
+        {
+          "id": "clean-funnel",
+          "text": [
+            "Clean funnel",
+            "Entonnoir propre"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Switch off and let the engine bay cool. Match the windscreen symbol to the correct reservoir. Check separately for optional headlamp washers.",
-          "Coupez le contact et laissez refroidir le compartiment moteur. Identifiez le réservoir au pictogramme du pare-brise. Repérez séparément les éventuels lave-phares."
-        ],
-        [
-          "Mix concentrate outside the car to the supplier’s dilution or use ready-mixed fluid. Keep it away from ignition sources.",
-          "Diluez le concentré hors du véhicule selon la notice ou utilisez du liquide prêt à l’emploi. Éloignez-le de toute source d’inflammation."
-        ],
-        [
-          "Fill the appropriate reservoir without spilling. Close the lid and remove the funnel before closing the bonnet.",
-          "Remplissez le réservoir concerné sans déborder. Refermez le bouchon et retirez l’entonnoir avant de fermer le capot."
-        ],
-        [
-          "With the bonnet closed, briefly test the front and rear sprays. Stop if a pump runs dry or fluid leaks below the car.",
-          "Capot fermé, essayez brièvement les jets avant et arrière. Arrêtez si une pompe tourne à sec ou si du liquide fuit sous la voiture."
-        ]
-      ],
-      "stepParts": [
-        "washer",
-        "washer",
-        "washer",
-        "washer-jet"
+        {
+          "id": "0",
+          "part": "washer",
+          "text": [
+            "Switch off and let the engine bay cool. Match the windscreen symbol to the correct reservoir. Check separately for optional headlamp washers.",
+            "Coupez le contact et laissez refroidir le compartiment moteur. Identifiez le réservoir au pictogramme du pare-brise. Repérez séparément les éventuels lave-phares."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "washer",
+          "text": [
+            "Mix concentrate outside the car to the supplier’s dilution or use ready-mixed fluid. Keep it away from ignition sources.",
+            "Diluez le concentré hors du véhicule selon la notice ou utilisez du liquide prêt à l’emploi. Éloignez-le de toute source d’inflammation."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "washer",
+          "text": [
+            "Fill the appropriate reservoir without spilling. Close the lid and remove the funnel before closing the bonnet.",
+            "Remplissez le réservoir concerné sans déborder. Refermez le bouchon et retirez l’entonnoir avant de fermer le capot."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "washer-jet",
+          "text": [
+            "With the bonnet closed, briefly test the front and rear sprays. Stop if a pump runs dry or fluid leaks below the car.",
+            "Capot fermé, essayez brièvement les jets avant et arrière. Arrêtez si une pompe tourne à sec ou si du liquide fuit sous la voiture."
+          ]
+        }
       ],
       "tutorials": [
         "engine-map"
@@ -1130,34 +1444,47 @@
       "src": "r50-handbook-05-113",
       "conf": "official",
       "tools": [
-        [
-          "Inspection lamp",
-          "Lampe d’inspection"
-        ]
+        {
+          "id": "inspection-lamp",
+          "text": [
+            "Inspection lamp",
+            "Lampe d’inspection"
+          ]
+        }
       ],
       "steps": [
-        [
-          "If the brake light stays on with the handbrake released, stop safely and immobilise the car. A longer pedal travel makes this especially urgent.",
-          "Si le voyant de frein reste allumé frein à main desserré, arrêtez-vous en sécurité et immobilisez la voiture. Une course de pédale allongée rend la situation particulièrement urgente."
-        ],
-        [
-          "With the car level and engine off, locate the brake reservoir. Inspect the level from outside and note any staining. Leave the cap closed.",
-          "Voiture à plat et moteur arrêté, repérez le réservoir de frein. Lisez le niveau de l’extérieur et notez toute trace. Laissez le bouchon fermé."
-        ],
-        [
-          "Note any wet patch visible by a wheel without getting underneath. A normal-looking reservoir does not exclude a brake fault.",
-          "Relevez toute trace humide visible près des roues sans passer sous la voiture. Un niveau apparemment normal n’exclut pas une panne de freinage."
-        ],
-        [
-          "Report the warning, pedal travel and level to a brake specialist. Arrange recovery if the warning persists or fluid is low. Topping up alone cannot establish the cause.",
-          "Indiquez le voyant, la course de pédale et le niveau à un spécialiste du freinage. Faites remorquer la voiture si l’alerte persiste ou si le niveau est bas. Un appoint seul ne permet pas d’identifier la cause."
-        ]
-      ],
-      "stepParts": [
-        "brakes",
-        "brake-fluid",
-        "brake-hose",
-        "brake-pedal"
+        {
+          "id": "0",
+          "part": "brakes",
+          "text": [
+            "If the brake light stays on with the handbrake released, stop safely and immobilise the car. A longer pedal travel makes this especially urgent.",
+            "Si le voyant de frein reste allumé frein à main desserré, arrêtez-vous en sécurité et immobilisez la voiture. Une course de pédale allongée rend la situation particulièrement urgente."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "brake-fluid",
+          "text": [
+            "With the car level and engine off, locate the brake reservoir. Inspect the level from outside and note any staining. Leave the cap closed.",
+            "Voiture à plat et moteur arrêté, repérez le réservoir de frein. Lisez le niveau de l’extérieur et notez toute trace. Laissez le bouchon fermé."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "brake-hose",
+          "text": [
+            "Note any wet patch visible by a wheel without getting underneath. A normal-looking reservoir does not exclude a brake fault.",
+            "Relevez toute trace humide visible près des roues sans passer sous la voiture. Un niveau apparemment normal n’exclut pas une panne de freinage."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "brake-pedal",
+          "text": [
+            "Report the warning, pedal travel and level to a brake specialist. Arrange recovery if the warning persists or fluid is low. Topping up alone cannot establish the cause.",
+            "Indiquez le voyant, la course de pédale et le niveau à un spécialiste du freinage. Faites remorquer la voiture si l’alerte persiste ou si le niveau est bas. Un appoint seul ne permet pas d’identifier la cause."
+          ]
+        }
       ],
       "tutorials": [
         "engine-map"
@@ -1173,34 +1500,47 @@
       "src": "r50-handbook-05-99",
       "conf": "official",
       "tools": [
-        [
-          "Tyre gauge and inflator",
-          "Manomètre et gonfleur"
-        ]
+        {
+          "id": "tyre-gauge-and-inflator",
+          "text": [
+            "Tyre gauge and inflator",
+            "Manomètre et gonfleur"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Before driving, or after at least 2 hours parked, read the tyre sizes. Check each axle against the label in the driver’s door opening.",
-          "Avant de rouler ou après au moins 2 heures de stationnement, relevez les dimensions. Vérifiez chaque essieu sur l’étiquette de l’encadrement de porte conducteur."
-        ],
-        [
-          "Measure each tyre with the same gauge. Match the units on the label. Adjust to the listed pressure for each axle and recheck.",
-          "Mesurez chaque pneu avec le même manomètre. Utilisez les unités de l’étiquette. Ajustez à la pression de chaque essieu puis vérifiez de nouveau."
-        ],
-        [
-          "If fitted, check the compact spare at its valve extension behind the bumper using its own pressure specification. Refit all valve caps.",
-          "Si elle est présente, contrôlez la roue galette par sa rallonge de valve derrière le pare-chocs en suivant sa pression propre. Remettez tous les bouchons de valve."
-        ],
-        [
-          "After correcting a road tyre, initialise the flat tyre monitor. Investigate recurring losses before another journey.",
-          "Après correction sur une roue de route, réinitialisez la surveillance des pneus. Recherchez la cause d’une baisse répétée avant un nouveau trajet."
-        ]
-      ],
-      "stepParts": [
-        "tyre",
-        "tyre-valve",
-        "spare-wheel",
-        "instrument"
+        {
+          "id": "0",
+          "part": "tyre",
+          "text": [
+            "Before driving, or after at least 2 hours parked, read the tyre sizes. Check each axle against the label in the driver’s door opening.",
+            "Avant de rouler ou après au moins 2 heures de stationnement, relevez les dimensions. Vérifiez chaque essieu sur l’étiquette de l’encadrement de porte conducteur."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "tyre-valve",
+          "text": [
+            "Measure each tyre with the same gauge. Match the units on the label. Adjust to the listed pressure for each axle and recheck.",
+            "Mesurez chaque pneu avec le même manomètre. Utilisez les unités de l’étiquette. Ajustez à la pression de chaque essieu puis vérifiez de nouveau."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "spare-wheel",
+          "text": [
+            "If fitted, check the compact spare at its valve extension behind the bumper using its own pressure specification. Refit all valve caps.",
+            "Si elle est présente, contrôlez la roue galette par sa rallonge de valve derrière le pare-chocs en suivant sa pression propre. Remettez tous les bouchons de valve."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "instrument",
+          "text": [
+            "After correcting a road tyre, initialise the flat tyre monitor. Investigate recurring losses before another journey.",
+            "Après correction sur une roue de route, réinitialisez la surveillance des pneus. Recherchez la cause d’une baisse répétée avant un nouveau trajet."
+          ]
+        }
       ],
       "tutorials": [
         "tyre-chart"
@@ -1219,34 +1559,47 @@
         "r50-handbook-05-74"
       ],
       "tools": [
-        [
-          "Tyre pressure gauge",
-          "Manomètre pour pneus"
-        ]
+        {
+          "id": "tyre-pressure-gauge",
+          "text": [
+            "Tyre pressure gauge",
+            "Manomètre pour pneus"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Confirm all road tyres are sound and set to their correct cold pressures first. Never reset a warning to hide pressure loss.",
-          "Vérifiez d’abord l’état et les pressions à froid de tous les pneus. Ne réinitialisez jamais le système pour masquer une perte de pression."
-        ],
-        [
-          "Use this procedure only for the button-operated monitor. Wait until snow chains or a space-saver have been removed.",
-          "Suivez cette méthode uniquement pour le système à bouton. Attendez d’avoir retiré les chaînes ou la roue galette."
-        ],
-        [
-          "Start the engine outdoors and stay stationary. Hold the tyre monitor button until the instrument lamp comes on briefly. Release the button.",
-          "Démarrez à l’extérieur et restez à l’arrêt. Maintenez le bouton de surveillance jusqu’à l’allumage bref du témoin au tableau de bord. Relâchez le bouton."
-        ],
-        [
-          "Drive normally for the learning period. The system compares wheel speeds and cannot replace gauge checks. Stop safely and recheck if a warning returns.",
-          "Roulez normalement pendant l’apprentissage. Le système compare les vitesses des roues et ne remplace pas le manomètre. Si l’alerte revient, arrêtez-vous en sécurité et contrôlez de nouveau."
-        ]
-      ],
-      "stepParts": [
-        "tyre",
-        "wheels",
-        "instrument",
-        "wheels"
+        {
+          "id": "0",
+          "part": "tyre",
+          "text": [
+            "Confirm all road tyres are sound and set to their correct cold pressures first. Never reset a warning to hide pressure loss.",
+            "Vérifiez d’abord l’état et les pressions à froid de tous les pneus. Ne réinitialisez jamais le système pour masquer une perte de pression."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "wheels",
+          "text": [
+            "Use this procedure only for the button-operated monitor. Wait until snow chains or a space-saver have been removed.",
+            "Suivez cette méthode uniquement pour le système à bouton. Attendez d’avoir retiré les chaînes ou la roue galette."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "instrument",
+          "text": [
+            "Start the engine outdoors and stay stationary. Hold the tyre monitor button until the instrument lamp comes on briefly. Release the button.",
+            "Démarrez à l’extérieur et restez à l’arrêt. Maintenez le bouton de surveillance jusqu’à l’allumage bref du témoin au tableau de bord. Relâchez le bouton."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "wheels",
+          "text": [
+            "Drive normally for the learning period. The system compares wheel speeds and cannot replace gauge checks. Stop safely and recheck if a warning returns.",
+            "Roulez normalement pendant l’apprentissage. Le système compare les vitesses des roues et ne remplace pas le manomètre. Si l’alerte revient, arrêtez-vous en sécurité et contrôlez de nouveau."
+          ]
+        }
       ],
       "tutorials": [
         "tyre-chart"
@@ -1262,34 +1615,47 @@
       "src": "r50-ehpas",
       "conf": "official",
       "tools": [
-        [
-          "VIN and vehicle records",
-          "VIN et dossier du véhicule"
-        ]
+        {
+          "id": "vin-and-vehicle-records",
+          "text": [
+            "VIN and vehicle records",
+            "VIN et dossier du véhicule"
+          ]
+        }
       ],
       "steps": [
-        [
-          "If effort suddenly increases, bring the car to a safe stop. Arrange recovery if assistance is unreliable. Record when the fault appears and whether it returns.",
-          "Si la direction durcit brusquement, arrêtez-vous en sécurité. Faites remorquer la voiture si l’assistance est instable. Notez les circonstances et la fréquence du défaut."
-        ],
-        [
-          "For US cars, campaign 15V-660 includes certain R50s built from 12 September 2001 through 9 February 2005. A matching build date alone does not establish eligibility.",
-          "Aux États-Unis, la campagne 15V-660 vise certaines R50 produites du 12 septembre 2001 au 9 février 2005. La date seule ne confirme pas la prise en charge."
-        ],
-        [
-          "Ask MINI to check the VIN for open and completed steering campaigns in the car’s market. Compare the result with repair invoices before buying a pump.",
-          "Demandez à MINI les campagnes de direction ouvertes et effectuées pour ce VIN dans le pays concerné. Comparez la réponse aux factures avant d’acheter une pompe."
-        ],
-        [
-          "Have the workshop check the electrohydraulic pump, its cooling fan and harness together. Keep the repair report and confirm assistance is reliable before driving again.",
-          "Faites examiner ensemble la pompe électrohydraulique, son ventilateur et le faisceau. Conservez le compte rendu et faites confirmer le bon fonctionnement avant de reprendre la route."
-        ]
-      ],
-      "stepParts": [
-        "handwheel",
-        "steering-pump",
-        "steering",
-        "steering-pump"
+        {
+          "id": "0",
+          "part": "handwheel",
+          "text": [
+            "If effort suddenly increases, bring the car to a safe stop. Arrange recovery if assistance is unreliable. Record when the fault appears and whether it returns.",
+            "Si la direction durcit brusquement, arrêtez-vous en sécurité. Faites remorquer la voiture si l’assistance est instable. Notez les circonstances et la fréquence du défaut."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "steering-pump",
+          "text": [
+            "For US cars, campaign 15V-660 includes certain R50s built from 12 September 2001 through 9 February 2005. A matching build date alone does not establish eligibility.",
+            "Aux États-Unis, la campagne 15V-660 vise certaines R50 produites du 12 septembre 2001 au 9 février 2005. La date seule ne confirme pas la prise en charge."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "steering",
+          "text": [
+            "Ask MINI to check the VIN for open and completed steering campaigns in the car’s market. Compare the result with repair invoices before buying a pump.",
+            "Demandez à MINI les campagnes de direction ouvertes et effectuées pour ce VIN dans le pays concerné. Comparez la réponse aux factures avant d’acheter une pompe."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "steering-pump",
+          "text": [
+            "Have the workshop check the electrohydraulic pump, its cooling fan and harness together. Keep the repair report and confirm assistance is reliable before driving again.",
+            "Faites examiner ensemble la pompe électrohydraulique, son ventilateur et le faisceau. Conservez le compte rendu et faites confirmer le bon fonctionnement avant de reprendre la route."
+          ]
+        }
       ],
       "tutorials": [
         "film-steering-pump"
@@ -1308,47 +1674,69 @@
         "r50-workshop-477"
       ],
       "tools": [
-        [
-          "EMS2000 diagnostic reader",
-          "Lecteur de diagnostic pour EMS2000"
-        ],
-        [
-          "MINI 11-7-030 oxygen sensor tool and torque wrench",
-          "Outil pour sonde MINI 11-7-030 et clé dynamométrique"
-        ],
-        [
-          "Correct sensor and safe workshop lift if needed",
-          "Sonde adaptée et pont d’atelier si nécessaire"
-        ]
+        {
+          "id": "ems2000-diagnostic-reader",
+          "text": [
+            "EMS2000 diagnostic reader",
+            "Lecteur de diagnostic pour EMS2000"
+          ]
+        },
+        {
+          "id": "mini-11-7-030-oxygen-sensor-tool-and-torque-wrench",
+          "text": [
+            "MINI 11-7-030 oxygen sensor tool and torque wrench",
+            "Outil pour sonde MINI 11-7-030 et clé dynamométrique"
+          ]
+        },
+        {
+          "id": "correct-sensor-and-safe-workshop-lift-if-needed",
+          "text": [
+            "Correct sensor and safe workshop lift if needed",
+            "Sonde adaptée et pont d’atelier si nécessaire"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Workshop job. Save the fault report. Test the circuit first and identify which sensor failed, upstream or downstream of the catalyst. Check the replacement plug and cable length.",
-          "Travail en atelier. Enregistrez les défauts. Contrôlez d’abord le circuit et identifiez la sonde en cause, avant ou après le catalyseur. Comparez la prise et la longueur du fil."
-        ],
-        [
-          "Turn off, cool the exhaust completely and use a workshop lift if access underneath is needed. Remove the relevant heat shield and photograph the cable route.",
-          "Coupez le contact, laissez refroidir complètement l’échappement et utilisez un pont si l’accès par dessous est nécessaire. Déposez l’écran thermique concerné et photographiez le câblage."
-        ],
-        [
-          "Unclip and unplug the identified sensor before turning it. Use the slotted tool to remove it without winding up the harness. Stop if the thread binds.",
-          "Déclipsez et débranchez la sonde repérée avant de la tourner. Extrayez-la avec l’outil fendu sans vriller le faisceau. Arrêtez si le filetage résiste."
-        ],
-        [
-          "Keep the sensing tip clean and dry. Leave a factory-coated thread as supplied. Start by hand, then tighten the specified M18 × 1.5 sensor to 39 Nm with the correct tool.",
-          "Gardez la pointe propre et sèche. Laissez le filetage prétraité tel quel. Engagez à la main puis serrez la sonde M18 × 1,5 prescrite à 39 Nm avec l’outil adapté."
-        ],
-        [
-          "Restore the cable clips, connection and heat shield. Check for clearance and leaks. Confirm the repair with a fresh scan after testing outdoors.",
-          "Remontez les agrafes, le connecteur et l’écran thermique. Vérifiez les dégagements et l’étanchéité. Confirmez la réparation par une nouvelle lecture après essai à l’extérieur."
-        ]
-      ],
-      "stepParts": [
-        "catalyst",
-        "manifold",
-        "oxygen-sensor",
-        "oxygen-sensor",
-        "exhaust"
+        {
+          "id": "0",
+          "part": "catalyst",
+          "text": [
+            "Workshop job. Save the fault report. Test the circuit first and identify which sensor failed, upstream or downstream of the catalyst. Check the replacement plug and cable length.",
+            "Travail en atelier. Enregistrez les défauts. Contrôlez d’abord le circuit et identifiez la sonde en cause, avant ou après le catalyseur. Comparez la prise et la longueur du fil."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "manifold",
+          "text": [
+            "Turn off, cool the exhaust completely and use a workshop lift if access underneath is needed. Remove the relevant heat shield and photograph the cable route.",
+            "Coupez le contact, laissez refroidir complètement l’échappement et utilisez un pont si l’accès par dessous est nécessaire. Déposez l’écran thermique concerné et photographiez le câblage."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "oxygen-sensor",
+          "text": [
+            "Unclip and unplug the identified sensor before turning it. Use the slotted tool to remove it without winding up the harness. Stop if the thread binds.",
+            "Déclipsez et débranchez la sonde repérée avant de la tourner. Extrayez-la avec l’outil fendu sans vriller le faisceau. Arrêtez si le filetage résiste."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "oxygen-sensor",
+          "text": [
+            "Keep the sensing tip clean and dry. Leave a factory-coated thread as supplied. Start by hand, then tighten the specified M18 × 1.5 sensor to 39 Nm with the correct tool.",
+            "Gardez la pointe propre et sèche. Laissez le filetage prétraité tel quel. Engagez à la main puis serrez la sonde M18 × 1,5 prescrite à 39 Nm avec l’outil adapté."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "exhaust",
+          "text": [
+            "Restore the cable clips, connection and heat shield. Check for clearance and leaks. Confirm the repair with a fresh scan after testing outdoors.",
+            "Remontez les agrafes, le connecteur et l’écran thermique. Vérifiez les dégagements et l’étanchéité. Confirmez la réparation par une nouvelle lecture après essai à l’extérieur."
+          ]
+        }
       ],
       "tutorials": []
     },
@@ -1362,47 +1750,69 @@
       "src": "r50-workshop-265-0",
       "conf": "community",
       "tools": [
-        [
-          "MINI 11-8-390 lever and 11-8-280 locking pin",
-          "Levier MINI 11-8-390 et pige 11-8-280"
-        ],
-        [
-          "Workshop lift and correct belt",
-          "Pont d’atelier et courroie adaptée"
-        ],
-        [
-          "Eye protection",
-          "Lunettes de protection"
-        ]
+        {
+          "id": "mini-11-8-390-lever-and-11-8-280-locking-pin",
+          "text": [
+            "MINI 11-8-390 lever and 11-8-280 locking pin",
+            "Levier MINI 11-8-390 et pige 11-8-280"
+          ]
+        },
+        {
+          "id": "workshop-lift-and-correct-belt",
+          "text": [
+            "Workshop lift and correct belt",
+            "Pont d’atelier et courroie adaptée"
+          ]
+        },
+        {
+          "id": "eye-protection",
+          "text": [
+            "Eye protection",
+            "Lunettes de protection"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Workshop job. Check W10 routing and replacement belt against the installed drive. Let the engine cool, remove the key and secure the vehicle on a lift.",
-          "Travail en atelier. Comparez le cheminement W10 et la courroie neuve au montage présent. Laissez refroidir, retirez la clé et immobilisez le véhicule sur un pont."
-        ],
-        [
-          "Have the tank vent valve and undertray removed using the matching access procedure first. Photograph the belt path around all pulleys.",
-          "Faites déposer au préalable la vanne de ventilation du réservoir et le carénage inférieur selon la procédure adaptée. Photographiez le passage sur toutes les poulies."
-        ],
-        [
-          "Keep fingers out of pinch points. Take the spring force on lever 11-8-390 and insert pin 11-8-280 fully. Never rely on a partly engaged pin.",
-          "Écartez les doigts des points de pincement. Retenez le ressort avec le levier 11-8-390 et engagez la pige 11-8-280 à fond. Ne comptez jamais sur une pige partiellement engagée."
-        ],
-        [
-          "Lift off the slack belt. Correct any oil or coolant leak first. Follow the recorded route and check every rib sits in its own groove on each ribbed pulley.",
-          "Retirez la courroie détendue. Remédiez d’abord à toute fuite d’huile ou de liquide de refroidissement. Suivez le trajet relevé et vérifiez chaque nervure sur toutes les poulies striées."
-        ],
-        [
-          "Hold the tensioner with the lever, withdraw the pin and release the load slowly. Recheck seating from both sides. Restore the valve and undertray before testing.",
-          "Retenez le tendeur au levier, retirez la pige et relâchez lentement. Vérifiez l’assise des deux côtés. Reposez la vanne et le carénage avant l’essai."
-        ]
-      ],
-      "stepParts": [
-        "belt",
-        "engine",
-        "idler",
-        "alternator",
-        "pulley"
+        {
+          "id": "0",
+          "part": "belt",
+          "text": [
+            "Workshop job. Check W10 routing and replacement belt against the installed drive. Let the engine cool, remove the key and secure the vehicle on a lift.",
+            "Travail en atelier. Comparez le cheminement W10 et la courroie neuve au montage présent. Laissez refroidir, retirez la clé et immobilisez le véhicule sur un pont."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "engine",
+          "text": [
+            "Have the tank vent valve and undertray removed using the matching access procedure first. Photograph the belt path around all pulleys.",
+            "Faites déposer au préalable la vanne de ventilation du réservoir et le carénage inférieur selon la procédure adaptée. Photographiez le passage sur toutes les poulies."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "idler",
+          "text": [
+            "Keep fingers out of pinch points. Take the spring force on lever 11-8-390 and insert pin 11-8-280 fully. Never rely on a partly engaged pin.",
+            "Écartez les doigts des points de pincement. Retenez le ressort avec le levier 11-8-390 et engagez la pige 11-8-280 à fond. Ne comptez jamais sur une pige partiellement engagée."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "alternator",
+          "text": [
+            "Lift off the slack belt. Correct any oil or coolant leak first. Follow the recorded route and check every rib sits in its own groove on each ribbed pulley.",
+            "Retirez la courroie détendue. Remédiez d’abord à toute fuite d’huile ou de liquide de refroidissement. Suivez le trajet relevé et vérifiez chaque nervure sur toutes les poulies striées."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "pulley",
+          "text": [
+            "Hold the tensioner with the lever, withdraw the pin and release the load slowly. Recheck seating from both sides. Restore the valve and undertray before testing.",
+            "Retenez le tendeur au levier, retirez la pige et relâchez lentement. Vérifiez l’assise des deux côtés. Reposez la vanne et le carénage avant l’essai."
+          ]
+        }
       ],
       "tutorials": [
         "film-alternator"
@@ -1425,52 +1835,77 @@
         "r50-workshop-1703"
       ],
       "tools": [
-        [
-          "Workshop lift and coolant collection tray",
-          "Pont d’atelier et bac de récupération"
-        ],
-        [
-          "Sockets, torque wrench and hose clip tool",
-          "Douilles, clé dynamométrique et pince à colliers"
-        ],
-        [
-          "New thermostat, seal and approved coolant",
-          "Thermostat neuf, joint neuf et liquide homologué"
-        ]
+        {
+          "id": "workshop-lift-and-coolant-collection-tray",
+          "text": [
+            "Workshop lift and coolant collection tray",
+            "Pont d’atelier et bac de récupération"
+          ]
+        },
+        {
+          "id": "sockets-torque-wrench-and-hose-clip-tool",
+          "text": [
+            "Sockets, torque wrench and hose clip tool",
+            "Douilles, clé dynamométrique et pince à colliers"
+          ]
+        },
+        {
+          "id": "new-thermostat-seal-and-approved-coolant",
+          "text": [
+            "New thermostat, seal and approved coolant",
+            "Thermostat neuf, joint neuf et liquide homologué"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Workshop job. Have the correct filling and bleeding procedure and thermostat orientation diagram ready. Only begin with the engine fully cold and ignition off.",
-          "Travail en atelier. Préparez la procédure de remplissage et de purge adaptée ainsi que le schéma de montage du thermostat. Travaillez moteur entièrement froid et contact coupé."
-        ],
-        [
-          "Collect the coolant until the level is below the housing. Do not reuse drained coolant. Remove the complete airbox and follow the battery isolation and tray removal instructions.",
-          "Recueillez le liquide jusqu’à ce que le niveau soit sous le boîtier. Ne réutilisez pas le liquide vidangé. Déposez le boîtier de filtre à air puis suivez la procédure de déconnexion et de dépose du bac de batterie."
-        ],
-        [
-          "Label and disconnect the housing hoses. Release the bolts and lift the housing carefully. Record the bleed pin and seal tab positions before separating the parts.",
-          "Repérez et débranchez les durites du boîtier. Dévissez et soulevez délicatement le boîtier. Relevez la position du purgeur et des ergots du joint avant de séparer les pièces."
-        ],
-        [
-          "Clean the sealing faces, inspect the housing for cracks and locate the new seal on its tabs. Match the bleed pin to the diagram. Tighten the specified housing bolts evenly to 12 Nm.",
-          "Nettoyez les portées, cherchez des fissures et positionnez le joint neuf sur ses ergots. Alignez le purgeur selon le schéma. Serrez uniformément les vis de boîtier prescrites à 12 Nm."
-        ],
-        [
-          "Restore the hose clips, battery tray, battery and airbox. Confirm wiring is secured and no hose rubs on an edge.",
-          "Remontez les colliers, le bac de batterie, la batterie et le boîtier de filtre à air. Vérifiez les fixations du faisceau et l’absence de frottement des durites."
-        ],
-        [
-          "Complete the W10 refill, bleed and pressure checks before use. Verify temperature behaviour in the workshop, then check the level again after full cooling.",
-          "Effectuez le remplissage, la purge et le contrôle de pression du W10 avant usage. Surveillez la température en atelier puis vérifiez le niveau après refroidissement complet."
-        ]
-      ],
-      "stepParts": [
-        "thermostat",
-        "cooling",
-        "hoses",
-        "thermostat-seal",
-        "battery",
-        "cooling"
+        {
+          "id": "0",
+          "part": "thermostat",
+          "text": [
+            "Workshop job. Have the correct filling and bleeding procedure and thermostat orientation diagram ready. Only begin with the engine fully cold and ignition off.",
+            "Travail en atelier. Préparez la procédure de remplissage et de purge adaptée ainsi que le schéma de montage du thermostat. Travaillez moteur entièrement froid et contact coupé."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "cooling",
+          "text": [
+            "Collect the coolant until the level is below the housing. Do not reuse drained coolant. Remove the complete airbox and follow the battery isolation and tray removal instructions.",
+            "Recueillez le liquide jusqu’à ce que le niveau soit sous le boîtier. Ne réutilisez pas le liquide vidangé. Déposez le boîtier de filtre à air puis suivez la procédure de déconnexion et de dépose du bac de batterie."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "hoses",
+          "text": [
+            "Label and disconnect the housing hoses. Release the bolts and lift the housing carefully. Record the bleed pin and seal tab positions before separating the parts.",
+            "Repérez et débranchez les durites du boîtier. Dévissez et soulevez délicatement le boîtier. Relevez la position du purgeur et des ergots du joint avant de séparer les pièces."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "thermostat-seal",
+          "text": [
+            "Clean the sealing faces, inspect the housing for cracks and locate the new seal on its tabs. Match the bleed pin to the diagram. Tighten the specified housing bolts evenly to 12 Nm.",
+            "Nettoyez les portées, cherchez des fissures et positionnez le joint neuf sur ses ergots. Alignez le purgeur selon le schéma. Serrez uniformément les vis de boîtier prescrites à 12 Nm."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "battery",
+          "text": [
+            "Restore the hose clips, battery tray, battery and airbox. Confirm wiring is secured and no hose rubs on an edge.",
+            "Remontez les colliers, le bac de batterie, la batterie et le boîtier de filtre à air. Vérifiez les fixations du faisceau et l’absence de frottement des durites."
+          ]
+        },
+        {
+          "id": "5",
+          "part": "cooling",
+          "text": [
+            "Complete the W10 refill, bleed and pressure checks before use. Verify temperature behaviour in the workshop, then check the level again after full cooling.",
+            "Effectuez le remplissage, la purge et le contrôle de pression du W10 avant usage. Surveillez la température en atelier puis vérifiez le niveau après refroidissement complet."
+          ]
+        }
       ],
       "tutorials": [
         "engine-map"
@@ -1490,57 +1925,85 @@
         "r50-handbook-05-130"
       ],
       "tools": [
-        [
-          "Workshop lift and caliper support",
-          "Pont d’atelier et crochet de suspension d’étrier"
-        ],
-        [
-          "7 mm hex tool, torque wrench and micrometer",
-          "Embout six pans de 7 mm, clé dynamométrique et micromètre"
-        ],
-        [
-          "Piston tool 34-1-050 and correct axle set",
-          "Outil de piston 34-1-050 et jeu de plaquettes adapté"
-        ]
+        {
+          "id": "workshop-lift-and-caliper-support",
+          "text": [
+            "Workshop lift and caliper support",
+            "Pont d’atelier et crochet de suspension d’étrier"
+          ]
+        },
+        {
+          "id": "7-mm-hex-tool-torque-wrench-and-micrometer",
+          "text": [
+            "7 mm hex tool, torque wrench and micrometer",
+            "Embout six pans de 7 mm, clé dynamométrique et micromètre"
+          ]
+        },
+        {
+          "id": "piston-tool-34-1-050-and-correct-axle-set",
+          "text": [
+            "Piston tool 34-1-050 and correct axle set",
+            "Outil de piston 34-1-050 et jeu de plaquettes adapté"
+          ]
+        }
       ],
       "steps": [
-        [
-          "For a trained brake technician with the matching standard calipers. Confirm disc limits, wear sensor fitment and the wheel procedure before starting. Stop for any different brake kit.",
-          "Pour un professionnel du freinage disposant des étriers standard correspondants. Confirmez les limites des disques, le témoin d’usure et la procédure de roue. Arrêtez si le montage diffère."
-        ],
-        [
-          "Secure the car on a workshop lift and remove both front wheels. Measure both discs against the specified minimum. Resolve any uneven wear, damage or leaks first.",
-          "Immobilisez la voiture sur un pont et déposez les deux roues avant. Comparez l’épaisseur des deux disques au minimum prescrit. Traitez d’abord toute usure irrégulière, détérioration ou fuite."
-        ],
-        [
-          "Release any wear lead as specified. Control the retaining spring as you remove it. Take off the guide caps, undo the guide pins and support the caliper independently of its hose.",
-          "Libérez le fil du témoin éventuel selon la procédure. Retenez le ressort pendant sa dépose. Enlevez les caches, dévissez les colonnettes puis suspendez l’étrier sans tirer sur le flexible."
-        ],
-        [
-          "Monitor the reservoir to prevent overflow while retracting the piston with the correct tool. Remove the outer pad and free the inner pad spring from the piston. Check the dust boot.",
-          "Surveillez le réservoir pour éviter tout débordement en repoussant le piston avec l’outil adapté. Retirez la plaquette extérieure et dégagez le ressort intérieur du piston. Contrôlez le soufflet."
-        ],
-        [
-          "Clean the contact points and apply the specified anti-squeal treatment only where shown in the workshop diagram. Keep friction faces, boot, backing plates and guide pins free of lubricant.",
-          "Nettoyez les appuis et appliquez le produit antibruit uniquement aux endroits du schéma d’atelier. Gardez les surfaces de friction, le soufflet, les dos de plaquettes et les colonnettes sans lubrifiant."
-        ],
-        [
-          "Seat the inner spring and outer pad. Refit the caliper with sound, clean guide pins. The specified 7 mm front guides take 30–35 Nm. Restore caps, spring and wear lead. Repeat opposite.",
-          "Engagez le ressort intérieur et la plaquette extérieure. Reposez l’étrier avec des colonnettes propres et intactes. Serrez les guides avant de 7 mm indiqués à 30–35 Nm. Remontez caches, ressort et témoin. Répétez de l’autre côté."
-        ],
-        [
-          "Refit the wheels with the correct bolt torque. With the car stationary, press the pedal several times until firm. Check fluid level and leaks. Require a workshop brake test before release.",
-          "Reposez les roues au couple adapté. À l’arrêt, appuyez plusieurs fois sur la pédale jusqu’à ce qu’elle soit ferme. Contrôlez le niveau et l’étanchéité. Exigez un essai de freinage en atelier avant remise en service."
-        ]
-      ],
-      "stepParts": [
-        "brakes",
-        "wheels",
-        "caliper",
-        "brake-fluid",
-        "brake-pad",
-        "caliper",
-        "wheel-bolt"
+        {
+          "id": "0",
+          "part": "brakes",
+          "text": [
+            "For a trained brake technician with the matching standard calipers. Confirm disc limits, wear sensor fitment and the wheel procedure before starting. Stop for any different brake kit.",
+            "Pour un professionnel du freinage disposant des étriers standard correspondants. Confirmez les limites des disques, le témoin d’usure et la procédure de roue. Arrêtez si le montage diffère."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "wheels",
+          "text": [
+            "Secure the car on a workshop lift and remove both front wheels. Measure both discs against the specified minimum. Resolve any uneven wear, damage or leaks first.",
+            "Immobilisez la voiture sur un pont et déposez les deux roues avant. Comparez l’épaisseur des deux disques au minimum prescrit. Traitez d’abord toute usure irrégulière, détérioration ou fuite."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "caliper",
+          "text": [
+            "Release any wear lead as specified. Control the retaining spring as you remove it. Take off the guide caps, undo the guide pins and support the caliper independently of its hose.",
+            "Libérez le fil du témoin éventuel selon la procédure. Retenez le ressort pendant sa dépose. Enlevez les caches, dévissez les colonnettes puis suspendez l’étrier sans tirer sur le flexible."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "brake-fluid",
+          "text": [
+            "Monitor the reservoir to prevent overflow while retracting the piston with the correct tool. Remove the outer pad and free the inner pad spring from the piston. Check the dust boot.",
+            "Surveillez le réservoir pour éviter tout débordement en repoussant le piston avec l’outil adapté. Retirez la plaquette extérieure et dégagez le ressort intérieur du piston. Contrôlez le soufflet."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "brake-pad",
+          "text": [
+            "Clean the contact points and apply the specified anti-squeal treatment only where shown in the workshop diagram. Keep friction faces, boot, backing plates and guide pins free of lubricant.",
+            "Nettoyez les appuis et appliquez le produit antibruit uniquement aux endroits du schéma d’atelier. Gardez les surfaces de friction, le soufflet, les dos de plaquettes et les colonnettes sans lubrifiant."
+          ]
+        },
+        {
+          "id": "5",
+          "part": "caliper",
+          "text": [
+            "Seat the inner spring and outer pad. Refit the caliper with sound, clean guide pins. The specified 7 mm front guides take 30–35 Nm. Restore caps, spring and wear lead. Repeat opposite.",
+            "Engagez le ressort intérieur et la plaquette extérieure. Reposez l’étrier avec des colonnettes propres et intactes. Serrez les guides avant de 7 mm indiqués à 30–35 Nm. Remontez caches, ressort et témoin. Répétez de l’autre côté."
+          ]
+        },
+        {
+          "id": "6",
+          "part": "wheel-bolt",
+          "text": [
+            "Refit the wheels with the correct bolt torque. With the car stationary, press the pedal several times until firm. Check fluid level and leaks. Require a workshop brake test before release.",
+            "Reposez les roues au couple adapté. À l’arrêt, appuyez plusieurs fois sur la pédale jusqu’à ce qu’elle soit ferme. Contrôlez le niveau et l’étanchéité. Exigez un essai de freinage en atelier avant remise en service."
+          ]
+        }
       ],
       "tutorials": []
     },
@@ -1558,43 +2021,62 @@
         "r50-handbook-05-124"
       ],
       "tools": [
-        [
-          "Matching halogen bulb",
-          "Ampoule halogène adaptée"
-        ],
-        [
-          "Protective glasses and gloves",
-          "Lunettes et gants de protection"
-        ]
+        {
+          "id": "matching-halogen-bulb",
+          "text": [
+            "Matching halogen bulb",
+            "Ampoule halogène adaptée"
+          ]
+        },
+        {
+          "id": "protective-glasses-and-gloves",
+          "text": [
+            "Protective glasses and gloves",
+            "Lunettes et gants de protection"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Confirm a halogen headlamp. Xenon units carry dangerous voltage and require a specialist. Turn the lights and ignition off, let the bulb cool and wear eye protection.",
-          "Confirmez le montage halogène. La haute tension des phares au xénon impose un spécialiste. Coupez l’éclairage et le contact, laissez refroidir et portez des lunettes."
-        ],
-        [
-          "Secure the bonnet open. Identify the affected beam and remove its rear cover. Check which retainer is fitted around the July 2004 changeover.",
-          "Maintenez le capot ouvert en sécurité. Repérez le feu concerné et retirez son cache arrière. Vérifiez la retenue présente autour du changement de juillet 2004."
-        ],
-        [
-          "On the earlier fitting, release and lower the wire catch. On the later one, release the bulb rearwards from the clip. Unplug it by the connector body.",
-          "Sur le premier montage, dégagez et rabattez l’agrafe. Sur le suivant, déclipsez l’ampoule vers l’arrière. Débranchez en tenant le connecteur."
-        ],
-        [
-          "Match the type and wattage. Hold the new bulb by the base and align its locating features before securing it. Restore the connection and weather cover.",
-          "Respectez le type et la puissance. Manipulez le culot et alignez les détrompeurs avant de fixer l’ampoule. Rebranchez et remettez le cache étanche."
-        ],
-        [
-          "Close the bonnet, check the beam and compare its pattern with the other side. Have the seating and aim checked if the pattern is distorted.",
-          "Fermez le capot, testez le feu et comparez son faisceau à l’autre côté. Faites contrôler le montage et le réglage si le faisceau est déformé."
-        ]
-      ],
-      "stepParts": [
-        "headlight",
-        "headlight-cover",
-        "headlight-bulb",
-        "headlight-bulb",
-        "lamps"
+        {
+          "id": "0",
+          "part": "headlight",
+          "text": [
+            "Confirm a halogen headlamp. Xenon units carry dangerous voltage and require a specialist. Turn the lights and ignition off, let the bulb cool and wear eye protection.",
+            "Confirmez le montage halogène. La haute tension des phares au xénon impose un spécialiste. Coupez l’éclairage et le contact, laissez refroidir et portez des lunettes."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "headlight-cover",
+          "text": [
+            "Secure the bonnet open. Identify the affected beam and remove its rear cover. Check which retainer is fitted around the July 2004 changeover.",
+            "Maintenez le capot ouvert en sécurité. Repérez le feu concerné et retirez son cache arrière. Vérifiez la retenue présente autour du changement de juillet 2004."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "headlight-bulb",
+          "text": [
+            "On the earlier fitting, release and lower the wire catch. On the later one, release the bulb rearwards from the clip. Unplug it by the connector body.",
+            "Sur le premier montage, dégagez et rabattez l’agrafe. Sur le suivant, déclipsez l’ampoule vers l’arrière. Débranchez en tenant le connecteur."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "headlight-bulb",
+          "text": [
+            "Match the type and wattage. Hold the new bulb by the base and align its locating features before securing it. Restore the connection and weather cover.",
+            "Respectez le type et la puissance. Manipulez le culot et alignez les détrompeurs avant de fixer l’ampoule. Rebranchez et remettez le cache étanche."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "lamps",
+          "text": [
+            "Close the bonnet, check the beam and compare its pattern with the other side. Have the seating and aim checked if the pattern is distorted.",
+            "Fermez le capot, testez le feu et comparez son faisceau à l’autre côté. Faites contrôler le montage et le réglage si le faisceau est déformé."
+          ]
+        }
       ],
       "tutorials": [
         "film-lamp-bulbs"
@@ -1613,34 +2095,47 @@
         "r50-handbook-114"
       ],
       "tools": [
-        [
-          "Correct replacement bulb and gloves",
-          "Ampoule compatible et gants"
-        ]
+        {
+          "id": "correct-replacement-bulb-and-gloves",
+          "text": [
+            "Correct replacement bulb and gloves",
+            "Ampoule compatible et gants"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Identify the failed indicator with the hazard lights. Switch everything off before opening and securing the bonnet.",
-          "Identifiez le clignotant en panne avec les feux de détresse. Éteignez tout avant d’ouvrir et de sécuriser le capot."
-        ],
-        [
-          "Reach through the opening above the bumper lamp. Identify the indicator holder, distinct from the smaller parking lamp holder in the same unit.",
-          "Passez par l’ouverture au-dessus du feu de pare-chocs. Distinguez la douille du clignotant de celle du petit feu de position dans le même bloc."
-        ],
-        [
-          "Press gently and turn the holder anticlockwise. Withdraw it by its base. Compare bulb type and colour before replacing it.",
-          "Appuyez légèrement et tournez la douille dans le sens antihoraire. Sortez-la par sa base. Comparez le type et la couleur de l’ampoule avant de la changer."
-        ],
-        [
-          "Seat the bulb and twist the holder fully home. Close the bonnet and compare the indicators on both sides. Investigate continued rapid flashing.",
-          "Installez l’ampoule et verrouillez la douille. Fermez le capot puis comparez les deux côtés. Si le clignotement reste rapide, recherchez un autre défaut."
-        ]
-      ],
-      "stepParts": [
-        "lamps",
-        "indicator-bulb",
-        "indicator-bulb",
-        "indicator-bulb"
+        {
+          "id": "0",
+          "part": "lamps",
+          "text": [
+            "Identify the failed indicator with the hazard lights. Switch everything off before opening and securing the bonnet.",
+            "Identifiez le clignotant en panne avec les feux de détresse. Éteignez tout avant d’ouvrir et de sécuriser le capot."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "indicator-bulb",
+          "text": [
+            "Reach through the opening above the bumper lamp. Identify the indicator holder, distinct from the smaller parking lamp holder in the same unit.",
+            "Passez par l’ouverture au-dessus du feu de pare-chocs. Distinguez la douille du clignotant de celle du petit feu de position dans le même bloc."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "indicator-bulb",
+          "text": [
+            "Press gently and turn the holder anticlockwise. Withdraw it by its base. Compare bulb type and colour before replacing it.",
+            "Appuyez légèrement et tournez la douille dans le sens antihoraire. Sortez-la par sa base. Comparez le type et la couleur de l’ampoule avant de la changer."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "indicator-bulb",
+          "text": [
+            "Seat the bulb and twist the holder fully home. Close the bonnet and compare the indicators on both sides. Investigate continued rapid flashing.",
+            "Installez l’ampoule et verrouillez la douille. Fermez le capot puis comparez les deux côtés. Si le clignotement reste rapide, recherchez un autre défaut."
+          ]
+        }
       ],
       "tutorials": [
         "film-lamp-bulbs"
@@ -1656,38 +2151,54 @@
       "src": "r50-workshop-3848",
       "conf": "community",
       "tools": [
-        [
-          "Eye protection, gloves and trim tools",
-          "Lunettes, gants et outils de garniture"
-        ],
-        [
-          "Matching halogen bulb",
-          "Ampoule halogène adaptée"
-        ]
+        {
+          "id": "eye-protection-gloves-and-trim-tools",
+          "text": [
+            "Eye protection, gloves and trim tools",
+            "Lunettes, gants et outils de garniture"
+          ]
+        },
+        {
+          "id": "matching-halogen-bulb",
+          "text": [
+            "Matching halogen bulb",
+            "Ampoule halogène adaptée"
+          ]
+        }
       ],
       "steps": [
-        [
-          "On level ground, turn the steering fully towards the side being serviced. Secure the car, turn off the lights and ignition and let the lamp cool.",
-          "À plat, braquez à fond du côté à réparer. Immobilisez la voiture, coupez les feux et le contact puis laissez refroidir le phare."
-        ],
-        [
-          "Release the screw clips and screw at the forward edge of the wheel arch liner. Move the liner back just far enough to reach the fog lamp.",
-          "Libérez les rivets vissés et la vis sur le bord avant du pare-boue. Écartez-le juste assez pour accéder à l’antibrouillard."
-        ],
-        [
-          "Turn the holder collar anticlockwise and pull the holder free. Note the bulb orientation and replace it by the base without touching the glass.",
-          "Tournez la bague dans le sens antihoraire et retirez la douille. Repérez la position de l’ampoule et remplacez-la par le culot sans toucher le verre."
-        ],
-        [
-          "Clean and seat the sealing ring. Lock the holder and refit all liner fixings before moving the steering. Verify clearance and lamp operation.",
-          "Nettoyez et placez le joint. Verrouillez la douille et remontez toutes les fixations avant de braquer. Vérifiez le dégagement et le fonctionnement du feu."
-        ]
-      ],
-      "stepParts": [
-        "wheels",
-        "wheel-arch",
-        "fog-light",
-        "fog-light"
+        {
+          "id": "0",
+          "part": "wheels",
+          "text": [
+            "On level ground, turn the steering fully towards the side being serviced. Secure the car, turn off the lights and ignition and let the lamp cool.",
+            "À plat, braquez à fond du côté à réparer. Immobilisez la voiture, coupez les feux et le contact puis laissez refroidir le phare."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "wheel-arch",
+          "text": [
+            "Release the screw clips and screw at the forward edge of the wheel arch liner. Move the liner back just far enough to reach the fog lamp.",
+            "Libérez les rivets vissés et la vis sur le bord avant du pare-boue. Écartez-le juste assez pour accéder à l’antibrouillard."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "fog-light",
+          "text": [
+            "Turn the holder collar anticlockwise and pull the holder free. Note the bulb orientation and replace it by the base without touching the glass.",
+            "Tournez la bague dans le sens antihoraire et retirez la douille. Repérez la position de l’ampoule et remplacez-la par le culot sans toucher le verre."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "fog-light",
+          "text": [
+            "Clean and seat the sealing ring. Lock the holder and refit all liner fixings before moving the steering. Verify clearance and lamp operation.",
+            "Nettoyez et placez le joint. Verrouillez la douille et remontez toutes les fixations avant de braquer. Vérifiez le dégagement et le fonctionnement du feu."
+          ]
+        }
       ],
       "tutorials": [
         "film-lamp-bulbs"
@@ -1706,38 +2217,54 @@
         "r50-handbook-116"
       ],
       "tools": [
-        [
-          "Correct single or twin filament bulb",
-          "Ampoule adaptée à simple ou double filament"
-        ],
-        [
-          "Gloves and a helper for the brake light test",
-          "Gants et aide pour tester le feu stop"
-        ]
+        {
+          "id": "correct-single-or-twin-filament-bulb",
+          "text": [
+            "Correct single or twin filament bulb",
+            "Ampoule adaptée à simple ou double filament"
+          ]
+        },
+        {
+          "id": "gloves-and-a-helper-for-the-brake-light-test",
+          "text": [
+            "Gloves and a helper for the brake light test",
+            "Gants et aide pour tester le feu stop"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Confirm the failed function and fitted layout. Early cars can have a separate reversing light in the bumper. Switch off and let the lamps cool.",
-          "Identifiez la fonction en panne et le montage présent. Les premières versions peuvent avoir un feu de recul dans le pare-chocs. Coupez l’éclairage et laissez refroidir."
-        ],
-        [
-          "Open the hatch and remove the side access cover behind the affected lamp. Disconnect the plug at the carrier, keeping the wires slack.",
-          "Ouvrez le hayon et retirez la trappe latérale derrière le feu concerné. Débranchez la platine sans tirer sur les fils."
-        ],
-        [
-          "Squeeze the retaining tabs and draw out the bulb carrier. Press the failed bulb gently in and twist it anticlockwise. Match the locating pins, colour and wattage.",
-          "Pressez les languettes puis retirez la platine. Enfoncez légèrement l’ampoule et tournez-la dans le sens antihoraire. Respectez les ergots, la couleur et la puissance."
-        ],
-        [
-          "Secure the new bulb, lock the carrier and reconnect the plug. Check tail, brake and indicator functions with a helper before closing the access panel.",
-          "Fixez l’ampoule neuve, verrouillez la platine et rebranchez la prise. Avec une autre personne, contrôlez position, stop et clignotant avant de refermer la trappe."
-        ]
-      ],
-      "stepParts": [
-        "tail-light",
-        "boot",
-        "tail-carrier",
-        "tail-carrier"
+        {
+          "id": "0",
+          "part": "tail-light",
+          "text": [
+            "Confirm the failed function and fitted layout. Early cars can have a separate reversing light in the bumper. Switch off and let the lamps cool.",
+            "Identifiez la fonction en panne et le montage présent. Les premières versions peuvent avoir un feu de recul dans le pare-chocs. Coupez l’éclairage et laissez refroidir."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "boot",
+          "text": [
+            "Open the hatch and remove the side access cover behind the affected lamp. Disconnect the plug at the carrier, keeping the wires slack.",
+            "Ouvrez le hayon et retirez la trappe latérale derrière le feu concerné. Débranchez la platine sans tirer sur les fils."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "tail-carrier",
+          "text": [
+            "Squeeze the retaining tabs and draw out the bulb carrier. Press the failed bulb gently in and twist it anticlockwise. Match the locating pins, colour and wattage.",
+            "Pressez les languettes puis retirez la platine. Enfoncez légèrement l’ampoule et tournez-la dans le sens antihoraire. Respectez les ergots, la couleur et la puissance."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "tail-carrier",
+          "text": [
+            "Secure the new bulb, lock the carrier and reconnect the plug. Check tail, brake and indicator functions with a helper before closing the access panel.",
+            "Fixez l’ampoule neuve, verrouillez la platine et rebranchez la prise. Avec une autre personne, contrôlez position, stop et clignotant avant de refermer la trappe."
+          ]
+        }
       ],
       "tutorials": [
         "film-lamp-bulbs"
@@ -1753,38 +2280,54 @@
       "src": "manual-tail-lamp",
       "conf": "community",
       "tools": [
-        [
-          "Socket and trim tool",
-          "Douille et outil de garniture"
-        ],
-        [
-          "Replacement light and sound seal",
-          "Bloc de rechange et joint en bon état"
-        ]
+        {
+          "id": "socket-and-trim-tool",
+          "text": [
+            "Socket and trim tool",
+            "Douille et outil de garniture"
+          ]
+        },
+        {
+          "id": "replacement-light-and-sound-seal",
+          "text": [
+            "Replacement light and sound seal",
+            "Bloc de rechange et joint en bon état"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Match the complete lamp to the build date and side. Switch off, open the hatch and release the side access panel in the boot.",
-          "Choisissez le bloc adapté à la date de production et au côté. Coupez le contact, ouvrez le hayon et déclipsez la trappe latérale du coffre."
-        ],
-        [
-          "Support the housing from outside as you undo its inner nut. Release the outer clips and move the lamp out just enough to reach the connector.",
-          "Soutenez le boîtier de l’extérieur en retirant son écrou intérieur. Libérez les clips extérieurs et écartez le feu juste assez pour atteindre la prise."
-        ],
-        [
-          "Disconnect the plug and lift the lamp clear. If retaining the carrier, unclip it and check its fit in the replacement before installation.",
-          "Débranchez et dégagez le feu. Si vous réutilisez la platine, déclipsez-la et vérifiez sa compatibilité avec le bloc neuf avant la pose."
-        ],
-        [
-          "Clean the body aperture and seat the seal evenly. Reconnect, engage the outer clips and secure the nut to the specified setting. Check all functions and the seal before refitting the panel.",
-          "Nettoyez l’ouverture de carrosserie et placez le joint à plat. Rebranchez, enclenchez les clips puis serrez l’écrou selon la prescription. Contrôlez toutes les fonctions et l’étanchéité avant de remettre la trappe."
-        ]
-      ],
-      "stepParts": [
-        "boot",
-        "tail-light",
-        "tail-carrier",
-        "body"
+        {
+          "id": "0",
+          "part": "boot",
+          "text": [
+            "Match the complete lamp to the build date and side. Switch off, open the hatch and release the side access panel in the boot.",
+            "Choisissez le bloc adapté à la date de production et au côté. Coupez le contact, ouvrez le hayon et déclipsez la trappe latérale du coffre."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "tail-light",
+          "text": [
+            "Support the housing from outside as you undo its inner nut. Release the outer clips and move the lamp out just enough to reach the connector.",
+            "Soutenez le boîtier de l’extérieur en retirant son écrou intérieur. Libérez les clips extérieurs et écartez le feu juste assez pour atteindre la prise."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "tail-carrier",
+          "text": [
+            "Disconnect the plug and lift the lamp clear. If retaining the carrier, unclip it and check its fit in the replacement before installation.",
+            "Débranchez et dégagez le feu. Si vous réutilisez la platine, déclipsez-la et vérifiez sa compatibilité avec le bloc neuf avant la pose."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "body",
+          "text": [
+            "Clean the body aperture and seat the seal evenly. Reconnect, engage the outer clips and secure the nut to the specified setting. Check all functions and the seal before refitting the panel.",
+            "Nettoyez l’ouverture de carrosserie et placez le joint à plat. Rebranchez, enclenchez les clips puis serrez l’écrou selon la prescription. Contrôlez toutes les fonctions et l’étanchéité avant de remettre la trappe."
+          ]
+        }
       ],
       "tutorials": [
         "film-lamp-bulbs"
@@ -1800,38 +2343,54 @@
       "src": "r50-workshop-3332",
       "conf": "community",
       "tools": [
-        [
-          "MINI 00-9-317 trim tool, tape and cut-resistant gloves",
-          "Outil MINI 00-9-317, ruban adhésif et gants anticoupure"
-        ],
-        [
-          "Safety goggles and matching glass",
-          "Lunettes de protection et glace adaptée"
-        ]
+        {
+          "id": "mini-00-9-317-trim-tool-tape-and-cut-resistant-gloves",
+          "text": [
+            "MINI 00-9-317 trim tool, tape and cut-resistant gloves",
+            "Outil MINI 00-9-317, ruban adhésif et gants anticoupure"
+          ]
+        },
+        {
+          "id": "safety-goggles-and-matching-glass",
+          "text": [
+            "Safety goggles and matching glass",
+            "Lunettes de protection et glace adaptée"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Let the mirror reach room temperature so the clips are less brittle. Turn off the ignition and protect your eyes and hands from splinters.",
-          "Laissez le rétroviseur revenir à température ambiante pour limiter la casse des clips. Coupez le contact et protégez yeux et mains contre les éclats."
-        ],
-        [
-          "Press the inner edge towards the housing slowly. Tape the glass and support it while releasing the catches around the perimeter with the trim tool.",
-          "Enfoncez lentement le bord intérieur vers la coque. Maintenez la glace avec du ruban et soutenez-la en libérant les clips sur le pourtour avec l’outil."
-        ],
-        [
-          "Keep the glass close to the housing. Disconnect the short heater leads if present, gripping their connectors. Compare the mounting tabs.",
-          "Gardez la glace près de la coque. Débranchez les courts fils de chauffage éventuels par leurs cosses. Comparez les ergots de fixation."
-        ],
-        [
-          "Reconnect the heater, line the tabs up flush with the adjustment drive and press into place. Verify secure seating and smooth adjustment before driving.",
-          "Rebranchez le chauffage, alignez les ergots à plat sur le mécanisme de réglage et enclenchez. Vérifiez la fixation et le réglage avant de rouler."
-        ]
-      ],
-      "stepParts": [
-        "mirror",
-        "mirror-glass",
-        "mirror-motor",
-        "mirror-glass"
+        {
+          "id": "0",
+          "part": "mirror",
+          "text": [
+            "Let the mirror reach room temperature so the clips are less brittle. Turn off the ignition and protect your eyes and hands from splinters.",
+            "Laissez le rétroviseur revenir à température ambiante pour limiter la casse des clips. Coupez le contact et protégez yeux et mains contre les éclats."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "mirror-glass",
+          "text": [
+            "Press the inner edge towards the housing slowly. Tape the glass and support it while releasing the catches around the perimeter with the trim tool.",
+            "Enfoncez lentement le bord intérieur vers la coque. Maintenez la glace avec du ruban et soutenez-la en libérant les clips sur le pourtour avec l’outil."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "mirror-motor",
+          "text": [
+            "Keep the glass close to the housing. Disconnect the short heater leads if present, gripping their connectors. Compare the mounting tabs.",
+            "Gardez la glace près de la coque. Débranchez les courts fils de chauffage éventuels par leurs cosses. Comparez les ergots de fixation."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "mirror-glass",
+          "text": [
+            "Reconnect the heater, line the tabs up flush with the adjustment drive and press into place. Verify secure seating and smooth adjustment before driving.",
+            "Rebranchez le chauffage, alignez les ergots à plat sur le mécanisme de réglage et enclenchez. Vérifiez la fixation et le réglage avant de rouler."
+          ]
+        }
       ],
       "tutorials": []
     },
@@ -1845,38 +2404,54 @@
       "src": "r50-workshop-3331",
       "conf": "community",
       "tools": [
-        [
-          "Driver bits and torque wrench",
-          "Embouts et clé dynamométrique"
-        ],
-        [
-          "Paint protection and replacement seal if needed",
-          "Protection de peinture et joint neuf si nécessaire"
-        ]
+        {
+          "id": "driver-bits-and-torque-wrench",
+          "text": [
+            "Driver bits and torque wrench",
+            "Embouts et clé dynamométrique"
+          ]
+        },
+        {
+          "id": "paint-protection-and-replacement-seal-if-needed",
+          "text": [
+            "Paint protection and replacement seal if needed",
+            "Protection de peinture et joint neuf si nécessaire"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Turn off the ignition. Protect the paint below the mount. Check that the fitted folding base exposes its screws as the mirror pivots.",
-          "Coupez le contact. Protégez la peinture sous l’embase. Vérifiez que le mouvement de l’embase rabattable donne accès aux vis."
-        ],
-        [
-          "Pivot the housing to expose the front screws and remove them. Support the assembly and pivot the other way to reach the rear fastener.",
-          "Faites pivoter le boîtier pour retirer les vis avant. Soutenez l’ensemble et faites-le pivoter dans l’autre sens pour atteindre la fixation arrière."
-        ],
-        [
-          "Unplug the mirror before lifting it away. Check the seal for cuts and replace it if damaged. Keep the connector clear of the mounting face.",
-          "Débranchez le rétroviseur avant de le soulever. Examinez le joint et remplacez-le s’il est entaillé. Maintenez le connecteur hors de la portée."
-        ],
-        [
-          "Reconnect, align the seal and start the screws by hand. Tighten the original M6 × 65 fasteners to 8 Nm. Check folding and adjustment.",
-          "Rebranchez, alignez le joint et engagez les vis à la main. Serrez les fixations d’origine M6 × 65 à 8 Nm. Vérifiez le rabattement et le réglage."
-        ]
-      ],
-      "stepParts": [
-        "doors",
-        "mirror",
-        "mirror-base",
-        "mirror"
+        {
+          "id": "0",
+          "part": "doors",
+          "text": [
+            "Turn off the ignition. Protect the paint below the mount. Check that the fitted folding base exposes its screws as the mirror pivots.",
+            "Coupez le contact. Protégez la peinture sous l’embase. Vérifiez que le mouvement de l’embase rabattable donne accès aux vis."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "mirror",
+          "text": [
+            "Pivot the housing to expose the front screws and remove them. Support the assembly and pivot the other way to reach the rear fastener.",
+            "Faites pivoter le boîtier pour retirer les vis avant. Soutenez l’ensemble et faites-le pivoter dans l’autre sens pour atteindre la fixation arrière."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "mirror-base",
+          "text": [
+            "Unplug the mirror before lifting it away. Check the seal for cuts and replace it if damaged. Keep the connector clear of the mounting face.",
+            "Débranchez le rétroviseur avant de le soulever. Examinez le joint et remplacez-le s’il est entaillé. Maintenez le connecteur hors de la portée."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "mirror",
+          "text": [
+            "Reconnect, align the seal and start the screws by hand. Tighten the original M6 × 65 fasteners to 8 Nm. Check folding and adjustment.",
+            "Rebranchez, alignez le joint et engagez les vis à la main. Serrez les fixations d’origine M6 × 65 à 8 Nm. Vérifiez le rabattement et le réglage."
+          ]
+        }
       ],
       "tutorials": []
     },
@@ -1893,43 +2468,62 @@
         "r50-handbook-119"
       ],
       "tools": [
-        [
-          "Original lifting handle and wheel wrench",
-          "Poignée de levage et clé de roue d’origine"
-        ],
-        [
-          "Tyre gauge",
-          "Manomètre pour pneus"
-        ]
+        {
+          "id": "original-lifting-handle-and-wheel-wrench",
+          "text": [
+            "Original lifting handle and wheel wrench",
+            "Poignée de levage et clé de roue d’origine"
+          ]
+        },
+        {
+          "id": "tyre-gauge",
+          "text": [
+            "Tyre gauge",
+            "Manomètre pour pneus"
+          ]
+        }
       ],
       "steps": [
-        [
-          "For the underslung spare only. Park on firm, level ground away from traffic. Secure the vehicle with the engine off. Lift the boot carpet and remove the wheel kit.",
-          "Pour la galette suspendue sous la caisse. Stationnez sur sol ferme et plat, loin de la circulation. Immobilisez la voiture moteur coupé. Soulevez le tapis du coffre et retirez l’outillage."
-        ],
-        [
-          "Use the wheel wrench to loosen the carrier fastening and remove the small cover. Screw the kit’s lifting handle fully onto the exposed thread.",
-          "Desserrez la fixation du support avec la clé de roue et ôtez le petit cache. Vissez la poignée du kit à fond sur le filetage visible."
-        ],
-        [
-          "Support the weight by raising the handle slightly. Squeeze the retaining springs and lower the spare under control. Keep everyone clear underneath.",
-          "Relevez légèrement la poignée pour reprendre le poids. Pressez les ressorts de retenue et descendez la galette progressivement. Personne ne doit se trouver dessous."
-        ],
-        [
-          "With the spare resting on the ground, unscrew the handle and pull the spare out behind the car. Turn the valve upwards and remove the extension.",
-          "Une fois la galette au sol, dévissez la poignée et tirez la roue derrière la voiture. Orientez la valve vers le haut et retirez la rallonge."
-        ],
-        [
-          "Check the spare’s condition and pressure against its own specification. Transfer the dust cap. Keep the damaged full-size wheel secured elsewhere, as it cannot fit this carrier.",
-          "Contrôlez l’état et la pression de la galette selon sa propre prescription. Transférez le capuchon. Arrimez la roue normale endommagée ailleurs car elle ne rentre pas dans ce support."
-        ]
-      ],
-      "stepParts": [
-        "spare-wheel",
-        "spare-retainer",
-        "spare-retainer",
-        "spare-wheel",
-        "spare-wheel"
+        {
+          "id": "0",
+          "part": "spare-wheel",
+          "text": [
+            "For the underslung spare only. Park on firm, level ground away from traffic. Secure the vehicle with the engine off. Lift the boot carpet and remove the wheel kit.",
+            "Pour la galette suspendue sous la caisse. Stationnez sur sol ferme et plat, loin de la circulation. Immobilisez la voiture moteur coupé. Soulevez le tapis du coffre et retirez l’outillage."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "spare-retainer",
+          "text": [
+            "Use the wheel wrench to loosen the carrier fastening and remove the small cover. Screw the kit’s lifting handle fully onto the exposed thread.",
+            "Desserrez la fixation du support avec la clé de roue et ôtez le petit cache. Vissez la poignée du kit à fond sur le filetage visible."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "spare-retainer",
+          "text": [
+            "Support the weight by raising the handle slightly. Squeeze the retaining springs and lower the spare under control. Keep everyone clear underneath.",
+            "Relevez légèrement la poignée pour reprendre le poids. Pressez les ressorts de retenue et descendez la galette progressivement. Personne ne doit se trouver dessous."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "spare-wheel",
+          "text": [
+            "With the spare resting on the ground, unscrew the handle and pull the spare out behind the car. Turn the valve upwards and remove the extension.",
+            "Une fois la galette au sol, dévissez la poignée et tirez la roue derrière la voiture. Orientez la valve vers le haut et retirez la rallonge."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "spare-wheel",
+          "text": [
+            "Check the spare’s condition and pressure against its own specification. Transfer the dust cap. Keep the damaged full-size wheel secured elsewhere, as it cannot fit this carrier.",
+            "Contrôlez l’état et la pression de la galette selon sa propre prescription. Transférez le capuchon. Arrimez la roue normale endommagée ailleurs car elle ne rentre pas dans ce support."
+          ]
+        }
       ],
       "tutorials": []
     },
@@ -1949,48 +2543,70 @@
         "ref-wheels"
       ],
       "tools": [
-        [
-          "Correct MINI jack, chock and wheel wrench",
-          "Cric MINI adapté, cale et clé de roue"
-        ],
-        [
-          "Locking adapter if fitted and calibrated torque wrench",
-          "Douille antivol si nécessaire et clé dynamométrique étalonnée"
-        ]
+        {
+          "id": "correct-mini-jack-chock-and-wheel-wrench",
+          "text": [
+            "Correct MINI jack, chock and wheel wrench",
+            "Cric MINI adapté, cale et clé de roue"
+          ]
+        },
+        {
+          "id": "locking-adapter-if-fitted-and-calibrated-torque-wrench",
+          "text": [
+            "Locking adapter if fitted and calibrated torque wrench",
+            "Douille antivol si nécessaire et clé dynamométrique étalonnée"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Only on firm, level ground away from traffic. Use roadside assistance if unsafe. Put hazards on, move passengers to safety, stop the engine, apply the handbrake and select first, reverse or P.",
-          "Uniquement sur un sol ferme et plat, hors circulation. Appelez l’assistance si nécessaire. Allumez les feux de détresse, éloignez les passagers, coupez le moteur, serrez le frein à main et passez la première, la marche arrière ou P."
-        ],
-        [
-          "Check the correct spare is inflated and ready. Chock the opposite wheel to prevent rolling. Loosen the affected wheel bolts by half a turn before lifting.",
-          "Vérifiez que la galette adaptée est gonflée et prête. Calez la roue opposée pour éviter tout déplacement. Desserrez les vis de roue d’un demi-tour avant de lever."
-        ],
-        [
-          "Locate the nearest square jacking recess. Engage the jack head fully with its foot directly underneath on solid ground. Lift only to clear the tyre. Never get underneath or start the engine.",
-          "Repérez le logement carré de levage le plus proche. Engagez la tête du cric à fond, pied à la verticale sur sol dur. Soulevez juste assez pour dégager le pneu. Ne passez jamais dessous et ne démarrez pas."
-        ],
-        [
-          "Remove the bolts and wheel. Clear dirt from the wheel and hub faces. Fit the spare flush and start opposite bolts by hand, then the remaining bolts.",
-          "Retirez les vis puis la roue. Nettoyez les portées de roue et de moyeu. Posez la galette à plat et engagez à la main les vis opposées puis les autres."
-        ],
-        [
-          "Snug the bolts diagonally, lower the car and remove the jack. Torque the standard wheel bolts in a cross pattern to 120 Nm. Arrange prompt verification with a calibrated wrench.",
-          "Approchez les vis en croix, redescendez la voiture et retirez le cric. Serrez les vis standard en croix à 120 Nm. Faites rapidement vérifier le serrage avec une clé étalonnée."
-        ],
-        [
-          "Stow the wheel and equipment securely and remove the chock. Observe the spare label and never exceed 80 km/h. Restore the normal wheel promptly. Leave the monitor uninitialised with a compact spare.",
-          "Arrimez la roue et le matériel puis retirez la cale. Respectez l’étiquette de la galette sans dépasser 80 km/h. Remettez rapidement une roue normale. Ne réinitialisez pas la surveillance avec une galette."
-        ]
-      ],
-      "stepParts": [
-        "wheels",
-        "tyre",
-        "sill",
-        "hub",
-        "wheel-bolt",
-        "wheels"
+        {
+          "id": "0",
+          "part": "wheels",
+          "text": [
+            "Only on firm, level ground away from traffic. Use roadside assistance if unsafe. Put hazards on, move passengers to safety, stop the engine, apply the handbrake and select first, reverse or P.",
+            "Uniquement sur un sol ferme et plat, hors circulation. Appelez l’assistance si nécessaire. Allumez les feux de détresse, éloignez les passagers, coupez le moteur, serrez le frein à main et passez la première, la marche arrière ou P."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "tyre",
+          "text": [
+            "Check the correct spare is inflated and ready. Chock the opposite wheel to prevent rolling. Loosen the affected wheel bolts by half a turn before lifting.",
+            "Vérifiez que la galette adaptée est gonflée et prête. Calez la roue opposée pour éviter tout déplacement. Desserrez les vis de roue d’un demi-tour avant de lever."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "sill",
+          "text": [
+            "Locate the nearest square jacking recess. Engage the jack head fully with its foot directly underneath on solid ground. Lift only to clear the tyre. Never get underneath or start the engine.",
+            "Repérez le logement carré de levage le plus proche. Engagez la tête du cric à fond, pied à la verticale sur sol dur. Soulevez juste assez pour dégager le pneu. Ne passez jamais dessous et ne démarrez pas."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "hub",
+          "text": [
+            "Remove the bolts and wheel. Clear dirt from the wheel and hub faces. Fit the spare flush and start opposite bolts by hand, then the remaining bolts.",
+            "Retirez les vis puis la roue. Nettoyez les portées de roue et de moyeu. Posez la galette à plat et engagez à la main les vis opposées puis les autres."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "wheel-bolt",
+          "text": [
+            "Snug the bolts diagonally, lower the car and remove the jack. Torque the standard wheel bolts in a cross pattern to 120 Nm. Arrange prompt verification with a calibrated wrench.",
+            "Approchez les vis en croix, redescendez la voiture et retirez le cric. Serrez les vis standard en croix à 120 Nm. Faites rapidement vérifier le serrage avec une clé étalonnée."
+          ]
+        },
+        {
+          "id": "5",
+          "part": "wheels",
+          "text": [
+            "Stow the wheel and equipment securely and remove the chock. Observe the spare label and never exceed 80 km/h. Restore the normal wheel promptly. Leave the monitor uninitialised with a compact spare.",
+            "Arrimez la roue et le matériel puis retirez la cale. Respectez l’étiquette de la galette sans dépasser 80 km/h. Remettez rapidement une roue normale. Ne réinitialisez pas la surveillance avec une galette."
+          ]
+        }
       ],
       "tutorials": [
         "tyre-chart"
@@ -2011,47 +2627,69 @@
         "ref-7077"
       ],
       "tools": [
-        [
-          "Level workshop lift and catch tray",
-          "Pont d’atelier horizontal et bac de récupération"
-        ],
-        [
-          "Plug sockets, torque wrench and oil transfer pump",
-          "Douilles pour bouchons, clé dynamométrique et pompe de remplissage"
-        ],
-        [
-          "Correct gearbox oil and new plug washers",
-          "Huile de boîte adaptée et joints neufs pour bouchons"
-        ]
+        {
+          "id": "level-workshop-lift-and-catch-tray",
+          "text": [
+            "Level workshop lift and catch tray",
+            "Pont d’atelier horizontal et bac de récupération"
+          ]
+        },
+        {
+          "id": "plug-sockets-torque-wrench-and-oil-transfer-pump",
+          "text": [
+            "Plug sockets, torque wrench and oil transfer pump",
+            "Douilles pour bouchons, clé dynamométrique et pompe de remplissage"
+          ]
+        },
+        {
+          "id": "correct-gearbox-oil-and-new-plug-washers",
+          "text": [
+            "Correct gearbox oil and new plug washers",
+            "Huile de boîte adaptée et joints neufs pour bouchons"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Confirm the gearbox code on the car. This job covers the early R65 manual only. Stop for a later Getrag, CVT or an unidentified replacement. Confirm the oil against the gearbox reference.",
-          "Vérifiez le code sur la boîte installée. Cette fiche concerne uniquement la première boîte manuelle R65. Arrêtez pour une Getrag ultérieure, une CVT ou un échange non identifié. Confirmez l’huile selon la référence de boîte."
-        ],
-        [
-          "Warm the gearbox in normal operation. Stop the engine and secure the car level on a workshop lift. Protect skin and eyes from hot oil.",
-          "Mettez la boîte en température en roulant normalement. Coupez le moteur et immobilisez la voiture à plat sur un pont. Protégez la peau et les yeux de l’huile chaude."
-        ],
-        [
-          "Locate both gearbox plugs and clean around them. Check the filler will open before draining. Place the pan underneath, remove the drain plug and let the flow stop.",
-          "Repérez les deux bouchons de boîte et nettoyez leur pourtour. Vérifiez que le remplissage s’ouvre avant de vidanger. Placez le bac, retirez le bouchon de vidange et attendez la fin de l’écoulement."
-        ],
-        [
-          "Clean the drain plug and install it with a new sealing washer. Tighten to 32–40 Nm for this fitting. Pump the specified fluid into the level opening until it just overflows.",
-          "Nettoyez le bouchon de vidange et reposez-le avec un joint neuf. Serrez à 32–40 Nm pour ce montage. Pompez l’huile prescrite par l’orifice de niveau jusqu’au débordement."
-        ],
-        [
-          "Wait for excess oil to drain away. Fit the filler plug with a new washer and tighten to 20–30 Nm. Check both plugs for leaks and recycle the old oil.",
-          "Laissez s’écouler l’excédent. Posez le bouchon de remplissage avec un joint neuf et serrez à 20–30 Nm. Contrôlez l’étanchéité des deux bouchons et recyclez l’huile usagée."
-        ]
-      ],
-      "stepParts": [
-        "gearbox",
-        "gear-lever",
-        "gearbox-fill",
-        "gearbox-drain",
-        "gearbox-fill"
+        {
+          "id": "0",
+          "part": "gearbox",
+          "text": [
+            "Confirm the gearbox code on the car. This job covers the early R65 manual only. Stop for a later Getrag, CVT or an unidentified replacement. Confirm the oil against the gearbox reference.",
+            "Vérifiez le code sur la boîte installée. Cette fiche concerne uniquement la première boîte manuelle R65. Arrêtez pour une Getrag ultérieure, une CVT ou un échange non identifié. Confirmez l’huile selon la référence de boîte."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "gear-lever",
+          "text": [
+            "Warm the gearbox in normal operation. Stop the engine and secure the car level on a workshop lift. Protect skin and eyes from hot oil.",
+            "Mettez la boîte en température en roulant normalement. Coupez le moteur et immobilisez la voiture à plat sur un pont. Protégez la peau et les yeux de l’huile chaude."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "gearbox-fill",
+          "text": [
+            "Locate both gearbox plugs and clean around them. Check the filler will open before draining. Place the pan underneath, remove the drain plug and let the flow stop.",
+            "Repérez les deux bouchons de boîte et nettoyez leur pourtour. Vérifiez que le remplissage s’ouvre avant de vidanger. Placez le bac, retirez le bouchon de vidange et attendez la fin de l’écoulement."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "gearbox-drain",
+          "text": [
+            "Clean the drain plug and install it with a new sealing washer. Tighten to 32–40 Nm for this fitting. Pump the specified fluid into the level opening until it just overflows.",
+            "Nettoyez le bouchon de vidange et reposez-le avec un joint neuf. Serrez à 32–40 Nm pour ce montage. Pompez l’huile prescrite par l’orifice de niveau jusqu’au débordement."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "gearbox-fill",
+          "text": [
+            "Wait for excess oil to drain away. Fit the filler plug with a new washer and tighten to 20–30 Nm. Check both plugs for leaks and recycle the old oil.",
+            "Laissez s’écouler l’excédent. Posez le bouchon de remplissage avec un joint neuf et serrez à 20–30 Nm. Contrôlez l’étanchéité des deux bouchons et recyclez l’huile usagée."
+          ]
+        }
       ],
       "tutorials": []
     },
@@ -2069,57 +2707,85 @@
         "r50-workshop-1079-0"
       ],
       "tools": [
-        [
-          "Low-range torque wrench, sockets and labels",
-          "Clé dynamométrique pour faibles couples, douilles et étiquettes"
-        ],
-        [
-          "New cover gasket and any damaged fastener seals",
-          "Joint de couvre-culasse neuf et joints de fixation abîmés à remplacer"
-        ],
-        [
-          "W10 tightening sequence diagram",
-          "Schéma d’ordre de serrage du W10"
-        ]
+        {
+          "id": "low-range-torque-wrench-sockets-and-labels",
+          "text": [
+            "Low-range torque wrench, sockets and labels",
+            "Clé dynamométrique pour faibles couples, douilles et étiquettes"
+          ]
+        },
+        {
+          "id": "new-cover-gasket-and-any-damaged-fastener-seals",
+          "text": [
+            "New cover gasket and any damaged fastener seals",
+            "Joint de couvre-culasse neuf et joints de fixation abîmés à remplacer"
+          ]
+        },
+        {
+          "id": "w10-tightening-sequence-diagram",
+          "text": [
+            "W10 tightening sequence diagram",
+            "Schéma d’ordre de serrage du W10"
+          ]
+        }
       ],
       "steps": [
-        [
-          "For an experienced technician. Have the numbered W10 diagram available first. The 3D view cannot show bolt order. Cool the engine fully and remove the key.",
-          "Opération pour technicien expérimenté. Préparez d’abord le schéma numéroté W10. La vue 3D ne donne pas l’ordre des vis. Laissez refroidir le moteur et retirez la clé."
-        ],
-        [
-          "Label the ignition leads and remove the coil pack. Release the injector electrical connector strip without opening the fuel system.",
-          "Repérez les fils d’allumage et déposez le bloc de bobines. Dégagez la rampe de connecteurs électriques des injecteurs sans ouvrir le circuit de carburant."
-        ],
-        [
-          "Disconnect the hose and breather valve, free the plug boots and release the loom clips from the cover screws. Photograph all routing.",
-          "Débranchez la durite et le reniflard, libérez les capuchons de bougies et déclipsez le faisceau des vis du couvercle. Photographiez le cheminement."
-        ],
-        [
-          "Remove the screws and lift off the cover. Protect the exposed head from debris. Remove the old gasket and examine the rubber inserts at each screw.",
-          "Déposez les vis puis soulevez le couvercle. Protégez la culasse des débris. Ôtez l’ancien joint et examinez les éléments en caoutchouc de chaque vis."
-        ],
-        [
-          "Clean the mating surfaces without scoring them. Replace damaged rubber parts and seat the new gasket without twists. Lower the cover squarely and start all screws by hand.",
-          "Nettoyez les portées sans les rayer. Remplacez les caoutchoucs abîmés et posez le joint neuf sans torsion. Descendez le couvercle bien droit et engagez toutes les vis à la main."
-        ],
-        [
-          "Tighten in two passes following positions 1 to 12 in the W10 diagram, finishing at 12 Nm. Restore the clips, breather, hose, injector strip, coil and leads.",
-          "Serrez en deux passes en suivant les positions 1 à 12 du schéma W10 avec un couple final de 12 Nm. Remontez agrafes, reniflard, durite, rampe de connecteurs, bobine et fils."
-        ],
-        [
-          "Check every connector and lead before starting outdoors. Stop for a misfire or leak. Reinspect the joint after cooling.",
-          "Vérifiez tous les connecteurs et les fils avant de démarrer à l’extérieur. Coupez en cas de ratés ou de fuite. Réexaminez le joint après refroidissement."
-        ]
-      ],
-      "stepParts": [
-        "valve-cover",
-        "coil",
-        "ignition-wiring",
-        "valve-cover",
-        "cover-seal",
-        "valve-cover",
-        "engine"
+        {
+          "id": "0",
+          "part": "valve-cover",
+          "text": [
+            "For an experienced technician. Have the numbered W10 diagram available first. The 3D view cannot show bolt order. Cool the engine fully and remove the key.",
+            "Opération pour technicien expérimenté. Préparez d’abord le schéma numéroté W10. La vue 3D ne donne pas l’ordre des vis. Laissez refroidir le moteur et retirez la clé."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "coil",
+          "text": [
+            "Label the ignition leads and remove the coil pack. Release the injector electrical connector strip without opening the fuel system.",
+            "Repérez les fils d’allumage et déposez le bloc de bobines. Dégagez la rampe de connecteurs électriques des injecteurs sans ouvrir le circuit de carburant."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "ignition-wiring",
+          "text": [
+            "Disconnect the hose and breather valve, free the plug boots and release the loom clips from the cover screws. Photograph all routing.",
+            "Débranchez la durite et le reniflard, libérez les capuchons de bougies et déclipsez le faisceau des vis du couvercle. Photographiez le cheminement."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "valve-cover",
+          "text": [
+            "Remove the screws and lift off the cover. Protect the exposed head from debris. Remove the old gasket and examine the rubber inserts at each screw.",
+            "Déposez les vis puis soulevez le couvercle. Protégez la culasse des débris. Ôtez l’ancien joint et examinez les éléments en caoutchouc de chaque vis."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "cover-seal",
+          "text": [
+            "Clean the mating surfaces without scoring them. Replace damaged rubber parts and seat the new gasket without twists. Lower the cover squarely and start all screws by hand.",
+            "Nettoyez les portées sans les rayer. Remplacez les caoutchoucs abîmés et posez le joint neuf sans torsion. Descendez le couvercle bien droit et engagez toutes les vis à la main."
+          ]
+        },
+        {
+          "id": "5",
+          "part": "valve-cover",
+          "text": [
+            "Tighten in two passes following positions 1 to 12 in the W10 diagram, finishing at 12 Nm. Restore the clips, breather, hose, injector strip, coil and leads.",
+            "Serrez en deux passes en suivant les positions 1 à 12 du schéma W10 avec un couple final de 12 Nm. Remontez agrafes, reniflard, durite, rampe de connecteurs, bobine et fils."
+          ]
+        },
+        {
+          "id": "6",
+          "part": "engine",
+          "text": [
+            "Check every connector and lead before starting outdoors. Stop for a misfire or leak. Reinspect the joint after cooling.",
+            "Vérifiez tous les connecteurs et les fils avant de démarrer à l’extérieur. Coupez en cas de ratés ou de fuite. Réexaminez le joint après refroidissement."
+          ]
+        }
       ],
       "tutorials": [
         "film-spark-plugs"
@@ -2135,38 +2801,54 @@
       "src": "r50-handbook-108",
       "conf": "official",
       "tools": [
-        [
-          "Compatible diagnostic reader",
-          "Lecteur de diagnostic compatible"
-        ],
-        [
-          "Notebook for symptoms and codes",
-          "Carnet pour les symptômes et les codes"
-        ]
+        {
+          "id": "compatible-diagnostic-reader",
+          "text": [
+            "Compatible diagnostic reader",
+            "Lecteur de diagnostic compatible"
+          ]
+        },
+        {
+          "id": "notebook-for-symptoms-and-codes",
+          "text": [
+            "Notebook for symptoms and codes",
+            "Carnet pour les symptômes et les codes"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Note whether the warning was steady or flashing. A flashing lamp can mean a catalyst-damaging misfire. Stop safely and seek help instead of running the engine to reproduce it.",
-          "Notez si le témoin était fixe ou clignotant. Un clignotement peut signaler des ratés dangereux pour le catalyseur. Arrêtez-vous en sécurité et demandez de l’aide sans reproduire la panne moteur tournant."
-        ],
-        [
-          "Park securely and switch off. On the US car find the OBD cover below the dashboard on the driver’s left. Check the local layout if the steering side differs.",
-          "Stationnez en sécurité puis coupez le contact. Sur la version américaine, repérez le cache OBD sous le tableau de bord à gauche du conducteur. Vérifiez l’implantation si le volant change de côté."
-        ],
-        [
-          "Connect the reader and follow its ignition instructions. Save the exact codes, status and available freeze-frame readings. Do not erase them before diagnosis.",
-          "Branchez le lecteur et suivez ses consignes pour le contact. Enregistrez les codes exacts, leur statut et les données figées disponibles. Ne les effacez pas avant le diagnostic."
-        ],
-        [
-          "Switch off, unplug the reader and replace the cover. Search the recorded code and compare the control unit. A component named in a code still needs testing.",
-          "Coupez le contact, débranchez le lecteur et remettez le cache. Recherchez le code relevé et comparez le calculateur. Une pièce citée dans un code doit encore être testée."
-        ]
-      ],
-      "stepParts": [
-        "instrument",
-        "obd-socket",
-        "obd-socket",
-        "ignition-switch"
+        {
+          "id": "0",
+          "part": "instrument",
+          "text": [
+            "Note whether the warning was steady or flashing. A flashing lamp can mean a catalyst-damaging misfire. Stop safely and seek help instead of running the engine to reproduce it.",
+            "Notez si le témoin était fixe ou clignotant. Un clignotement peut signaler des ratés dangereux pour le catalyseur. Arrêtez-vous en sécurité et demandez de l’aide sans reproduire la panne moteur tournant."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "obd-socket",
+          "text": [
+            "Park securely and switch off. On the US car find the OBD cover below the dashboard on the driver’s left. Check the local layout if the steering side differs.",
+            "Stationnez en sécurité puis coupez le contact. Sur la version américaine, repérez le cache OBD sous le tableau de bord à gauche du conducteur. Vérifiez l’implantation si le volant change de côté."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "obd-socket",
+          "text": [
+            "Connect the reader and follow its ignition instructions. Save the exact codes, status and available freeze-frame readings. Do not erase them before diagnosis.",
+            "Branchez le lecteur et suivez ses consignes pour le contact. Enregistrez les codes exacts, leur statut et les données figées disponibles. Ne les effacez pas avant le diagnostic."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "ignition-switch",
+          "text": [
+            "Switch off, unplug the reader and replace the cover. Search the recorded code and compare the control unit. A component named in a code still needs testing.",
+            "Coupez le contact, débranchez le lecteur et remettez le cache. Recherchez le code relevé et comparez le calculateur. Une pièce citée dans un code doit encore être testée."
+          ]
+        }
       ],
       "tutorials": []
     },
@@ -2184,38 +2866,54 @@
         "r50-handbook-05-125"
       ],
       "tools": [
-        [
-          "Matching bulb and clean gloves",
-          "Ampoule adaptée et gants propres"
-        ],
-        [
-          "Torch for the bumper recess",
-          "Lampe pour éclairer le logement du pare-chocs"
-        ]
+        {
+          "id": "matching-bulb-and-clean-gloves",
+          "text": [
+            "Matching bulb and clean gloves",
+            "Ampoule adaptée et gants propres"
+          ]
+        },
+        {
+          "id": "torch-for-the-bumper-recess",
+          "text": [
+            "Torch for the bumper recess",
+            "Lampe pour éclairer le logement du pare-chocs"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Confirm the reversing lamp is in the bumper. Later clusters can contain the reversing lamp and the bumper unit may have another function. Park securely and switch off.",
-          "Vérifiez que le feu de recul se trouve dans le pare-chocs. Sur les versions ultérieures, le recul peut être intégré au bloc arrière et le feu de pare-chocs avoir une autre fonction. Immobilisez et coupez le contact."
-        ],
-        [
-          "Only proceed if the rear clip is reachable safely from outside. Release the clip and guide the unit outwards. Do not crawl under a car supported by a jack.",
-          "Continuez uniquement si l’agrafe est accessible en sécurité depuis l’extérieur. Libérez-la et guidez le bloc vers l’extérieur. Ne passez pas sous une voiture soutenue par un cric."
-        ],
-        [
-          "Turn the holder anticlockwise and remove the bulb. Match the base and rating, handle the replacement by the base and inspect the seal.",
-          "Tournez la douille dans le sens antihoraire puis retirez l’ampoule. Vérifiez le culot et la puissance, tenez l’ampoule neuve par le culot et examinez le joint."
-        ],
-        [
-          "Seat the clean seal, lock the holder and snap the unit into the bumper. Verify operation with the vehicle secured and nobody behind it.",
-          "Placez le joint propre, verrouillez la douille et enclenchez le bloc dans le pare-chocs. Vérifiez le fonctionnement voiture immobilisée, sans personne derrière."
-        ]
-      ],
-      "stepParts": [
-        "tail-light",
-        "body",
-        "lamps",
-        "body"
+        {
+          "id": "0",
+          "part": "tail-light",
+          "text": [
+            "Confirm the reversing lamp is in the bumper. Later clusters can contain the reversing lamp and the bumper unit may have another function. Park securely and switch off.",
+            "Vérifiez que le feu de recul se trouve dans le pare-chocs. Sur les versions ultérieures, le recul peut être intégré au bloc arrière et le feu de pare-chocs avoir une autre fonction. Immobilisez et coupez le contact."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "body",
+          "text": [
+            "Only proceed if the rear clip is reachable safely from outside. Release the clip and guide the unit outwards. Do not crawl under a car supported by a jack.",
+            "Continuez uniquement si l’agrafe est accessible en sécurité depuis l’extérieur. Libérez-la et guidez le bloc vers l’extérieur. Ne passez pas sous une voiture soutenue par un cric."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "lamps",
+          "text": [
+            "Turn the holder anticlockwise and remove the bulb. Match the base and rating, handle the replacement by the base and inspect the seal.",
+            "Tournez la douille dans le sens antihoraire puis retirez l’ampoule. Vérifiez le culot et la puissance, tenez l’ampoule neuve par le culot et examinez le joint."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "body",
+          "text": [
+            "Seat the clean seal, lock the holder and snap the unit into the bumper. Verify operation with the vehicle secured and nobody behind it.",
+            "Placez le joint propre, verrouillez la douille et enclenchez le bloc dans le pare-chocs. Vérifiez le fonctionnement voiture immobilisée, sans personne derrière."
+          ]
+        }
       ],
       "tutorials": [
         "film-lamp-bulbs"
@@ -2235,48 +2933,70 @@
         "r50-workshop-1693"
       ],
       "tools": [
-        [
-          "Insulated jump leads and eye protection",
-          "Câbles de démarrage isolés et lunettes de protection"
-        ],
-        [
-          "Compatible 12 V donor vehicle",
-          "Véhicule donneur compatible de 12 V"
-        ]
+        {
+          "id": "insulated-jump-leads-and-eye-protection",
+          "text": [
+            "Insulated jump leads and eye protection",
+            "Câbles de démarrage isolés et lunettes de protection"
+          ]
+        },
+        {
+          "id": "compatible-12-v-donor-vehicle",
+          "text": [
+            "Compatible 12 V donor vehicle",
+            "Véhicule donneur compatible de 12 V"
+          ]
+        }
       ],
       "steps": [
-        [
-          "Outdoors only. Check both handbooks permit it and the donor has a similar-capacity 12 V battery. Stop if either battery is damaged, leaking or frozen. Keep flames and sparks away.",
-          "Travaillez à l’extérieur. Vérifiez que les deux notices le permettent et que la batterie donneuse est de 12 V et de capacité voisine. Arrêtez pour toute batterie endommagée, fuyante ou gelée. Évitez flammes et étincelles."
-        ],
-        [
-          "Secure both vehicles without them touching. Switch off engines and equipment. On the Cooper release both battery cover clips. Confirm polarity and the designated ground before connecting.",
-          "Immobilisez les deux véhicules sans contact entre eux. Coupez moteurs et accessoires. Sur la Cooper, libérez les deux clips du cache de batterie. Confirmez les polarités et la masse prévue avant tout branchement."
-        ],
-        [
-          "Keep clamps apart and cables away from belts and fans. Attach red to donor positive, then Cooper positive. Attach black to donor negative or its approved ground, then the Cooper’s designated engine or body ground.",
-          "Séparez les pinces et éloignez les câbles des courroies et ventilateurs. Reliez le rouge au positif du donneur puis au positif de la Cooper. Branchez le noir au négatif ou à la masse prévue du donneur, puis à la masse moteur ou carrosserie prévue sur la Cooper."
-        ],
-        [
-          "Run the donor at fast idle for several minutes. Try starting the Cooper normally. If it fails, wait several minutes before another attempt. Stop after repeated failure.",
-          "Laissez le donneur au ralenti accéléré pendant quelques minutes. Démarrez normalement la Cooper. En cas d’échec, attendez quelques minutes avant un nouvel essai. Arrêtez en cas d’échecs répétés."
-        ],
-        [
-          "Once running, leave both engines on for several minutes. The 2004 MINI handbook calls for the lights, heated rear window and full blower speed on the MINI before disconnection.",
-          "Après démarrage, laissez tourner les deux moteurs quelques minutes. La notice MINI 2004 demande d’allumer les feux, le dégivrage arrière et la ventilation maximale de la MINI avant de débrancher."
-        ],
-        [
-          "Remove black from the Cooper then the donor, followed by red from the Cooper then the donor. Keep clamps clear of metal, fans and belts. Refit the cover and have the battery and charging system checked.",
-          "Retirez le noir de la Cooper puis du donneur, ensuite le rouge de la Cooper puis du donneur. Éloignez les pinces du métal, des ventilateurs et courroies. Remettez le cache et faites contrôler batterie et circuit de charge."
-        ]
-      ],
-      "stepParts": [
-        "battery",
-        "terminals",
-        "terminals",
-        "engine",
-        "interior",
-        "terminals"
+        {
+          "id": "0",
+          "part": "battery",
+          "text": [
+            "Outdoors only. Check both handbooks permit it and the donor has a similar-capacity 12 V battery. Stop if either battery is damaged, leaking or frozen. Keep flames and sparks away.",
+            "Travaillez à l’extérieur. Vérifiez que les deux notices le permettent et que la batterie donneuse est de 12 V et de capacité voisine. Arrêtez pour toute batterie endommagée, fuyante ou gelée. Évitez flammes et étincelles."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "terminals",
+          "text": [
+            "Secure both vehicles without them touching. Switch off engines and equipment. On the Cooper release both battery cover clips. Confirm polarity and the designated ground before connecting.",
+            "Immobilisez les deux véhicules sans contact entre eux. Coupez moteurs et accessoires. Sur la Cooper, libérez les deux clips du cache de batterie. Confirmez les polarités et la masse prévue avant tout branchement."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "terminals",
+          "text": [
+            "Keep clamps apart and cables away from belts and fans. Attach red to donor positive, then Cooper positive. Attach black to donor negative or its approved ground, then the Cooper’s designated engine or body ground.",
+            "Séparez les pinces et éloignez les câbles des courroies et ventilateurs. Reliez le rouge au positif du donneur puis au positif de la Cooper. Branchez le noir au négatif ou à la masse prévue du donneur, puis à la masse moteur ou carrosserie prévue sur la Cooper."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "engine",
+          "text": [
+            "Run the donor at fast idle for several minutes. Try starting the Cooper normally. If it fails, wait several minutes before another attempt. Stop after repeated failure.",
+            "Laissez le donneur au ralenti accéléré pendant quelques minutes. Démarrez normalement la Cooper. En cas d’échec, attendez quelques minutes avant un nouvel essai. Arrêtez en cas d’échecs répétés."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "interior",
+          "text": [
+            "Once running, leave both engines on for several minutes. The 2004 MINI handbook calls for the lights, heated rear window and full blower speed on the MINI before disconnection.",
+            "Après démarrage, laissez tourner les deux moteurs quelques minutes. La notice MINI 2004 demande d’allumer les feux, le dégivrage arrière et la ventilation maximale de la MINI avant de débrancher."
+          ]
+        },
+        {
+          "id": "5",
+          "part": "terminals",
+          "text": [
+            "Remove black from the Cooper then the donor, followed by red from the Cooper then the donor. Keep clamps clear of metal, fans and belts. Refit the cover and have the battery and charging system checked.",
+            "Retirez le noir de la Cooper puis du donneur, ensuite le rouge de la Cooper puis du donneur. Éloignez les pinces du métal, des ventilateurs et courroies. Remettez le cache et faites contrôler batterie et circuit de charge."
+          ]
+        }
       ],
       "tutorials": [
         "engine-map"

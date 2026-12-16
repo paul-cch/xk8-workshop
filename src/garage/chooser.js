@@ -1,16 +1,15 @@
 import {h} from '../ui/widgets.js';
 import {t} from '../i18n.js';
-import {carKey, packs} from './catalogue.js';
+import {carKey} from './routes.js';
 
-const cars = [{id: 'x100', name: 'XK8/XKR', series: 'X100', years: '1997–2006'}, ...packs];
 // Small side profiles in the picker. The drawings use a shared baseline.
 const profiles = {
-  x100: ['#307058', 'M3 28L5 21L24 17Q35 7 54 9Q64 9 78 18Q110 20 117 26L117 31H3Z', 'M31 17Q48 2 72 18Z', 24, 94],
-  r50: ['#c0232c', 'M14 31V20L18 8Q31 6 75 8L85 18L102 21L107 30L104 32Z', 'M20 10H44V18H19ZM47 10H73L81 18H47Z', 30, 91],
-  '996': ['#36689c', 'M3 30L7 21Q21 20 41 10Q58 2 78 17L106 21Q111 17 116 29L114 32H5Z', 'M32 18Q55 1 73 18Z', 25, 93],
+  x100: ['M3 28L5 21L24 17Q35 7 54 9Q64 9 78 18Q110 20 117 26L117 31H3Z', 'M31 17Q48 2 72 18Z', 24, 94],
+  r50: ['M14 31V20L18 8Q31 6 75 8L85 18L102 21L107 30L104 32Z', 'M20 10H44V18H19ZM47 10H73L81 18H47Z', 30, 91],
+  '996': ['M3 30L7 21Q21 20 41 10Q58 2 78 17L106 21Q111 17 116 29L114 32H5Z', 'M32 18Q55 1 73 18Z', 25, 93],
 };
 function profile(id) {
-  const [color, body, glass, ...axles] = profiles[id];
+  const [body, glass, ...axles] = profiles[id];
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 120 42');
   svg.setAttribute('aria-hidden', 'true');
@@ -19,16 +18,17 @@ function profile(id) {
     for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
     svg.append(el);
   };
-  draw('path', {d: body, fill: color});
-  draw('path', {d: glass, fill: '#dce5ec'});
+  draw('path', {d: body, fill: 'var(--ink-2)'});
+  draw('path', {d: glass, fill: 'var(--sheet)'});
   for (const cx of axles) {
-    draw('circle', {cx, cy: 30, r: 9, fill: '#252931', stroke: '#999'});
-    draw('circle', {cx, cy: 30, r: 5, fill: '#c8cdd4'});
+    draw('circle', {cx, cy: 30, r: 9, fill: 'var(--ink)', stroke: 'var(--sheet)'});
+    draw('circle', {cx, cy: 30, r: 5, fill: 'var(--sheet)'});
   }
   return svg;
 }
 
 export function chooser(app) {
+  const cars = [{id: 'x100', name: 'XK8/XKR', series: 'X100', years: '1997–2006'}, ...window.__xk8boot.cars];
   const current = app.pack?.id ?? 'x100';
   async function switchTo(id) {
     const next = new URL(location.href);

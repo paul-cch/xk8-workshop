@@ -378,7 +378,9 @@ export function createViewer(canvas, spec, onPick) {
       if (target === next) return;
       target = next;
       if (selected) paint();
-      frame(store.get().view ?? (selected ? 'focus' : 'hero'), 0.24);
+      const view = store.get().view;
+      if (view) frame(view, 0.24);
+      else stage.invalidate();
     },
     cutaway(on) { cut = on; paint(); },
     setDark: stage.setDark,

@@ -196,6 +196,7 @@
       "prefix": "WMW",
       "type": "RC33",
       "plant": "T",
+      "plantName": "Oxford",
       "years": [
         2002,
         2003,
@@ -481,6 +482,7 @@
       "prefix": "WP0",
       "type": "996",
       "plant": "S",
+      "plantName": "Stuttgart-Zuffenhausen",
       "years": [
         1998,
         1999,

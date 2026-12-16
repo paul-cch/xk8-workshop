@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds dist/: the files both apps carry. index.html with the look and a small loader, workshop.js (the code),
-// workshop.json (the data), fr.js (French) and licenses.txt. Capacitor copies the folder into the Android and iPhone
+// workshop.json, r50.json and 996.json (one per car), French dictionaries and licenses.txt. Capacitor copies the folder into the Android and iPhone
 // projects (npm run mobile:sync), and the browser checks in tools/ open the same files. Prints the sizes.
 //
 //   node tools/build.mjs             normal build
@@ -15,6 +15,7 @@ import zlib from 'node:zlib';
 import {APP_NAME} from '../src/brand.js';
 import {BOOT_TEXT, DOC_TITLE, STAGE_LABEL} from '../src/i18n.js';
 import {french} from './french.mjs';
+import {packs} from './garage-data.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Set(process.argv.slice(2));
@@ -117,7 +118,7 @@ const readCss = (files) => {
 
 // ---- page ----------------------------------------------------------------------------------
 
-// Runs before the bundle: starts the data on its way and sets the language and the dark look of the loading screen.
+// Runs before the bundle. Wait for the saved car before requesting its local data.
 // The saved settings live in the phone's own store, which cannot be read this early, so src/main.js keeps a copy of
 // these two in localStorage under xk8-boot.
 const LOADER = (fr) => `(()=>{
@@ -127,7 +128,7 @@ const T=${JSON.stringify(Object.fromEntries(Object.entries(BOOT_TEXT).map(([k, e
 const say=(k)=>T[k][fr?1:0];
 if(saved.theme==='dark'||(saved.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark');
 if(fr){document.documentElement.lang='fr';document.querySelector('#boot .boot-text').textContent=say('open')}
-window.__xk8boot={data:fetch('workshop.json').then((r)=>{if(!r.ok)throw new Error(say('unpack'));return r.text()})};
+window.__xk8boot={cars:${JSON.stringify(packs.map(({id,name,series,years})=>({id,name,series,years})))},unpack:say('unpack')};
 })()`;
 
 const page = ({css, printCss, fr}) => `<!doctype html>
@@ -154,7 +155,9 @@ const t0 = performance.now();
 const data = packData();
 const fr = french();
 const frJs = `window.__xk8fr=${JSON.stringify(fr)};\n`;
-const frVersion = createHash('sha1').update(frJs).digest('hex').slice(0, 10); // a new dictionary is a new URL, past the web view's cache
+const uiKeys = JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/source/ui.json'), 'utf8'));
+const frUi = `window.__xk8fr=${JSON.stringify(Object.fromEntries(uiKeys.map((key) => [key, fr[key]])))};\n`;
+const frVersion = createHash('sha1').update(frJs).update(frUi).digest('hex').slice(0, 10); // a new dictionary is a new URL, past the web view's cache
 const js = `globalThis.__xk8SurfaceWorker=${JSON.stringify(await bundleWorker())};\n${await bundle(frVersion)}`;
 const html = page({css: readCss(CSS), printCss: readCss(['src/ui/print.css']), fr});
 
@@ -166,7 +169,8 @@ for (const name of packages) notices.push(name + '\n' + fs.readFileSync(path.joi
 // dist/ is copied whole into both apps, so nothing from an earlier build may stay in it.
 if (!process.env.DIST_DIR) fs.rmSync(DIST, {recursive: true, force: true});
 fs.mkdirSync(DIST, {recursive: true});
-const out = {'index.html': html, 'workshop.js': js, 'workshop.json': data.json, 'fr.js': frJs, 'licenses.txt': notices.join('\n\n')};
+const out = {'index.html': html, 'workshop.js': js, 'workshop.json': data.json, 'fr.js': frJs, 'fr-ui.js': frUi, 'licenses.txt': notices.join('\n\n')};
+for (const pack of packs) out[pack.id + '.json'] = JSON.stringify(pack);
 for (const [name, text] of Object.entries(out)) fs.writeFileSync(path.join(DIST, name), text);
 
 console.log(`${path.relative(ROOT, DIST) || DIST}/  ${Math.round(performance.now() - t0)} ms`);

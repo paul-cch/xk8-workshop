@@ -784,22 +784,38 @@
       ],
       "part": "engine",
       "steps": [
-        [
-          "Find the 17-character VIN on the car’s paperwork. Count from the left to the tenth character.",
-          "Repérez le VIN à 17 caractères sur les papiers de la voiture. Comptez jusqu’au dixième caractère en partant de la gauche."
-        ],
-        [
-          "For this generation, W indicates 1998, X indicates 1999, Y indicates 2000 and the digit 1 indicates 2001. Use the model year even if the first registration was later.",
-          "Sur cette génération, W correspond à 1998, X à 1999, Y à 2000 et le chiffre 1 à 2001. Retenez le millésime même si la première immatriculation est plus tardive."
-        ],
-        [
-          "For a standard rear-drive Carrera coupé, the catalogue lists M96.01 for 1998–1999 and M96.04 for 2000–2001. Compare that code with the engine records.",
-          "Pour le coupé Carrera à propulsion de série, le catalogue indique M96.01 en 1998–1999 et M96.04 en 2000–2001. Comparez ce code avec les documents du moteur."
-        ],
-        [
-          "Check the destination market and any engine replacement invoices. If the records disagree, have a Porsche parts specialist confirm the fitted engine before ordering.",
-          "Vérifiez le marché de destination et les factures de remplacement du moteur. En cas de doute, faites confirmer le moteur installé par un spécialiste des pièces Porsche avant toute commande."
-        ]
+        {
+          "id": "0",
+          "part": "body",
+          "text": [
+            "Find the 17-character VIN on the car’s paperwork. Count from the left to the tenth character.",
+            "Repérez le VIN à 17 caractères sur les papiers de la voiture. Comptez jusqu’au dixième caractère en partant de la gauche."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "body",
+          "text": [
+            "For this generation, W indicates 1998, X indicates 1999, Y indicates 2000 and the digit 1 indicates 2001. Use the model year even if the first registration was later.",
+            "Sur cette génération, W correspond à 1998, X à 1999, Y à 2000 et le chiffre 1 à 2001. Retenez le millésime même si la première immatriculation est plus tardive."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "engine",
+          "text": [
+            "For a standard rear-drive Carrera coupé, the catalogue lists M96.01 for 1998–1999 and M96.04 for 2000–2001. Compare that code with the engine records.",
+            "Pour le coupé Carrera à propulsion de série, le catalogue indique M96.01 en 1998–1999 et M96.04 en 2000–2001. Comparez ce code avec les documents du moteur."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "engine",
+          "text": [
+            "Check the destination market and any engine replacement invoices. If the records disagree, have a Porsche parts specialist confirm the fitted engine before ordering.",
+            "Vérifiez le marché de destination et les factures de remplacement du moteur. En cas de doute, faites confirmer le moteur installé par un spécialiste des pièces Porsche avant toute commande."
+          ]
+        }
       ],
       "tutorials": [
         "catalogue",
@@ -807,12 +823,6 @@
       ],
       "src": "catalogue",
       "conf": "official",
-      "stepParts": [
-        "body",
-        "body",
-        "engine",
-        "engine"
-      ],
       "tools": []
     },
     {
@@ -823,26 +833,46 @@
       ],
       "part": "interior",
       "steps": [
-        [
-          "For the 1999–2001 layout, have the matching filter, a T25 driver and a vacuum ready. On a 1998 car, confirm the housing first.",
-          "Pour le montage de 1999–2001, préparez le filtre adapté, un tournevis T25 et un aspirateur. Sur une 1998, vérifiez le boîtier au préalable."
-        ],
-        [
-          "Switch off the ignition. Open the front luggage lid and make sure it stays up. At the base of the windscreen, turn both centre cover catches a quarter turn and lift the cover away.",
-          "Coupez le contact. Ouvrez le coffre avant et vérifiez que le capot tient en position haute. Au pied du pare-brise, tournez les deux verrous du cache central d’un quart de tour et retirez le cache."
-        ],
-        [
-          "Find the side panel covering the filter beside the battery. Remove its T25 screw and lift off the panel. Leave the battery connections alone.",
-          "Repérez le cache latéral du filtre à côté de la batterie. Dévissez sa vis T25 et soulevez le cache. Ne touchez pas aux bornes de la batterie."
-        ],
-        [
-          "Note the filter orientation, release its retaining tab and lift it out. Vacuum loose leaves around the housing and check that the drains are clear.",
-          "Repérez le sens du filtre, libérez la languette de maintien et sortez le filtre. Aspirez les feuilles autour du logement et vérifiez que les évacuations sont dégagées."
-        ],
-        [
-          "Seat the replacement in the same direction and engage the tab. Refit the side panel and its screw, then lock both catches on the centre cover. Close the lid.",
-          "Placez le filtre neuf dans le même sens et enclenchez la languette. Remontez le cache latéral et sa vis, puis verrouillez les deux attaches du cache central. Refermez le coffre."
-        ]
+        {
+          "id": "0",
+          "part": "cabin-filter",
+          "text": [
+            "For the 1999–2001 layout, have the matching filter, a T25 driver and a vacuum ready. On a 1998 car, confirm the housing first.",
+            "Pour le montage de 1999–2001, préparez le filtre adapté, un tournevis T25 et un aspirateur. Sur une 1998, vérifiez le boîtier au préalable."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "bonnet-strut",
+          "text": [
+            "Switch off the ignition. Open the front luggage lid and make sure it stays up. At the base of the windscreen, turn both centre cover catches a quarter turn and lift the cover away.",
+            "Coupez le contact. Ouvrez le coffre avant et vérifiez que le capot tient en position haute. Au pied du pare-brise, tournez les deux verrous du cache central d’un quart de tour et retirez le cache."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "battery",
+          "text": [
+            "Find the side panel covering the filter beside the battery. Remove its T25 screw and lift off the panel. Leave the battery connections alone.",
+            "Repérez le cache latéral du filtre à côté de la batterie. Dévissez sa vis T25 et soulevez le cache. Ne touchez pas aux bornes de la batterie."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "cabin-filter",
+          "text": [
+            "Note the filter orientation, release its retaining tab and lift it out. Vacuum loose leaves around the housing and check that the drains are clear.",
+            "Repérez le sens du filtre, libérez la languette de maintien et sortez le filtre. Aspirez les feuilles autour du logement et vérifiez que les évacuations sont dégagées."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "bonnet",
+          "text": [
+            "Seat the replacement in the same direction and engage the tab. Refit the side panel and its screw, then lock both catches on the centre cover. Close the lid.",
+            "Placez le filtre neuf dans le même sens et enclenchez la languette. Remontez le cache latéral et sa vis, puis verrouillez les deux attaches du cache central. Refermez le coffre."
+          ]
+        }
       ],
       "tutorials": [
         "pollen",
@@ -851,22 +881,21 @@
       ],
       "src": "pollen",
       "conf": "specialist",
-      "stepParts": [
-        "cabin-filter",
-        "bonnet-strut",
-        "battery",
-        "cabin-filter",
-        "bonnet"
-      ],
       "tools": [
-        [
-          "T25 driver",
-          "Tournevis T25"
-        ],
-        [
-          "Vacuum cleaner",
-          "Aspirateur"
-        ]
+        {
+          "id": "t25-driver",
+          "text": [
+            "T25 driver",
+            "Tournevis T25"
+          ]
+        },
+        {
+          "id": "vacuum-cleaner",
+          "text": [
+            "Vacuum cleaner",
+            "Aspirateur"
+          ]
+        }
       ]
     },
     {
@@ -877,30 +906,54 @@
       ],
       "part": "intake",
       "steps": [
-        [
-          "Check for the original 996 airbox with seven captive screws. The guide starts in 1999. Confirm a 1998 installation or any modified intake with a specialist first.",
-          "Repérez la boîte à air d’origine de la 996 et ses sept vis imperdables. Le guide commence en 1999. Faites d’abord confirmer le montage sur une 1998 ou si l’admission a été modifiée."
-        ],
-        [
-          "With the engine cold and the key out, open the rear lid. Check that it stays up. Photograph the intake hose, wiring clips and oil filler neck.",
-          "Moteur froid et clé retirée, ouvrez le capot arrière. Vérifiez qu’il tient en position haute. Photographiez le manchon d’admission, les attaches du faisceau et la goulotte de remplissage d’huile."
-        ],
-        [
-          "Free the filler neck from its holder on the airbox. Loosen the lid screws with a flat screwdriver. The screws stay in the lid.",
-          "Dégagez la goulotte de son support sur la boîte à air. Desserrez les vis du couvercle avec un tournevis plat. Elles restent dans le couvercle."
-        ],
-        [
-          "Unplug the air flow meter and release the wiring from its two clips. Loosen the clamp at the throttle body, ease off the hose and lift the lid away.",
-          "Débranchez la prise du débitmètre et libérez le faisceau de ses deux attaches. Desserrez le collier du boîtier papillon, dégagez le manchon et soulevez le couvercle."
-        ],
-        [
-          "Note how the old filter sits in the lid. Lift it out, clear loose debris from the box and seat the replacement evenly in the same direction. Keep dirt out of the open intake.",
-          "Repérez la position de l’ancien filtre dans le couvercle. Retirez-le, ôtez les débris de la boîte et logez le filtre neuf bien à plat, dans le même sens. Évitez toute entrée de saletés dans l’admission ouverte."
-        ],
-        [
-          "Refit the lid and seat the hose fully without trapping the wiring. Secure the screws and clamp. Refit the filler neck, clip the wiring back in and reconnect the meter. Compare with your photo before closing.",
-          "Reposez le couvercle et emboîtez le manchon à fond sans pincer le faisceau. Resserrez les vis et le collier. Remettez la goulotte, fixez le faisceau et rebranchez le débitmètre. Comparez avec la photo avant de refermer."
-        ]
+        {
+          "id": "0",
+          "part": "air-box",
+          "text": [
+            "Check for the original 996 airbox with seven captive screws. The guide starts in 1999. Confirm a 1998 installation or any modified intake with a specialist first.",
+            "Repérez la boîte à air d’origine de la 996 et ses sept vis imperdables. Le guide commence en 1999. Faites d’abord confirmer le montage sur une 1998 ou si l’admission a été modifiée."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "boot",
+          "text": [
+            "With the engine cold and the key out, open the rear lid. Check that it stays up. Photograph the intake hose, wiring clips and oil filler neck.",
+            "Moteur froid et clé retirée, ouvrez le capot arrière. Vérifiez qu’il tient en position haute. Photographiez le manchon d’admission, les attaches du faisceau et la goulotte de remplissage d’huile."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "air-lid",
+          "text": [
+            "Free the filler neck from its holder on the airbox. Loosen the lid screws with a flat screwdriver. The screws stay in the lid.",
+            "Dégagez la goulotte de son support sur la boîte à air. Desserrez les vis du couvercle avec un tournevis plat. Elles restent dans le couvercle."
+          ]
+        },
+        {
+          "id": "3",
+          "part": "intake-hose",
+          "text": [
+            "Unplug the air flow meter and release the wiring from its two clips. Loosen the clamp at the throttle body, ease off the hose and lift the lid away.",
+            "Débranchez la prise du débitmètre et libérez le faisceau de ses deux attaches. Desserrez le collier du boîtier papillon, dégagez le manchon et soulevez le couvercle."
+          ]
+        },
+        {
+          "id": "4",
+          "part": "air-filter",
+          "text": [
+            "Note how the old filter sits in the lid. Lift it out, clear loose debris from the box and seat the replacement evenly in the same direction. Keep dirt out of the open intake.",
+            "Repérez la position de l’ancien filtre dans le couvercle. Retirez-le, ôtez les débris de la boîte et logez le filtre neuf bien à plat, dans le même sens. Évitez toute entrée de saletés dans l’admission ouverte."
+          ]
+        },
+        {
+          "id": "5",
+          "part": "air-lid",
+          "text": [
+            "Refit the lid and seat the hose fully without trapping the wiring. Secure the screws and clamp. Refit the filler neck, clip the wiring back in and reconnect the meter. Compare with your photo before closing.",
+            "Reposez le couvercle et emboîtez le manchon à fond sans pincer le faisceau. Resserrez les vis et le collier. Remettez la goulotte, fixez le faisceau et rebranchez le débitmètre. Comparez avec la photo avant de refermer."
+          ]
+        }
       ],
       "tutorials": [
         "filter",
@@ -908,19 +961,14 @@
       ],
       "src": "filter",
       "conf": "specialist",
-      "stepParts": [
-        "air-box",
-        "boot",
-        "air-lid",
-        "intake-hose",
-        "air-filter",
-        "air-lid"
-      ],
       "tools": [
-        [
-          "Flat screwdriver",
-          "Tournevis plat"
-        ]
+        {
+          "id": "flat-screwdriver",
+          "text": [
+            "Flat screwdriver",
+            "Tournevis plat"
+          ]
+        }
       ]
     },
     {
@@ -931,18 +979,30 @@
       ],
       "part": "cooling",
       "steps": [
-        [
-          "Park with the ignition off and allow the car to cool. Inspect the two outer air openings in the front bumper from outside with a torch.",
-          "Stationnez la voiture, coupez le contact et laissez-la refroidir. Éclairez les deux entrées d’air latérales du pare-chocs avant avec une lampe, depuis l’extérieur."
-        ],
-        [
-          "Compare the left and right sides. Look for trapped leaves, dirt and stone damage on the visible surfaces. Photograph each side.",
-          "Comparez les côtés gauche et droit. Recherchez les feuilles coincées, les saletés et les impacts de gravillons sur les surfaces visibles. Photographiez chaque côté."
-        ],
-        [
-          "A clear opening can hide debris further in. Keep tools out of the ducts. If you see a blockage or damage, ask a specialist to inspect the radiator and condenser behind it.",
-          "Une entrée dégagée peut cacher des débris plus loin. N’introduisez aucun outil dans les conduits. En cas d’obstruction ou de dégâts, faites examiner le radiateur et le condenseur par un spécialiste."
-        ]
+        {
+          "id": "0",
+          "part": "grille",
+          "text": [
+            "Park with the ignition off and allow the car to cool. Inspect the two outer air openings in the front bumper from outside with a torch.",
+            "Stationnez la voiture, coupez le contact et laissez-la refroidir. Éclairez les deux entrées d’air latérales du pare-chocs avant avec une lampe, depuis l’extérieur."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "grille",
+          "text": [
+            "Compare the left and right sides. Look for trapped leaves, dirt and stone damage on the visible surfaces. Photograph each side.",
+            "Comparez les côtés gauche et droit. Recherchez les feuilles coincées, les saletés et les impacts de gravillons sur les surfaces visibles. Photographiez chaque côté."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "radiator",
+          "text": [
+            "A clear opening can hide debris further in. Keep tools out of the ducts. If you see a blockage or damage, ask a specialist to inspect the radiator and condenser behind it.",
+            "Une entrée dégagée peut cacher des débris plus loin. N’introduisez aucun outil dans les conduits. En cas d’obstruction ou de dégâts, faites examiner le radiateur et le condenseur par un spécialiste."
+          ]
+        }
       ],
       "tutorials": [
         "buyers",
@@ -950,16 +1010,14 @@
       ],
       "src": "buyers",
       "conf": "official",
-      "stepParts": [
-        "grille",
-        "grille",
-        "radiator"
-      ],
       "tools": [
-        [
-          "Torch",
-          "Lampe de poche"
-        ]
+        {
+          "id": "torch",
+          "text": [
+            "Torch",
+            "Lampe de poche"
+          ]
+        }
       ]
     },
     {
@@ -970,29 +1028,36 @@
       ],
       "part": "wheels",
       "steps": [
-        [
-          "With the car parked, read each tyre sidewall. Write down all four size markings separately, including the wheel diameter after R.",
-          "Voiture à l’arrêt, lisez les flancs des pneus. Notez séparément les quatre dimensions, y compris le diamètre de jante après le R."
-        ],
-        [
-          "On the standard 17-inch summer setup, the front pair reads 205/50 ZR17 and the rear pair reads 255/40 ZR17. Keep the axle labels with your notes.",
-          "Avec la monte été de série en 17 pouces, on lit 205/50 ZR17 à l’avant et 255/40 ZR17 à l’arrière. Précisez l’essieu pour chaque relevé."
-        ],
-        [
-          "If the wheels are a different size, check the exact wheel and model-year entry in Porsche’s list. Confirm the complete specification with a tyre specialist before ordering.",
-          "Si les jantes ont un autre diamètre, cherchez la ligne correspondant aux jantes et au millésime dans le tableau Porsche. Faites confirmer la référence complète par un professionnel avant de commander."
-        ]
+        {
+          "id": "0",
+          "part": "tyre",
+          "text": [
+            "With the car parked, read each tyre sidewall. Write down all four size markings separately, including the wheel diameter after R.",
+            "Voiture à l’arrêt, lisez les flancs des pneus. Notez séparément les quatre dimensions, y compris le diamètre de jante après le R."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "tyre",
+          "text": [
+            "On the standard 17-inch summer setup, the front pair reads 205/50 ZR17 and the rear pair reads 255/40 ZR17. Keep the axle labels with your notes.",
+            "Avec la monte été de série en 17 pouces, on lit 205/50 ZR17 à l’avant et 255/40 ZR17 à l’arrière. Précisez l’essieu pour chaque relevé."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "wheels",
+          "text": [
+            "If the wheels are a different size, check the exact wheel and model-year entry in Porsche’s list. Confirm the complete specification with a tyre specialist before ordering.",
+            "Si les jantes ont un autre diamètre, cherchez la ligne correspondant aux jantes et au millésime dans le tableau Porsche. Faites confirmer la référence complète par un professionnel avant de commander."
+          ]
+        }
       ],
       "tutorials": [
         "summer"
       ],
       "src": "summer",
       "conf": "official",
-      "stepParts": [
-        "tyre",
-        "tyre",
-        "wheels"
-      ],
       "tools": []
     },
     {
@@ -1003,18 +1068,30 @@
       ],
       "part": "body",
       "steps": [
-        [
-          "Start at the front. Trace the outline of the lamp cluster where it meets the wing and bonnet. The original cluster combines the headlights, indicator and fog light.",
-          "Commencez à l’avant. Suivez le contour du bloc optique à la jonction de l’aile et du capot. Le bloc d’origine regroupe les phares, le clignotant et le feu antibrouillard."
-        ],
-        [
-          "Look at the mirror mounts just ahead of the side windows. Compare the trim and the fit on both sides before ordering a replacement.",
-          "Repérez les fixations des rétroviseurs juste devant les vitres latérales. Comparez les garnitures et les ajustements des deux côtés avant de commander une pièce."
-        ],
-        [
-          "At the rear, locate the retractable spoiler in the engine lid. Photograph any fixed wing or replacement lid so a parts supplier can identify the actual fitment.",
-          "À l’arrière, repérez l’aileron escamotable du capot moteur. Photographiez tout aileron fixe ou capot de remplacement pour que le fournisseur puisse identifier le montage."
-        ]
+        {
+          "id": "0",
+          "part": "headlight",
+          "text": [
+            "Start at the front. Trace the outline of the lamp cluster where it meets the wing and bonnet. The original cluster combines the headlights, indicator and fog light.",
+            "Commencez à l’avant. Suivez le contour du bloc optique à la jonction de l’aile et du capot. Le bloc d’origine regroupe les phares, le clignotant et le feu antibrouillard."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "mirror",
+          "text": [
+            "Look at the mirror mounts just ahead of the side windows. Compare the trim and the fit on both sides before ordering a replacement.",
+            "Repérez les fixations des rétroviseurs juste devant les vitres latérales. Comparez les garnitures et les ajustements des deux côtés avant de commander une pièce."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "boot",
+          "text": [
+            "At the rear, locate the retractable spoiler in the engine lid. Photograph any fixed wing or replacement lid so a parts supplier can identify the actual fitment.",
+            "À l’arrière, repérez l’aileron escamotable du capot moteur. Photographiez tout aileron fixe ou capot de remplacement pour que le fournisseur puisse identifier le montage."
+          ]
+        }
       ],
       "tutorials": [
         "profile",
@@ -1023,11 +1100,6 @@
       ],
       "src": "profile",
       "conf": "official",
-      "stepParts": [
-        "headlight",
-        "mirror",
-        "boot"
-      ],
       "tools": []
     },
     {
@@ -1038,18 +1110,30 @@
       ],
       "part": "interior",
       "steps": [
-        [
-          "Lay out the service book and invoices in date order. Match each stamp to a bill and record the mileage against the date.",
-          "Classez le carnet d’entretien et les factures par date. Associez chaque tampon à une facture et relevez le kilométrage à chaque intervention."
-        ],
-        [
-          "Compare the cabin wear with the recorded mileage. Note discrepancies, gaps in the paperwork and any bodywork or suspension repairs.",
-          "Comparez l’usure de l’habitacle au kilométrage indiqué. Relevez les incohérences, les périodes sans justificatif et les travaux de carrosserie ou de suspension."
-        ],
-        [
-          "Ask who carried out the work and why. Give the unanswered questions to a Porsche specialist for an independent inspection before purchase.",
-          "Demandez qui a effectué les travaux et pour quelle raison. Transmettez les questions en suspens à un spécialiste Porsche pour une expertise indépendante avant l’achat."
-        ]
+        {
+          "id": "0",
+          "part": "body",
+          "text": [
+            "Lay out the service book and invoices in date order. Match each stamp to a bill and record the mileage against the date.",
+            "Classez le carnet d’entretien et les factures par date. Associez chaque tampon à une facture et relevez le kilométrage à chaque intervention."
+          ]
+        },
+        {
+          "id": "1",
+          "part": "interior",
+          "text": [
+            "Compare the cabin wear with the recorded mileage. Note discrepancies, gaps in the paperwork and any bodywork or suspension repairs.",
+            "Comparez l’usure de l’habitacle au kilométrage indiqué. Relevez les incohérences, les périodes sans justificatif et les travaux de carrosserie ou de suspension."
+          ]
+        },
+        {
+          "id": "2",
+          "part": "body",
+          "text": [
+            "Ask who carried out the work and why. Give the unanswered questions to a Porsche specialist for an independent inspection before purchase.",
+            "Demandez qui a effectué les travaux et pour quelle raison. Transmettez les questions en suspens à un spécialiste Porsche pour une expertise indépendante avant l’achat."
+          ]
+        }
       ],
       "tutorials": [
         "buyers",
@@ -1058,11 +1142,6 @@
       ],
       "src": "buyers",
       "conf": "official",
-      "stepParts": [
-        "body",
-        "interior",
-        "body"
-      ],
       "tools": []
     }
   ],

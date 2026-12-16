@@ -36,16 +36,12 @@ export async function resources(app, go, inspect, scope) {
   const key = checkKey(pack.id);
   const checked = new Set();
   let canWrite = true;
-  const stepId = (job, i) => job.id + '/' + i;
+  // The first IDs match the old zero-based keys, but stay attached to their step when it moves.
+  const stepId = (job, i) => job.id + '/' + job.steps[i].id;
   try {
     const saved = JSON.parse(await storage.getItem(key) ?? '[]');
-    if (!Array.isArray(saved)) canWrite = false;
-    else {
-      for (const job of jobs) job.steps.forEach((_, i) => {
-        const id = stepId(job, i);
-        if (saved.includes(id)) checked.add(id);
-      });
-    }
+    if (!Array.isArray(saved) || !saved.every((id) => typeof id === 'string')) canWrite = false;
+    else for (const id of saved) checked.add(id);
   } catch { canWrite = false; } // Never replace unread progress with an empty set.
   const progress = (job) => job.steps.filter((_, i) => checked.has(stepId(job, i))).length + ' / ' + job.steps.length;
   const source = (record) => {
@@ -66,8 +62,8 @@ export async function resources(app, go, inspect, scope) {
     return h('article.ws-card', [
       h('h1', [pack.name, ' · ', words(job.title)]), h('p', [titleLine(), ' · ', edition(pack)]),
       scope() && h('p', scope()), h('h2', [t('Checklist'), ' · ', progress(job)]),
-      h('ol', job.steps.map((step, i) => h('li', [(checked.has(stepId(job, i)) ? '[x] ' : '[  ] '), words(step)]))),
-      job.tools.length > 0 && [h('h2', t('Tools')), h('ul', job.tools.map((x) => h('li', words(x))))],
+      h('ol', job.steps.map((step, i) => h('li', [(checked.has(stepId(job, i)) ? '[x] ' : '[  ] '), words(step.text)]))),
+      job.tools.length > 0 && [h('h2', t('Tools')), h('ul', job.tools.map((x) => h('li', words(x.text))))],
       h('h2', t('Sources')), jobSources(job).map((x) => {
         const item = pack.sources[x.src];
         return h('p', [item.title, ' · ', item.url]);
@@ -93,16 +89,16 @@ export async function resources(app, go, inspect, scope) {
           }
           toast(t('Progress could not be saved on this device.'));
         }
-      }}), h('span', words(job.steps[i])),
+      }}), h('span', words(job.steps[i].text)),
     ]);
   }
   const jobSources = (job) => [job, ...(job.relatedSources ?? []).map((src) => ({src}))];
   const materials = (job) => job.tools.length > 0 && [h('h3', t('Tools')),
-    h('ul.g-kit', job.tools.map((pair) => h('li', words(pair)))), shopping.tools(job)];
+    h('ul.g-kit', job.tools.map((tool) => h('li', words(tool.text)))), shopping.tools(job)];
   function guided(job, i, status) {
-    const id = job.stepParts[i], step = checklist(job, i, status), last = job.steps.length - 1;
+    const id = job.steps[i].part, step = checklist(job, i, status), last = job.steps.length - 1;
     const show = (n) => go('jobs', job.id, true, n + 1);
-    const say = () => words(job.steps[i]);
+    const say = () => words(job.steps[i].text);
     const voice = button(t('Hands-free'), () => handsFree.toggle(), 'btn', {'aria-pressed': String(handsFree.on)});
     const next = () => { if (i < last) show(i + 1); };
     handsFree.use({
@@ -138,7 +134,7 @@ export async function resources(app, go, inspect, scope) {
       }, 'g-action', {dataset: {fk: 'pdf'}})]),
       button(first > 0 ? t('Resume job') : t('Start the job'), () => go('jobs', job.id, true, Math.max(first, 0) + 1), 'g-primary', {dataset: {fk: 'start'}}),
       materials(job), h('ol.g-checks', job.steps.map((_, i) => h('li', [checklist(job, i, status),
-        button(label(job.stepParts[i]) + ' ›', () => go('jobs', job.id, true, i + 1), 'g-part-step')]))),
+        button(label(job.steps[i].part) + ' ›', () => go('jobs', job.id, true, i + 1), 'g-part-step')]))),
       jobSources(job).map(source), linkRow(label(job.part), t('Parts'), () => go('parts', job.part), {part: job.part}),
       refs(job).length > 0 && [h('h3', t('Tutorials')), online(), refs(job).map(tutorial)]];
   }
@@ -148,7 +144,7 @@ export async function resources(app, go, inspect, scope) {
     const input = h('input.g-search', {type: 'search', placeholder: t('Search jobs'), 'aria-label': t('Search jobs'), oninput: update});
     function update() {
       const q = fold(input.value).trim();
-      const hits = jobs.filter((j) => fold([words(j.title), label(j.part), ...j.stepParts.map(label), ...j.tools.map(words)].join(' ')).includes(q));
+      const hits = jobs.filter((j) => fold([words(j.title), label(j.part), ...j.steps.map((s) => label(s.part)), ...j.tools.map((tool) => words(tool.text))].join(' ')).includes(q));
       fill(rows, hits.length ? hits.map(jobRow) : hint(t('No matches')));
     }
     update();
@@ -180,7 +176,7 @@ export async function resources(app, go, inspect, scope) {
   }
   function partDetail(id) {
     const parent = parentPart(id), children = childrenFor(pack, id);
-    const relatedJobs = jobs.filter((job) => job.part === id || job.stepParts.includes(id) || parentPart(job.part) === id);
+    const relatedJobs = jobs.filter((job) => job.part === id || job.steps.some((step) => step.part === id) || parentPart(job.part) === id);
     const related = tutorials.filter((x) => x.part === id || x.part === parent);
     const manuals = pack.manuals.filter((x) => x.part === id || x.part === parent);
     return [button('‹ ' + t('Parts'), () => go('parts'), 'g-back'), heading(label(id)), inspect(id),
@@ -191,13 +187,11 @@ export async function resources(app, go, inspect, scope) {
       relatedJobs.length > 0 && [h('h3', t('Jobs')), relatedJobs.map(jobRow)],
       related.length > 0 && [h('h3', t('Tutorials')), online(), related.map(tutorial)],
       manuals.length > 0 && [h('h3', t('Workshop references')), manuals.map((x) => h('a.g-tutorial', {...away(x.url)}, [h('strong', words(x.title)), h('span', t('Archived {year} workshop reference. Confirm applicability before using the linked instructions.', {year: x.year}))]))],
-      !relatedJobs.length && !related.length && !manuals.length && [hint(t('This assembly has no dedicated guide yet.')),
-        linkRow(t('Tutorials'), tutorials.length, () => go('tutorials'))]];
+      !relatedJobs.length && !related.length && !manuals.length && hint(t('This assembly has no dedicated guide yet.'))];
   }
   function specList() {
-    return [heading(titleLine()), hint(edition(pack)),
-      hint(pack.id === 'r50' ? t('Reference dimensions for the US 2004 hatch. Equipment and dimensions vary by year and market.')
-        : t('Reference figures for the rear-wheel-drive Carrera. Check your market and options.')),
+    return [hint(pack.id === 'r50' ? t('{year} US hatchback', {year: pack.referenceYear})
+      : t('{year} rear-wheel-drive coupé', {year: pack.referenceYear})),
       h('dl', specs.map((s) => h('div.g-fact', [
         h('dt', t(fields[s.key])), h('dd', valueFor(s)), h('dd', source(s)),
       ])))];

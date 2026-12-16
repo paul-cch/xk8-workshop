@@ -3,7 +3,7 @@ import {shareCard} from '../mobile.js';
 import {dialog, h, fill, seg, toast} from '../ui/widgets.js';
 import {words} from './catalogue.js';
 import {serviceKey} from './routes.js';
-import {buyingChecks, dueFor, mileage, planFor, readVin, reference, serviceTasks, validDay} from './intervals.js';
+import {dueFor, mileage, readVin, reference, serviceTasks, validDay} from './intervals.js';
 
 const markets = {us: N('United States'), ca: N('Canada|market'), uk: N('United Kingdom'), other: N('Other market')};
 const vinErrors = {
@@ -59,10 +59,14 @@ function interval(task) {
 
 // Only pass the selected model year on to the user-editable profile.
 function vehicleFields(pack, data, disabled) {
-  const spec = planFor(pack.id).vin;
+  const spec = pack.plan.vin;
   const result = h('div', {role: 'status'});
   const vin = h('input', {type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false',
-    maxlength: 25, oninput: () => fill(result), disabled});
+    maxlength: 25, oninput: () => fill(result), disabled, onkeydown: (e) => {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      e.preventDefault();
+      lookup.click();
+    }});
   const year = h('select', {name: 'year', disabled, onchange: () => fill(result)}, [
     h('option', {value: ''}, t('Unknown')), spec.years.map((y) => h('option', {value: String(y), selected: y === data.year}, String(y)))]);
   const market = h('select', {name: 'market', disabled, onchange: () => fill(result)}, [
@@ -70,11 +74,11 @@ function vehicleFields(pack, data, disabled) {
       h('option', {value: id, selected: id === data.market}, t(label)))]);
   const lookup = action(t('Check VIN'), () => {
     if (!market.value) { fill(result, hint(t('Choose the original market first.'))); return; }
-    const v = readVin(pack.id, vin.value, market.value);
+    const v = readVin(pack, vin.value, market.value);
     if (v.error) { fill(result, hint(t(vinErrors[v.error]))); return; }
     year.value = String(v.year);
     const details = [t('Model year {year}', {year: v.year})];
-    if (v.plant) details.push(pack.id === '996' ? 'Stuttgart-Zuffenhausen' : 'Oxford');
+    if (v.plant) details.push(v.plant);
     fill(result, h('strong', details.join(' · ')),
       v.engine ? hint(t('The standard rear-drive coupé catalogue lists {code}. Confirm the fitted engine, body and drive.', {code: v.engine}))
         : hint(t('Confirm the Cooper hatch and fitted engine in the vehicle documents.')),
@@ -97,8 +101,8 @@ function identity(profile) {
     mileage(profile.miles) && distance(profile.miles)].filter(Boolean).join(' · ');
 }
 
-function schedule({pack, read, write, disabled, go}) {
-  const initial = read().profile ?? {};
+function schedule({pack, read, write, disabled, go, page}) {
+  const initial = page.profile ?? read().profile ?? {};
   const fields = vehicleFields(pack, initial, disabled);
   const miles = mileInput(initial.miles, disabled);
   const annual = mileInput(initial.annual, disabled);
@@ -115,10 +119,11 @@ function schedule({pack, read, write, disabled, go}) {
   const tasksRoot = h('div'), notices = h('div.g-reminders', {role: 'status'});
   const display = h('summary');
   const save = h('button.btn', {disabled, type: 'submit'}, t('Save profile'));
-  const profileBox = h('details.g-profile', [display, h('form.g-fields', {onsubmit: async (e) => {
+  const profileDraft = () => ({...fields.read(), miles: numeric(miles), annual: numeric(annual),
+    early: !earlyLabel.hidden && early.checked});
+  const profileBox = h('details.g-profile', {open: page.profileOpen}, [display, h('form.g-fields', {onsubmit: async (e) => {
     e.preventDefault();
-    const profile = {...fields.read(), miles: numeric(miles), annual: numeric(annual),
-      early: !earlyLabel.hidden && early.checked};
+    const profile = profileDraft();
     save.disabled = true;
     if (await write((prev) => ({...prev, profile}))) {
       profileBox.open = false;
@@ -163,10 +168,14 @@ function schedule({pack, read, write, disabled, go}) {
     hint(t('Mileage checkpoints follow the published schedule. Check the service history for work completed early.')),
     notices, action(t('Share service record'), report, {dataset: {report: 'service'}}),
     tasks.map((task) => {
-      const saved = read()[task.id] ?? {};
+      const saved = page.tasks.get(task.id) ?? read()[task.id] ?? {};
       const status = h('span', {role: 'status'});
       const when = h('p.g-due');
-      const changed = () => fill(status);
+      const draft = () => ({date: date.value, miles: numeric(reading), by: by.value, at: numeric(at)});
+      const changed = () => {
+        fill(status);
+        page.tasks.set(task.id, draft());
+      };
       const date = dateInput(saved.date, disabled, changed, today());
       const reading = mileInput(saved.miles, disabled, changed);
       const by = dateInput(saved.by, disabled, changed);
@@ -178,7 +187,7 @@ function schedule({pack, read, write, disabled, go}) {
       const form = h('form.g-service', {dataset: {task: task.id}, onsubmit: async (e) => {
         e.preventDefault();
         if (disabled || submit.disabled || !form.reportValidity()) return;
-        const entry = {date: date.value, miles: numeric(reading), by: by.value, at: numeric(at)};
+        const entry = draft();
         submit.disabled = true;
         if (await write((prev) => ({...prev, [task.id]: entry}))) {
           refresh();
@@ -188,7 +197,7 @@ function schedule({pack, read, write, disabled, go}) {
       }}, [h('h3', words(task.title)), h('p', interval(task)), when,
         field(t('Last completed'), date), field(t('Odometer in miles'), reading), edit, submit, status,
         (task.rule || task.preview) && source(pack, task.src),
-        (planFor(pack.id).jobs[task.id] ?? []).map((id) => {
+        (pack.plan.jobs[task.id] ?? []).map((id) => {
           const job = pack.jobs.find((j) => j.id === id);
           return action(words(job.title) + ' ›', () => go('jobs', id), {dataset: {job: id}});
         })]);
@@ -198,14 +207,18 @@ function schedule({pack, read, write, disabled, go}) {
     refresh();
   }
   draw();
+  page.captureProfile = () => {
+    page.profileOpen = profileBox.open;
+    page.profile = profileDraft();
+  };
   return [profileBox, tasksRoot];
 }
 
-function inspection({pack, read, write, disabled}) {
-  const current = read().inspection ?? {};
+function inspection({pack, read, write, disabled, page}) {
+  const current = page.inspection ?? read().inspection ?? {};
   const fields = vehicleFields(pack, current, disabled);
   const miles = mileInput(current.miles, disabled);
-  const checks = buyingChecks(pack.id);
+  const checks = pack.plan.inspection;
   const status = h('p', {role: 'status'});
   const notes = h('textarea', {rows: 3, maxlength: 1500, disabled});
   notes.value = current.notes ?? '';
@@ -223,8 +236,9 @@ function inspection({pack, read, write, disabled}) {
     return h('div.g-probe', [field(words(check.title), input), source(pack, check.src)]);
   });
   progress();
-  const draft = () => ({...fields.read(), miles: numeric(miles), notes: notes.value.trim(),
+  const draft = () => ({...fields.read(), miles: numeric(miles), notes: notes.value,
     items: Object.fromEntries([...selects].map(([key, el]) => [key, el.value]))});
+  page.captureInspection = () => { page.inspection = draft(); };
   function report() {
     const car = draft();
     return pdf(pack, t('Buying inspection'), [h('p', identity(car)), h('p', status.textContent),
@@ -238,6 +252,7 @@ function inspection({pack, read, write, disabled}) {
     e.preventDefault();
     save.disabled = true;
     const edited = draft();
+    edited.notes = edited.notes.trim();
     if (await write((prev) => ({...prev, inspection: edited}))) fill(saved, t('Saved'));
     save.disabled = false;
   }}, [hint(t('This report is separate from your own car. Save it before leaving or starting another inspection.')),
@@ -248,7 +263,8 @@ function inspection({pack, read, write, disabled}) {
         action(t('Clear inspection'), async () => {
           if (await write((prev) => ({...prev, inspection: {}}))) {
             d.close();
-            root.replaceWith(inspection({pack, read, write, disabled}));
+            delete page.inspection;
+            root.replaceWith(inspection({pack, read, write, disabled, page}));
           }
         })]});
     }, {disabled})]);
@@ -277,16 +293,22 @@ export async function maintenance({pack, storage}, go) {
   const current = () => records.profile ?? {};
   function scope() {
     const {year} = current();
-    if (!planFor(pack.id).vin.years.includes(year) || year === pack.referenceYear) return '';
+    if (!pack.plan.vin.years.includes(year) || year === pack.referenceYear) return '';
     return t('Your car is a {year} model. The workshop reference is for {edition}. Confirm the procedure and parts before starting.',
       {year, edition: pack.referenceYear});
   }
-  function show() {
-    const ctx = {pack, read: () => records, write, disabled, go};
-    const record = h('div', schedule(ctx)), report = h('div', {hidden: true}, inspection(ctx));
-    const tabs = seg({label: t('Service'), className: 'seg-wide', value: 'plan',
+  function show(page) {
+    // These drafts live only until navigation. Only an explicit save writes to Preferences.
+    page.captureProfile?.();
+    page.captureInspection?.();
+    page.tasks ??= new Map();
+    page.tab ??= 'plan';
+    const ctx = {pack, read: () => records, write, disabled, go, page};
+    const record = h('div', {hidden: page.tab !== 'plan'}, schedule(ctx));
+    const report = h('div', {hidden: page.tab !== 'buy'}, inspection(ctx));
+    const tabs = seg({label: t('Service'), className: 'seg-wide', value: page.tab,
       options: [{value: 'plan', label: t('Maintenance')}, {value: 'buy', label: t('Buying inspection')}],
-      onChange: (v) => { record.hidden = v !== 'plan'; report.hidden = v !== 'buy'; }});
+      onChange: (v) => { page.tab = v; record.hidden = v !== 'plan'; report.hidden = v !== 'buy'; }});
     tabs.classList.add('g-planner');
     return [h('h2', t('Service record')), tabs,
     disabled && h('p', {role: 'status'}, t('Could not load service records. Reopen the app to edit them.')),

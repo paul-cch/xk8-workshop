@@ -4,6 +4,7 @@
 //   node tools/android-trial.mjs
 //   ANDROID_SERIAL=emulator-5554 node tools/android-trial.mjs    when more than one device is attached
 import assert from 'node:assert/strict';
+import {setTimeout as delay} from 'node:timers/promises';
 import {_android} from 'playwright';
 
 const APP = 'com.paulcouach.garage';
@@ -144,6 +145,32 @@ try {
   await cdp.send('Input.synthesizeTapGesture', {x: w.x, y: w.y, duration: 45, tapCount: 1, gestureSourceType: 'touch'});
   await p.waitForFunction(() => !!__xk8.store.get().selected);
   console.log(`ok    a tap selects ${(await camera()).selected}`);
+
+  // Leave MINI history behind the Carrera's first page. Android still reports canGoBack.
+  await tap('.car-btn');
+  await tap('[data-car=r50]');
+  await p.waitForSelector('.g-car');
+  await tap('[data-tab=jobs]');
+  await tap('.g-car');
+  await tap('[data-car="996"]');
+  await p.waitForFunction(() => document.querySelector('.g-car')?.innerText.includes('911'));
+  await tap('[data-tab=jobs]');
+  await device.shell('input keyevent KEYCODE_BACK');
+  await p.waitForSelector('.g-scroll [data-part=engine]');
+  await device.shell('input keyevent KEYCODE_BACK');
+  // Android can suspend the WebView as soon as the app minimises. Check the foreground activity from outside it.
+  const deadline = Date.now() + 15000;
+  let foreground;
+  do {
+    await delay(250);
+    const activities = (await device.shell('dumpsys activity activities')).toString();
+    foreground = activities.match(/(?:topResumedActivity=|mResumedActivity[:=])[^\n]*\//)?.[0];
+  } while ((!foreground || foreground.includes(APP)) && Date.now() < deadline);
+  assert.ok(foreground && !foreground.includes(APP), 'Back at the first page must minimise the app');
+  await device.shell(`am start -W -n ${APP}/.MainActivity`);
+  await p.waitForFunction(() => !document.hidden);
+  assert.match(await p.innerText('.g-car'), /911/, 'Back must not reopen the previous car');
+  console.log('ok    Back stays within the selected car, then minimises the app');
 } finally {
   await device.close();
 }

@@ -2,7 +2,6 @@
 import {fold, t} from '../i18n.js';
 import {dialog, fill, h} from '../ui/widgets.js';
 import {partsFor, partLabel, partQuery, words} from './catalogue.js';
-import {diagnosisFor} from './diagnosis.js';
 import {linkRow} from './resources.js';
 
 export function searchWorkshop(pack, go) {
@@ -10,8 +9,8 @@ export function searchWorkshop(pack, go) {
   const index = (kind, name, open, more = '', code = '') =>
     entries.push({kind, name, open, search: fold(name + ' ' + more), key: partQuery(code)});
   for (const id of partsFor(pack)) index(t('Parts'), partLabel(pack, id), () => go('parts', id));
-  for (const j of pack.jobs) index(t('Jobs'), words(j.title), () => go('jobs', j.id), j.tools.map(words).join(' '));
-  const {codes, symptoms} = diagnosisFor(pack);
+  for (const j of pack.jobs) index(t('Jobs'), words(j.title), () => go('jobs', j.id), j.tools.map((tool) => words(tool.text)).join(' '));
+  const {codes, symptoms} = pack.diagnosis;
   for (const x of symptoms) index(t('Symptoms'), words(x.title), () => go('diagnose', x.id));
   for (const [code, row] of Object.entries(codes)) {
     index(t('Diagnose'), code + ' · ' + words(row.title), () => go('diagnose', code), '', code);

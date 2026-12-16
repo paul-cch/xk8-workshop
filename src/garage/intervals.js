@@ -1,9 +1,5 @@
 // Pure planning logic. Values and applicability are kept with their sources in garage-planning.json.
-import plan from '../../data/garage-planning.json' with {type: 'json'};
-
-export const planFor = (id) => plan[id];
-export const reference = (pack, id) => plan.sources[id] ?? pack.sources[id];
-export const buyingChecks = (id) => [...plan.common, ...plan[id].inspection];
+export const reference = (pack, id) => pack.plan.sources[id] ?? pack.sources[id];
 export const mileage = (n) => Number.isSafeInteger(n) && n >= 0;
 export const validDay = (s) => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) &&
   Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
@@ -15,34 +11,34 @@ function anniversary(day, years) {
   return validDay(next) ? next : year + '-02-28';
 }
 
-export function checkDigit(vin) {
-  const sum = [...vin].reduce((s, c, i) => s + (plan.vin.letters[c] ?? Number(c)) * plan.vin.weights[i], 0);
+function checkDigit(vin, rules) {
+  const sum = [...vin].reduce((s, c, i) => s + (rules.letters[c] ?? Number(c)) * rules.weights[i], 0);
   return String(sum % 11 === 10 ? 'X' : sum % 11);
 }
 
 // Do not send, store, include in URLs, or return the VIN. Some non-US MINIs do not encode the year.
-export function readVin(id, raw, market) {
+export function readVin({id, plan}, raw, market) {
   const v = raw.toUpperCase().replace(/[\s-]/g, '');
-  const spec = plan[id].vin;
+  const {vin: spec, vinRules: rules} = plan;
   if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(v)) return {error: 'format'};
   if (!v.startsWith(spec.prefix)) return {error: 'type'};
   if (id === '996' && v.slice(6, 8) + v[11] !== spec.type) return {error: 'type'};
   if (market === 'us') {
-    if (!/^\d{5}$/.test(v.slice(-5)) || checkDigit(v) !== v[8]) return {error: 'digit'};
+    if (!/^\d{5}$/.test(v.slice(-5)) || checkDigit(v, rules) !== v[8]) return {error: 'digit'};
     if (id === 'r50' && v.slice(3, 7) !== spec.type) return {error: 'type'};
   } else if (id === 'r50') {
     return {error: 'manual'};
   }
-  const year = plan.vin.years[v[9]];
+  const year = rules.years[v[9]];
   if (!spec.years.includes(year) || (id === '996' && market === 'us' && year === 1998)) return {error: 'year'};
-  return {year, src: spec.documents?.[year] ?? spec.src, plant: v[10] === spec.plant &&
-    (id === '996' || !!spec.documents?.[year]), engine: spec.cylinderCodes?.[year]};
+  const plant = v[10] === spec.plant && (!spec.documents || spec.documents[year]) ? spec.plantName : null;
+  return {year, src: spec.documents?.[year] ?? spec.src, plant, engine: spec.cylinderCodes?.[year]};
 }
 
 // A Canadian or European car should never silently inherit the US maintenance booklet.
 // Allow an explicit handbook reminder when the published rules don't cover its equipment.
 export function serviceTasks(pack, profile = {}) {
-  const {rules, coverage, early, otherYears} = plan[pack.id];
+  const {rules, coverage, early, otherYears} = pack.plan;
   const {year, market, annual} = profile;
   const applicable = coverage.markets.includes(market) && coverage.years.includes(year);
   const local = market === 'uk' && profile.early && year && early;

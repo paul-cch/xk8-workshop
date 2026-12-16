@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {APP, launch, seed} from './app.mjs';
-import {packs} from '../src/garage/catalogue.js';
+import {packs} from './garage-data.mjs';
 
 const browser = await launch(chromium, {args: ['--disable-webgl']});
 try {
@@ -34,8 +34,8 @@ try {
         await click('[data-fk=start]');
         for (const [index, step] of job.steps.entries()) {
           check(location.hash.endsWith('/jobs/' + job.id + '/' + (index + 1)), 'route');
-          check(one('.g-step span')?.textContent === step[lang === 'fr' ? 1 : 0], 'language or step');
-          check(one('.g-scroll > [data-part]')?.dataset.part === job.stepParts[index], 'part');
+          check(one('.g-step span')?.textContent === step.text[lang === 'fr' ? 1 : 0], 'language or step');
+          check(one('.g-scroll > [data-part]')?.dataset.part === step.part, 'part');
           check(!one('.g-step input').checked, 'navigation ticked an unfinished step');
           check(panel.scrollWidth <= panel.clientWidth + 1, 'overflow');
           count++;

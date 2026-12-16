@@ -9,16 +9,19 @@ export async function supplies({pack, storage}) {
   const key = listKey(pack.id);
   const entries = new Map();
   for (const part of pack.numbers) entries.set('part/' + part.id, () => words(part.title) + ' · ' + words(part.value));
-  const toolIds = (job) => job.tools.map((tool) => {
-    const id = 'tool/' + tool[0];
-    entries.set(id, () => words(tool));
-    return id;
-  });
-  for (const job of pack.jobs) toolIds(job);
+  const toolIds = (job) => job.tools.map((tool) => 'tool/' + tool.id);
+  for (const job of pack.jobs) for (const tool of job.tools) entries.set('tool/' + tool.id, () => words(tool.text));
+  // The original list stored the entire English label. Its slug is the permanent ID
+  // assigned to that tool in the first catalogue, even after a wording change.
+  function migrate(item) {
+    if (!item.id.startsWith('tool/') || entries.has(item.id)) return item;
+    const id = 'tool/' + item.id.slice(5).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return entries.has(id) ? {...item, id} : item;
+  }
   let items = [], writable = true;
   try {
     const saved = JSON.parse(await storage.getItem(key) ?? '[]');
-    if (Array.isArray(saved) && saved.every((s) => s && typeof s.id === 'string' && typeof s.done === 'boolean')) items = saved;
+    if (Array.isArray(saved) && saved.every((s) => s && typeof s.id === 'string' && typeof s.done === 'boolean')) items = saved.map(migrate);
     else writable = false;
   } catch { writable = false; }
   const title = (s) => entries.get(s.id)?.() ?? s.id.replace(/^note\//, '');

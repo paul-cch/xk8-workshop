@@ -64,6 +64,11 @@ Check safety-critical advice against current documentation. Independent technica
   `xk8-workshop-checks-996`. Service records use `xk8-workshop-service-r50` and
   `xk8-workshop-service-996`. Each shopping list uses its own `xk8-workshop-supplies-` key. Failed reads disable editing. Existing
   Jaguar state and service records keep their original keys.
+- Each job step keeps its own `id`, `part` and bilingual `text` together. The original IDs match the old zero-based
+  tick keys. Keep them when moving or editing a step and give each new step an unused ID. Page links still use
+  the displayed step number.
+- Tool IDs are shared across jobs for one car. Keep the ID when editing either language. The first IDs match
+  the lower-case, hyphenated forms of the old English list entries so the app can still read them.
 - Example links are `#/garage/r50/jobs/under-bonnet` and `#/garage/996/parts/engine`. A link overrides the saved
   choice for that visit. Regular Jaguar hashes keep their old meaning. Changing workshop reloads the local
   document to release the previous GPU scene.

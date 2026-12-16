@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import * as three from 'three';
 import {LAYER} from '../src/car/registry.js';
 import {setDetail} from '../src/car/kit.js';
-import {packs, partsFor, vehicleSpec} from '../src/garage/catalogue.js';
+import {packs} from './garage-data.mjs';
+import {partsFor, vehicleSpec} from '../src/garage/catalogue.js';
 import {createWorkshopModel} from '../src/garage/viewer.js';
 import './ray-scene.js';
 

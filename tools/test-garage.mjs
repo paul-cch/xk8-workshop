@@ -3,13 +3,12 @@
 import assert from 'node:assert/strict';
 import {converted} from '../src/garage/reference.js';
 import {driveFigures} from '../src/garage/drive.js';
-import {dueFor, serviceTasks, buyingChecks, reference, readVin, planFor} from '../src/garage/intervals.js';
-import miniDiagnosis from '../data/r50-diagnosis.json' with {type: 'json'};
-import carreraDiagnosis from '../data/996-diagnosis.json' with {type: 'json'};
+import {dueFor, serviceTasks, reference, readVin} from '../src/garage/intervals.js';
 import {Vector3} from 'three';
 import {createRegistry} from '../src/car/registry.js';
 import {setDetail} from '../src/car/kit.js';
-import {carKey, checkKey, currentPack, packs, partsFor, vehicleSpec} from '../src/garage/catalogue.js';
+import {packs} from './garage-data.mjs';
+import {carKey, checkKey, currentPackId, partsFor, vehicleSpec} from '../src/garage/catalogue.js';
 import {buildBody as miniBody} from '../src/garage/mini.js';
 import {buildBody as porscheBody} from '../src/garage/porsche.js';
 import {buildGear} from '../src/garage/running-gear.js';
@@ -97,13 +96,22 @@ function catalogue(pack) {
       assert.match(url.searchParams.get('v') ?? '', /^[\w-]{11}$/);
     }
   }
+  const tools = new Map();
   for (const job of jobs) {
     assert.ok(job.steps.length && job.tutorials.every((id) => typeof id === 'string'), job.id);
-    assert.equal(job.steps.length, job.stepParts.length, job.id + ' guided locations');
-    for (const part of job.stepParts) assert.ok(partIds.includes(part), job.id + ' step part ' + part);
+    unique(job.steps.map((s) => s.id), job.id + ' duplicate step ID');
+    for (const step of job.steps) {
+      assert.match(step.id, slug);
+      assert.ok(partIds.includes(step.part), job.id + ' step part ' + step.part);
+      translated(step.text, job.id + ' step ' + step.id);
+    }
     for (const ref of job.relatedSources ?? []) assert.ok(sources[ref], job.id + ' extra source ' + ref);
-    for (const tool of job.tools) translated(tool, job.id + ' tools', true);
-    job.steps.forEach((step, i) => translated(step, job.id + ' step ' + (i + 1)));
+    for (const tool of job.tools) {
+      assert.match(tool.id, slug);
+      translated(tool.text, job.id + ' tools', true);
+      if (tools.has(tool.id)) assert.deepEqual(tools.get(tool.id), tool.text, 'conflicting tool ' + tool.id);
+      tools.set(tool.id, tool.text);
+    }
     unique(job.tutorials, job.id + ' duplicate tutorial');
     for (const ref of job.tutorials) assert.ok(tutorials.some((t) => t.id === ref), job.id + ' tutorial ' + ref);
   }
@@ -111,11 +119,11 @@ function catalogue(pack) {
   for (const job of jobs) assert.ok(job.tutorials.length, id + ' ' + job.id + ' missing tutorial');
   unique([...pack.torques, ...pack.fluids, ...pack.numbers].map((x) => x.id), id + ' ambiguous reference');
   unique([...pack.tutorials, ...pack.manuals].map((x) => x.id), id + ' ambiguous tutorial');
-  for (const [task, ids] of Object.entries(planFor(id).jobs)) {
-    assert.ok(planFor(id).rules[task], task);
+  for (const [task, ids] of Object.entries(pack.plan.jobs)) {
+    assert.ok(pack.plan.rules[task], task);
     for (const key of ids) assert.ok(jobs.some((j) => j.id === key), task + ' ' + key);
   }
-  for (const year of planFor(id).vin.years) for (const market of ['us', 'uk', 'ca', 'other']) {
+  for (const year of pack.plan.vin.years) for (const market of ['us', 'uk', 'ca', 'other']) {
     for (const task of serviceTasks(pack, {year, market, annual: 4000, early: true})) {
       assert.ok(reference(pack, task.src)?.url.startsWith('https://'), task.src);
     }
@@ -187,7 +195,7 @@ assert.ok(!partsFor(packs[1]).includes('tmap-sensor'));
 // A shared link takes precedence over the stored vehicle. A Jaguar link has no garage prefix.
 assert.notEqual(checkKey('r50'), checkKey('996'));
 const stored = {getItem: async (key) => key === carKey ? 'r50' : null};
-const resolve = async (path, storage = stored) => (await currentPack(storage, new URL(path, 'https://example.test/')))?.id;
+const resolve = async (path, storage = stored) => currentPackId(storage, new URL(path, 'https://example.test/'));
 assert.equal(await resolve(''), 'r50');
 assert.equal(await resolve('?car=996'), '996');
 assert.equal(await resolve('#/garage/996'), '996');
@@ -196,13 +204,15 @@ assert.equal(await resolve('?car=unknown'), undefined);
 assert.equal(await resolve('', {getItem: async () => { throw new Error('Storage unavailable'); }}), undefined);
 
 // Synthetic VINs cover both regional formats and both sides of the plug schedule change.
-assert.equal(readVin('996', 'WP0AA2999YS600000', 'us').year, 2000);
-assert.equal(readVin('996', 'WP0AA29911S600000', 'us').engine, 'M96.04');
-assert.equal(readVin('r50', 'WMWRC33494T000000', 'us').year, 2004);
-assert.equal(readVin('r50', 'WMWRE33464T000000', 'us').error, 'type');
-assert.equal(readVin('r50', 'WMWRC33404T000000', 'us').error, 'digit');
-assert.equal(readVin('r50', 'WMWRC33494T000000', 'uk').error, 'manual');
-assert.equal(readVin('996', 'WP0ZZZ99ZWS600000', 'uk').year, 1998);
+assert.equal(readVin(packs[1], 'WP0AA2999YS600000', 'us').year, 2000);
+assert.equal(readVin(packs[1], 'WP0AA2999YS600000', 'us').plant, 'Stuttgart-Zuffenhausen');
+assert.equal(readVin(packs[1], 'WP0AA29911S600000', 'us').engine, 'M96.04');
+assert.equal(readVin(packs[0], 'WMWRC33494T000000', 'us').year, 2004);
+assert.equal(readVin(packs[0], 'WMWRC33494T000000', 'us').plant, 'Oxford');
+assert.equal(readVin(packs[0], 'WMWRE33464T000000', 'us').error, 'type');
+assert.equal(readVin(packs[0], 'WMWRC33404T000000', 'us').error, 'digit');
+assert.equal(readVin(packs[0], 'WMWRC33494T000000', 'uk').error, 'manual');
+assert.equal(readVin(packs[1], 'WP0ZZZ99ZWS600000', 'uk').year, 1998);
 for (const year of [2003, 2004, 2005]) {
   const tasks = serviceTasks(packs.find((p) => p.id === 'r50'), {year, market: 'us'});
   assert.equal(tasks.find((x) => x.id === 'oil').rule.years, 1);
@@ -219,7 +229,7 @@ for (const [id, build] of [['r50', miniBody], ['996', porscheBody]]) {
   assert.equal(pack.id, id);
   const partIds = partsFor(pack);
   catalogue(pack);
-  const {codes, symptoms, groups, sources} = id === 'r50' ? miniDiagnosis : carreraDiagnosis;
+  const {codes, symptoms, groups, sources} = pack.diagnosis;
   assert.deepEqual(Object.keys(codes).sort(), pack.diagnostics.map((d) => d.code).sort());
   for (const [code, row] of Object.entries(codes)) {
     translated(row.title, code, true);
@@ -242,7 +252,7 @@ for (const [id, build] of [['r50', miniBody], ['996', porscheBody]]) {
     if (group.route) assert.ok(symptoms.some((s) => s.id === group.route), group.route);
     translated(group.advice, group.part);
   }
-  const tests = buyingChecks(id);
+  const tests = pack.plan.inspection;
   unique(tests.map((x) => x.id), 'inspection');
   for (const probe of tests) {
     assert.ok(reference(pack, probe.src)?.url, probe.id);
@@ -256,7 +266,7 @@ for (const [id, build] of [['r50', miniBody], ['996', porscheBody]]) {
   const fluid = serviceTasks(pack, profile).find((x) => x.id === 'brake-fluid');
   assert.equal(dueFor(fluid, {date: '2024-02-29'}, profile, '2026-02-27').due, false);
   assert.equal(dueFor(fluid, {date: '2024-02-29'}, profile, '2026-02-28').due, true);
-  assert.ok(readVin(id, 'O'.repeat(17), 'us').error);
+  assert.ok(readVin(pack, 'O'.repeat(17), 'us').error);
   for (const detail of [1, 0.6]) geometry(pack, build, detail);
   console.log(id, pack.jobs.length, 'jobs,', pack.tutorials.length, 'tutorials,', partIds.length, 'assemblies at both detail levels');
 }

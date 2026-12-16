@@ -58,8 +58,16 @@ export function translateData(active = tr) {
 export const data = {};
 const fileOf = new WeakMap();
 
-export async function loadData() {
-  return initData(JSON.parse(await window.__xk8boot.data));
+export async function loadData(packId) {
+  const boot = window.__xk8boot;
+  // The standalone geometry harnesses supply the Jaguar data inline.
+  if (boot.data) return initData(JSON.parse(await boot.data));
+  const response = await fetch((packId ?? 'workshop') + '.json');
+  if (!response.ok) throw new Error(boot.unpack);
+  const raw = await response.json();
+  if (!packId) return initData(raw);
+  if (raw.id !== packId) throw new Error(boot.unpack);
+  return raw;
 }
 
 export function initData(raw) {
