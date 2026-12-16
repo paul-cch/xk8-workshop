@@ -14,6 +14,16 @@ const KEY = 'xk8-workshop-plan';
 const blank = () => ({tab: 'service', miles: null, lastDate: '', lastMiles: null, done: {}, have: {}, candidates: [], candidate: null});
 const isMap = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 const count = (x) => (Number.isFinite(x) && x >= 0 ? x : null);
+// Some engines roll impossible dates into the next month instead of returning an invalid Date.
+const validDay = (iso) => typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso) && dayOf(iso).getDate() === Number(iso.slice(-2));
+function savedCandidates(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter((c) => isMap(c) && typeof c.id === 'string' && c.id && c.id !== 'new').map((c) => ({
+    id: c.id, name: typeof c.name === 'string' ? c.name : '', vin: typeof c.vin === 'string' ? c.vin : '',
+    price: count(c.price), notes: typeof c.notes === 'string' ? c.notes : '',
+    checks: isMap(c.checks) ? Object.fromEntries(Object.entries(c.checks).filter(([, v]) => v === 'ok' || v === 'bad')) : {},
+  }));
+}
 /** Saved values that have the right shape. Anything else takes its default: a bad entry cannot stop the page. */
 let saved = blank(), planStorage;
 export async function loadPlan(storage) {
@@ -22,8 +32,13 @@ export async function loadPlan(storage) {
   try {
     const x = JSON.parse(await storage.getItem(KEY) || 'null');
     if (!isMap(x)) return;
-    saved = {tab: typeof x.tab === 'string' ? x.tab : b.tab, miles: count(x.miles), lastDate: typeof x.lastDate === 'string' ? x.lastDate : '', lastMiles: count(x.lastMiles),
-      done: isMap(x.done) ? Object.fromEntries(Object.entries(x.done).filter(([, m]) => isMap(m) && count(m.miles) != null && typeof m.date === 'string')) : {}, have: isMap(x.have) ? x.have : {}, candidates: Array.isArray(x.candidates) ? x.candidates.filter((c) => isMap(c) && typeof c.id === 'string').map((c) => ({...c, checks: isMap(c.checks) ? c.checks : {}})) : [], candidate: typeof x.candidate === 'string' ? x.candidate : null};
+    const candidates = savedCandidates(x.candidates);
+    saved = {
+      tab: TABS.some(([key]) => key === x.tab) ? x.tab : b.tab,
+      miles: count(x.miles), lastDate: validDay(x.lastDate) ? x.lastDate : '', lastMiles: count(x.lastMiles),
+      done: isMap(x.done) ? Object.fromEntries(Object.entries(x.done).filter(([, m]) => isMap(m) && count(m.miles) != null && validDay(m.date))) : {},
+      have: isMap(x.have) ? x.have : {}, candidates, candidate: candidates.some((c) => c.id === x.candidate) ? x.candidate : null,
+    };
   } catch { /* invalid data: use the defaults */ }
 }
 const persist = () => { try { planStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* private mode: lasts the session */ } };
@@ -196,10 +211,24 @@ function serviceTab(app) {
 
 const DECIDER = {walk: {word: N('Walk away'), rank: 0}, haggle: {word: N('Negotiate'), rank: 1}, minor: {word: N('Minor'), rank: 2}};
 const candidate = () => saved.candidates.find((c) => c.id === saved.candidate) ?? null;
-/** The state as Inspect sees it: a candidate has its own marks and its own car. Your own car is never touched. */
+// Re-read the VIN, including on old saves where a cleared VIN could leave a cached variant.
+// forVariant keeps all possibilities for an unknown field. A serial alone says nothing about the roof.
 function inspectScope(s) {
   const c = candidate();
-  return c ? {...s, checks: c.checks, variant: c.variant ?? s.variant, candidate: c} : s;
+  if (!c) return {...s, mileage: saved.miles};
+  const vin = c.vin.trim() ? decodeVin(c.vin) : null;
+  const variant = vin?.my && !vin.error && !vin.warnings.length ? vin : {};
+  return {...s, checks: c.checks, variant, candidate: c, vin, mileage: null};
+}
+
+const identified = (v) => v.my && v.engine && v.body && v.induction;
+function inspectionLabel(v) {
+  return identified(v) ? carLabel(v) : t('XK8 or XKR') + (v.my ? t(', {my} model year', {my: v.my}) : '');
+}
+
+function checkTitle(i, v) {
+  const scope = !identified(v) && appliesText(i.appliesTo);
+  return scope ? `${i.check} (${scope})` : i.check;
 }
 
 function inspectStats(s) {
@@ -235,7 +264,7 @@ function checkCard(app, i, s) {
   const state = s.checks[i.id];
   const weak = i.weakspot && data.weakspots.byId.get(i.weakspot);
   return h(`article.ws-check${state ? `.is-${state}` : ''}`, {'data-rec': i.id}, [
-    h('header', [h('h4', i.check), i.decider !== 'minor' && h(`span.ws-tag${i.decider === 'walk' ? '.ws-tag--warn' : ''}`, t(DECIDER[i.decider].word)), badge(i, {title: i.check})]),
+    h('header', [h('h4', checkTitle(i, s.variant)), i.decider !== 'minor' && h(`span.ws-tag${i.decider === 'walk' ? '.ws-tag--warn' : ''}`, t(DECIDER[i.decider].word)), badge(i, {title: i.check})]),
     vinTag(i, s.variant),
     h('p', gloss(i.how)),
     h('p.ws-small', [h('strong', t('Bad means: ')), gloss(i.bad)]),
@@ -245,7 +274,7 @@ function checkCard(app, i, s) {
       h('button.ws-bad', {type: 'button', 'aria-pressed': String(state === 'bad'), 'data-fk': `bad-${i.id}`, onclick: () => setCheck(app, i.id, 'bad')}, [icon('x'), t('Bad')]),
     ]),
     weak && h('div.ws-chips', [h('button.ws-chip', {type: 'button', onclick: () => { nav.diagnose = {page: 'weak', id: weak.id}; app.store.set({mode: 'diagnose'}); }}, t('Weak spot: {what}', {what: weak.title})), showButton(app, weak.parts ?? [])]),
-    weak && foldedTutorials(app, app.store.get(), 'weakspots', weak.id),
+    weak && foldedTutorials(app, s, 'weakspots', weak.id),
   ]);
 }
 
@@ -253,11 +282,11 @@ function reportText(s0) {
   const s = inspectScope(s0);
   const st = inspectStats(s);
   const c = s.candidate;
-  const row = (i) => `- ${colon(i.area, i.check)}${s.checks[i.id] === 'bad' ? `. ${t('Cost: ')}${i.cost ? gbp(i.cost.gbp) : t('no price found')}` : ''}`;
+  const row = (i) => `- ${colon(i.area, checkTitle(i, s.variant))}${s.checks[i.id] === 'bad' ? `. ${t('Cost: ')}${i.cost ? gbp(i.cost.gbp) : t('no price found')}` : ''}`;
   return [
-    t('Inspection of a {car}, {date}', {car: carLabel(s.variant), date: fmtDate(new Date())}),
+    t('Inspection of a {car}, {date}', {car: inspectionLabel(s.variant), date: fmtDate(new Date())}),
     c?.name || null, c?.vin ? `VIN ${c.vin}` : null, c?.price != null ? t('Asking {price}', {price: money(c.price)}) : null, c?.notes || null,
-    saved.miles != null ? miles(saved.miles) : null,
+    s.mileage != null ? miles(s.mileage) : null,
     t('{ok} OK, {bad} bad, {none} not checked of {total}', {ok: st.ok.length, bad: st.bad.length, none: st.list.length - st.ok.length - st.bad.length, total: st.list.length}),
     `${t('Known cost of faults: ')}${st.bad.length ? totalText(st) : t('none')}`,
     st.bad.length ? `\n${t('Bad')}\n${st.bad.map(row).join('\n')}` : '',
@@ -275,9 +304,9 @@ function inspectReport(s0) {
   const s = inspectScope(s0);
   const st = inspectStats(s);
   const none = st.list.filter((i) => !s.checks[i.id]);
-  const row = (i) => h('tr', [h('td.ws-card-area', i.area), h('td', [h('strong', i.check), s.checks[i.id] === 'bad' && h('br'), s.checks[i.id] === 'bad' && i.bad]), h('td.ws-card-end', s.checks[i.id] === 'bad' ? (i.cost ? gbp(i.cost.gbp) : t('No price found')) : s.checks[i.id] === 'ok' ? t('OK') : '')]);
+  const row = (i) => h('tr', [h('td.ws-card-area', i.area), h('td', [h('strong', checkTitle(i, s.variant)), s.checks[i.id] === 'bad' && h('br'), s.checks[i.id] === 'bad' && i.bad]), h('td.ws-card-end', s.checks[i.id] === 'bad' ? (i.cost ? gbp(i.cost.gbp) : t('No price found')) : s.checks[i.id] === 'ok' ? t('OK') : '')]);
   return h('article.ws-card', [
-    h('header.ws-card-head', h('div', [h('p.ws-card-kicker', t('{app} inspection report', {app: APP_NAME})), h('h1', carLabel(s.variant)), h('p', [fmtDate(new Date()), saved.miles != null ? `, ${miles(saved.miles)}` : ''])])),
+    h('header.ws-card-head', h('div', [h('p.ws-card-kicker', t('{app} inspection report', {app: APP_NAME})), h('h1', inspectionLabel(s.variant)), h('p', [fmtDate(new Date()), s.mileage != null ? `, ${miles(s.mileage)}` : ''])])),
     h('section', [h('h2', t('Summary')), h('p', t('{ok} OK, {bad} bad, {none} not checked, of {total} checks.', {ok: st.ok.length, bad: st.bad.length, none: none.length, total: st.list.length})), h('p', [h('strong', t('Known cost of faults: ')), st.bad.length ? totalText(st) : t('none')])]),
     st.bad.length > 0 && h('section', [h('h2', t('Faults found')), h('table', h('tbody', st.bad.map(row)))]),
     st.ok.length > 0 && h('section', [h('h2', t('Passed')), h('table', h('tbody', st.ok.map(row)))]),
@@ -287,33 +316,31 @@ function inspectReport(s0) {
 }
 
 /** Whose car is this? Your own, or a candidate with a VIN, a price, notes and its own marks. */
-function candidateBar(app, s) {
+function candidateBar(app, s, refresh) {
   const c = s.candidate;
   const choose = (id) => {
-    if (id === 'new') { const n = {id: `c${Date.now()}`, name: t('Car {n}', {n: saved.candidates.length + 1}), vin: '', price: null, notes: '', checks: {}, variant: null}; saved.candidates.push(n); saved.candidate = n.id; } else saved.candidate = id || null;
+    if (id === 'new') { const n = {id: `c${Date.now()}`, name: t('Car {n}', {n: saved.candidates.length + 1}), vin: '', price: null, notes: '', checks: {}}; saved.candidates.push(n); saved.candidate = n.id; } else saved.candidate = id || null;
     persist(); renderPlan(app);
   };
+  const title = (x) => x.name || x.vin || x.id;
+  const picker = pickFrom(t('Car being checked'), saved.candidate ?? '', [['', t('My car')], ...saved.candidates.map((x) => [x.id, title(x)]), ['new', t('Add a car to view')]], choose);
   const field = (label, key, type = 'text') => {
     const i = h('input', {type, 'data-fk': `cand-${key}`, inputmode: type === 'number' ? 'numeric' : null});
+    if (key === 'vin') { i.autocapitalize = 'characters'; i.autocomplete = 'off'; i.spellcheck = false; }
     if (c[key] != null) i.value = c[key];
     i.addEventListener('input', () => {
       c[key] = type === 'number' ? (i.value === '' ? null : +i.value) : i.value;
-      if (key === 'vin') {
-        const d = decodeVin(c.vin);
-        if (!d.error && d.my != null) { c.variant = {engine: d.engine ?? '4.0', induction: d.induction ?? 'na', body: d.body ?? 'coupe', my: d.my, market: d.market ?? 'uk', serial: d.serial}; persist(); renderPlan(app); return; }
-      }
       persist();
+      if (key === 'name' || key === 'vin') picker.querySelector('select').selectedOptions[0].textContent = title(c);
+      if (key === 'vin') refresh();
     });
     return h('label.ws-field', [h('span', label), i]);
   };
   const notes = c && h('textarea', {rows: 3, 'data-fk': 'cand-notes', 'aria-label': t('Notes on this car')});
   if (notes) { notes.value = c.notes ?? ''; notes.addEventListener('input', () => { c.notes = notes.value; persist(); }); }
   return [
-    h('div.ws-filters', [
-      pickFrom(t('Car being checked'), saved.candidate ?? '', [['', t('My car')], ...saved.candidates.map((x) => [x.id, x.name || x.vin || x.id]), ['new', t('Add a car to view')]], choose),
-    ]),
-    c && h('details.ws-more', {open: ui.candOpen, ontoggle: (e) => { ui.candOpen = e.target.open; }}, [h('summary', t('Its name, VIN and price (optional)')), h('div.ws-form', [field(t('Name or reg'), 'name'), field(t('VIN or serial'), 'vin'), field(t('Asking price (£)'), 'price', 'number'), h('label.ws-field', [h('span', t('Notes')), notes])]), h('button.ws-btn.ws-btn--quiet', {type: 'button', onclick: () => { if (confirm(t('Delete {what} and its marks?', {what: c.name || t('this car')}))) { saved.candidates = saved.candidates.filter((x) => x !== c); saved.candidate = null; persist(); renderPlan(app); } }}, t('Delete this car'))]),
-    c && h('p.ws-small.ws-mute', c.variant ? t('Checking a {car}. Your own car stays as it is.', {car: carLabel(c.variant)}) : t('Marks here stay apart from your own car. Add the VIN and the list fits this car.')),
+    h('div.ws-filters', picker),
+    c && h('details.ws-more', {open: ui.candOpen, ontoggle: (e) => { ui.candOpen = e.target.open; }}, [h('summary', t('Its name, VIN and price (optional)')), h('div.ws-form', [field(t('VIN or serial'), 'vin'), field(t('Name or reg'), 'name'), field(t('Asking price (£)'), 'price', 'number'), h('label.ws-field', [h('span', t('Notes')), notes])]), h('button.ws-btn.ws-btn--quiet', {type: 'button', onclick: () => { if (confirm(t('Delete {what} and its marks?', {what: c.name || t('this car')}))) { saved.candidates = saved.candidates.filter((x) => x !== c); saved.candidate = null; persist(); renderPlan(app); } }}, t('Delete this car'))]),
   ];
 }
 
@@ -331,17 +358,38 @@ function verdict(st) {
 }
 
 function inspectTab(app, s0) {
-  const s = inspectScope(s0);
+  let s = inspectScope(s0);
+  const list = h('div.ws-tabbody', inspectionList(app, s));
+  const note = h('p.ws-small.ws-mute', {'aria-live': 'polite'});
+  const updateNote = () => {
+    const issues = s.vin?.error || s.vin?.warnings.join(' ');
+    note.textContent = issues || (s.variant.my ? t('Checking a {car}. Your own car stays as it is.', {car: inspectionLabel(s.variant)}) : t('Marks here stay apart from your own car. Add the VIN and the list fits this car.'));
+  };
+  // Updating the form itself would dismiss the keyboard while the VIN is being edited.
+  const refresh = () => {
+    const before = s.variant;
+    s = inspectScope(app.store.get());
+    updateNote();
+    if (before.my || s.variant.my) list.replaceChildren(...inspectionList(app, s).flat().filter(Boolean));
+  };
+  if (s.candidate) updateNote();
+  setPrintable(() => inspectReport(app.store.get()));
+  return [
+    h('p', t('Go round the car with this list and tap OK or Bad. It gives you a verdict, and a cost to argue about if you are buying.')),
+    foldedTutorials(app, s, 'basics', 'buying', t('Buying an XK8 or XKR')),
+    candidateBar(app, s, refresh),
+    s.candidate && note,
+    list,
+  ];
+}
+
+function inspectionList(app, s) {
   const st = inspectStats(s);
   const total = st.list.length;
   const areas = [...new Set(st.list.map((i) => i.area))];
   const clear = () => { if (!confirm(t('Clear every OK and Bad mark?'))) return; if (s.candidate) { s.candidate.checks = {}; persist(); renderPlan(app); } else app.store.set({checks: {}}); };
   const show = (i) => ui.inspectShow === 'all' || (ui.inspectShow === 'walk' && i.decider === 'walk' && i.viewing) || (ui.inspectShow === 'viewing' && i.viewing) || (ui.inspectShow === 'todo' && !s.checks[i.id]) || (ui.inspectShow === 'bad' && s.checks[i.id] === 'bad');
-  setPrintable(() => inspectReport(app.store.get()));
   return [
-    h('p', t('Go round the car with this list and tap OK or Bad. It gives you a verdict, and a cost to argue about if you are buying.')),
-    foldedTutorials(app, s0, 'basics', 'buying', t('Buying an XK8 or XKR')),
-    candidateBar(app, s),
     verdict(st),
     h('div.ws-tally', [
       h('div.ws-tally-bar', {role: 'img', 'aria-label': t('{ok} OK and {bad} bad of {total}', {ok: st.ok.length, bad: st.bad.length, total})}, [h('i.ok', {style: `width:${(st.ok.length / total) * 100}%`}), h('i.bad', {style: `width:${(st.bad.length / total) * 100}%`})]),
@@ -709,7 +757,7 @@ export function mount(el, app) {
     if (!candidate()) {
       const last = saved.candidates[saved.candidates.length - 1];
       if (last) saved.candidate = last.id;
-      else { const n = {id: `c${Date.now()}`, name: t('Car {n}', {n: 1}), vin: '', price: null, notes: '', checks: {}, variant: null}; saved.candidates.push(n); saved.candidate = n.id; }
+      else { const n = {id: `c${Date.now()}`, name: t('Car {n}', {n: 1}), vin: '', price: null, notes: '', checks: {}}; saved.candidates.push(n); saved.candidate = n.id; }
     }
     persist();
   }

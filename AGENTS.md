@@ -29,14 +29,17 @@ Start with `docs/architecture.md`, then `docs/interfaces.md` for the module APIs
 
 ## Commands
 
-Node 22 or later, then `npm install`. Playwright's Chromium and WebKit are needed for the browser checks.
+Node 22 or later, then `npm ci`. Playwright's Chromium and WebKit are needed for the browser checks.
 
 | Command | What it does | Time on an M3 |
 |---|---|---|
 | `npm run build` | writes `dist/`, the files both apps carry: `index.html`, `workshop.js`, `workshop.json`, `fr.js`, `licenses.txt` | 2 s |
-| `npm test` | data validator, core, powertrain, chassis and feedback tests, a check that `i18n/source/` is freshly extracted, French check. Stops at the first failure | 2 s |
+| `npm test` | data, core, powertrain, chassis, feedback, speech, lift geometry, extracted strings and French | varies |
 | `npm run test:ui` | builds, then real clicks and touches on those files in Chromium and WebKit: UI flows, French flows, sweep, French sweep, iPhone flows, phone check, clipped text | 8 min |
-| `npm run test:jobs` | builds, then steps through every job and sweeps each lifted part. Exits 1 today on 4 known lift crossings, see `docs/status.md` | 12 min |
+| `npm run test:jobs` | builds, then steps through every job and sweeps each lifted part with rendering on | 12 min |
+| `npm run test:geometry` | desktop and phone job walks with virtual time and drawing disabled after boot. Checks cameras, part movement and visibility | varies |
+| `npm run test:mobile` | Chromium regressions for first launch and saved state, buying inspections, feedback and narrow screens without WebGL | varies |
+| `npm run release:check` | tests, native sync, site, package consistency and mobile regressions. See `docs/release-1.0.0.md` for remaining checks | varies |
 | `npm run shots` | builds, then screenshots the default states to `dist-shots/`. Pass options after `--` | 20 s |
 | `npm run mobile:sync` | copies the name from `src/brand.js` into both projects, builds `dist/` and copies it into `android/` and `ios/` | 3 s |
 | `npm run site` | writes `dist-site/`: the home, privacy and help pages in both languages, the feedback server, and the `sw.js` that clears the old web workshop out of a browser that visited it | 1 s |
@@ -116,7 +119,8 @@ npm run shots -- --viewport phone --states job
 
 This writes `dist-shots/<viewport>-<state>.png` and `report.json`. Open the PNGs and look. Exit 0 only means no console
 errors. The states are listed in `STATES` at the top of `tools/shots.mjs`. `tools/fr-shots.mjs` and `tools/plain-shots.mjs`
-shoot the French screens and a newcomer's screens, at phone and wide sizes.
+shoot the French screens and a newcomer's screens, at phone and wide sizes. Browser checks use a local image for film
+thumbnails by default. Set `XK8_LIVE_THUMBNAILS=1` when a preview needs the real network images.
 
 For the installed iPhone app, `tools/ios-trial/Tests/Tour.swift` walks every main screen on a simulator with real taps and
 writes a picture and the screen's words at each stop. Run it before and after a change to the phone layout, and look at

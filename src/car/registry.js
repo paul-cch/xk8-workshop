@@ -24,7 +24,7 @@ export function createRegistry() {
     if (flip < 0) rig.scale.z = -1;
     root.add(rig);
     const flipZ = (a) => (a ? [a[0], a[1], a[2] * flip] : null);
-    const inst = {part, rig, object: null, meshes: [], side, variant: opts.variant ?? null, follows: opts.follows ?? null, explode: flipZ(opts.explode), lift: flipZ(opts.lift), cur: [0, 0, 0], look: 'solid', rest: null};
+    const inst = {part, rig, object: null, meshes: [], side, variant: opts.variant ?? null, follows: opts.follows ?? null, explode: flipZ(opts.explode), lift: flipZ(opts.lift), cur: [0, 0, 0], look: 'solid', accentGhost: false, rest: null};
     part.instances.push(inst);
     if (object) attach(inst, object, opts);
     return inst;

@@ -12,11 +12,16 @@ import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
-const page = await browser.newPage({viewport: {width: 640, height: 400}});
-page.on('pageerror', (e) => console.log('pageerror', e.message));
-await page.goto(`${APP}index.html?tier=min`);
-await page.waitForFunction(() => window.__xk8, null, {timeout: 120000});
-await page.addScriptTag({path: path.join(ROOT, 'tools/ray-scene.js')});
+async function openCar(hasTouch) {
+  const page = await browser.newPage({viewport: {width: 640, height: 400}, hasTouch, reducedMotion: 'reduce'});
+  page.on('pageerror', (e) => console.log('pageerror', e.message));
+  await page.goto(`${APP}index.html?tier=min`);
+  await page.waitForFunction(() => window.__xk8, null, {timeout: 120000});
+  if (await page.evaluate(() => window.__xk8.noGL)) throw new Error('WebGL is required to pose the car');
+  await page.addScriptTag({path: path.join(ROOT, 'tools/ray-scene.js')});
+  return page;
+}
+const page = await openCar(false);
 
 const VARIANTS = [
   {engine: '4.0', induction: 'na', body: 'coupe', my: 1998, market: 'uk'},
@@ -138,9 +143,12 @@ for (const id of Object.keys(table).sort()) {
 
 // Second pass: what solid neighbour is still crossed on the chosen way out. The modelled head has no plug well, so a plug
 // cannot leave it without crossing it. Those few parts thin out for that step, and the walk reports them.
+// The phone has fewer triangles. Check the same sweep as job-walk on that mesh too, to catch
+// visible crossings missed by the full-detail geometry without fading extra parts for tiny grazes.
 const clear = {};
-for (const variant of VARIANTS) {
-  const res = await page.evaluate(async ({variant, chosen}) => {
+const phone = await openCar(true);
+for (const screen of [page, phone]) for (const variant of VARIANTS) {
+  const res = await screen.evaluate(async ({variant, chosen, mobile}) => {
     const x = window.__xk8;
     const {store, data, registry} = x;
     store.set({variant, mode: 'explore', job: null, selected: null, isolate: null, explode: 0, xray: false, systems: {}, view: null, sim: {...store.get().sim, open: {bonnet: 1, boot: 1, doorL: 0, doorR: 0}}});
@@ -165,7 +173,7 @@ for (const variant of VARIANTS) {
           const part = registry.get(id);
           for (const e of scene.byId(id)) {
             if (r.end !== 0 && part.ends.size > 1 && e.inst.end !== r.end) continue;
-            const pts = scene.points(e, 200);
+            const pts = scene.points(e, mobile ? 240 : 200);
             const s = e.inst.side === 'mirror' ? -1 : 1;
             for (let p = 0; p < pts.length; p += 3) {
               best[1] = best[2] = Infinity;
@@ -173,12 +181,12 @@ for (const variant of VARIANTS) {
               scene.cast(pts[p], pts[p + 1], pts[p + 2], vec[0] / len, vec[1] / len, vec[2] / len * s, 0.004, len, kind, best, per);
             }
           }
-          for (let k = 0; k < per.length; k++) if (per[k] / rays > 0.008) (out[id] ??= {})[scene.insts[k].id] = 1;
+          for (let k = 0; k < per.length; k++) if (mobile ? per[k] / rays >= 0.03 : per[k] / rays > 0.008) (out[id] ??= {})[scene.insts[k].id] = 1;
         }
       });
     }
     return out;
-  }, {variant, chosen});
+  }, {variant, chosen, mobile: screen === phone});
   for (const [id, m] of Object.entries(res)) clear[id] = {...clear[id], ...m};
 }
 await browser.close();

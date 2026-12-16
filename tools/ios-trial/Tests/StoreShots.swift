@@ -12,7 +12,7 @@ final class StoreShots: XCTestCase {
 
     // The French of every label pressed below. A label that changes in i18n/fr changes here.
     let inFrench = [
-        "Got it": "Compris", "Your car. Change it": "Votre voiture. La changer", "Use this": "Utiliser cette",
+        "I understand": "J'ai compris", "Got it": "Compris", "Your car. Change it": "Votre voiture. La changer", "Use this": "Utiliser cette",
         "Run it": "En marche", "Cut the engine open": "Ouvrir le moteur en coupe", "The car": "La voiture",
         "Panel height": "Hauteur du panneau", "peek": "aperçu", "Take it apart": "La démonter",
         "What's wrong": "Pannes", "Settings": "Réglages", "Dark": "Sombre", "Auto": "Auto", "Close": "Fermer",
@@ -49,18 +49,13 @@ final class StoreShots: XCTestCase {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
         workshop.launch()
-        let language = workshop.descendants(matching: .any).matching(NSPredicate(format: "label == %@", french ? "Français" : "English")).firstMatch
+        // The language buttons belong to the notice. Once it closes, they live inside Settings.
+        let language = workshop.buttons[french ? "Français" : "English"]
         XCTAssertTrue(language.waitForExistence(timeout: 75))
-        for word in ["I understand", "J'ai compris"] {
-            let ok = workshop.buttons[word]
-            if ok.exists { ok.tap() }
-        }
         language.tap()
-        sleep(2)
-        for word in ["Got it", "Compris"] { // the hint was drawn before the language changed
-            let ok = workshop.buttons[word]
-            if ok.exists { ok.tap() }
-        }
+        try press("I understand") // waits for the notice in the selected language
+        let hint = workshop.buttons[say("Got it")]
+        if hint.waitForExistence(timeout: 3) { hint.tap() }
         // A real car in the top bar: the one the chooser opens on.
         try press("Your car. Change it"); try press("Use this", contains: true)
 

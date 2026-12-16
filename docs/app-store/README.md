@@ -1,12 +1,8 @@
 # App Store submission
 
-Drafts to paste into App Store Connect, and the decisions that are still Paul's. On 1 December 2026 Paul joined the Apple
-Developer Program, the app record was created and build 1.0.0 (1) was uploaded. None of the listing text below has been
-entered yet, and nothing has been submitted for review.
-The site was deployed on 1 December 2026, so the privacy and help addresses in the listing load. Since 4 December 2026
-the code holds no web version of the workshop: the next deploy leaves only a home page, those two pages and the
-feedback inbox at that address.
-Apple's rules were read on 30 November 2026; each file names the page it relies on, so check that page again on the day.
+The last recorded TestFlight upload is 1.0.0 (8). The [candidate checklist](../release-1.0.0.md) covers build 9 and
+the first Android bundle. The listing and declarations are drafts. Recheck them against the submitted build and the
+current store forms. The privacy and support pages in English and French matched the live site on 12 December 2026.
 
 | File | What it is for |
 |---|---|
@@ -50,18 +46,17 @@ second later. The record was there: the upload that followed found it.
 
 ## Still to do, in order
 
-1. In App Store Connect, paste these drafts, answer App Privacy and the age rating, and add the screenshots
-   ([screenshots.md](screenshots.md) says where they are). It needs Paul's sign-in on the web.
-2. Install the TestFlight build on a real iPhone and try it, hands-free included, before pressing Submit. No real phone
-   has run the app yet.
-3. For a later upload, raise the build number first (`CURRENT_PROJECT_VERSION`): Apple refuses the same one twice.
+1. Complete the hardware and content checks in the [candidate checklist](../release-1.0.0.md).
+2. Confirm build 9 is available. Archive on the Mac, review its privacy report and test the signed candidate via TestFlight.
+3. Capture both languages again with [StoreShots](screenshots.md). Review the text, price, rights, privacy and age
+   rating in App Store Connect before submitting the selected build.
 
 ## What a reviewer is most likely to question
 
 | Guideline | Risk | What was done |
 |---|---|---|
 | 5.1.1(i) privacy policy | was certain rejection | `/privacy` on the site, the same text inside the app under Settings, App Privacy answers drafted |
-| 4.1(c) and 5.2.1 another maker's name in the app name | high while the name holds "XK8" | Name to be a car-neutral garage name. The car is named in the description as what the app covers |
+| 4.1(c) and 5.2.1 another maker's name in the app name | check trademark use | The name is Cutaway Garage. The description identifies the cars covered |
 | 5.2.2 third-party content | medium | In the app, a copy of a Jaguar manual is named with its document number and not linked. Films play in YouTube's own player |
 | 2.1 completeness | medium | Simulator trials pass. A real iPhone run is still owed |
 | 4.2 more than a website | low | There is no web version. Works with no connection, saves to the phone, shares a job card as a PDF. Review notes point at each |

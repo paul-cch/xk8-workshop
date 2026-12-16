@@ -1,7 +1,10 @@
 # Status
 
 Cutaway Garage is an iPhone and Android app. The iPhone app is on TestFlight, builds 1.0.0 (1) to (8). Neither app is in
-a store yet.
+a store yet. The [1.0.0 candidate audit](release-1.0.0.md) covers iOS build 9 and Android version code 1.
+The draft also adds the [MINI and Porsche workshops](app-store/garage.md). Their data and 3D models are
+included in the offline build. The revised support and privacy pages have been built locally.
+No build from that audit has been submitted.
 
 ## App only, since 4 December 2026
 
@@ -131,7 +134,7 @@ Still open:
 - The Capacitor frameworks' own privacy manifests were read in the npm copy, not in the built app. Xcode's privacy
   report on the first archive will show them.
 
-## Last full check
+## Historical checks on the Mac
 
 Run on 2 and 3 November 2026 on an Apple M3. The commands are in `AGENTS.md`.
 
@@ -148,8 +151,6 @@ Run on 2 and 3 November 2026 on an Apple M3. The commands are in `AGENTS.md`.
 | Size inside the apps | `workshop.js` 1.15 MB, `workshop.json` 1.66 MB, `fr.js` 1.37 MB, `index.html` 93 KB |
 | Phone tier, emulated | interactive 1.9 s, whole car 2.4 s, 60 fps |
 
-`tools/job-walk.mjs` still exits 1 because of the lift crossings below.
-
 ## Known problems
 
 - Physical phones still need a garage trial.
@@ -162,18 +163,14 @@ Run on 2 and 3 November 2026 on an Apple M3. The commands are in `AGENTS.md`.
 - The Android emulator on the Linux box needs the `kvm` group, which the user is not in. It also takes minutes to load
   the car when the machine is busy, and a system "not responding" dialog then swallows the Back key and fails the trial.
 - Phone boot, emulated: the interface is up at 1.9 s and the first frame drawn at about 2.05 s. The body build is the largest part left, 0.5 s.
-- Lift paths cross a solid part: coil and intake pipe through the cam cover, drive belt through the tensioner, vertical link
-  through the ball joint. 367 more pairs pass through ghosted parts. The radiator top panel through the bonnet left this
-  list on 5 December 2026, when `src/car/lifts.js` was written again by `tools/lift-solve.mjs`: the bonnet now thins for
-  that step.
+- Some lifts still pass through translucent parts. The December audit found no solid crossings at the 3% ray threshold.
+- The early 4.0 Brembo rear caliper uses the existing illustrative mesh. Its dimensions need a reference check.
 - Tail lamps come to too much of a point. Hood mid-travel shows bars and teeth, and a faint ripple remains on the boot lid.
-- Search for sat nav finds nothing.
 - Socket sizes are unsourced where the steps say so.
-- The cutaway labels point at estimated places, and the piston label stays still while the piston moves.
-- The first-screen job count and the job list can differ after a change of car. Both are right, but nothing says why.
+- The piston label now follows the pin. Other cutaway labels still use estimated points.
 - `node tools/i18n-sweep.mjs --pseudo` reports 13 marked strings as unmarked: steps split into numbered lines, which the plain
   sweep does not see.
-- On the feedback form the car name clips at 320 px, and the iPhone keyboard is unproven.
+- Check the feedback form with the real iPhone keyboard. The 320 px browser test covers large text and validation.
 - The 4.0 Torca exhaust clamps stay unresolved, 60-80 Nm or 50-60 Nm, and the page says so. See `docs/data-conflicts.md`.
 - Data gaps are in `docs/research-summary.md`.
 
@@ -202,8 +199,7 @@ Run on 2 and 3 November 2026 on an Apple M3. The commands are in `AGENTS.md`.
 
 ## Feedback inbox
 
-The speech-bubble button in the top bar opens the private feedback form. On phones narrower than 360 CSS pixels, open
-Settings and tap **Send feedback**. A job step or part panel also has a "Something
+Open Settings and tap **Send feedback**. A job step or part panel also has a "Something
 wrong here?" link, which fills in what the message is about.
 
 1. Open https://xk8.paulcouach.com/inbox.

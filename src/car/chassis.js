@@ -7,7 +7,7 @@
 // Geometry is authored in axle space (see kin.js) and sits in a holder at the axle, so rest is the identity for every
 // mover, and restBox needs no update() to be right.
 import * as THREE from 'three';
-import {applies, specFor} from '../data.js';
+import {applies, brakesOf, specFor} from '../data.js';
 import {box, cylinder, extrude, hexHead, lathe, loft, merge, once, part, repeat, roundedBlock, seg, tube, xf} from './kit.js';
 import {addMaterial, growlerMaterial} from './materials.js';
 import {bodyAttitude, chassisFrame, FRONT as F, frontCorner, parseTyre, REAR as R, rearCorner} from '../sim/kin.js';
@@ -785,7 +785,10 @@ function buildBrakes(K, ctx) {
   addMaterial('discIron', new THREE.MeshStandardMaterial({color: '#6f7174', roughness: 0.46, metalness: 0.85, envMapIntensity: 0.5}));
 
   const hubFace = OFFSET;
-  const frontMm = discFrontMm, rearMm = discRearMm;
+  // The same choice as the job steps and parts list. Reuse the 4.2 four-piston forms for the option.
+  // The earlier rear is illustrative: variants.json r-performance-brembo reports conflicting diameters.
+  const frontMm = (v) => brakesOf(v) === 'brembo' ? dF.brembo42DiaMm : discFrontMm(v);
+  const rearMm = (v) => brakesOf(v) === 'brembo' ? dR.brembo42DiaMm : discRearMm(v);
 
   /** A vented disc. dia and thick in metres, hat from the hub face to the inboard cheek. Friction ring centred on zC. */
   const disc = (dia, thick, hatH) => {

@@ -1,7 +1,22 @@
 # Cutaway Garage
 
-A 3D workshop app for the Jaguar XK8 and XKR (X100, 1996 to 2006), for owners working on the real car. It runs on iPhone
-and Android. The repository keeps its first name, `xk8-workshop`.
+A 3D workshop for iPhone and Android. Tap the car at the top to switch vehicles. Each saves its own progress.
+The models, checklists and English and French text work offline. External films and guides need a connection.
+
+| Vehicle | In the app |
+|---|---|
+| Jaguar XK8 and XKR (X100) | 397 modelled parts, 43 repair jobs, diagnostics, service planning and torque tables |
+| MINI Cooper (R50, 2002–2006) | 1.6 hatch, 433 selectable parts and assemblies, 46 jobs, 41 videos and 28 guides |
+| Porsche 911 Carrera (996.1, 1998–2001) | 3.4 rear-wheel-drive coupé, 443 selectable parts and assemblies, 50 jobs, 33 videos and 19 guides |
+
+In the MINI or 911, choose **Run it** to follow a piston through all four strokes, select a gear or move
+the steering and suspension. Search by fault code, part number or symptom. Open a job to follow its steps in
+3D, listen hands-free, collect the tools and share a PDF. Enter the car’s year, market and odometer in
+**Service** for applicable maintenance reminders. A buying inspection keeps a candidate’s details separate.
+
+[Vehicle coverage and sources](docs/app-store/garage.md) explains the editions and limitations.
+
+## Jaguar workshop
 
 [![The car turning, coming apart and showing a part](docs/media/tour.gif)](docs/media/tour.mp4)
 
@@ -14,7 +29,7 @@ English or French, and works without a connection.
 | | |
 |---|---|
 | ![The car taken apart](docs/media/takeapart.jpg) | ![The engine cut open, with the four strokes named](docs/media/engine.jpg) |
-| **Take it apart.** Every part, with its numbers and torques for your car | **Run it.** The engine cut open and slowed down |
+| **Take it apart.** Explore 397 parts and look up available numbers and torques | **Run it.** The engine cut open and slowed down |
 | ![A brake pad job step](docs/media/job.jpg) | ![What's wrong, searching for a misfire](docs/media/diagnose.jpg) |
 | **Fix it.** Step by step, with a film at the right moment | **What's wrong.** Plain words or a fault code |
 
@@ -22,11 +37,11 @@ English or French, and works without a connection.
 
 ## How far to trust it
 
-This is an unofficial owner resource, built by Claude, not connected with or endorsed by Jaguar. Check safety-critical values against a
+This is an unofficial owner resource created with AI assistance. It is independent of Jaguar, MINI and Porsche. Check safety-critical values against a
 factory source before relying on them. You work on your car at your own risk.
 
-Every value shows its source and a confidence level. Nearly all torques come from Jaguar's own technical data. Part numbers
-are weaker, and missing values stay blank rather than guessed. The gaps are in
+The reference tables identify their sources. Nearly all Jaguar torques come from Jaguar's own technical data.
+Check the edition, applicability and full procedure before using a figure. See the Jaguar research gaps in
 [docs/research-summary.md](docs/research-summary.md). No mechanic has read the plain-language advice, no French reader has
 read the French, and the linked films were chosen from their titles and captions, not watched. If you find a wrong value, please open an issue with your source.
 
@@ -39,8 +54,12 @@ npm ci
 npm run mobile:sync
 ```
 
-It builds the app's files into `dist/` and copies them into the Android and iPhone projects. `npm test` runs the fast
-checks. The rest of the commands are in [AGENTS.md](AGENTS.md).
+This copies the offline build into both native projects. To check a release candidate, install Chromium with
+`npx playwright install chromium`, then run `npm run release:check`. It runs the core and mobile regression tests,
+syncs both apps, builds the separate help site and checks the packaged files. It runs locally without signing or uploading.
+
+See [the 1.0.0 release checklist](docs/release-1.0.0.md) for the audit, device tests and outstanding reviews.
+Other commands are in [AGENTS.md](AGENTS.md).
 
 ## Run it on a phone
 
@@ -82,8 +101,9 @@ privacy text, and turning and tapping the car. Each expects a fresh install, so 
 
 ### Store builds
 
-Neither app is in a store yet. The iPhone app is on TestFlight. For each upload, raise `versionCode` and `versionName`
-in `android/app/build.gradle`, and the build number in Xcode.
+This candidate keeps version 1.0.0 on both platforms. The last recorded TestFlight build was 8. The Xcode project
+now uses 9. Android uses `versionCode` 1 for the first Play upload. Check both consoles before signing and increase
+any build number already used. Change the public version only for a new version.
 
 - **Google Play** — Make an upload key once and keep it, and its password, outside the repository:
 
@@ -91,8 +111,9 @@ in `android/app/build.gradle`, and the build number in Xcode.
   keytool -genkeypair -keystore ~/xk8-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
   ```
 
-  Then `cd android && XK8_UPLOAD_KEYSTORE=~/xk8-upload.jks XK8_UPLOAD_PASSWORD=<password> ./gradlew bundleRelease` writes
-  the signed `app/build/outputs/bundle/release/app-release.aab`. Without the two variables the bundle is unsigned.
+  Supply `XK8_UPLOAD_KEYSTORE` (absolute path) and `XK8_UPLOAD_PASSWORD` from a local secret store. Run
+  `cd android && ./gradlew bundleRelease` to produce `app/build/outputs/bundle/release/app-release.aab`.
+  Without the key the bundle is unsigned. Verify the signer before uploading.
 - **App Store** — The Xcode project names its development team. Sign in to that Apple account under Xcode > Settings >
   Accounts, then use Product > Archive and Distribute App, or these two commands. Use your own team for a fork.
 
@@ -122,5 +143,5 @@ The method follows [teardown](https://github.com/elvarofficial/teardown), and th
 in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Code and original text are under the MIT licence. Facts and specifications remain facts, and the sources cited in `data/`
-keep their own rights. Jaguar, XK8, XKR and related names are trademarks of their owners and are used here only to identify
-the car.
+keep their own rights. Jaguar, MINI, Porsche and their model names are trademarks of their owners and are used here only to identify
+the cars.

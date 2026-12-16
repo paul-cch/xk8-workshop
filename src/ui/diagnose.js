@@ -92,9 +92,9 @@ function results(q, v) {
   const out = {codes: [], faults: [], weak: [], jobs: [], other: 0, closest: false};
   const typed = q.trim();
   if (!typed) return out;
-  const isCode = CODE.test(typed) || JUST_DIGITS.test(typed);
+  const isCode = !!codeIn(typed) || CODE.test(typed) || JUST_DIGITS.test(typed);
   if (isCode) out.codes = codeMatches(typed);
-  const words = plainQuery(typed);
+  const words = codeIn(typed) ?? plainQuery(typed);
   const keep = (r) => {
     if (r.kind === 'weakspot') { if (!out.weak.includes(r.ref)) out.weak.push(r.ref); }
     else if (r.kind === 'job') { if (!out.jobs.includes(r.ref) && !isCode) out.jobs.push(r.ref); }
@@ -106,7 +106,7 @@ function results(q, v) {
     out.faults.push(...said.faults.filter((f) => fits(f, v)));
     out.jobs.push(...said.jobs.map((id) => data.jobs.byId.get(id)).filter((j) => j && applies(j.appliesTo, v)));
     for (const r of search(words, {variant: v, kinds: ['fault', 'weakspot', 'job'], limit: 18})) keep(r);
-    if (!out.codes.length) out.codes = search(words, {kinds: ['dtc'], limit: 18}).map((r) => r.id); // search() tests only a code's first record, so fit it below
+    if (!out.codes.length) out.codes = search(words, {kinds: ['dtc'], limit: 18}).map((r) => r.id);
     // No record has every word: the best of each word is still a place to start, and better than a dead end.
     if (!isCode && !out.faults.length && !out.weak.length && !out.jobs.length && words.includes(' ')) {
       for (const w of words.split(' ')) if (w.length > 2) for (const r of search(w, {variant: v, kinds: ['fault', 'weakspot', 'job'], limit: 3})) keep(r);
@@ -159,7 +159,7 @@ function renderResults(app, box, v) {
   const r = results(q, v);
   const count = r.codes.length + r.faults.length + r.weak.length + r.jobs.length + r.other;
   const typed = normalCode(q);
-  const looksLikeCode = (CODE.test(q.trim()) && q.trim().length >= 5);
+  const looksLikeCode = CODE.test(typed) && typed.length === 5;
   const near = looksLikeCode && !count && codeIn(q) ? nearCodes(codeIn(q)) : [];
   box.replaceChildren(...[
     r.closest && h('p.ws-foot-note', t('Nothing fits all of that. These are the closest.')),

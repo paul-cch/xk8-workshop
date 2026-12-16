@@ -21,8 +21,15 @@ export const SAVED = 'CapacitorStorage.xk8-workshop';
 const ANSWERED = JSON.stringify({warned: true});
 const TYPES = {'.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain'};
 
+// Keep geometry and UI checks independent of the thumbnail CDN. Film tests install their own
+// routes afterwards to count requests and simulate a missing network. Use live images only for screenshots.
+export const JPEG = Buffer.from('/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAAAP/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAT8AVP/Z', 'base64');
+
 /** Lets a context open APP, from the files in dist. */
 export async function serve(context, dist = DIST) {
+  if (!process.env.XK8_LIVE_THUMBNAILS) {
+    await context.route('https://i.ytimg.com/vi/**', (r) => r.fulfill({body: JPEG, contentType: 'image/jpeg'}));
+  }
   await context.route(`${APP}**`, (route) => {
     const name = decodeURIComponent(new URL(route.request().url()).pathname).replace(/^\/+/, '') || 'index.html';
     const file = path.join(dist, name);

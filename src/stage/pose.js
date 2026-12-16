@@ -82,8 +82,8 @@ function factsFor(job, steps, registry) {
 }
 
 /**
- * parts: Map id -> {visible, look, explode 0..1, lift 0..1}. look is solid, ghost, xray, accent or hover.
- * focus is the part ids in accent; offCar the ids a job has taken off; sim is what update(sim) receives.
+ * parts: Map id -> {visible, look, explode 0..1, lift 0..1}. look is solid, ghost, xray, accent, marked or hover.
+ * focus is the part ids in accent or marked by a label; offCar the ids a job has taken off; sim is what update(sim) receives.
  * ctx is {registry, data, spec, views}, views being the camera rig's named views. raw skips CLEARS, for tools/lift-solve.mjs.
  */
 export function pose(state, clock, ctx, raw = false) {
@@ -110,9 +110,13 @@ export function pose(state, clock, ctx, raw = false) {
     const rec = data.parts.byId.get(id);
     let visible = mode !== 'hide' && applies(rec?.appliesTo, state.variant);
     let look = 'solid';
-    if (focus.has(id)) look = 'accent';
+    // A stationary target can itself obstruct the lift (e.g. the cam cover over the coils).
+    // Keep the camera and orange highlight on it, but show the moving parts through it.
+    if (focus.has(id) && (!cleared.has(id) || offCar.has(id))) {
+      // A point label supplies its own accent. Keep the plate and trim recognisable behind the pointer.
+      look = step?.mark && !state.selected ? 'marked' : 'accent';
+    } else if (cleared.has(id)) look = 'ghost';
     else if (state.hover === id) look = 'hover';
-    else if (step && cleared.has(id)) look = 'ghost';
     else if (iso && !iso.has(id)) look = 'ghost';
     else if (mode === 'ghost') look = 'ghost';
     else if (state.xray && SKINS.has(system)) look = 'xray';
@@ -197,13 +201,15 @@ export function applyPose(result, registry, state, dt, sight = null) {
         moved = true;
       }
       inst.rig.position.set(inst.cur[0], inst.cur[1], inst.cur[2]);
-      const own = lead !== p && p.look !== 'accent' && p.look !== 'hover' ? lead.look : p.look;
-      const look = away || (sight?.has(inst) && own !== 'accent') ? 'ghost' : own;
-      if (inst.look !== look) {
+      const own = p.look === 'accent' || p.look === 'marked' || p.look === 'hover' ? p.look : lead.look;
+      const look = away || (sight?.has(inst) && own !== 'accent' && own !== 'marked') ? 'ghost' : own;
+      const accentGhost = look === 'ghost' && !away && result.focus.includes(part.id);
+      if (inst.look !== look || inst.accentGhost !== accentGhost) {
         inst.look = look;
+        inst.accentGhost = accentGhost;
         moved = true;
         for (const m of inst.meshes) {
-          m.material = lookMaterial(look, m.userData.base);
+          m.material = lookMaterial(accentGhost ? 'accentGhost' : look, m.userData.base);
           const see = look === 'ghost' || look === 'xray';
           m.layers.set(see ? LAYER.GHOST : m.userData.layer);
           m.castShadow = !see;

@@ -127,7 +127,7 @@ export function createPicker({stage, registry, store, rig}) {
     return {...spec, node, line, dot, w: 0, h: 0};
   };
 
-  /** Replaces the labels. Each is {id, text, accent} or {point: [x,y,z], text, accent}. Text defaults to the part name. */
+  /** Replaces the labels. Each is {id, text, accent} or {point, text, accent}. A point can be [x,y,z] or a function of the current frame. */
   function setLabels(list) {
     clear();
     items = list.map((l) => makeLabel({...l, text: l.text ?? partName(l.id)}));
@@ -141,7 +141,7 @@ export function createPicker({stage, registry, store, rig}) {
     const midX = left + (w - left - right) / 2;
     const rows = [];
     for (const it of items) {
-      let world = it.point;
+      let world = typeof it.point === 'function' ? it.point() : it.point;
       if (it.id) {
         const inst = registry.nearest(it.id, camera.position);
         if (!inst) { it.node.hidden = true; it.line.style.display = it.dot.style.display = 'none'; continue; }

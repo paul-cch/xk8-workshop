@@ -1,5 +1,7 @@
 // The one store, and its sync with the URL hash and the phone's saved state. Pure logic: no three.js, safe in node.
+import {brakesAreOption} from './data.js';
 import {LANGS, t} from './i18n.js';
+import {carKey, checkKey, garageIds, garagePath, listKey, serviceKey} from './garage/routes.js';
 
 export const SYSTEMS = ['body', 'roof', 'interior', 'engine', 'induction', 'fuel', 'ignition', 'cooling', 'exhaust', 'transmission', 'driveline', 'front-suspension', 'rear-suspension', 'steering', 'brakes', 'wheels', 'electrical', 'hvac'];
 export const MODES = ['explore', 'run', 'jobs', 'diagnose', 'plan'];
@@ -17,6 +19,7 @@ export function fitVariant(v) {
   const out = {engine, induction, body: v.body === 'convertible' ? 'convertible' : 'coupe', my, market: v.market === 'us' ? 'us' : 'uk'};
   if (typeof v.serial === 'string' && /^(\d{6}|A\d{5})$/.test(v.serial)) out.serial = v.serial;
   if (['17', '18', '20'].includes(v.wheels)) out.wheels = v.wheels; // a size other than the one this car left the factory on
+  if (brakesAreOption(out) && ['standard', 'brembo'].includes(v.brakes)) out.brakes = v.brakes;
   return out;
 }
 
@@ -112,7 +115,9 @@ export function parseHash(hash) {
   if (seg[0] === 'job' && seg[1]) {
     const n = parseInt(seg[2], 10);
     patch.mode = 'jobs';
-    patch.job = {id: decodeURIComponent(seg[1]), step: n >= 1 ? n - 1 : null};
+    // A malformed escape in a link must not send the owner to the boot screen's data reset.
+    try { patch.job = {id: decodeURIComponent(seg[1]), step: n >= 1 ? n - 1 : null}; }
+    catch { patch.job = null; }
   } else if (MODES.includes(seg[0])) {
     patch.mode = seg[0];
     patch.job = null;
@@ -152,6 +157,7 @@ export function connectHash(st, win = window, onLang = null) {
   let last = '', applying = false;
   const apply = () => {
     if (win.location.hash === last) return;
+    if (garagePath(win.location.hash)) { win.location.reload(); return; }
     // Back to the bare first URL: the hash leaves out every default, so they are all stated here.
     const patch = win.location.hash ? parseHash(win.location.hash) : {mode: 'explore', job: null, selected: null, view: 'hero', explode: 0, xray: false, systems: {}, isolate: null};
     const now = st.get();
@@ -173,7 +179,8 @@ export function connectHash(st, win = window, onLang = null) {
     const next = formatHash(s);
     if (next === last || next === win.location.hash) return;
     const push = changed.has('mode') || changed.has('job') || changed.has('variant');
-    win.history[push ? 'pushState' : 'replaceState'](null, '', next);
+    if (push) win.history.pushState({withinWorkshop: true}, '', next);
+    else win.history.replaceState(win.history.state, '', next);
     last = next;
   };
   win.addEventListener('hashchange', apply);
@@ -232,8 +239,14 @@ export async function connectStorage(st, storage = globalThis.localStorage) {
   }, [...SAVED, 'linked']);
 }
 
-/** Clears everything the app saves. The boot failure screen offers it. */
+export const feedbackKey = 'xk8-feedback-queue';
+
+/** Explicit full reset on the boot failure screen. Clear unsent feedback before the next start can retry it. */
 export async function clearSaved(storage = globalThis.localStorage) {
-  try { await Promise.all([storage.removeItem(KEY), storage.removeItem(`${KEY}-plan`)]); }
+  for (const key of [feedbackKey, 'xk8-boot']) {
+    try { globalThis.localStorage?.removeItem(key); } catch { /* browser storage unavailable */ }
+  }
+  try { await Promise.all([storage.removeItem(KEY), storage.removeItem(`${KEY}-plan`),
+    storage.removeItem(carKey), ...garageIds.flatMap((id) => [storage.removeItem(checkKey(id)), storage.removeItem(serviceKey(id)), storage.removeItem(listKey(id))])]); }
   catch { /* reloading must still work when storage is unavailable */ }
 }

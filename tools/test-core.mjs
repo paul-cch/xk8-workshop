@@ -107,6 +107,15 @@ assert.ok(r.jobs.length > 0 && r.weakspots.length > 0, 'tensioner has jobs and w
 const job = data.jobs.byId.get('oil-filter');
 assert.ok(stepTorques(job.steps.find((s) => s.torque.length) ?? {torque: []}, car).every((t) => t.id));
 assert.equal(search('P0300')[0].kind, 'dtc');
+for (const id of data.dtc.byCode.keys()) {
+  assert.deepEqual(search(`${id[0].toLowerCase()}- ${id.slice(1)}`).map((r) => r.id), [id], id);
+}
+assert.deepEqual(search('P 9999'), []);
+assert.deepEqual(search('p-0300', {kinds: ['part']}), []);
+assert.deepEqual(search('P1392', {variant: car}), []);
+assert.equal(search('P 1392', {variant: {...car, my: 2001}})[0].ref.appliesTo.myFrom, 2001);
+assert.deepEqual(search('constructor'), []);
+assert.match(search('sat-nav')[0].sub, /navigation/);
 assert.equal(search('JZD10008')[0].id, 'engine.block');
 assert.ok(search('timing chain rattle').length > 0);
 assert.ok(search('tensioner').some((h) => h.kind === 'job'));
@@ -134,6 +143,7 @@ const s1 = {...initialState(), selected: 'engine.block', explode: 0.25, xray: tr
 const p1 = parseHash(formatHash(s1));
 assert.deepEqual([p1.selected, p1.explode, p1.xray, p1.systems], ['engine.block', 0.25, true, {body: 'ghost', roof: 'hide'}]);
 assert.deepEqual(parseHash('#/job/x').job, {id: 'x', step: null});
+assert.equal(parseHash('#/job/%E0%A4/1').job, null, 'a bad escape falls back to the jobs list');
 assert.deepEqual(parseHash(''), {});
 
 // Geometry kit: every helper must wind outwards and agree with its normals, or parts render inside out
@@ -263,6 +273,11 @@ const inst = reg.get('wheels.front-wheel').instances[0];
 applyPose(jp, reg, inJob, 0, new Set([inst])); // ...except what is on the sightline to the work
 assert.equal(inst.meshes[0].material, lookMaterial('ghost', materials.rubber));
 assert.equal(inst.meshes[0].layers.mask, 1 << 2, 'ghosts leave the pick and AO layers');
+inst.follows = 'engine.sump-pan';
+jp.parts.get('wheels.front-wheel').look = 'marked';
+applyPose(jp, reg, inJob, 0, new Set([inst]));
+assert.equal(inst.look, 'marked', 'a marked follower stays solid behind its label');
+inst.follows = null;
 applyPose(pose(base, clk, poseCtx), reg, base, 0);
 assert.equal(inst.meshes[0].material, materials.rubber, 'look restored');
 assert.equal(inst.meshes[0].layers.mask, 1);
@@ -320,6 +335,14 @@ const titles = (v) => jobSteps(data.jobs.byId.get('brake-pads-front'), v).map((s
 assert.ok(!/R clips/.test(titles(v2001)));
 assert.ok(/R clips/.test(titles({engine: '4.2', induction: 'sc', body: 'coupe', my: 2004, market: 'uk'})));
 assert.ok(/R clips/.test(titles({...v2001, induction: 'sc', brakes: 'brembo'})));
+{
+  const variant = {...v2001, induction: 'sc', serial: 'A12345', wheels: '18', brakes: 'brembo'};
+  const saved = readSaved({variant});
+  assert.deepEqual(saved.variant, variant, 'the selected brakes, wheels and serial survive a relaunch');
+  assert.equal(titles(saved.variant), titles(variant), 'same steps after relaunch');
+  assert.equal(readSaved({variant: {...variant, brakes: 'other'}}).variant.brakes, undefined);
+  assert.equal(readSaved({variant: {...late, brakes: 'standard'}}).variant.brakes, undefined, 'ignore a stale choice on a car without a choice');
+}
 // Disc numbers match the disc on the car, by serial
 const discs = (v) => forVariant(data.parts.byId.get('brakes.disc-front').partNumbers, v).map((n) => n.no);
 assert.ok(discs({engine: '4.0', induction: 'na', body: 'coupe', my: 1999, market: 'uk', serial: '035000'}).includes('C2C41249'));

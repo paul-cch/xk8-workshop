@@ -13,12 +13,16 @@ final class TouchWorkshop: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         defer { XCUIDevice.shared.orientation = .portrait }
         workshop.launch()
-        let gear = workshop.buttons.matching(NSPredicate(format: "label IN %@", ["Settings", "Réglages"])).firstMatch
-        XCTAssertTrue(gear.waitForExistence(timeout:75))
+        // A modal hides the settings button from accessibility on a fresh install.
+        let start = workshop.buttons.matching(NSPredicate(format: "label IN %@", ["Settings", "Réglages", "I understand", "J'ai compris"])).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout:75))
         let french = labelled("Français") // on a phone the language is the first thing in Settings
         // On a fresh install the notice is in the way. Garage.swift checks it; here it is only answered.
         for word in ["I understand", "J'ai compris"] where button(word).exists { button(word).tap() }
+        let gear = workshop.buttons.matching(NSPredicate(format: "label IN %@", ["Settings", "Réglages"])).firstMatch
+        XCTAssertTrue(gear.waitForExistence(timeout:15))
         if button("Réglages").waitForExistence(timeout:4) { button("Réglages").tap(); XCTAssertTrue(labelled("English").waitForExistence(timeout:10)); labelled("English").tap() }
+        XCTAssertTrue(button("Settings").waitForExistence(timeout:15))
         for element in [button("Settings"), button("Search everything")] {
             XCTAssertGreaterThanOrEqual(element.frame.width,48)
             XCTAssertGreaterThanOrEqual(element.frame.height,48)

@@ -1,8 +1,9 @@
 // The car picker: read a VIN, or choose year, engine, supercharger, body and market. It sets the variant everywhere and
 // says what that car is prone to. Everything shown is read from variants.json and weakspots.json.
+import {chooser} from '../garage/chooser.js';
 import {appliesStatus, data, decodeVin, specFor} from '../data.js';
 import {N, t, isFrench} from '../i18n.js';
-import {fitVariant} from '../state.js';
+import {fitVariant, variantCode} from '../state.js';
 import {badge, carName, dialog, fill, h, proneTo, seg, specBadge, toast} from './widgets.js';
 
 const YEARS = Array.from({length: 10}, (_, i) => 1997 + i);
@@ -59,7 +60,13 @@ export function openPicker(app) {
     if (changed === 'engine') draft.my = draft.engine === '4.2' ? Math.max(draft.my, 2003) : Math.min(draft.my, 2002);
     else if (changed === 'my') draft.engine = draft.my >= 2003 ? '4.2' : '4.0';
     if (!exists(draft) && draft.induction === 'sc') draft.my = Math.max(draft.my, 1998);
-    if (draft.serial && changed) { delete draft.serial; vin.value = ''; result = null; renderVin(); }
+    // A serial alone leaves the body and supercharger for the owner to fill in. Keep it while those are chosen.
+    if (vin.value && (!result?.serial || (result[changed] != null && result[changed] !== draft[changed]) || (result.my != null && result.my !== draft.my))) {
+      delete draft.serial;
+      vin.value = '';
+      result = null;
+      renderVin();
+    }
     refresh();
   }
 
@@ -76,7 +83,8 @@ export function openPicker(app) {
 
   function readVin(text) {
     const raw = text.trim();
-    if (!raw) { result = null; delete draft.serial; renderVin(); refresh(); return; }
+    delete draft.serial; // an incomplete edit must never apply the previous car's serial
+    if (!raw) { result = null; renderVin(); refresh(); return; }
     if (raw.replace(/[^a-z0-9]/gi, '').length < 6) { result = null; renderVin(); return; }
     result = decodeVin(raw);
     renderVin();
@@ -105,15 +113,30 @@ export function openPicker(app) {
       h('p.pick-label', [spec.label, ' ', badge({conf: spec.conf, src: spec.src}, {file: 'variants', title: spec.label})]),
       carFacts(draft),
       h('h3.lab', t('Known weak spots')),
-      h('div.weak-list', weak.map((w) => weakRow(w, draft, () => { apply(); app.ui.open('weakspot', w.id); }))),
+      h('div.weak-list', weak.map((w) => weakRow(w, draft, () => { if (apply()) app.ui.open('weakspot', w.id); }))),
     );
     useCar.textContent = t('Use this {car}', {car: carName(draft)});
   }
 
   function apply() {
-    store.set({variant: {...draft}, chosen: true, linked: null});
+    if (vin.value.trim() && !draft.serial) {
+      result = decodeVin(vin.value);
+      renderVin();
+      vin.focus();
+      return false;
+    }
+    const {variant, job, mode} = store.get();
+    const changed = draft.serial !== variant.serial || variantCode(draft) !== variantCode(variant);
+    if (changed) {
+      // A hidden brake choice and a step number in a filtered job belong to the previous car.
+      delete draft.brakes;
+      app.ui.lookupFrom = null;
+    }
+    const currentJob = changed && job ? (mode === 'jobs' ? {...job, step: null} : null) : job;
+    store.set({variant: fitVariant(draft), chosen: true, linked: null, job: currentJob});
     d.close();
     toast(t('{car} set. Everything here now fits this car.', {car: carName(draft)}));
+    return true;
   }
   useCar.addEventListener('click', apply);
 
@@ -132,7 +155,7 @@ export function openPicker(app) {
     h('div.pick-field', [h('span', t('Wheels')), wheels]),
   ]);
 
-  const d = dialog({title: t('Your car'), className: 'dlg-car', body: [h('div.pick-cols', [left, h('div.pick-right', [sheet])]), h('div.pick-foot', useCar)]});
+  const d = dialog({title: t('Your car'), className: 'dlg-car', body: [chooser(app), h('div.pick-cols', [left, h('div.pick-right', [sheet])]), h('div.pick-foot', useCar)]});
   if (draft.serial) { result = decodeVin(draft.serial); renderVin(); }
   refresh();
 }

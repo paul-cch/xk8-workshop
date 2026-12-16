@@ -3,6 +3,8 @@
 import {appliesStatus, convertTorqueText, data, en, formatTorque, forVariant, isManualCopy, provenance} from '../data.js';
 import {N, t} from '../i18n.js';
 
+export const GEAR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+
 /** h('button.row.on', {onclick, 'aria-label': 'x'}, 'text', node, [more]). Text goes in as text, never as HTML. */
 export function h(spec, attrs, ...kids) {
   const [tag, ...cls] = spec.split('.');
@@ -56,14 +58,19 @@ export const proneTo = (v) => forVariant(data.weakspots.items, v).sort((a, b) =>
 
 const uiRoot = () => document.getElementById('ui') ?? document.body;
 
-/** A modal in the top layer: focus trapped, Escape closes, focus returns. On a phone it comes up from the bottom. */
-export function dialog({title, className = '', body, onClose}) {
-  const close = h('button.dlg-close', {type: 'button'}, t('Close'));
+/** A modal in the top layer. The first launch notice has its own explicit answer. */
+export function dialog({title, className = '', body, onClose, dismissible = true}) {
+  const close = dismissible && h('button.dlg-close', {type: 'button'}, t('Close'));
   const head = h('h2.dlg-title', {tabindex: '-1'}, title);
   const panel = h('div.dlg-in', [h('header.dlg-head', [head, close]), h('div.dlg-body', body)]);
   const d = h('dialog.dlg', {class: className, 'aria-label': title}, panel);
-  close.addEventListener('click', () => d.close());
-  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  if (dismissible) {
+    close.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  } else {
+    d.setAttribute('closedby', 'none');
+    d.addEventListener('cancel', (e) => e.preventDefault()); // older web views ignore closedby
+  }
   d.addEventListener('close', () => { d.remove(); onClose?.(); });
   uiRoot().append(d);
   d.showModal();

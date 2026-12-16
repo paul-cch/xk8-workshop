@@ -124,16 +124,17 @@ away, workshop words in running text that explain themselves on a tap, a loud wa
 
 ## The apps
 
-The workshop is an Android and an iPhone app: Capacitor wraps the files in `dist/`. `node tools/build.mjs` writes them
-as plain files, `index.html` (the look and a small loader), `workshop.js`, `workshop.json`, `fr.js` and `licenses.txt`,
-because an app has no download to shrink and no cache to manage. There is no web version and no second code path for a
-browser.
+Capacitor wraps the files in `dist/` for Android and iPhone. The build writes `index.html`, `workshop.js`,
+`licenses.txt`, two French dictionaries and three catalogues. The loader carries only the names, series and years
+for the car picker. Once the app resolves the link or saved car, it opens `workshop.json` for the Jaguar,
+`r50.json` for the MINI or `996.json` for the Porsche. All eight files ship in each app.
 
 `src/mobile.js` is the only module that knows about the app shell, and the rest of the code asks it three things:
 
 - `workshopStorage()` gives the store the phone's preferences store, not the web view's `localStorage`, which a phone
   may clear. Writes queue, so a tick always lands after the edit before it.
-- `connectAndroidBack()` makes Back close the open dialog, then step back through the app's history, then leave the app.
+- `connectAndroidBack()` closes an open dialog first. Back follows entries marked `withinWorkshop` and minimises
+  the app at the first page of the selected car, even if the WebView still has history from another car.
 - `shareCard(card)` turns a job card, inspection report or shopping list into a PDF and opens the share sheet. The
   card's look is `src/ui/print.css`.
 

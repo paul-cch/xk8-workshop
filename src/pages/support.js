@@ -7,7 +7,7 @@ import {DISCLAIMER} from './site.js';
 export const SUPPORT = {
   title: N('Help and contact'),
   blocks: [
-    ['p', N('{app} is a free 3D workshop guide for owners of the Jaguar XK8 and XKR built from 1996 to 2006. It is a phone app.')],
+    ['p', N('{app} is a free 3D workshop guide for your phone. Tap the car at the top to switch between the Jaguar XK8 or XKR, MINI Cooper R50 and Porsche 911 Carrera 996.1. Select a part, work through a job or check service dates. The available procedures and specifications depend on the car.')],
 
     ['h', N('Common questions')],
     ['ul', [
@@ -15,7 +15,7 @@ export const SUPPORT = {
       N('Your car, settings and progress are saved on your device. Nothing needs an account.'),
       N('The language, units, appearance and large text are in Settings, behind the gear.'),
       N('A job card can be shared as a PDF.'),
-      N('If a figure looks wrong, open the part or the job step and press Something wrong here? so the message says where you were.'),
+      N('To report a problem, open the relevant part or job and choose Send feedback. On the Jaguar you can also use Something wrong here?'),
     ]],
 
     ['h', N('Write to us')],

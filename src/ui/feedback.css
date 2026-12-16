@@ -26,10 +26,15 @@ html.layout-sheet .fb-btn { min-width: 44px; padding: 0 !important; }
 .fb-here { display: block; min-height: 44px; margin-top: 12px; font-weight: 500; font-size: .92rem; color: var(--ink-2); white-space: normal; text-align: left; }
 html.garage .fb-here { min-height: var(--tap); font-size: 1rem; }
 
-.fb { display: flex; flex-direction: column; gap: 8px; } /* flex, not grid: a sticky grid item could not leave its own row */
-.fb-about { padding: 8px 10px; background: var(--line-soft); font-weight: 600; overflow-wrap: anywhere; }
+/* Only the fields scroll. Keep the action in reach without covering a field or the privacy note. */
+.dlg-feedback .dlg-body, .fb-form { display: flex; flex-direction: column; min-height: 0; padding: 0; }
+.fb { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; overscroll-behavior: contain; padding: 14px 20px; scroll-padding: 10px; }
+.fb > * { flex: none; }
+.fb-actions { padding: 10px 20px calc(20px + var(--safe-b)); border-top: 1px solid var(--line-soft); }
+.fb-about { padding: 8px 10px; border-radius: var(--r); background: var(--fill); font-weight: 600; overflow-wrap: anywhere; }
 .fb-kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
 html.garage .fb-kinds { grid-template-columns: 1fr; }
+html.garage .fb-choice span, html.garage .fb-input { border: 1px solid var(--ink); }
 .fb-choice { position: relative; display: grid; min-width: 0; min-height: 68px; }
 /* The real radio button is stretched over the tile, so the whole tile takes the tap and the keyboard works as usual. */
 .fb-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -45,11 +50,10 @@ input.fb-input { height: 48px; }
 .fb-left { color: var(--ink-2); font-size: .85rem; }
 .fb-note { margin-top: 6px; color: var(--ink-2); font-size: .85rem; line-height: 1.4; }
 .fb-problem { padding: 8px 10px; border-radius: var(--r); background: var(--warn-bg); color: var(--warn); font-weight: 600; }
-/* Stays in view on a small phone: nobody should have to find it after writing. */
-/* .btn takes a pale fill in system.css, which loads last: two classes keep Send ink-filled, with words that can be read. */
-.btn.fb-send { position: sticky; bottom: 0; flex: none; width: 100%; min-height: 52px; margin-top: 6px; background: var(--ink); color: var(--paper); white-space: normal; box-shadow: 0 0 0 6px var(--paper); }
-.btn.fb-send:disabled { color: var(--line); }
-.fb-done { gap: 12px; }
+/* Keep the ink fill even when system.css restyles hovered and large-text buttons. */
+.dlg-feedback .btn.fb-send { width: 100%; min-height: max(52px, var(--tap)); background: var(--ink); color: var(--paper); white-space: normal; }
+.dlg-feedback .btn.fb-send:disabled { opacity: .75; }
+.fb-done { gap: 12px; padding-bottom: calc(20px + var(--safe-b)); }
 .fb-done-title { font-size: 1.3rem; font-weight: 700; letter-spacing: -.015em; }
 
 /* Large text on a wide screen: the top bar keeps every control by dropping the words it can spare. */

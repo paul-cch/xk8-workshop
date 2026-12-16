@@ -65,11 +65,13 @@ export function openSearch(app, initial = '') {
     if (!q) { results = []; suggestions(); return; }
     const s = store.get();
     results = search(q, {variant: onlyMine ? s.variant : null, limit: 40});
+    if (app.noGL) results = results.filter((r) => r.kind !== 'page' || !['how', 'apart'].includes(r.id));
     const code = codeIn(q);
+    const unknownCode = code && !data.dtc.byCode.has(code);
     list.replaceChildren(...results.map((r, i) => resultRow(r, i, s.units)));
-    count.textContent = results.length ? plural(results.length, '{n} results|one', '{n} results', {n: `${results.length}${results.length === 40 ? '+' : ''}`}) : code ? t('We have no record of {code}.', {code}) : t('Nothing found for "{q}".', {q});
+    count.textContent = results.length ? plural(results.length, '{n} results|one', '{n} results', {n: `${results.length}${results.length === 40 ? '+' : ''}`}) : unknownCode ? t('We have no record of {code}.', {code}) : t('Nothing found for "{q}".', {q});
     if (results.length) { if (keyboard.matches) activate(0); } // on a phone a dark first row looks like a choice already made
-    else if (code) {
+    else if (unknownCode) {
       const near = nearCodes(code);
       if (near.length) list.append(h('p.sb-hint', t('Close to it, in case of a misread digit')), h('div.sb-try', near.map((c) => h('button.chip', {type: 'button', onclick: () => { input.value = c; field.sync(); run(); input.focus(); }}, c))));
     } else if (onlyMine) list.append(h('button.chip', {type: 'button', onclick: () => mine.click()}, t('Search all XK8s and XKRs instead')));

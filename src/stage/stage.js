@@ -17,6 +17,9 @@ export const TIERS = [
   {name: 'min', pr: 1, composer: false, samples: 0, ao: 'off', sun: 0},
 ];
 const BUDGET_MS = 34; // median frame interval above this, about 30 fps, drops a tier
+// A very slow frame still belongs to the flight. Treating every 250 ms gap as a pause
+// used to turn a short camera move into 54 frames and hide slow devices from the tier selector.
+export const frameSeconds = (gap) => gap > 0 ? Math.min(gap, 250) / 1000 : 1 / 60;
 const WINDOW = 36; // frames in the measurement
 const BAY_LAMP = 1.9;
 const STUDIO = {strip: 9, band: 12}; // radiance of the overhead strips and the wall's foot: paper white is 1
@@ -251,17 +254,18 @@ export function createStage(canvas, {tier = null} = {}) {
     if (median > BUDGET_MS) setTier(tierIndex + 1);
   }
 
+  // Discard time spent off-screen or waiting for new input, even when the last frame was expensive.
+  document.addEventListener('visibilitychange', () => { last = 0; });
   function frame(now) {
     raf = 0;
-    const gap = now - last;
-    const continuous = gap < 250 && last > 0;
-    const dt = continuous ? gap / 1000 : 1 / 60;
-    last = now;
+    const gap = last ? now - last : 0;
+    const dt = frameSeconds(gap);
     let more = false;
     for (const fn of frameFns) if (fn(dt, now)) more = true;
     draw();
+    last = more && !document.hidden ? now : 0;
     if (more) {
-      if (continuous) measure(gap);
+      if (gap > 0) measure(gap);
       invalidate();
     } else {
       restPending = true;
@@ -319,7 +323,7 @@ export function createStage(canvas, {tier = null} = {}) {
      */
     hold(on) {
       held = on;
-      if (on) { cancelAnimationFrame(raf); raf = 0; return; }
+      if (on) { cancelAnimationFrame(raf); raf = 0; last = 0; return; }
       shadowDirty = true;
       invalidate();
     },

@@ -134,6 +134,7 @@ function scan(file, tokens, found, dynamic, concatenated, used) {
 
 // What reads like English to the scan but is not reading text.
 const IGNORED = [
+  /^M[0-9MLHVQZ .-]+$/, // path coordinates for the car silhouettes
   {test: (s) => s === APP_NAME},
   /^(?:Cmd K|Ctrl K|Brembo|English|Français|0 km\/h|P0340|lb ft|mph|Nm|m\/s|km\/h|SAJJGAED3AR015648|Control|Cannot|Reset)$/,
   /^(?:Mac|iP)$/, /^image\//, /^http/, /^#/, /^\s*$/,

@@ -1,38 +1,38 @@
 {
  "ui": {
-  "strings": 1133,
-  "chars": 31472
+  "strings": 1754,
+  "chars": 45320
  },
  "jobs": {
-  "strings": 1422,
-  "chars": 126878
+  "strings": 1415,
+  "chars": 126795
  },
  "parts": {
-  "strings": 2943,
-  "chars": 111647
+  "strings": 2906,
+  "chars": 111126
  },
  "dtc": {
   "strings": 1246,
   "chars": 62338
  },
  "reference": {
-  "strings": 1246,
-  "chars": 73022
+  "strings": 1244,
+  "chars": 72991
  },
  "advice": {
-  "strings": 1610,
-  "chars": 111138
+  "strings": 1606,
+  "chars": 111085
  },
  "tutorials": {
   "strings": 523,
   "chars": 54637
  },
  "terms": {
-  "strings": 133,
-  "chars": 6683
+  "strings": 131,
+  "chars": 6656
  },
  "total": {
-  "strings": 10256,
-  "chars": 577815
+  "strings": 10825,
+  "chars": 590948
  }
 }

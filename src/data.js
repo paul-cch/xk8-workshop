@@ -58,8 +58,16 @@ export function translateData(active = tr) {
 export const data = {};
 const fileOf = new WeakMap();
 
-export async function loadData() {
-  return initData(JSON.parse(await window.__xk8boot.data));
+export async function loadData(packId) {
+  const boot = window.__xk8boot;
+  // The standalone geometry harnesses supply the Jaguar data inline.
+  if (boot.data) return initData(JSON.parse(await boot.data));
+  const response = await fetch((packId ?? 'workshop') + '.json');
+  if (!response.ok) throw new Error(boot.unpack);
+  const raw = await response.json();
+  if (!packId) return initData(raw);
+  if (raw.id !== packId) throw new Error(boot.unpack);
+  return raw;
 }
 
 export function initData(raw) {
@@ -457,12 +465,12 @@ const SYNONYMS = {
 export const SYNONYM_LINES = Object.entries(SYNONYMS).map(([word, finds]) => `${word}: ${finds.join(', ')}`);
 let frenchSynonyms = null;
 function synonymsOf(word) {
-  if (!isFrench()) return SYNONYMS[word];
+  if (!isFrench()) return Object.hasOwn(SYNONYMS, word) ? SYNONYMS[word] : null;
   frenchSynonyms ??= Object.assign({}, SYNONYMS, ...SYNONYM_LINES.map((line) => {
     const [typed, finds = ''] = fold(t(line)).split(':');
     return {[typed.trim()]: finds.split(',').map((w) => w.trim()).filter(Boolean)};
   }));
-  return frenchSynonyms[word];
+  return Object.hasOwn(frenchSynonyms, word) ? frenchSynonyms[word] : null;
 }
 // Words that say which kind of answer is wanted. They steer the ranking and are not searched for themselves.
 const INTENT = [
@@ -479,7 +487,7 @@ const INTENT_FR = [
 const PHRASES_FR = [[/\bpoint mort\b/g, 'neutral'], [/\bdemarrage (?:assiste|aux cables|avec des cables)\b/g, 'battery flat'], [/\bne s? ?ouvre (?:pas|plus)\b/g, 'release latch'], [/\bne demarre (?:pas|plus)\b/g, 'cranks start'], [/\btrou a l acceleration\b/g, 'hesitation'], [/\bhuile de boite\b/g, 'transmission fluid'], [/\bfeux? (?:de )?stop\b/g, 'stop lamp']];
 const SYMPTOM_FR = /\b(?:bruit|claqu|cliquet|siffl|grinc|fuit|fuite|odeur|vibr|trembl|fum|grond|cogn|ronfl)/;
 // Whole phrases that mean something other than their words.
-const PHRASES = [[/\bjump[- ]?start(?:ing)?\b/g, 'battery flat'], [/\bwon?'?t open\b/g, 'release latch'], [/\bwon?'?t start\b/g, 'cranks start'], [/\bflat spot\b/g, 'hesitation'], [/\b(?:gearbox|transmission|auto(?:matic)?(?: box)?) oil\b/g, 'transmission fluid'], [/\bsat ?nav\b/g, 'navigation'], [/\bre-?gas\b/g, 'refrigerant'], [/\bbrake lights?\b/g, 'stop lamp'], [/\bcigar(?:ette)? lighter\b/g, 'lighter']];
+const PHRASES = [[/\bjump[- ]?start(?:ing)?\b/g, 'battery flat'], [/\bwon?'?t open\b/g, 'release latch'], [/\bwon?'?t start\b/g, 'cranks start'], [/\bflat spot\b/g, 'hesitation'], [/\b(?:gearbox|transmission|auto(?:matic)?(?: box)?) oil\b/g, 'transmission fluid'], [/\b(?:sat[- ]?nav|gps)\b/g, 'navigation'], [/\bre-?gas\b/g, 'refrigerant'], [/\bbrake lights?\b/g, 'stop lamp'], [/\bcigar(?:ette)? lighter\b/g, 'lighter']];
 const WEIGHT = {title: 8, code: 12, body: 2, deep: 1};
 const FLUID_WORDS = /\b(?:oil|fluid|coolant|antifreeze|atf|spec|huile|liquide|antigel|\d+w-?\d+)\b/i; // these want the bottle, not the filler cap
 const tokens = (s) => { const stop = isFrench() ? STOP_FR : STOP; return fold(s).replace(/(\d)\s*mm\b/g, '$1mm').replace(/[^a-z0-9.]+/g, ' ').split(' ').map((w) => w.replace(/^\.+|\.+$/g, '')).filter((w) => w && !stop.has(w)); };
@@ -503,7 +511,7 @@ function allDocs() {
   for (const f of data.fluids.items) add({kind: 'fluid', id: f.id, title: f.name, sub: f.spec, ref: f, fields: [['title', f.name], ['body', f.spec], ['deep', 'spec specification'], ['code', (f.spec ?? '').match(/\d+W-\d+/g)?.map((g) => g.replace('-', '')).join(' ') ?? '']]});
   for (const f of data.facts.items) add({kind: 'fact', id: f.id, title: f.title, sub: f.answer, ref: f, fields: [['title', f.title], ['body', f.answer], ['deep', f.keywords ?? '']]});
   for (const w of data.weakspots.items) add({kind: 'weakspot', id: w.id, title: w.title, sub: w.what, ref: w, fields: [['title', w.title], ['body', `${w.what} ${w.symptoms}`]]});
-  for (const u of data.upgrades.items) add({kind: 'upgrade', id: u.id, title: u.title, sub: u.why, ref: u, fields: [['title', u.title], ['body', u.why]]});
+  for (const u of data.upgrades.items) add({kind: 'upgrade', id: u.id, title: u.title, sub: u.why, ref: u, fields: [['title', u.title], ['body', u.why], ['deep', [u.what, u.note, ...u.partsNeeded].join(' ')]]});
   for (const i of data.inspect.items) add({kind: 'inspect', id: i.id, title: i.check, sub: i.how, ref: i, fields: [['title', `${i.area} ${i.check}`], ['body', i.how]]});
   for (const t of data.tools.items) add({kind: 'tool', id: t.id, title: t.name, sub: t.size ?? t.why, ref: t, fields: [['title', t.name], ['title', t.size], ['code', t.jdNumber], ['body', t.why]]});
   for (const s of data.service.items) add({kind: 'service', id: s.id, title: s.title, sub: plural(s.tasks.length, '{n} tasks|one', '{n} tasks'), ref: s, fields: [['title', s.title], ['deep', s.tasks.map((x) => x.text).join(' ')]]});
@@ -597,6 +605,15 @@ export function nearCodes(code, limit = 6) {
   return [...data.dtc.byCode.keys()].filter((c) => c !== want && closeTo(c, want)).slice(0, limit);
 }
 
+// Some codes changed meaning between model years. Show the same record that passed the car filter.
+function codeMatch(code, variant) {
+  const rows = data.dtc.byCode.get(code) ?? [];
+  const fit = rows.map((r) => variant ? appliesStatus(r.appliesTo, variant) : 'yes');
+  const status = fit.includes('yes') ? 'yes' : 'maybe';
+  const ref = rows[fit.indexOf(status)];
+  return ref ? {ref, title: `${code} ${ref.title}`, sub: ref.meaning, status} : null;
+}
+
 /**
  * One box over everything. Returns [{kind, id, title, sub, ref, score, status}], best first. kind is one of term, page, part, job,
  * fault, dtc, torque, fluid, weakspot, upgrade, inspect, tool, service, vendor, fact. Pass kinds to narrow. What a word means comes
@@ -604,6 +621,13 @@ export function nearCodes(code, limit = 6) {
  * out, and status says 'yes' or 'maybe'.
  */
 export function search(query, {variant = null, limit = 30, kinds = null} = {}) {
+  // A complete reader code is an identifier. Splitting "P-0300" into words used to suggest brake pads.
+  const code = codeIn(query);
+  if (code) {
+    if (limit <= 0 || (kinds && !kinds.includes('dtc'))) return [];
+    const match = codeMatch(code, variant);
+    return match ? [{kind: 'dtc', id: code, ...match, score: WEIGHT.code * 3}] : [];
+  }
   searchIndex ??= buildIndex();
   const fr = isFrench();
   const meanings = !kinds || kinds.includes('term') ? termHits(query).slice(0, 2).map(({rec}, i) => ({kind: 'term', id: rec.id, title: rec.term, sub: rec.def, ref: rec, score: 1e6 - i, status: 'yes'})) : [];
@@ -626,11 +650,17 @@ export function search(query, {variant = null, limit = 30, kinds = null} = {}) {
   const out = [];
   for (const [d, s] of score) {
     if (words.length >= 2 && (seen.get(d) < best || best * 2 <= words.length && words.length > 2)) continue; // "restricted performance" is not everything that says performance, and one word in three is not an answer
-    const doc = searchIndex.docs[d];
+    let doc = searchIndex.docs[d];
     if (kinds && !kinds.includes(doc.kind)) continue;
-    // A fault code can have several records, each for different cars: the best fit decides.
-    const fits = variant ? (doc.kind === 'dtc' ? data.dtc.byCode.get(doc.id) : [doc.ref]).map((r) => appliesStatus(r.appliesTo, variant)) : ['yes'];
-    const status = fits.includes('yes') ? 'yes' : fits.includes('maybe') ? 'maybe' : 'no';
+    if (doc.kind === 'dtc') {
+      const match = codeMatch(doc.id, variant);
+      if (!match) continue;
+      doc = {...doc, ...match};
+    } else if (doc.kind === 'upgrade' && words.includes('navigation') && doc.ref.note) {
+      // Navigation is only mentioned in a retrofit note. Show that context in the result.
+      doc = {...doc, sub: doc.ref.note};
+    }
+    const status = doc.status ?? (variant ? appliesStatus(doc.ref.appliesTo, variant) : 'yes');
     if (status === 'no') continue;
     const phrase = whole.trim().includes(' ') && plainWords(doc.title).replace(/s /g, ' ').includes(whole.replace(/s /g, ' ')) ? 3 : 1; // the words as typed, in order, in the name of the thing
     const blank = doc.kind === 'torque' && doc.ref.nm == null && !doc.ref.stages?.length ? 0.3 : 1; // a row that only says we have no figure is rarely the answer

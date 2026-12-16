@@ -1,0 +1,830 @@
+{
+  "sources": {
+    "vin": {
+      "title": "49 CFR § 565.25 · Tables X–XIII",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol6/xhtml/CFR-2025-title49-vol6-part565.html"
+    },
+    "vin-996": {
+      "title": "Porsche · VIN · 2025",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2025/MC-11015103-0001.pdf"
+    },
+    "vin-2002": {
+      "title": "MINI · VIN · 2002",
+      "url": "https://static.nhtsa.gov/nhtsa/downloads/MfrMail/01-022-N11B-8613.pdf#page=2"
+    },
+    "vin-2003": {
+      "title": "MINI · VIN · 2003",
+      "url": "https://static.nhtsa.gov/nhtsa/downloads/MfrMail/01-022-N11B-9499.pdf#page=5"
+    },
+    "vin-2004": {
+      "title": "MINI · VIN · 2004",
+      "url": "https://static.nhtsa.gov/nhtsa/downloads/MfrMail/01-022-N11B-9571.pdf#page=3"
+    },
+    "buy": {
+      "title": "GOV.UK · DVLA",
+      "url": "https://www.gov.uk/buy-a-vehicle"
+    },
+    "road": {
+      "title": "GOV.UK · DVSA",
+      "url": "https://www.gov.uk/check-vehicle-safe"
+    },
+    "ministeer": {
+      "title": "MINI · SI M32 02 15 · 15V-660",
+      "url": "https://static.nhtsa.gov/odi/rcl/2015/RCRIT-15V660-0097.pdf"
+    },
+    "minicvt": {
+      "title": "MINI · SI M01 05 14",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2014/SB-10056111-9065.pdf"
+    },
+    "poroil": {
+      "title": "Porsche Classic · UK",
+      "url": "https://www.porsche.com/uk/accessoriesandservice/classic/producthighlights/motoroil/"
+    },
+    "mini-2002": {
+      "title": "MINI USA · 2002",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2002_Owners_Manual_Hardtop.pdf#page=95"
+    },
+    "mini-2005": {
+      "title": "MINI USA · 2005",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2005_Owners_Manual_All_Models.pdf#page=114"
+    },
+    "mini-2006": {
+      "title": "MINI USA · 2006",
+      "url": "https://www.miniusa.com/content/dam/mini/PDF/archiveownermanuals/MY02-07/2006_Owners_Manual_All_Models.pdf#page=120"
+    },
+    "p-early": {
+      "title": "Porsche · 996 · 03 · 1999 · pp. 1–3",
+      "url": "https://rennkit.com/wp-content/uploads/2020/11/00-996-General.pdf#page=67"
+    },
+    "service-2003": {
+      "title": "BMW NA · MINI Service and Warranty Information 2003 · pp. 3–9",
+      "url": "https://manuals.plus/m/7bcc0c09d044a5c933247cee36db2ea53fa6bb7e88eb68003c77e3da31dcbf7e"
+    },
+    "service-2005": {
+      "title": "BMW NA · MINI Service and Warranty Information 2005 · pp. 3–9",
+      "url": "https://manuals.plus/m/f3684984bb83cb572eeeb06f622ebc835090d9091c331e29739e3d1a7a549958"
+    }
+  },
+  "vin": {
+    "src": "vin",
+    "conf": "official",
+    "weights": [
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      10,
+      0,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2
+    ],
+    "letters": {
+      "A": 1,
+      "B": 2,
+      "C": 3,
+      "D": 4,
+      "E": 5,
+      "F": 6,
+      "G": 7,
+      "H": 8,
+      "J": 1,
+      "K": 2,
+      "L": 3,
+      "M": 4,
+      "N": 5,
+      "P": 7,
+      "R": 9,
+      "S": 2,
+      "T": 3,
+      "U": 4,
+      "V": 5,
+      "W": 6,
+      "X": 7,
+      "Y": 8,
+      "Z": 9
+    },
+    "years": {
+      "W": 1998,
+      "X": 1999,
+      "Y": 2000,
+      "1": 2001,
+      "2": 2002,
+      "3": 2003,
+      "4": 2004,
+      "5": 2005,
+      "6": 2006
+    }
+  },
+  "common": [
+    {
+      "id": "identity",
+      "src": "buy",
+      "conf": "official",
+      "title": [
+        "Compare the registration papers with the car and the seller’s details.",
+        "Comparez les papiers du véhicule avec la voiture et les renseignements du vendeur."
+      ]
+    },
+    {
+      "id": "history",
+      "src": "buy",
+      "conf": "official",
+      "title": [
+        "Check inspection dates, mileage and advisories. In the UK, look up the MOT history and verify the V5C.",
+        "Vérifiez les dates, le kilométrage et les réserves des contrôles techniques. Au Royaume-Uni, consultez l’historique du MOT et vérifiez le V5C."
+      ]
+    },
+    {
+      "id": "recalls",
+      "src": "buy",
+      "conf": "official",
+      "title": [
+        "Ask the manufacturer to check the VIN for outstanding recalls.",
+        "Demandez au constructeur de vérifier les rappels en attente à partir du VIN."
+      ]
+    },
+    {
+      "id": "visibility",
+      "src": "road",
+      "conf": "official",
+      "title": [
+        "Inspect the windscreen, mirrors and windows. Try the washers and wipers.",
+        "Examinez le pare-brise, les rétroviseurs et les vitres. Essayez le lave-glace et les essuie-glaces."
+      ]
+    },
+    {
+      "id": "lights",
+      "src": "road",
+      "conf": "official",
+      "title": [
+        "Check all lights with a helper, including the brake lights.",
+        "Avec une autre personne, testez tous les feux, y compris les feux stop."
+      ]
+    },
+    {
+      "id": "tyres",
+      "src": "road",
+      "conf": "official",
+      "title": [
+        "Look for cuts or damage on each tyre and check tread depth.",
+        "Recherchez les coupures ou autres dommages sur chaque pneu et contrôlez la profondeur des sculptures."
+      ]
+    },
+    {
+      "id": "brakes",
+      "src": "road",
+      "conf": "official",
+      "title": [
+        "Ask for a brake check before a test drive. Do not drive with doubtful brakes.",
+        "Faites contrôler les freins avant tout essai. Ne prenez pas la route si leur état est incertain."
+      ]
+    }
+  ],
+  "r50": {
+    "vin": {
+      "src": "vin-2004",
+      "conf": "official",
+      "prefix": "WMW",
+      "type": "RC33",
+      "plant": "T",
+      "plantName": "Oxford",
+      "years": [
+        2002,
+        2003,
+        2004,
+        2005,
+        2006
+      ],
+      "documents": {
+        "2002": "vin-2002",
+        "2003": "vin-2003",
+        "2004": "vin-2004"
+      }
+    },
+    "rules": {
+      "brake-fluid": {
+        "src": "service-book",
+        "conf": "official",
+        "years": 2
+      },
+      "coolant": {
+        "src": "service-book",
+        "conf": "official",
+        "years": 4
+      },
+      "plugs": {
+        "src": "service-book",
+        "conf": "official",
+        "miles": 100000
+      },
+      "oxygen": {
+        "src": "service-book",
+        "conf": "official",
+        "miles": 100000
+      },
+      "inspection-two": {
+        "src": "service-book",
+        "conf": "official",
+        "indicator": true
+      },
+      "oil": {
+        "src": "service-book",
+        "conf": "official",
+        "id": "oil",
+        "part": "engine",
+        "title": [
+          "Engine oil and filter",
+          "Huile moteur et filtre"
+        ],
+        "interval": [
+          "Follow the indicator. Change the oil at least once a year.",
+          "Suivez l’indicateur. Vidangez au moins une fois par an."
+        ],
+        "years": 1,
+        "indicator": true
+      },
+      "inspection-one": {
+        "src": "service-book",
+        "conf": "official",
+        "id": "inspection-one",
+        "part": "engine",
+        "title": [
+          "Inspection I",
+          "Inspection de niveau I"
+        ],
+        "interval": [
+          "Follow the service indicator",
+          "Suivre l’indicateur d’entretien"
+        ],
+        "indicator": true
+      }
+    },
+    "inspection": [
+      {
+        "id": "steering",
+        "src": "ministeer",
+        "conf": "official",
+        "title": [
+          "Ask about any sudden increase in steering effort. For US cars built between 12 September 2001 and 9 February 2005, check campaign 15V-660 with MINI.",
+          "Demandez si la direction a déjà durci brusquement. Pour les voitures américaines produites du 12 septembre 2001 au 9 février 2005, vérifiez la campagne 15V-660 auprès de MINI."
+        ]
+      },
+      {
+        "id": "cvt",
+        "src": "minicvt",
+        "conf": "official",
+        "title": [
+          "If the car has a CVT, request invoices for any transmission repairs or replacement. Ask a MINI specialist to assess the gearbox.",
+          "Sur une voiture équipée d’une CVT, demandez les factures de réparation ou de remplacement de la boîte. Faites-la examiner par un spécialiste MINI."
+        ]
+      },
+      {
+        "id": "body",
+        "src": "mini-2005",
+        "conf": "official",
+        "title": [
+          "Inspect bodywork for stone damage and early signs of corrosion, especially on chipped paint.",
+          "Recherchez les impacts de gravillons et les premiers signes de corrosion, surtout là où la peinture a sauté."
+        ]
+      },
+      {
+        "id": "inspection",
+        "src": "service-book",
+        "conf": "official",
+        "title": [
+          "Check the service indicator against the invoices for oil changes and Inspections I and II.",
+          "Comparez l’indicateur d’entretien aux factures de vidange et d’inspections I et II."
+        ]
+      },
+      {
+        "id": "brake-work",
+        "src": "service-book",
+        "conf": "official",
+        "title": [
+          "Ask when the brake fluid was changed and request the last brake pad measurements.",
+          "Vérifiez la date de remplacement du liquide de frein et demandez les dernières mesures d’épaisseur des plaquettes."
+        ]
+      },
+      {
+        "id": "cooling",
+        "src": "service-book",
+        "conf": "official",
+        "title": [
+          "Ask for proof of coolant service and a record of any leaks or repairs.",
+          "Demandez un justificatif d’entretien du circuit de refroidissement et l’historique des fuites ou réparations."
+        ]
+      }
+    ],
+    "coverage": {
+      "src": "service-book",
+      "conf": "official",
+      "markets": [
+        "us"
+      ],
+      "years": [
+        2004
+      ]
+    },
+    "otherYears": {
+      "2002": {
+        "brake-fluid": {
+          "src": "mini-2002",
+          "conf": "official",
+          "years": 2
+        },
+        "oil": {
+          "src": "mini-2002",
+          "conf": "official",
+          "indicator": true
+        },
+        "inspection-one": {
+          "src": "mini-2002",
+          "conf": "official",
+          "indicator": true
+        },
+        "inspection-two": {
+          "src": "mini-2002",
+          "conf": "official",
+          "indicator": true
+        }
+      },
+      "2003": {
+        "brake-fluid": {
+          "src": "service-2003",
+          "conf": "official",
+          "years": 2
+        },
+        "coolant": {
+          "src": "service-2003",
+          "conf": "official",
+          "years": 4
+        },
+        "plugs": {
+          "src": "service-2003",
+          "conf": "official",
+          "miles": 100000
+        },
+        "oxygen": {
+          "src": "service-2003",
+          "conf": "official",
+          "miles": 100000
+        },
+        "inspection-two": {
+          "src": "service-2003",
+          "conf": "official",
+          "indicator": true
+        },
+        "oil": {
+          "src": "service-2003",
+          "conf": "official",
+          "years": 1,
+          "indicator": true
+        },
+        "inspection-one": {
+          "src": "service-2003",
+          "conf": "official",
+          "indicator": true
+        }
+      },
+      "2005": {
+        "brake-fluid": {
+          "src": "service-2005",
+          "conf": "official",
+          "years": 2
+        },
+        "coolant": {
+          "src": "service-2005",
+          "conf": "official",
+          "years": 4
+        },
+        "plugs": {
+          "src": "service-2005",
+          "conf": "official",
+          "miles": 100000
+        },
+        "oxygen": {
+          "src": "service-2005",
+          "conf": "official",
+          "miles": 100000
+        },
+        "inspection-two": {
+          "src": "service-2005",
+          "conf": "official",
+          "indicator": true
+        },
+        "oil": {
+          "src": "service-2005",
+          "conf": "official",
+          "years": 1,
+          "indicator": true
+        },
+        "inspection-one": {
+          "src": "service-2005",
+          "conf": "official",
+          "indicator": true
+        }
+      },
+      "2006": {
+        "oil": {
+          "src": "mini-2006",
+          "conf": "official",
+          "indicator": true
+        },
+        "inspection-one": {
+          "src": "mini-2006",
+          "conf": "official",
+          "indicator": true
+        },
+        "inspection-two": {
+          "src": "mini-2006",
+          "conf": "official",
+          "indicator": true
+        }
+      }
+    },
+    "jobs": {
+      "oil": [
+        "oil-filter"
+      ],
+      "plugs": [
+        "spark-plugs"
+      ],
+      "oxygen": [
+        "lambda-sensor"
+      ],
+      "coolant": [
+        "coolant-level",
+        "cooling-test"
+      ],
+      "inspection-two": [
+        "intake-filter",
+        "alternator-belt"
+      ],
+      "inspection-one": [
+        "oil-level",
+        "tyre-pressure"
+      ]
+    }
+  },
+  "996": {
+    "vin": {
+      "src": "vin-996",
+      "conf": "official",
+      "prefix": "WP0",
+      "type": "996",
+      "plant": "S",
+      "plantName": "Stuttgart-Zuffenhausen",
+      "years": [
+        1998,
+        1999,
+        2000,
+        2001
+      ],
+      "cylinderCodes": {
+        "1998": "M96.01",
+        "1999": "M96.01",
+        "2000": "M96.04",
+        "2001": "M96.04"
+      },
+      "engineSource": "catalogue"
+    },
+    "rules": {
+      "minor": {
+        "src": "service-book",
+        "conf": "official",
+        "miles": 30000,
+        "first": 15000
+      },
+      "major": {
+        "src": "service-book",
+        "conf": "official",
+        "miles": 30000
+      },
+      "brake-fluid": {
+        "src": "service-book",
+        "conf": "official",
+        "years": 2
+      },
+      "low-mileage-oil": {
+        "src": "service-book",
+        "conf": "official",
+        "years": 2,
+        "low": true,
+        "interval": [
+          "Every 2 years for low-mileage cars without a scheduled major service",
+          "Tous les 2 ans à faible kilométrage sans grand entretien programmé"
+        ]
+      },
+      "plugs-early": {
+        "src": "service-book",
+        "conf": "official",
+        "miles": 30000,
+        "until": 2000
+      },
+      "plugs-late": {
+        "src": "service-book",
+        "conf": "official",
+        "miles": 60000,
+        "since": 2001
+      },
+      "belt": {
+        "src": "service-book",
+        "conf": "official",
+        "miles": 60000
+      },
+      "transmission": {
+        "src": "service-book",
+        "conf": "official",
+        "miles": 90000
+      },
+      "annual": {
+        "src": "service-book",
+        "conf": "official",
+        "id": "annual",
+        "part": "engine",
+        "title": [
+          "Annual inspection",
+          "Contrôle annuel"
+        ],
+        "interval": [
+          "For cars driven less than 9,000 miles per year",
+          "Pour les voitures parcourant moins de 9 000 miles par an"
+        ],
+        "years": 1,
+        "low": true
+      },
+      "fuel-filter": {
+        "src": "service-book",
+        "conf": "official",
+        "id": "fuel-filter",
+        "part": "fuel",
+        "title": [
+          "Fuel filter",
+          "Filtre à carburant"
+        ],
+        "interval": [
+          "Every 60,000 miles",
+          "Tous les 60 000 miles"
+        ],
+        "miles": 60000
+      },
+      "diff": {
+        "src": "service-book",
+        "conf": "official",
+        "id": "diff",
+        "part": "gearbox",
+        "title": [
+          "Differential oil",
+          "Huile de différentiel"
+        ],
+        "interval": [
+          "Every 90,000 miles",
+          "Tous les 90 000 miles"
+        ],
+        "miles": 90000
+      },
+      "air-filter": {
+        "src": "service-book",
+        "conf": "official",
+        "id": "air-filter",
+        "part": "intake",
+        "title": [
+          "Engine air filter",
+          "Filtre à air moteur"
+        ],
+        "interval": [
+          "Replace at each major service",
+          "Remplacer à chaque grand entretien"
+        ],
+        "miles": 30000
+      },
+      "cabin-filter": {
+        "src": "service-book",
+        "conf": "official",
+        "id": "cabin-filter",
+        "part": "interior",
+        "title": [
+          "Cabin filter",
+          "Filtre d’habitacle"
+        ],
+        "interval": [
+          "Replace at each minor and major service",
+          "Remplacer à chaque petit et grand entretien"
+        ],
+        "miles": 15000
+      },
+      "classic-oil": {
+        "src": "poroil",
+        "conf": "official",
+        "id": "classic-oil",
+        "part": "engine",
+        "title": [
+          "Engine oil",
+          "Huile moteur"
+        ],
+        "interval": [
+          "Porsche Classic UK recommends an annual change. Check the handbook for mileage limits.",
+          "Porsche Classic UK recommande une vidange annuelle. Vérifiez les seuils kilométriques dans le carnet."
+        ],
+        "years": 1,
+        "uk": true
+      },
+      "airbag": {
+        "src": "service-book",
+        "conf": "official",
+        "id": "airbag",
+        "part": "interior",
+        "title": [
+          "Airbag system inspection",
+          "Contrôle du système d’airbags"
+        ],
+        "interval": [
+          "Workshop check every 2 years after year 10",
+          "Contrôle en atelier tous les 2 ans après la 10e année"
+        ],
+        "years": 2
+      }
+    },
+    "inspection": [
+      {
+        "id": "provenance",
+        "src": "buyers",
+        "conf": "official",
+        "title": [
+          "Compare the engine number with the records. Ask about a Porsche Classic Technical Certificate if the history is unclear.",
+          "Comparez le numéro du moteur aux documents. Si l’historique est incertain, renseignez-vous sur le certificat technique Porsche Classic."
+        ]
+      },
+      {
+        "id": "wear",
+        "src": "buyers",
+        "conf": "official",
+        "title": [
+          "Compare wear on the seats and controls with the recorded mileage.",
+          "Comparez l’usure des sièges et des commandes au kilométrage indiqué."
+        ]
+      },
+      {
+        "id": "repair",
+        "src": "buyers",
+        "conf": "official",
+        "title": [
+          "Look for rust or poorly repaired paint. Ask for body repair invoices.",
+          "Recherchez la rouille et les retouches de peinture mal réalisées. Demandez les factures de carrosserie."
+        ]
+      },
+      {
+        "id": "radiators",
+        "src": "buyers",
+        "conf": "official",
+        "title": [
+          "Inspect both front air intakes for trapped debris and visible radiator damage.",
+          "Examinez les deux entrées d’air avant pour repérer les débris coincés et les dommages visibles aux radiateurs."
+        ]
+      },
+      {
+        "id": "arms",
+        "src": "buyers",
+        "conf": "official",
+        "title": [
+          "Ask about suspension noise or vague steering. Have the lower arm bushes checked by a specialist.",
+          "Demandez si la suspension est bruyante ou la direction imprécise. Faites contrôler les silentblocs des bras inférieurs par un spécialiste."
+        ]
+      },
+      {
+        "id": "underside",
+        "src": "buyers",
+        "conf": "official",
+        "title": [
+          "Get a workshop to inspect the underside, undertrays and suspension before agreeing a price.",
+          "Avant de convenir du prix, faites contrôler le soubassement, ses protections et la suspension par un atelier."
+        ]
+      },
+      {
+        "id": "leaks",
+        "src": "service-book",
+        "conf": "official",
+        "title": [
+          "Request a check of engine and gearbox leaks, hoses and drive shaft boots.",
+          "Faites vérifier les éventuelles fuites du moteur et de la boîte, les durites et les soufflets de transmission."
+        ]
+      },
+      {
+        "id": "records",
+        "src": "service-book",
+        "conf": "official",
+        "title": [
+          "Find the last belt, spark plug and gearbox service invoices. Match their dates and mileage to the correct market schedule.",
+          "Retrouvez les factures de courroie, de bougies et d’entretien de boîte. Comparez leurs dates et kilométrages au programme prévu pour ce marché."
+        ]
+      }
+    ],
+    "coverage": {
+      "src": "service-book",
+      "conf": "official",
+      "markets": [
+        "us",
+        "ca"
+      ],
+      "years": [
+        1999,
+        2000,
+        2001
+      ],
+      "lowMiles": 9000
+    },
+    "early": {
+      "minor": {
+        "src": "p-early",
+        "conf": "official",
+        "miles": 24000,
+        "first": 12000
+      },
+      "major": {
+        "src": "p-early",
+        "conf": "official",
+        "miles": 24000
+      },
+      "transmission": {
+        "src": "p-early",
+        "conf": "official",
+        "miles": 96000
+      },
+      "air-filter": {
+        "src": "p-early",
+        "conf": "official",
+        "miles": 24000
+      },
+      "cabin-filter": {
+        "src": "p-early",
+        "conf": "official",
+        "miles": 12000
+      },
+      "fuel-filter": {
+        "src": "p-early",
+        "conf": "official",
+        "miles": 48000
+      },
+      "belt": {
+        "src": "p-early",
+        "conf": "official",
+        "miles": 48000
+      },
+      "annual": {
+        "src": "p-early",
+        "conf": "official",
+        "years": 1
+      }
+    },
+    "jobs": {
+      "low-mileage-oil": [
+        "oil-and-filter"
+      ],
+      "classic-oil": [
+        "oil-and-filter"
+      ],
+      "minor": [
+        "oil-level",
+        "tyre-condition"
+      ],
+      "major": [
+        "oil-and-filter",
+        "pad-measure",
+        "brake-hydraulics"
+      ],
+      "plugs-early": [
+        "spark-plugs"
+      ],
+      "plugs-late": [
+        "spark-plugs"
+      ],
+      "belt": [
+        "poly-belt"
+      ],
+      "transmission": [
+        "manual-oil",
+        "tiptronic-atf"
+      ],
+      "air-filter": [
+        "engine-filter"
+      ],
+      "cabin-filter": [
+        "pollen-filter"
+      ]
+    }
+  },
+  "gaps": [
+    "The optional 1999 Porsche handbook schedule applies only where the owner confirms its 12,000-mile first service. Use a local handbook for unsupported intervals.",
+    "US 2004 MINI oil service follows the interval display with a yearly oil limit. Other North American MINI model years require their own booklets.",
+    "A Porsche type code alone cannot distinguish every body, engine and drivetrain. MINI VIN evidence is for the 2002–04 US Cooper hatch. Keep uncertain model years manual."
+  ]
+}

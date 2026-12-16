@@ -18,7 +18,7 @@ import {openPicker} from './picker.js';
 import {openSearch, recordBody} from './search.js';
 import {explain} from './terms.js';
 import {showBasics} from './tutorials.js';
-import {badge, carName, carTag, carYear, dialog, fill, h, lessons, proneTo, seg, toast} from './widgets.js';
+import {GEAR, badge, carName, carTag, carYear, dialog, fill, h, lessons, proneTo, seg, toast} from './widgets.js';
 
 const PANELS = {explore, run, jobs, diagnose, plan};
 const KEEP = new Set(['explore', 'run']); // these hold their own state across visits; the others mount on each visit
@@ -41,7 +41,6 @@ const STRIP_SHARE = 0.25, STRIP_MIN = 120; // in a step on a phone the text come
 const VIEW_ROW = 50; // the camera buttons above the sheet: the car is framed clear of them
 const SHORT_H = 520; // a phone on its side, as in the max-height rule in style.css
 const HERO_FILL = {rail: 0.98, sheet: 1}; // a phone is narrow: the car takes the width, not 84 percent of it
-const GEAR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 const TYPED = '.ws-search, .filter, .ws-field input'; // the keyboard covers the half sheet, so typing raises it
 
 // ---- the bottom sheet ----------------------------------------------------------------------------
@@ -473,6 +472,7 @@ export function mount(el, app) {
     const above = top.offsetHeight + (banner.hidden ? 0 : banner.offsetHeight);
     document.documentElement.style.setProperty('--banner-h', `${banner.hidden ? 0 : banner.offsetHeight}px`);
     if (isRail) {
+      if (app.noGL) dock.style.setProperty('--banner-bottom', `${banner.offsetTop + banner.offsetHeight}px`);
       const low = introOn && introEl && window.innerHeight < SHORT_H ? introEl.offsetHeight + 8 : 0; // no room beside the car: the heading goes above it
       stage.setInsets({top: above + overlay() + low, right: dock.offsetWidth, bottom: 0, left: 0});
       return;
@@ -824,6 +824,7 @@ export function mount(el, app) {
 
   // ---- keys --------------------------------------------------------------------------------------
   window.addEventListener('keydown', (e) => {
+    if (!store.get().warned) return; // no search dialog over the first-launch notice
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ui.openSearch(); return; }
     if (e.key === '/' && !typing && !document.querySelector('dialog[open]')) { e.preventDefault(); ui.openSearch(); return; }

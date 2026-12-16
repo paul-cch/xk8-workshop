@@ -13,7 +13,7 @@ import {APP_NAME} from './brand.js';
 export const N = (s) => s;
 
 export const DOC_TITLE = APP_NAME;
-export const DOC_DESC = N('An interactive 3D workshop manual for the Jaguar XK8 and XKR (X100): take the car apart, follow step-by-step jobs, look up torques, chase faults and plan the service.');
+export const DOC_DESC = N('Explore the Jaguar XK8 and XKR, MINI Cooper R50 and Porsche 911 Carrera 996.1 in 3D. Follow offline checklists on your phone and find tutorials for your car.');
 export const LANGS = ['en', 'fr'];
 /** The words in index.html itself. tools/build.mjs writes these in, in French when i18n/fr has them. */
 export const STAGE_LABEL = N('3D model of the car. Arrow keys orbit, plus and minus zoom, Escape clears the selection. The same parts are listed in the panels.');
@@ -84,19 +84,19 @@ export function useLanguage(next, dictionary = dict) {
   syncDocument();
 }
 
-// fr.js is built by tools/build.mjs and sets window.__xk8fr.
+// The garage records carry both languages. Only the Jaguar needs the full data dictionary.
 // eslint-disable-next-line no-undef
-const FR_FILE = `fr.js${typeof __FR_VERSION__ === 'string' ? `?v=${__FR_VERSION__}` : ''}`;
+const FR_VERSION = typeof __FR_VERSION__ === 'string' ? `?v=${__FR_VERSION__}` : '';
 let loading = null;
 
 /** Resolves true once the French dictionary is here, false if it cannot be had. A failure can be tried again. */
-export function loadFrench() {
+export function loadFrench({uiOnly = false} = {}) {
   if (dict) return Promise.resolve(true);
   if (typeof document === 'undefined') return Promise.resolve(false);
   loading ??= new Promise((done) => {
     if (window.__xk8fr) { done(true); return; }
     const s = document.createElement('script');
-    s.src = FR_FILE;
+    s.src = (uiOnly ? 'fr-ui.js' : 'fr.js') + FR_VERSION;
     s.onload = () => done(!!window.__xk8fr);
     s.onerror = () => { s.remove(); done(false); };
     document.head.append(s);

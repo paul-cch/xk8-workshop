@@ -6,6 +6,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import * as K from '../src/sim/kin.js';
+import {carDims, data, initData, specFor} from '../src/data.js';
+import {build} from '../src/car/chassis.js';
+import {materials} from '../src/car/materials.js';
+import {createRegistry} from '../src/car/registry.js';
 
 const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol, `${what}: ${a} is not ${b} +/- ${tol}`);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,6 +79,24 @@ near(rows.find((r) => r.label === 'Road wheel angle, right').value, lock.steerDe
 // Body attitude: both front wheels up lowers the nose
 assert.ok(K.bodyAttitude(0.05, 0, 2.588).pitchRad < 0, 'nose dives');
 near(K.bodyAttitude(0.05, 0.05, 2.588).heaveM, -0.05, 1e-12, 'heave');
+
+// Changing the brake option selects the four-piston assembly on both axles, including when booting with it.
+{
+  initData({parts: {items: parts}, variants: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/variants.json')))});
+  const registry = createRegistry();
+  registry.setData(data.parts);
+  const variant = {engine: '4.0', induction: 'sc', my: 2001, body: 'coupe', market: 'uk', brakes: 'brembo'};
+  const factory = {engine: '4.2', induction: 'sc', my: 2004, body: 'coupe', market: 'uk'};
+  build({registry, data, materials, variant, dims: carDims(variant), spec: specFor(variant)});
+  for (const axle of ['front', 'rear']) for (const part of ['disc', 'caliper', 'pad']) {
+    const id = 'brakes.' + part + '-' + axle;
+    const forms = (v) => registry.get(id).instances.map((i) => i.variant(v));
+    assert.equal(forms(variant).filter(Boolean).length, 2, id);
+    assert.deepEqual(forms(variant), forms(factory), id);
+    assert.deepEqual(forms({...factory, induction: 'na', brakes: 'brembo'}), forms(factory), id);
+    assert.notDeepEqual(forms({...variant, brakes: 'standard'}), forms(factory), id);
+  }
+}
 
 const c = K.chassisFrame(1, 0, 0);
 console.log(`chassis tests passed. Damper travel front ${(K.frontCorner(travelF[2], 0).damperM * 1000).toFixed(0)}-${(K.frontCorner(travelF[0], 0).damperM * 1000).toFixed(0)} mm, rear ${(K.rearCorner(travelR[2]).damperM * 1000).toFixed(0)}-${(K.rearCorner(travelR[0]).damperM * 1000).toFixed(0)} mm. Full lock ${c.steerDeg.right.toFixed(1)}/${c.steerDeg.left.toFixed(1)} deg on ${c.rackMm.toFixed(1)} mm of rack, wheel ${c.steeringWheelDeg.toFixed(0)} deg.`);

@@ -5,6 +5,7 @@
 //   node tools/job-walk.mjs --job oil-filter --all-variants
 //   node tools/job-walk.mjs --shots          also writes the key steps to dist-shots/job-*.png
 //   node tools/job-walk.mjs --phone          at 390 x 844 with the bottom sheet
+//   node tools/job-walk.mjs --no-draw        geometry and camera checks with a virtual clock, no screenshots
 //
 // Each step must: raise no console error; have exactly the replayed remove/install set off the car, and everything
 // else home; land the camera so the focus part is on screen, in the free area, big enough and not behind solid parts.
@@ -55,30 +56,6 @@ async function setup(page) {
         for (let i = 0; i < a.count; i += stride) pts.push(new Vector3().fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld));
       }
       return pts;
-    };
-    /** Sweeps a part from rest along its lift. Returns rays cast and, by blocker, how many crossed: solid and ghost apart. */
-    x.sweep = (scene, id) => {
-      const part = x.registry.get(id);
-      const r = x.pose;
-      if (!part) return null;
-      const kind = scene.kinds(r, id, true);
-      const per = new Int32Array(kind.length);
-      const best = new Float64Array(3);
-      let rays = 0;
-      for (const e of scene.byId(id)) {
-        if (r.end !== 0 && part.ends.size > 1 && e.inst.end !== r.end) continue;
-        const L = e.inst.liftVec, len = Math.hypot(...L);
-        if (!len) continue;
-        const pts = scene.points(e, 240);
-        for (let p = 0; p < pts.length; p += 3) {
-          best[1] = best[2] = Infinity;
-          rays++;
-          scene.cast(pts[p], pts[p + 1], pts[p + 2], L[0] / len, L[1] / len, L[2] / len, 0.004, len, kind, best, per);
-        }
-      }
-      const solid = {}, ghost = {};
-      for (let k = 0; k < per.length; k++) if (per[k]) (kind[k] === 1 ? solid : ghost)[scene.insts[k].id] = Math.max(per[k], solid[scene.insts[k].id] ?? ghost[scene.insts[k].id] ?? 0);
-      return {rays, solid, ghost};
     };
     /** Where the camera landed on a part: on screen, in the free area, how big, what is in the way. */
     x.landing = (id, want) => {
@@ -135,6 +112,8 @@ async function setup(page) {
 const ok = (l) => l.ok && l.inside && l.span >= 20;
 
 // ---- run ------------------------------------------------------------------------------------------------------
+const noDraw = flag('no-draw');
+if (noDraw && flag('shots')) throw new Error('--shots requires drawing');
 const browser = await launch(chromium, {args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu']});
 const device = flag('phone') ? {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, hasTouch: true, isMobile: true} : {viewport: {width: 1440, height: 900}, deviceScaleFactor: 1};
 const ctx = await browser.newContext({...device, reducedMotion: 'reduce'});
@@ -145,6 +124,26 @@ page.on('console', (m) => { if (m.type() === 'error') errors.push(`console: ${m.
 await page.goto(`${APP}index.html?tier=low`);
 await page.waitForFunction(() => window.__xk8, null, {timeout: 120000});
 await setup(page);
+if (noDraw) {
+  console.log('Checking geometry and camera with a virtual clock, no drawing after boot');
+  await page.evaluate(() => {
+    const {noGL, stage} = window.__xk8;
+    if (noGL) throw new Error('WebGL stage required for the job walk');
+    // Raycasting still needs the world transforms that three.js would update before issuing draw calls.
+    stage.renderer.render = (scene, camera) => {
+      scene.updateMatrixWorld();
+      if (!camera.parent) camera.updateMatrixWorld();
+    };
+  });
+  await page.clock.install();
+}
+// Exercise the same waits (including deferred flights and panel moves) as a rendered run.
+async function transition(fn, arg) {
+  const result = page.evaluate(fn, arg);
+  if (!noDraw) return result;
+  const [value] = await Promise.all([result, page.clock.runFor(4000)]);
+  return value;
+}
 
 const applies = (a, v) => {
   if (!a) return true;
@@ -169,13 +168,13 @@ const tell = (kind, where, detail) => issues.push({kind, where, detail});
 for (const job of jobs) for (const variant of forJob(job)) {
   const tag = `${job.id}@${variant.engine}${variant.induction}${variant.body === 'coupe' ? 'c' : 'v'}${variant.my}`;
   const before = errors.length;
-  const res = await page.evaluate(async ({jobId, variant}) => {
+  const res = await transition(async ({jobId, variant}) => {
     const x = window.__xk8;
     x.store.set({variant, mode: 'jobs', job: {id: jobId, step: null}, selected: null, isolate: null, explode: 0, xray: false, systems: {}});
     await x.settle(800);
     return x.jobStepsFor(jobId, variant);
   }, {jobId: job.id, variant});
-  await page.evaluate(async () => {
+  await transition(async () => {
     const x = window.__xk8;
     const s = x.store.get();
     x.store.set({job: null, sim: {...s.sim, open: {bonnet: 1, boot: 1, doorL: 0, doorR: 0}}});
@@ -188,7 +187,7 @@ for (const job of jobs) for (const variant of forJob(job)) {
   const stepsOut = [];
   for (let i = 0; i < res.length; i++) {
     const st = res[i];
-    const r = await page.evaluate(async ({jobId, i, st}) => {
+    const r = await transition(async ({jobId, i, st}) => {
       const x = window.__xk8;
       x.store.set({job: {id: jobId, step: i}, selected: null, isolate: null, view: null});
       await new Promise((f) => setTimeout(f, st.remove.length || st.install.length ? 470 : 40));
@@ -215,7 +214,7 @@ for (const job of jobs) for (const variant of forJob(job)) {
       const sw = await page.evaluate((ids) => {
         const x = window.__xk8;
         const out = {};
-        for (const id of ids) { const s = x.sweep(x.scene, id); if (s) out[id] = s; }
+        for (const id of ids) { const s = x.scene.sweep(x.pose, id); if (s) out[id] = s; }
         return out;
       }, st.remove);
       for (const [id, s] of Object.entries(sw)) for (const [cls, list] of [['solid', s.solid], ['ghost', s.ghost]]) for (const [b, n] of Object.entries(list)) {
@@ -226,6 +225,18 @@ for (const job of jobs) for (const variant of forJob(job)) {
         e.where.push(`${tag}/${i + 1}`);
         sweeps.set(k, e);
       }
+    }
+    // A mark points at a place on the part. The point and the surrounding landmarks must both survive.
+    if (st.mark) {
+      const marked = await page.evaluate(({at, text}) => {
+        const {stage, pose, registry} = window.__xk8;
+        const p = stage.project(at), {w, h} = stage.size, {left, top, right, bottom} = stage.insets;
+        const label = document.querySelector('.labels .label.accent');
+        return p.front && p.x > left && p.x < w - right && p.y > top && p.y < h - bottom &&
+          label && !label.hidden && label.textContent === text && pose.focus.every((id) =>
+            registry.get(id).instances.every((inst) => !inst.rig.visible || inst.meshes.every((m) => m.material === m.userData.base)));
+      }, st.mark);
+      if (!marked) tell('mark', `${tag}/${i + 1}`, st.mark.text);
     }
     // camera
     const focus = st.focus.filter(Boolean);
@@ -251,7 +262,7 @@ for (const job of jobs) for (const variant of forJob(job)) {
     }
   }
   // end of the job: everything is home
-  const end = await page.evaluate(async ({jobId, n}) => {
+  const end = await transition(async ({jobId, n}) => {
     const x = window.__xk8;
     x.store.set({job: {id: jobId, step: n}});
     await x.settle(500);
@@ -269,7 +280,8 @@ const serious = sw.filter((s) => s.worst >= 0.03 && s.cls === 'solid');
 const thin = sw.filter((s) => s.worst >= 0.03 && s.cls === 'ghost');
 const counts = {};
 for (const i of issues) counts[i.kind] = (counts[i.kind] ?? 0) + 1;
-fs.writeFileSync(path.join(OUT, 'job-walk.json'), JSON.stringify({results, issues, sweeps: sw}, null, 1));
+const report = noDraw ? `job-walk-${flag('phone') ? 'phone' : 'desktop'}-no-draw${only ? '-selected' : ''}.json` : 'job-walk.json';
+fs.writeFileSync(path.join(OUT, report), JSON.stringify({results, issues, sweeps: sw}, null, 1));
 const steps = results.reduce((n, r) => n + r.steps, 0);
 console.log(`\n${results.length} runs of ${jobs.length} jobs, ${steps} steps`);
 console.log(`issues: ${JSON.stringify(counts)}`);

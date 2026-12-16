@@ -25,6 +25,9 @@
 /* Sheet fix for every panel: .dock-body's flex: 1 overrode the height the sheet sets, so at half height the bottom of
    each panel, this file's Next and Back included, sat below the screen. */
 .dock.is-sheet .dock-body { flex: none; }
+/* The sheet already paints the paper. A second opaque layer here can make Chromium
+   omit the WebGL canvas above the panel, even though the part still responds to taps. */
+.dock.is-sheet .ws { background: transparent; }
 .ws *, .ws-card * { box-sizing: border-box; }
 .ws code { font: 600 .92em var(--mono); letter-spacing: -.01em; }
 .ws-scroll > * { flex: none; }
@@ -70,6 +73,10 @@ html.layout-sheet .ws-top--tab { position: absolute; width: 1px; height: 1px; ov
 #ui .ws-x { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin: -6px -10px -6px auto; border: 0; background: none; color: var(--ink-2); }
 .ws a { color: inherit; text-underline-offset: 3px; }
 .ws-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Keep the two job actions together on a phone. Long translations can still wrap. */
+@media (max-width: 600px) {
+  #ui .ws-actions > .ws-btn:is([data-fk="addlist"], [data-fk="pdf"]) { padding-inline: 8px; gap: 5px; }
+}
 .ws-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 #ui .ws-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 11px; border: 1px solid var(--line); background: var(--sheet); font-size: .9em; font-weight: 600; text-align: left; line-height: 1.2; }
 #ui .ws-chip--accent { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }

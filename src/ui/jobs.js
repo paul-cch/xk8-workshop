@@ -689,7 +689,14 @@ function flyForJob(app, s) {
     marked = true;
     app.pick.setAutoLabels(false);
     app.pick.setLabels([{point: st.mark.at, text: st.mark.text, accent: true}]);
-    flyTimer = setTimeout(() => app.rig.fly({az: MARK_AZ, el: MARK_EL, dist: MARK_DIST, x, y, z}, MARK_S), 0);
+    flyTimer = setTimeout(() => {
+      // The lens has a fixed vertical field of view. Keep at least that much width around the
+      // badge on a phone in portrait, so the number plate and the middle of the lid stay in view.
+      const {size, insets} = app.stage;
+      const width = Math.max(40, size.w - insets.left - insets.right);
+      const dist = MARK_DIST * Math.max(1, size.h / width);
+      app.rig.fly({az: MARK_AZ, el: MARK_EL, dist, x, y, z}, MARK_S);
+    }, 0);
     return;
   }
   // A step with no part of its own, like refitting a wheel, stays with the work: the nearest step before it that has one.

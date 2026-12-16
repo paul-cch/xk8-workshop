@@ -376,11 +376,11 @@ button.prov::after { content: ''; position: absolute; inset: -12px -4px; }
 .part-bar .view { background: var(--fill-2); color: var(--ink); font-weight: 600; margin-right: 0; }
 .part-bar .view[aria-pressed='true'] { background: var(--ink); color: var(--paper); box-shadow: none; }
 .strip-btn { position: absolute; z-index: 9; right: 10px; bottom: calc(var(--sheet-h) + 10px); min-height: var(--tap); padding: 0 16px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--sheet) 94%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-weight: 600; }
-html.no-gl #stage, html.no-gl .views, html.no-gl .hots, html.no-gl .labels, html.no-gl .ws-show, html.no-gl .ex-show, html.no-gl .tree-line .seg, html.no-gl .strip-btn, html.no-gl .mode[data-mode='run'] { display: none; }
+html.no-gl #stage, html.no-gl .views, html.no-gl .hots, html.no-gl .labels, html.no-gl .ws-show, html.no-gl .ex-show, html.no-gl .tree-line .seg, html.no-gl .strip-btn, html.no-gl .modes .mode[data-mode='run'] { display: none; }
 html.no-gl .ws-chip--accent { pointer-events: none; }
 html.no-gl .banner { right: 0; z-index: 11; }
 html.no-gl .banner-row { min-height: 40px; }
-html.no-gl .dock:not(.is-sheet) { top: calc(92px + var(--safe-t)); width: min(100%, 760px); left: 0; right: 0; margin: 0 auto; border-right: 1px solid var(--line); }
+html.no-gl.layout-rail .dock:not(.is-sheet) { top: var(--banner-bottom, calc(92px + var(--safe-t))); width: min(100%, 760px); left: 0; right: 0; margin: 0 auto; border-right: 1px solid var(--line); }
 .ex-peek { display: grid; gap: 8px; padding: 2px var(--pad) 10px; }
 html.layout-rail .ex-peek:empty, html.layout-sheet .ex-peek:empty { display: none; }
 .ex-presets { padding-bottom: 10px; }
@@ -643,7 +643,6 @@ html.touch-nav .seg-lang button { flex: none; }
 .menu-privacy { display: block; min-height: var(--tap); margin-top: 14px; }
 /* The privacy text, and the notice an app shows once: reading width, room between paragraphs. */
 .dlg-page .dlg-body, .dlg-notice .dlg-body { max-width: 36em; line-height: 1.5; }
-.dlg-notice .dlg-close { display: none; } /* one way out: I understand */
 .dlg-page p, .dlg-page ul, .dlg-notice p { margin: 0 0 10px; }
 .dlg-page ul { padding-left: 1.2em; list-style: disc; }
 .dlg-page li { margin-bottom: 6px; }

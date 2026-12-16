@@ -1,0 +1,193 @@
+#!/usr/bin/env node
+// After a build, node tools/ui-garage-models.mjs [--webkit] [--shots]. Requires a WebGL 2 context.
+import assert from 'node:assert/strict';
+import {mkdirSync} from 'node:fs';
+import {chromium, webkit} from 'playwright';
+import {APP, launch} from './app.mjs';
+import {packs} from './garage-data.mjs';
+
+const useWebKit = process.argv.includes('--webkit');
+const browser = await launch(useWebKit ? webkit : chromium, useWebKit ? {} : {args: ['--enable-unsafe-swiftshader']});
+try {
+  for (const pack of packs) {
+    const p = await browser.newPage({viewport: {width: 393, height: 852}, isMobile: true, hasTouch: true, reducedMotion: 'reduce'});
+    const errors = [];
+    p.on('pageerror', (error) => errors.push(error.message));
+    const tap = (q) => p.locator(q).first().tap();
+    const miss = async () => {
+      const {x, y, height} = await p.locator('#stage').boundingBox();
+      const before = await p.evaluate(() => [location.hash, history.length]);
+      await p.touchscreen.tap(x + 10, y + height / 2);
+      assert.deepEqual(await p.evaluate(() => [location.hash, history.length]), before, 'a missed tap must not navigate');
+    };
+    async function shot(label) {
+      if (!process.argv.includes('--shots')) return;
+      mkdirSync('dist-shots', {recursive: true});
+      await p.waitForTimeout(800);
+      await p.screenshot({path: 'dist-shots/' + pack.id + '-' + label + '.png'});
+    }
+    async function fits() {
+      const sizes = await p.evaluate(() => {
+        const nodes = [...document.querySelectorAll('.g-controls, .g-sheet, .g-tabs, .g-bar, .g-scroll')];
+        return {over: nodes.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.className),
+          height: document.querySelector('#stage').offsetHeight};
+      });
+      assert.deepEqual(sizes.over, [], p.url() + ' overflow ' + JSON.stringify(sizes.over));
+      assert.ok(sizes.height > 65, 'canvas height ' + sizes.height);
+    }
+    await p.goto(APP + 'index.html?car=' + pack.id);
+    await p.locator('.g-options').waitFor();
+    assert.equal(await p.locator('.g-flat').count(), 0, 'WebGL required');
+    await fits();
+    await shot('phone');
+    if (pack.id === 'r50') {
+      // The manual view has no name. Sliding must still wake the renderer without
+      // starting a camera flight. Compare this run's own frames, not a golden image.
+      const stage = p.locator('#stage');
+      const frame = async () => {
+        await p.waitForTimeout(1000);
+        return stage.screenshot();
+      };
+      const hero = await frame();
+      for (let i = 0; i < 8; i++) await stage.press('ArrowLeft');
+      const rotated = await frame();
+      assert.ok(!hero.equals(rotated), 'manual orbit must move the camera');
+      await p.locator('.g-explode input').fill('65');
+      assert.ok(!rotated.equals(await frame()), 'explode must move the parts immediately');
+      await p.locator('.g-explode input').fill('0');
+      assert.ok(rotated.equals(await frame()), 'explode must preserve the manual camera angle');
+      await tap('.g-reset');
+    }
+    await tap('.g-cut');
+    assert.equal(await p.getAttribute('.g-cut', 'aria-pressed'), 'true');
+    await shot('cutaway');
+    await p.locator('.g-explode input').fill('68');
+    await shot('exploded');
+    await tap('.g-reset');
+    await tap('[data-part=engine]');
+    assert.equal(await p.inputValue('.g-view'), 'focus');
+    await shot('engine');
+    await tap('[data-job]');
+    const url = p.url();
+    await tap('.g-reset');
+    assert.equal(p.url(), url, 'reset must leave the checklist open');
+    await p.selectOption('.g-view', 'side');
+    assert.equal(await p.inputValue('.g-view'), 'side');
+    await p.selectOption('.g-view', 'focus');
+    await tap('[data-tab=run]');
+    await tap('.g-play .g-primary');
+    await p.fill('#g-rpm', '3000');
+    await tap('.seg-gear [data-v="3"]');
+    await tap('.g-options');
+    await tap('.g-settings [data-v=fr]');
+    await p.waitForSelector('html[lang=fr] .g-play');
+    assert.equal(await p.inputValue('#g-rpm'), '3000');
+    assert.equal(await p.getAttribute('.seg-gear [aria-pressed=true]', 'data-v'), '3');
+    assert.equal(await p.getAttribute('.g-play .g-primary', 'aria-pressed'), 'true');
+    await tap('.g-options');
+    await tap('.g-settings [data-v=en]');
+    await p.waitForSelector('html[lang=en] .g-play');
+    assert.equal(await p.locator('.g-play .g-primary').getAttribute('aria-pressed'), 'true');
+    await shot('running');
+    await tap('.g-play [data-v=drive]');
+    await shot('drive');
+    await tap('.g-play .g-primary');
+    await tap('.g-play [data-v=engine]');
+    await p.fill('.g-cycle input', '590');
+    assert.equal(await p.innerText('.g-cycle button[aria-pressed=true]'), 'Compression stroke');
+    assert.equal(await p.innerText('.g-cycle span'), '590°');
+    await tap('.g-cycle button');
+    assert.equal(await p.inputValue('.g-cycle input'), '90');
+    await tap('.g-play [data-v=chassis]');
+    await p.fill('.g-chassis input:first-of-type', '80');
+    await p.fill('.g-chassis input:last-of-type', '70');
+    await fits();
+    await shot('chassis');
+    await tap('.g-chassis button');
+    assert.equal(await p.inputValue('.g-chassis input:first-of-type'), '0');
+    await tap('[data-tab=jobs]');
+    const service = pack.id === 'r50' ? 'oil-filter' : 'oil-and-filter';
+    const oil = pack.jobs.find((j) => j.id === service);
+    await tap('[data-job=' + service + ']');
+    await tap('[data-fk=start]');
+    assert.equal(await p.locator('.g-bar button').count(), 1);
+    assert.equal(await p.locator('.g-options').isVisible(), true);
+    await miss();
+    await p.locator('#stage').press('Escape');
+    assert.equal(await p.locator('[data-fk=next]').count(), 1);
+    for (const [i, {part}] of oil.steps.entries()) {
+      if (i) await tap('[data-fk=next]');
+      assert.equal(await p.getAttribute('[data-lift]', 'data-lift'), part);
+      await fits();
+    }
+    await tap('[data-tab=service]');
+    const miles = p.locator('.g-service input[type=number]').first();
+    await miles.fill('54321');
+    await miss();
+    assert.equal(await miles.inputValue(), '54321');
+    await tap('.g-profile > summary');
+    await tap('.g-profile details summary');
+    await p.selectOption('.g-profile [name=market]', 'us');
+    const vin = p.locator('.g-profile input[type=text]');
+    await vin.fill(pack.id === 'r50' ? 'WMWRC33494T000000' : 'WP0AA2999YS600000');
+    await vin.press('Enter');
+    assert.equal(await vin.isVisible(), true);
+    assert.equal(await vin.inputValue(), '');
+    assert.equal(await p.inputValue('.g-profile [name=year]'), pack.id === 'r50' ? '2004' : '2000');
+    await tap('.g-profile [type=submit]');
+    await p.locator('.g-profile:not([open])').waitFor();
+    assert.equal(await miles.inputValue(), '54321', 'saving the profile keeps task drafts');
+    await tap('[data-tab=parts]');
+    await tap('[data-part=oil-filter]');
+    await tap('[data-lift=oil-filter]');
+    await tap('.g-options');
+    await tap('.g-settings [data-v=lbft]');
+    await tap('.g-settings .dlg-close');
+    assert.equal(await p.getAttribute('[data-lift]', 'aria-pressed'), 'true');
+    await shot('filter');
+    await tap('[data-lift=oil-filter]');
+    assert.equal(await p.getAttribute('[data-lift]', 'aria-pressed'), 'false');
+    await tap('.g-options');
+    await tap('.g-settings [data-v=fr]');
+    await p.waitForSelector('html[lang=fr] .g-options');
+    await tap('.g-options');
+    await tap('.g-settings [data-v=dark]');
+    await p.locator('.g-settings .dlg-close').tap();
+    await shot('dark');
+    await tap('.g-options');
+    await tap('.g-settings .btn');
+    await p.waitForSelector('html.garage');
+    for (const [width, height] of [[320, 640], [640, 360], [667, 375], [1190, 760]]) {
+      await p.setViewportSize({width, height});
+      await fits();
+      for (const tab of ['run', 'specs', 'list', 'jobs', 'tutorials', 'diagnose', 'service']) {
+        await tap('[data-tab=' + tab + ']');
+        await fits();
+        if (tab === 'specs') {
+          await tap('.g-scroll [data-v=torques]');
+          await fits();
+        }
+        if (tab === 'tutorials') {
+          await tap('.g-scroll [data-v=manual]');
+          assert.equal(await p.locator('.g-results .g-tutorial').count(), pack.manuals.length);
+        }
+        if (tab === 'service') {
+          await tap('.g-profile > summary');
+          await fits();
+          await tap('.g-scroll [data-v=buy]');
+          await fits();
+        }
+        if (width === 320) await shot(tab + '-large');
+      }
+      if (width <= 640) await shot('large-' + width);
+      await tap('.g-expand');
+      assert.ok(await p.locator('#stage').evaluate((el) => el.offsetHeight >= innerHeight * 0.52));
+      await tap('.g-expand');
+    }
+    assert.deepEqual(errors, []);
+    console.log(pack.id, '3D, controls, camera reset, French and large text on phone and tablet passed.');
+    await p.close();
+  }
+} finally {
+  await browser.close();
+}

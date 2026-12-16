@@ -3,6 +3,14 @@
 The page answers practical questions at the car. Every fact shown to a user comes
 from `data/*.json`, carries provenance, and says which cars it applies to.
 
+## Additional vehicles
+
+The X100 record rules below describe the Jaguar data. [MINI and Porsche](app-store/garage.md) use independent
+catalogues in `data/mini.json` and `data/porsche.json`. Every job, specification and tutorial carries a local
+source key and confidence label. Text pairs give English then French. The `part` on a checklist or tutorial
+selects one assembly in that car’s illustrative scene. It cannot resolve to an X100 part or torque record.
+`tools/test-garage.mjs` checks sources, text pairs, relationships and geometry in both detail levels.
+
 ## Scope
 
 Jaguar XK8 and XKR, chassis X100, all model years (1996 launch to 2006 end of

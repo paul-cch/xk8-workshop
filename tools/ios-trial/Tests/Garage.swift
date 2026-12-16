@@ -13,7 +13,13 @@ final class Garage: XCTestCase {
         element.tap()
     }
     // On a phone the language is the first thing in Settings.
-    func language(_ name: String) throws { try press(["Settings", "Réglages"]); try press([name]) }
+    func language(_ name: String) throws {
+        try press(["Settings", "Réglages"])
+        try press([name])
+        // The menu closes before the language has loaded. Wait for it before terminating the app.
+        let gear = workshop.buttons[name == "Français" ? "Réglages" : "Settings"]
+        XCTAssertTrue(gear.waitForExistence(timeout: 15))
+    }
     func testGarage() throws {
         continueAfterFailure = false
         workshop.launch()

@@ -1,0 +1,11 @@
+.g-diag-filters { box-sizing: border-box; grid-template-columns: 1fr 1.7fr 1.35fr; margin-bottom: 8px; }
+.g-diag-filters button { min-width: 0; white-space: normal; overflow-wrap: anywhere; min-height: var(--tap); }
+.g-dtc > summary { cursor: pointer; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.g-dtc > summary::-webkit-details-marker { display: none; }
+.g-dtc > summary::after { content: '›'; font-size: 1.2rem; }
+.g-dtc[open] > summary::after { transform: rotate(90deg); }
+.g-dtc > summary strong { font: 600 1rem var(--mono); }
+.g-diagnosis { padding: 12px 0; line-height: 1.4; }
+.g-dtc a, .g-symptoms a { display: flex; align-items: center; min-height: var(--tap); }
+.g-symptoms .g-back { margin-top: 0; }
+.g-symptoms [aria-pressed=true] { font-weight: 650; }

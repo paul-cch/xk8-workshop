@@ -144,7 +144,7 @@ html.touch-nav .top .seg-lang, html.touch-nav .top .fb-btn { display: none; }
 /* ---- sliders, links, the sheet's title ---------------------------------------------------------------- */
 .link, #ui .ws-link { text-decoration: none; color: var(--ink-2); font-weight: 560; }
 @media (hover: hover) { .link:hover, #ui .ws-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } }
-.banner .link, .move-hint .link { color: inherit; text-decoration: underline; }
+#ui .banner .link, #ui .move-hint .link { color: inherit; text-decoration: underline; }
 html.layout-sheet .dock-title { display: none; }
 html.garage .link, html.garage #ui .ws-link { color: #000; text-decoration: underline; }
 
