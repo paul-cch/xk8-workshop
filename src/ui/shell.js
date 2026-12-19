@@ -27,7 +27,9 @@ const MODE_ICON = {explore: 'car', run: 'play', jobs: 'wrench', diagnose: 'pulse
 const VIEWS = [['hero', N('Whole car')], ['side', N('Side')], ['front', N('Front')], ['rear', N('Rear')], ['top', N('Top')], ['underside', N('Under')], ['engine-bay', N('Engine bay')], ['boot', N('Boot')], ['wheel-fr', N('Wheel')]];
 const SNAP_WORD = {peek: N('peek'), half: N('half'), full: N('full')};
 const SKINS = new Set(['body', 'roof', 'interior']);
-const RAIL = '(min-width: 1000px), (orientation: landscape) and (min-width: 640px)';
+// A persistent workspace can put the inspector beside the model or below it.
+// Keep the short landscape layout for phones and the sheet for narrow windows.
+const RAIL = '(min-width: 700px), (orientation: landscape) and (min-width: 640px) and (max-height: 540px)';
 const HINT_S = 12; // how long the first-visit hint stays if nobody touches it
 const APART_MS = 1500; // the car coming apart, from a button: the slider follows the finger instead
 const IDLE_S = 25; // quiet time before the car starts turning again: the teardown handback
@@ -187,6 +189,7 @@ export function mount(el, app) {
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const wide = matchMedia(RAIL);
+  const tablet = matchMedia('(min-width: 700px) and (min-height: 541px)');
   const shortTouch = matchMedia('(pointer: coarse) and (orientation: landscape) and (max-height: 520px) and (max-width: 999px)');
   // Automated screenshots must hold still: every other builder's shots read a settled frame.
   const automated = navigator.webdriver && !location.search.includes('orbit');
@@ -473,8 +476,11 @@ export function mount(el, app) {
     document.documentElement.style.setProperty('--banner-h', `${banner.hidden ? 0 : banner.offsetHeight}px`);
     if (isRail) {
       if (app.noGL) dock.style.setProperty('--banner-bottom', `${banner.offsetTop + banner.offsetHeight}px`);
+      const stacked = root.classList.contains('layout-stacked');
       const low = introOn && introEl && window.innerHeight < SHORT_H ? introEl.offsetHeight + 8 : 0; // no room beside the car: the heading goes above it
-      stage.setInsets({top: above + overlay() + low, right: dock.offsetWidth, bottom: 0, left: 0});
+      const under = stacked ? dock.offsetHeight : 0;
+      const controls = tablet.matches && viewBar.offsetHeight ? innerHeight - viewBar.getBoundingClientRect().top - under + 6 : 0;
+      stage.setInsets({top: above + overlay() + low, right: stacked ? 0 : dock.offsetWidth, bottom: under + controls, left: 0});
       return;
     }
     // On a phone the heading sits above the car, not on it, and the camera buttons sit below it.
@@ -508,6 +514,7 @@ export function mount(el, app) {
   }
   function layout() {
     const next = wide.matches;
+    root.classList.toggle('layout-stacked', tablet.matches && innerHeight >= innerWidth && !app.noGL);
     const changed = next !== rail;
     if (changed) {
       rail = next;
@@ -537,7 +544,16 @@ export function mount(el, app) {
     if (stepOn) { paintStrip(); setTimeout(() => ui.reframe?.(), SHEET_MS); }
   }});
   paintWords();
-  new ResizeObserver(() => layout()).observe(el);
+  const frameSize = new ResizeObserver(() => {
+    layout();
+    // A job has a close-up instead of a named camera view. Refit it to the
+    // newly available space after rotation or a window resize.
+    if (store.get().mode === 'jobs' && store.get().job?.step != null) ui.reframe?.();
+  });
+  frameSize.observe(el);
+  const controlsSize = new ResizeObserver(() => { if (rail && tablet.matches) report(); });
+  controlsSize.observe(top, {box: 'border-box'});
+  controlsSize.observe(viewBar);
   wide.addEventListener('change', layout);
   shortTouch.addEventListener('change', layout);
   layout();

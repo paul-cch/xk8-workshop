@@ -20,6 +20,8 @@ settings:
   CODE_SIGNING_ALLOWED: NO
 targets:
   TrialHost:
+    settings:
+      TARGETED_DEVICE_FAMILY: "1,2"
     type: application
     platform: iOS
     sources: [Runner]
@@ -31,6 +33,7 @@ targets:
       - target: TrialHost
     settings:
       TEST_TARGET_NAME: TrialHost
+      TARGETED_DEVICE_FAMILY: "1,2"
 schemes:
   GarageTrial:
     build:

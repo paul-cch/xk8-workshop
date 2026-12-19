@@ -61,7 +61,7 @@
 @media (hover: hover) {
   .g-row:hover, .g-tutorial:hover, .car-choices button:enabled:hover { background: var(--fill); }
 }
-@media (max-width: 815px) and (orientation: portrait), (max-width: 670px) {
+@media (orientation: portrait), (max-width: 699px) {
   .g-frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: 44% minmax(0, 1fr); }
   .g-studio { padding-bottom: 0; }
   .g-sheet { padding-top: 0; border: 0; border-radius: 16px 16px 0 0; box-shadow: var(--lift); }
@@ -71,7 +71,7 @@
   .g-frame .g-controls { padding: 3px 8px 9px; }
 
 }
-@media (max-width: 815px) and (orientation: portrait) {
+@media (orientation: portrait) {
   html.garage .g-frame:not(.g-big,.g-flat) { grid-template-rows: 40% minmax(0, 1fr); }
 }
 html.garage .g-frame button, html.garage .g-controls > * { outline: 1px solid var(--line); outline-offset: -1px; border-radius: 0; }
