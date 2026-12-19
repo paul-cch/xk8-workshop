@@ -1,7 +1,7 @@
 {
  "ui": {
-  "strings": 1754,
-  "chars": 45320
+  "strings": 1747,
+  "chars": 45263
  },
  "jobs": {
   "strings": 1415,
@@ -32,7 +32,7 @@
   "chars": 6656
  },
  "total": {
-  "strings": 10825,
-  "chars": 590948
+  "strings": 10818,
+  "chars": 590891
  }
 }

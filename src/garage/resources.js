@@ -1,3 +1,4 @@
+import {icon, stepHeader, stepFooter} from '../ui/jobs.js';
 import {handsFree} from '../ui/handsfree.js';
 import {reference} from './reference.js';
 import {supplies} from './supplies.js';
@@ -72,31 +73,38 @@ export async function resources(app, go, inspect, scope) {
       h('h2', t('Before you start')), h('p', t(app.disclaimer)),
     ]);
   }
-  function checklist(job, i, status) {
+  async function setDone(job, i, done, status, paint) {
+    if (!canWrite) return;
     const id = stepId(job, i);
-    return h('label.g-step', [
-      h('input', {type: 'checkbox', disabled: !canWrite, checked: checked.has(id), onchange: async (e) => {
-        if (!canWrite) return;
-        const box = e.target, done = box.checked;
-        if (done) checked.add(id); else checked.delete(id);
-        status.textContent = progress(job);
-        try { await storage.setItem(key, JSON.stringify([...checked])); }
-        catch {
-          if (checked.has(id) === done) {
-            if (done) checked.delete(id); else checked.add(id);
-            box.checked = !done;
-            status.textContent = progress(job);
-          }
-          toast(t('Progress could not be saved on this device.'));
-        }
-      }}), h('span', words(job.steps[i].text)),
-    ]);
+    const update = (value) => {
+      if (value) checked.add(id); else checked.delete(id);
+      status.textContent = progress(job);
+      paint(value);
+    };
+    update(done);
+    try { await storage.setItem(key, JSON.stringify([...checked])); }
+    catch {
+      if (checked.has(id) === done) update(!done);
+      toast(t('Progress could not be saved on this device.'));
+    }
+  }
+  function checklist(job, i, status) {
+    const box = h('input', {type: 'checkbox', disabled: !canWrite, checked: checked.has(stepId(job, i)),
+      onchange: () => setDone(job, i, box.checked, status, (value) => { box.checked = value; })});
+    return h('label.g-step', [box, h('span', words(job.steps[i].text))]);
   }
   const jobSources = (job) => [job, ...(job.relatedSources ?? []).map((src) => ({src}))];
   const materials = (job) => job.tools.length > 0 && [h('h3', t('Tools')),
     h('ul.g-kit', job.tools.map((tool) => h('li', words(tool.text)))), shopping.tools(job)];
   function guided(job, i, status) {
-    const id = job.steps[i].part, step = checklist(job, i, status), last = job.steps.length - 1;
+    const id = job.steps[i].part, last = job.steps.length - 1;
+    const done = () => checked.has(stepId(job, i));
+    const toggle = () => setDone(job, i, !done(), status, (done) => {
+      const tick = foot.querySelector('.ws-tick');
+      tick.setAttribute('aria-checked', String(done));
+      fill(tick.querySelector('.ws-box'), done && icon('check'));
+    });
+    const overview = () => go('jobs', job.id);
     const show = (n) => go('jobs', job.id, true, n + 1);
     const say = () => words(job.steps[i].text);
     const voice = button(t('Hands-free'), () => handsFree.toggle(), 'btn', {'aria-pressed': String(handsFree.on)});
@@ -104,22 +112,22 @@ export async function resources(app, go, inspect, scope) {
     handsFree.use({
       back: () => { if (i) show(i - 1); },
       next, repeat: () => handsFree.say(say()),
-      done: () => { const box = step.querySelector('input'); if (!box.checked) box.click(); },
+      done: () => { if (!done()) toggle(); },
       torque: () => handsFree.say(/\bNm\b/.test(say()) ? say() : t('Check the tightening sequence and source in Specs.')),
       changed: () => voice.setAttribute('aria-pressed', String(handsFree.on)),
     });
     handsFree.read([pack.id, job.id, i, isFrench()].join('/'), say());
+    const foot = stepFooter({i, last: i === last, done: done(), disabled: !canWrite, toggle,
+      previous: i ? () => show(i - 1) : overview, next: i === last ? overview : next, finishLabel: t('Checklist')});
     return [
-      button('‹ ' + words(job.title), () => go('jobs', job.id), 'g-back'),
-      h('div.g-tools', [h('strong', t('Step {n} of {total}', {n: i + 1, total: last + 1})), status]),
-      step,
-      h('div.g-actions', [button(t('Previous step'), () => show(i - 1), 'btn', {disabled: !i}),
-        button(i === last ? t('Checklist') : t('Next step'), i === last ? () => go('jobs', job.id) : next,
-          'g-primary', {dataset: {fk: 'next'}})]),
+      stepHeader(words(job.title), i, last + 1, overview),
+      h('h2.ws-steptitle', label(id)),
+      h('p.g-instruction', say()),
       h('div.g-actions', [voice, inspect(id)]),
       linkRow(label(id), t('Parts'), () => go('parts', id), {part: id}),
       referenceBook.related(id), materials(job), jobSources(job).map(source),
       refs(job).length > 0 && [h('h3', t('Tutorials')), online(), refs(job).map(tutorial)],
+      foot,
     ];
   }
   function jobDetail(job, step) {

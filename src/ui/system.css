@@ -157,5 +157,41 @@ html.garage .link, html.garage #ui .ws-link { color: #000; text-decoration: unde
 html.touch-nav .menu-feedback { display: block; margin-top: 12px; } /* a phone's top bar has no feedback button */
 @media (max-width: 359px) {
   html.touch-nav .mode-label { white-space: normal; }
-  html.touch-nav.garage .modes .mode { font-size: .74rem; }
+  html.touch-nav.garage .modes .mode { font-size: min(.74rem, 3.75vw); }
+}
+
+/* A regular window keeps the tools and the model visible together. The top
+   bar includes its safe-area padding in addition to the controls' height. */
+@media (min-width: 700px) and (min-height: 541px) {
+  html.layout-rail { --tools: 0px; --work-top: calc(52px + var(--safe-t) + var(--tools)); }
+  .layout-rail .top { padding-bottom: var(--tools); padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+  .layout-rail .top :is(.mode, .car-btn, .search-btn, .top-menu, .fb-btn, .seg-lang button) { min-width: 44px; min-height: 44px; }
+  .layout-rail .top :is(.top-menu, .fb-btn) { width: 44px; }
+  .layout-rail .dock { top: var(--work-top); }
+  .layout-rail .banner, .layout-rail .chain-tag { top: var(--work-top); }
+  .layout-rail .intro { top: calc(var(--work-top) + 18px); }
+  .layout-rail .run-hud { top: calc(var(--work-top) + 10px + var(--banner-h, 0px)); }
+  .layout-rail #ui > .tut-over { top: calc(var(--work-top) + var(--banner-h, 0px)); }
+  html.layout-rail #ui > .views { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; pointer-events: auto; bottom: calc(10px + var(--safe-b)); }
+  html.layout-rail.garage .views:not(:has(.part-bar:not([hidden]))) { display: none; }
+  .layout-rail .view { min-height: 44px; min-width: 44px; }
+  .layout-rail .move-hint { bottom: calc(70px + var(--safe-b)); }
+  html.layout-rail.job-step .views { display: none; }
+  html.layout-stacked { --rail: 0px; --inspector: 47%; --pad: clamp(24px, 5vw, 64px); }
+  html.layout-stacked .dock { top: auto; height: var(--inspector); width: 100%; border-left: none; border-top: 1px solid var(--line); }
+  html.layout-stacked #ui > .views { bottom: calc(var(--inspector) + 8px); left: 50%; transform: translateX(-50%); right: auto; }
+  html.layout-stacked .picked { bottom: calc(var(--inspector) + 70px); }
+  html.layout-stacked .move-hint { bottom: calc(var(--inspector) + 68px); }
+  html.layout-stacked .intro { display: none; }
+  html.layout-stacked #ui > .tut-over { max-height: calc(100% - var(--inspector) - var(--work-top) - var(--banner-h, 0px)); }
+  .layout-stacked .panel { max-width: 860px; margin-inline: auto; }
+}
+@media (min-width: 700px) and (max-width: 1100px) and (min-height: 541px) {
+  html.layout-rail { --tools: 50px; }
+  .layout-rail .top .brand { display: block; }
+  .layout-rail .top .modes { position: absolute; inset: auto 12px 4px; justify-content: center; }
+  .layout-rail .top .mode { flex: 1; max-width: 176px; }
+  .layout-rail .top .search-btn { display: flex; justify-content: center; width: 44px; }
+  .layout-rail .top .search-btn > .ws-i { display: inline-flex; font-size: 21px; }
+  .layout-rail .top .search-btn > :not(.ws-i) { display: none; }
 }

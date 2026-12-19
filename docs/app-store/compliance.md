@@ -42,12 +42,9 @@ Answer **Yes, it does**, and that you are permitted:
 
 ## Devices
 
-The first release is **iPhone only** (`TARGETED_DEVICE_FAMILY = 1`), so no iPad screenshots are owed. This was a
-default taken while preparing, not Paul's decision. To reverse it, set the value back to `"1,2"` in both build configurations of
-`ios/App/App.xcodeproj/project.pbxproj` and add iPad screenshots.
-
-An iPhone-only app can still be opened on an iPad in compatibility mode, and guideline 2.4.1 says "iPhone apps should run
-on iPad whenever possible". It has not been tried there.
+From build 10 the app targets both iPhone and iPad (`TARGETED_DEVICE_FAMILY = "1,2"`).
+The [iPad layout](../ipad.md) supports all four orientations. Include the 13-inch iPad screenshot set before
+submitting to the App Store.
 
 `UIRequiredDeviceCapabilities` is now `arm64`. It was `armv7`, the 32-bit value from an old template.
 

@@ -396,12 +396,12 @@ export function mount(el, app) {
   };
   document.getElementById('ui').append(hud);
   function placeInstruments() {
-    const wide = document.documentElement.classList.contains('layout-rail') && window.innerHeight > SHORT_SCREEN; // a phone on its side has no empty studio: the gauges stay in the rail, off the car
+    const wide = document.documentElement.matches('.layout-rail:not(.layout-stacked)') && window.innerHeight > SHORT_SCREEN; // a phone on its side has no empty studio: the gauges stay in the rail, off the car
     (wide ? hud : instBlock).append(instruments);
     hud.hidden = !wide || !active || section != null; // the strokes' words sit there
     instBlock.hidden = wide;
   }
-  window.addEventListener('resize', () => { if (active) placeInstruments(); });
+  window.addEventListener('resize', () => { if (active) requestAnimationFrame(placeInstruments); });
 
   function rebuildInstruments() {
     const sp = spec();

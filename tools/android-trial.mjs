@@ -149,11 +149,11 @@ try {
   // Leave MINI history behind the Carrera's first page. Android still reports canGoBack.
   await tap('.car-btn');
   await tap('[data-car=r50]');
-  await p.waitForSelector('.g-car');
+  await p.waitForSelector('.g-frame .car-btn');
   await tap('[data-tab=jobs]');
-  await tap('.g-car');
+  await tap('.g-frame .car-btn');
   await tap('[data-car="996"]');
-  await p.waitForFunction(() => document.querySelector('.g-car')?.innerText.includes('911'));
+  await p.waitForFunction(() => document.querySelector('.g-frame .car-btn')?.innerText.includes('911'));
   await tap('[data-tab=jobs]');
   await device.shell('input keyevent KEYCODE_BACK');
   await p.waitForSelector('.g-scroll [data-part=engine]');
@@ -169,7 +169,7 @@ try {
   assert.ok(foreground && !foreground.includes(APP), 'Back at the first page must minimise the app');
   await device.shell(`am start -W -n ${APP}/.MainActivity`);
   await p.waitForFunction(() => !document.hidden);
-  assert.match(await p.innerText('.g-car'), /911/, 'Back must not reopen the previous car');
+  assert.match(await p.innerText('.g-frame .car-btn'), /911/, 'Back must not reopen the previous car');
   console.log('ok    Back stays within the selected car, then minimises the app');
 } finally {
   await device.close();
