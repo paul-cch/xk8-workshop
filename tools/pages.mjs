@@ -4,14 +4,14 @@
 // the help page runs a script, which shows its form and posts it to the feedback inbox.
 import fs from 'node:fs';
 import path from 'node:path';
-import {DOC_DESC, DOC_TITLE} from '../src/i18n.js';
+import {HOME} from '../src/pages/home.js';
+import {apk} from './android-download.mjs';
+import {DOC_TITLE} from '../src/i18n.js';
 import {PRIVACY} from '../src/pages/privacy.js';
 import {DISCLAIMER, PATHS, SITE} from '../src/pages/site.js';
 import {FORM, SUPPORT} from '../src/pages/support.js';
 
-// The home page says what the workshop is and where its two other pages are. It gains the links to the stores once the
-// apps are in them.
-const HOME = {title: null, blocks: [['p', DOC_DESC], ['a', '/support', SUPPORT.title], ['a', '/privacy', PRIVACY.title], ['p', DISCLAIMER]]};
+const HOME_CSS = fs.readFileSync(new URL('./site/home.css', import.meta.url), 'utf8');
 const PAGES = {home: HOME, privacy: PRIVACY, support: SUPPORT};
 const FAVICON = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' rx='6' fill='#eceef0'/><circle cx='16' cy='16' r='8.5' fill='none' stroke='#14342b' stroke-width='5' stroke-dasharray='3 1.45'/><circle cx='16' cy='16' r='2.6' fill='#f2570b'/></svg>";
 const MAX = {message: 2000, contact: 200}; // as in worker/_worker.js
@@ -83,31 +83,70 @@ function block(lang, say, [kind, a, b]) {
   return a.startsWith('/') ? `<p><a href="${file(a.slice(1), lang)}">${esc(say(b))}</a></p>` : `<p><a href="${esc(a)}" rel="noopener noreferrer">${esc(say(b))}</a></p>`;
 }
 
+function home(lang, say, switcher) {
+  const word = (key) => esc(say(HOME[key]));
+  const size = new Intl.NumberFormat(lang, {style: 'unit', unit: 'megabyte', maximumFractionDigits: 1}).format(apk.bytes / 1e6);
+  const help = `<a class="help" href="/${PATHS.support[lang]}">${esc(say(SUPPORT.title))}</a>`;
+  return `<header>
+<a class="brand" href="${lang === 'fr' ? '/accueil' : '/'}">${FAVICON.replace('<svg ', '<svg aria-hidden="true" ')}${esc(DOC_TITLE)}</a>
+<nav>${help}${switcher}</nav>
+</header>
+<main>
+<div class="copy">
+<h1>${word('title')}<span>.</span></h1>
+<p class="intro">${word('intro')}</p>
+<div class="get">
+<a class="download" href="/${apk.file}" download>
+<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+${word('download')}</a>
+<p class="meta">APK · ${size} · v${apk.version} · Android 7+</p>
+<details><summary>${word('install')}</summary><ol>${HOME.steps.map(s => `<li>${esc(say(s))}</li>`).join('')}</ol></details>
+</div>
+</div>
+<figure role="group" aria-label="${word('views')}">
+<input type="radio" name="view" id="whole">
+<input type="radio" name="view" id="apart" checked>
+<div class="plate">
+<img class="whole" src="/xk8-0.webp" alt="Jaguar XK8" width="1820" height="960">
+<img class="apart" src="/xk8-1.webp" alt="Jaguar XK8" width="1820" height="960" fetchpriority="high">
+</div>
+<div class="views"><label for="whole">${word('assembled')}</label><label for="apart">${word('apart')}</label></div>
+</figure>
+</main>
+<section class="cars"><h2>${word('models')}</h2>
+<ul><li>Jaguar XK8 / XKR</li><li>MINI Cooper R50</li><li>Porsche 911 Carrera 996.1</li></ul></section>
+<footer><p>${esc(say(DISCLAIMER))}</p><nav>${help}<a href="/${PATHS.privacy[lang]}">${esc(say(PRIVACY.title))}</a></nav></footer>`;
+}
+
 function page(name, lang, fr) {
   const bare = (s) => (s.includes('|') ? s.slice(0, s.indexOf('|')) : s);
   const say = (s, vars = {app: DOC_TITLE}) => ((lang === 'fr' ? fr[s] : null) ?? bare(s)).replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
   const p = PAGES[name], other = lang === 'fr' ? 'en' : 'fr';
   const date = p.updated && new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}).format(new Date(p.updated));
-  const address = (l) => `${SITE}/${name === 'home' && l === 'en' ? '' : PATHS[name][l]}`;
+  const route = (l) => `/${name === 'home' && l === 'en' ? '' : PATHS[name][l]}`;
+  const address = (l) => SITE + route(l);
+  const switcher = `<a href="${route(other)}" lang="${other}" hreflang="${other}">${other === 'fr' ? 'Français' : 'English'}</a>`;
+  const content = name === 'home' ? home(lang, say, switcher) : `<header><a class="brand" href="${file('home', lang)}">${esc(DOC_TITLE)}</a>${switcher}</header>
+<main>
+<h1>${esc(p.title ? say(p.title) : DOC_TITLE)}</h1>
+${p.blocks.map((x) => block(lang, say, x)).join('\n')}
+${date ? `<p class="soft">${esc(say('Last updated {date}', {date}))}</p>` : ''}
+</main>`;
   return `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
-<title>${p.title ? `${esc(say(p.title))} · ` : ''}${esc(DOC_TITLE)}</title>
+<title>${name !== 'home' ? `${esc(say(p.title))} · ` : ''}${esc(DOC_TITLE)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="${address(lang)}">
 <link rel="alternate" hreflang="${lang}" href="${address(lang)}">
 <link rel="alternate" hreflang="${other}" href="${address(other)}">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(FAVICON)}">
-<style>${CSS}</style>
+${name === 'home' ? `<meta name="description" content="${esc(say(HOME.intro))}">` : ''}
+<style>${CSS}${name === 'home' ? HOME_CSS : ''}</style>
 </head>
 <body>
-<header><a class="brand" href="${file('home', lang)}">${esc(DOC_TITLE)}</a><a href="${file(name, other)}" lang="${other}" hreflang="${other}">${other === 'fr' ? 'Français' : 'English'}</a></header>
-<main>
-<h1>${esc(p.title ? say(p.title) : DOC_TITLE)}</h1>
-${p.blocks.map((x) => block(lang, say, x)).join('\n')}
-${date ? `<p class="soft">${esc(say('Last updated {date}', {date}))}</p>` : ''}
-</main>
+${content}
 </body>
 </html>
 `;

@@ -1752,5 +1752,16 @@
  "Water pump seal": "Joint de pompe à eau",
  "Windscreen": "Pare-brise",
  "Windscreen surround": "Encadrement de pare-brise",
- "Your car is a {year} model. The workshop reference is for {edition}. Confirm the procedure and parts before starting.": "Votre voiture est du millésime {year}. La documentation d’atelier concerne le millésime {edition}. Vérifiez la procédure et les pièces avant de commencer."
+ "Your car is a {year} model. The workshop reference is for {edition}. Confirm the procedure and parts before starting.": "Votre voiture est du millésime {year}. La documentation d’atelier concerne le millésime {edition}. Vérifiez la procédure et les pièces avant de commencer.",
+ "Assembled": "Vue assemblée",
+ "Cars in the workshop": "Les voitures de l’atelier",
+ "Download for Android": "Télécharger pour Android",
+ "Download the APK on a phone running Android 7 or later. Open it from Downloads.": "Téléchargez l’APK sur un téléphone sous Android 7 ou une version ultérieure. Ouvrez-le depuis Téléchargements.",
+ "Exploded view": "Vue éclatée",
+ "Explore your car in 3D, trace a fault and follow repairs step by step. The workshop works offline on your phone.": "Explorez votre voiture en 3D, trouvez l’origine d’une panne et suivez chaque étape de la réparation. L’atelier fonctionne hors ligne sur votre téléphone.",
+ "How to install the APK": "Comment installer l’APK",
+ "If Android asks, open Settings and allow this browser or file manager to install apps. Go back and tap Install.": "Si Android vous le demande, ouvrez les paramètres et autorisez ce navigateur ou ce gestionnaire de fichiers à installer des applications. Revenez en arrière et appuyez sur Installer.",
+ "Jaguar XK8 views": "Vues de la Jaguar XK8",
+ "Take it apart|homepage": "Pièce par pièce",
+ "Turn that permission off afterwards. For updates, download the new APK here and install it over the old version.": "Désactivez ensuite cette autorisation. Pour mettre l’application à jour, téléchargez le nouvel APK ici et installez-le par-dessus la version précédente."
 }

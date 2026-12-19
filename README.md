@@ -80,9 +80,18 @@ The app's name is one value, `APP_NAME` in `src/brand.js`: `npm run mobile:sync`
 
 ### The site behind the apps
 
-There is no web version of the workshop. A small site at https://xk8.paulcouach.com holds what the apps and the stores
-need online: the privacy and help pages, and the feedback inbox (`worker/_worker.js`, which lists the apps' origins).
-`npm run site` builds it into `dist-site/`, and `npm run deploy` publishes it.
+[Cutaway Garage](https://xk8.paulcouach.com) offers the signed Android APK, privacy and help pages, and
+the feedback inbox. The workshop itself runs on the phone. Android users can install updates over the existing
+app if the package identifier and signing key stay the same.
+
+`npm run site` builds `dist-site/`. It downloads the current public APK and checks its SHA-256 digest.
+For an offline build or a new release, set `XK8_APK` to the signed file outside the repository. For a new
+release, increase the Android version code, reuse the direct download signing key, verify the signature with
+`apksigner verify --print-certs`, then update the filename, version, byte count and digest in
+`tools/android-download.mjs`.
+
+`XK8_APK=/path/to/release.apk npm run deploy -- --dry-run` checks the upload without publishing.
+See [Publishing](docs/status.md) for Cloudflare credentials and deployment.
 
 ### Check the apps
 

@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {apk, verifyApk} from './android-download.mjs';
 import {SERVER, assetFiles, manifestOf, uploadAssets} from './deploy-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -48,6 +49,7 @@ if (missing.length || fs.existsSync(path.join(dir, 'workshop.js'))) {
   process.exit(1);
 }
 
+verifyApk(fs.readFileSync(path.join(dir, apk.file)));
 const files = assetFiles(dir);
 const manifest = JSON.stringify(manifestOf(files));
 const server = Object.fromEntries(SERVER.map((f) => [f, fs.readFileSync(path.join(dir, f))]));
