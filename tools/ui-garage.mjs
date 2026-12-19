@@ -30,11 +30,11 @@ try {
   });
   const tap = (selector) => p.locator(selector).first().click();
   const select = async (id) => {
-    await tap('.car-btn, .g-car');
+    await tap('.car-btn');
     await tap('[data-car="' + id + '"]');
     await p.waitForURL((u) => u.searchParams.get('car') === id);
     if (id === 'x100') await p.waitForFunction(() => window.__xk8);
-    else await p.locator('.g-car').waitFor();
+    else await p.locator('.g-frame .car-btn').waitFor();
   };
   await p.goto(APP);
   await p.waitForFunction(() => window.__xk8);
@@ -47,7 +47,7 @@ try {
     assert.equal(await p.locator('[data-part=gear-sixth]').count(), pack.id === '996' ? 1 : 0);
     assert.equal(await p.locator('[data-part=ims-bearing]').count(), pack.id === '996' ? 1 : 0);
     assert.equal(await p.locator('[data-part=tmap-sensor]').count(), pack.id === 'r50' ? 1 : 0);
-    await tap('.g-open-search');
+    await tap('.search-btn');
     await p.fill('.g-find input', 'P-0301');
     await p.keyboard.press('Enter');
     assert.equal(await p.getAttribute('.g-dtc[open]', 'data-code'), 'P0301');
@@ -64,7 +64,7 @@ try {
     await p.fill('.g-scroll .g-search', number);
     assert.ok(await p.locator('[data-part="' + pack.numbers[0].part + '"]').count());
     await p.fill('.g-scroll .g-search', '');
-    assert.ok((await p.innerText('.g-car')).includes(pack.name));
+    assert.ok((await p.innerText('.g-frame .car-btn')).includes(pack.name));
     assert.equal(await p.locator('.g-flat .g-row').count(), partsFor(pack).length);
     await tap('[data-part=engine]');
     assert.ok(await p.locator('.g-tutorial').count());
@@ -82,13 +82,21 @@ try {
     assert.ok(card.includes(pack.name) && card.includes('[x]') && !card.includes('XKR'));
     await tap('[data-fk=start]');
     await p.waitForURL((u) => u.hash.endsWith('/2'));
-    assert.equal(await p.locator('.g-step input').isChecked(), false);
+    for (const large of [true, false]) {
+      await tap('.top-menu');
+      await tap('.menu-garage');
+      assert.equal(await p.locator('html.garage').count(), Number(large));
+      assert.equal(await p.locator('.top button:visible').count(), 1, pack.id + ' step toolbar');
+      assert.ok(await p.locator('.top-menu').isVisible());
+    }
+    assert.equal(await p.getAttribute('.ws-tick', 'aria-checked'), 'false');
     await tap('[data-fk=next]');
     await p.reload();
-    await p.locator('.g-step').first().waitFor();
+    await p.locator('.ws-tick').waitFor();
     assert.ok(p.url().endsWith('/3'));
-    assert.equal(await p.locator('.g-step input').isChecked(), false);
-    await tap('.g-scroll .g-back');
+    assert.equal(await p.getAttribute('.ws-tick', 'aria-checked'), 'false');
+    await tap('.g-scroll .ws-back');
+    assert.ok(await p.locator('.car-btn').isVisible() && await p.locator('.search-btn').isVisible());
     await tap('[data-tab=tutorials]');
     assert.equal(await p.locator('.g-tutorial').count(), pack.tutorials.length + pack.manuals.length);
     await tap('.g-scroll [data-v=manual]');
@@ -100,6 +108,7 @@ try {
     assert.equal(await p.locator('.g-tutorial').count(), 0);
     await p.goBack();
     assert.ok(await step.isChecked());
+    await tap('[data-tab=parts]');
     await tap('[data-tab=specs]');
     assert.equal(await p.locator('.g-fact .g-source').count(), pack.specs.length);
     for (const key of ['torques', 'fluids', 'numbers']) {
@@ -109,6 +118,7 @@ try {
     await p.fill('.g-scroll .g-search', number);
     assert.ok(await p.locator('.g-spec').count());
     await tap('.g-spec .g-add');
+    await tap('[data-tab=service]');
     await tap('[data-tab=list]');
     await p.locator('.g-supply').waitFor();
     assert.ok((await p.innerText('.g-supply')).includes(pack.numbers[0].value[0]));
@@ -120,11 +130,12 @@ try {
     await p.fill('#g-rpm', '3000');
     await tap('.seg-gear [data-v="3"]');
     assert.ok((await p.innerText('.g-gauges')).includes(pack.id === 'r50' ? '65.5 km/h' : '68.8 km/h'));
+    await tap('[data-tab=parts]');
     await tap('[data-tab=specs]');
     assert.ok(!(await p.innerText('.g-frame')).match(/Jaguar|XK8|undefined/));
   }
-  await tap('.g-options');
-  await tap('.g-settings .btn:last-of-type');
+  await tap('.top-menu');
+  await tap('.menu-feedback');
   await tap('.fb-choice input[value=idea]');
   await p.fill('#fb-message', 'Test');
   await tap('.fb-send');
@@ -162,12 +173,12 @@ try {
   await lookup.press('Enter');
   assert.equal(await p.inputValue('.g-buying [name=year]'), '2000');
   assert.equal(await p.evaluate((key) => JSON.parse(localStorage.getItem(key)).inspection, SAVED + '-service-996'), undefined);
-  await tap('.g-options');
-  await tap('.g-settings [data-v=fr]');
+  await tap('.top-menu');
+  await tap('.dlg[open] [data-v=fr]');
   await p.waitForSelector('html[lang=fr] .g-buying:visible');
   assert.equal(await p.inputValue('.g-buying textarea'), 'Independent inspection');
-  await tap('.g-options');
-  await tap('.g-settings [data-v=en]');
+  await tap('.top-menu');
+  await tap('.dlg[open] [data-v=en]');
   await p.waitForSelector('html[lang=en] .g-buying:visible');
   await tap('.g-buying [type=submit]');
   await p.locator('.g-buying [role=status]').filter({hasText: 'Saved'}).waitFor();
@@ -187,17 +198,18 @@ try {
   await select('996');
   // The last vehicle survives a cold start. A Jaguar link overrides that preference for a single visit.
   await p.goto(APP);
-  await p.locator('.g-car').waitFor();
-  assert.ok((await p.innerText('.g-car')).includes('911'));
+  await p.locator('.g-frame .car-btn').waitFor();
+  assert.ok((await p.innerText('.g-frame .car-btn')).includes('911'));
   await p.fill('.g-search', 'Piston');
   files.length = 0;
-  await tap('.g-options');
-  await tap('.g-settings [data-v=fr]');
-  await p.waitForSelector('html[lang=fr] .g-car');
+  await tap('.top-menu');
+  await tap('.dlg[open] [data-v=fr]');
+  await p.waitForSelector('html[lang=fr] .g-frame .car-btn');
   assert.deepEqual(files, ['fr-ui.js']);
   assert.equal(await p.inputValue('.g-search'), 'Piston');
   await p.evaluate((key) => localStorage.setItem(key, JSON.stringify([{id: 'tool/Torch', done: true}])), SAVED + '-supplies-r50');
   await select('r50');
+  await tap('[data-tab=service]');
   await tap('[data-tab=list]');
   assert.equal(await p.isChecked('.g-supply input'), true);
   assert.equal(await p.innerText('.g-supply span'), packs[0].jobs.find((j) => j.id === 'cabin-filter').tools[0].text[1]);
@@ -207,12 +219,12 @@ try {
   assert.ok((await p.innerText('.g-scroll')).includes(packs[0].jobs[0].title[1]));
   await tap('[data-job]');
   assert.ok(await p.isChecked('.g-step input'));
-  await tap('.g-options');
-  await tap('.g-settings [data-v=dark]');
-  await tap('.g-settings .btn');
+  await tap('.top-menu');
+  await tap('.dlg[open] [data-v=dark]');
+  await tap('.menu-garage');
   await p.setViewportSize({width: 320, height: 640});
   assert.ok(await p.locator('html.dark.garage .g-scroll').count());
-  assert.ok(await p.evaluate(() => [...document.querySelectorAll('.g-sheet,.g-scroll,.g-tabs,.g-bar')].every((n) => n.scrollWidth <= n.clientWidth + 1)));
+  assert.ok(await p.evaluate(() => [...document.querySelectorAll('.dock,.g-scroll,.modes,.top')].every((n) => n.scrollWidth <= n.clientWidth + 1)));
   await p.setViewportSize({width: 640, height: 360});
   assert.ok(await p.locator('.g-scroll').evaluate((n) => n.clientHeight >= 135), 'landscape large text needs a usable sheet');
   await p.goto(APP + 'index.html#/jobs');
@@ -220,12 +232,12 @@ try {
   assert.equal(await p.evaluate(() => window.__xk8.store.get().mode), 'jobs');
   await p.evaluate(() => { location.hash = '#/garage/996/jobs?l=fr'; });
   await p.locator('[data-job]').first().waitFor();
-  assert.ok((await p.innerText('.g-car')).includes('911'));
+  assert.ok((await p.innerText('.g-frame .car-btn')).includes('911'));
   await p.goto(APP + 'index.html#/garage/996');
   await p.locator('[data-part=engine]').waitFor();
   await p.goto(APP);
-  await p.locator('.g-car').waitFor();
-  assert.ok((await p.innerText('.g-car')).includes('MINI'));
+  await p.locator('.g-frame .car-btn').waitFor();
+  assert.ok((await p.innerText('.g-frame .car-btn')).includes('MINI'));
   await select('x100');
   const saved = await p.evaluate((key) => JSON.parse(localStorage.getItem(key)), SAVED);
   assert.equal(saved.variant.induction, 'sc');

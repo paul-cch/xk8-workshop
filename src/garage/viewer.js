@@ -384,6 +384,9 @@ export function createViewer(canvas, spec, onPick) {
     },
     cutaway(on) { cut = on; paint(); },
     setDark: stage.setDark,
+    setInsets(insets) {
+      if (Object.keys(insets).some((key) => stage.insets[key] !== insets[key])) stage.setInsets(insets);
+    },
     resize: stage.resize,
   };
 }
