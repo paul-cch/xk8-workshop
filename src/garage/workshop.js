@@ -86,6 +86,7 @@ export async function mountGarage(app) {
   function report() {
     strip.textContent = sheet.snap === 'peek' ? t('Back to the text') : t('See the car');
     if (!viewer) return;
+    if (step) dockTitle.textContent = !wide.matches && sheet.snap === 'full' && store.get().garage ? t('See the car') : t(TITLES.jobs);
     const stacked = document.documentElement.classList.contains('layout-stacked');
     const side = wide.matches && !stacked && !dock.hidden;
     const under = dock.hidden ? 0 : wide.matches ? (stacked ? dock.offsetHeight : 0) : Math.min(sheet.h, sheet.half);
@@ -269,6 +270,7 @@ export async function mountGarage(app) {
   theme();
   deviceDark.addEventListener('change', theme);
   store.subscribe(theme, ['theme', 'garage']);
+  store.subscribe(() => layout(), ['garage']);
   store.subscribe(repaint, ['lang', 'units']);
   window.addEventListener('pagehide', () => { if (handsFree.on) handsFree.toggle(false); });
   store.subscribe((s) => { if (s.notice) toast(s.notice); }, ['notice']);

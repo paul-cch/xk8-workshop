@@ -115,6 +115,17 @@ try {
     await tap('[data-fk=start]');
     assert.equal(await p.locator('.top button:visible').count(), 1);
     assert.equal(await p.locator('.top-menu').isVisible(), true);
+    await tap('.top-menu');
+    await tap('.menu-garage');
+    await tap('.dock-grip');
+    await p.waitForSelector('html.sheet-full.garage .dock-title');
+    assert.equal(await p.innerText('.dock-title'), 'See the car');
+    assert.ok(await p.locator('.strip-btn').isHidden());
+    await tap('.dock-grip');
+    await p.waitForSelector('.strip-btn:visible');
+    await tap('.strip-btn');
+    await tap('.top-menu');
+    await tap('.menu-garage');
     await miss();
     await p.locator('#stage').press('Escape');
     assert.equal(await p.locator('[data-fk=next]').count(), 1);

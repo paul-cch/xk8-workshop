@@ -82,6 +82,13 @@ try {
     assert.ok(card.includes(pack.name) && card.includes('[x]') && !card.includes('XKR'));
     await tap('[data-fk=start]');
     await p.waitForURL((u) => u.hash.endsWith('/2'));
+    for (const large of [true, false]) {
+      await tap('.top-menu');
+      await tap('.menu-garage');
+      assert.equal(await p.locator('html.garage').count(), Number(large));
+      assert.equal(await p.locator('.top button:visible').count(), 1, pack.id + ' step toolbar');
+      assert.ok(await p.locator('.top-menu').isVisible());
+    }
     assert.equal(await p.getAttribute('.ws-tick', 'aria-checked'), 'false');
     await tap('[data-fk=next]');
     await p.reload();
@@ -89,6 +96,7 @@ try {
     assert.ok(p.url().endsWith('/3'));
     assert.equal(await p.getAttribute('.ws-tick', 'aria-checked'), 'false');
     await tap('.g-scroll .ws-back');
+    assert.ok(await p.locator('.car-btn').isVisible() && await p.locator('.search-btn').isVisible());
     await tap('[data-tab=tutorials]');
     assert.equal(await p.locator('.g-tutorial').count(), pack.tutorials.length + pack.manuals.length);
     await tap('.g-scroll [data-v=manual]');

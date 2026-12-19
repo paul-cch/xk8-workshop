@@ -421,8 +421,9 @@ html.layout-sheet.sheet-full:not(.garage, .in-step) .top > :is(.car-btn, .search
 html.layout-sheet.sheet-full:not(.garage, .in-step) .dock.is-sheet { border-radius: 0; box-shadow: none; }
 /* In a step the picture and the step have the screen. Only the gear stays, for large text and units: the car cannot change
    mid-job, and the step has its own way to look something up. */
-html.in-step:not(.garage) .top > :is(.car-btn, .search-btn) { visibility: hidden; }
+html.in-step .top > :is(.car-btn, .search-btn) { visibility: hidden; }
 html.in-step.sheet-full:not(.garage) .strip-btn { right: auto; left: 10px; } /* raised, the strip is one line high: See the car moves clear of the gear */
+html.in-step.sheet-full.garage .strip-btn { display: none; } /* The full-height panel already has a labelled grip. */
 html.layout-sheet .banner { top: calc(56px + var(--safe-t)); }
 html.layout-sheet .chain-tag { left: 8px; right: 8px; top: calc(56px + var(--safe-t) + 8px); max-width: none; font-size: .9rem; }
 html.layout-sheet .dock-body { background: var(--paper); }
