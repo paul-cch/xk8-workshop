@@ -23,6 +23,10 @@ saved workshop and four iPad orientations. Rotation and resizing use the same ru
    alternatives to gestures. Camera buttons provide preset views, and Previous and Next remain
    available without swiping. Command-K opens search with a physical keyboard.
 
+The Jaguar, MINI and Porsche use the same five modes, settings and step controls. On the MINI and
+Porsche, The car includes Specs, Fix it includes Tutorials, and Upkeep includes the shopping list.
+The camera positions, job instructions, service records and checklists belong to the selected car.
+
 ## Checks
 
 Run `npm run mobile:sync` and `node tools/ui-tablet.mjs` for the responsive workshop. The browser test

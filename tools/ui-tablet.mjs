@@ -46,6 +46,29 @@ try {
     assert.ok(state.gpu && state.visible && state.toolbar && state.aligned, width + ' ' + JSON.stringify(state));
   }
   console.log('The job and its camera space survived six tablet window sizes.');
+  const labels = () => page.locator('.modes .mode-label').allTextContents();
+  const common = await labels();
+  assert.equal(common.length, 5);
+  for (const [car, oil] of [['r50', 'oil-filter'], ['996', 'oil-and-filter']]) {
+    await page.goto(APP + 'index.html?car=' + car);
+    await page.locator('.layout-stacked .car-btn').waitFor();
+    assert.deepEqual(await labels(), common);
+    await page.locator('.mode[data-mode=jobs]').tap();
+    await page.locator('[data-job=' + oil + ']').tap();
+    await page.locator('[data-fk=start]').tap();
+    await page.locator('.ws-tick').tap();
+    await page.locator('[data-fk=next]').tap();
+    for (const [width, height, layout] of [[1180, 820, 'rail'], [507, 1000, 'sheet'], [820, 1180, 'stacked']]) {
+      await page.setViewportSize({width, height});
+      await page.locator('html.layout-' + layout + ' .ws-stephead').waitFor();
+      const bounds = await page.locator('[data-fk=next]').boundingBox();
+      assert.ok(bounds.height >= 44 && bounds.y + bounds.height <= height, car + ' ' + width);
+      assert.ok(page.url().endsWith('/jobs/' + oil + '/2'));
+    }
+    await page.locator('[data-fk=prev]').tap();
+    assert.equal(await page.getAttribute('.ws-tick', 'aria-checked'), 'true');
+    console.log(car, 'shares navigation and retains the checked step after resizing.');
+  }
 } finally {
   await browser.close();
 }

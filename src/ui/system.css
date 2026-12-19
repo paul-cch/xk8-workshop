@@ -157,7 +157,7 @@ html.garage .link, html.garage #ui .ws-link { color: #000; text-decoration: unde
 html.touch-nav .menu-feedback { display: block; margin-top: 12px; } /* a phone's top bar has no feedback button */
 @media (max-width: 359px) {
   html.touch-nav .mode-label { white-space: normal; }
-  html.touch-nav.garage .modes .mode { font-size: .74rem; }
+  html.touch-nav.garage .modes .mode { font-size: min(.74rem, 3.75vw); }
 }
 
 /* A regular window keeps the tools and the model visible together. The top

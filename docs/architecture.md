@@ -48,6 +48,8 @@ src/stage/camera.js       orbit rig, named views, fly-to-part
 src/stage/pick.js         tap and hover picking, highlight, leader labels
 src/stage/pose.js         pure function from state to every part's transform and visibility
 src/stage/tunnel.js       thins what sits between the camera and the part in work
+src/ui/frame.js           shared toolbar, five modes, settings, camera menu and sliding panel
+src/garage/workshop.js    MINI and Porsche content, camera framing and routes in the shared interface
 src/ui/*.js               shell and panels, one file per mode, plus search, picker, terms, tutorials, feedback, sound
 src/ui/*.css              styles
 ```

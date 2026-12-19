@@ -221,6 +221,7 @@ export function mount(app, {top, before, dock}) {
 
   /** The end of the step or part on screen, or null. */
   const home = () => {
+    if (app.pack) return null;
     const s = store.get();
     if (!hereNow(s)) return null;
     if (s.mode === 'jobs') {

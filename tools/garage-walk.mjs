@@ -34,9 +34,9 @@ try {
         await click('[data-fk=start]');
         for (const [index, step] of job.steps.entries()) {
           check(location.hash.endsWith('/jobs/' + job.id + '/' + (index + 1)), 'route');
-          check(one('.g-step span')?.textContent === step.text[lang === 'fr' ? 1 : 0], 'language or step');
+          check(one('.g-instruction')?.textContent === step.text[lang === 'fr' ? 1 : 0], 'language or step');
           check(one('.g-scroll > [data-part]')?.dataset.part === step.part, 'part');
-          check(!one('.g-step input').checked, 'navigation ticked an unfinished step');
+          check(one('.ws-tick').getAttribute('aria-checked') === 'false', 'navigation ticked an unfinished step');
           check(panel.scrollWidth <= panel.clientWidth + 1, 'overflow');
           count++;
           await click('[data-fk=next]');

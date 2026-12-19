@@ -28,7 +28,7 @@ try {
     }
     async function fits() {
       const sizes = await p.evaluate(() => {
-        const nodes = [...document.querySelectorAll('.g-controls, .g-sheet, .g-tabs, .g-bar, .g-scroll')];
+        const nodes = [...document.querySelectorAll('.ex-tools, .dock, .modes, .top, .g-scroll')];
         return {over: nodes.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.className),
           height: document.querySelector('#stage').offsetHeight};
       });
@@ -36,7 +36,7 @@ try {
       assert.ok(sizes.height > 65, 'canvas height ' + sizes.height);
     }
     await p.goto(APP + 'index.html?car=' + pack.id);
-    await p.locator('.g-options').waitFor();
+    await p.locator('.top-menu').waitFor();
     assert.equal(await p.locator('.g-flat').count(), 0, 'WebGL required');
     await fits();
     await shot('phone');
@@ -45,47 +45,50 @@ try {
       // starting a camera flight. Compare this run's own frames, not a golden image.
       const stage = p.locator('#stage');
       const frame = async () => {
+        // Compare only the model. The stage now extends under the controls and its focus outline changes on slider input.
         await p.waitForTimeout(1000);
-        return stage.screenshot();
+        return p.screenshot({clip: {x: 5, y: 60, width: 383, height: 260}});
       };
       const hero = await frame();
       for (let i = 0; i < 8; i++) await stage.press('ArrowLeft');
       const rotated = await frame();
       assert.ok(!hero.equals(rotated), 'manual orbit must move the camera');
-      await p.locator('.g-explode input').fill('65');
+      await p.locator('[data-name=explode] input').fill('65');
       assert.ok(!rotated.equals(await frame()), 'explode must move the parts immediately');
-      await p.locator('.g-explode input').fill('0');
+      await p.locator('[data-name=explode] input').fill('0');
       assert.ok(rotated.equals(await frame()), 'explode must preserve the manual camera angle');
       await tap('.g-reset');
     }
-    await tap('.g-cut');
-    assert.equal(await p.getAttribute('.g-cut', 'aria-pressed'), 'true');
+    await tap('.tool-xray');
+    assert.equal(await p.getAttribute('.tool-xray', 'aria-pressed'), 'true');
     await shot('cutaway');
-    await p.locator('.g-explode input').fill('68');
+    await p.locator('[data-name=explode] input').fill('68');
     await shot('exploded');
     await tap('.g-reset');
     await tap('[data-part=engine]');
-    assert.equal(await p.inputValue('.g-view'), 'focus');
+    assert.equal(await p.getAttribute('[data-camera][aria-pressed=true]', 'data-camera'), 'focus');
     await shot('engine');
     await tap('[data-job]');
     const url = p.url();
     await tap('.g-reset');
     assert.equal(p.url(), url, 'reset must leave the checklist open');
-    await p.selectOption('.g-view', 'side');
-    assert.equal(await p.inputValue('.g-view'), 'side');
-    await p.selectOption('.g-view', 'focus');
+    await tap('.views-open');
+    await tap('[data-camera=side]');
+    assert.equal(await p.getAttribute('[data-camera][aria-pressed=true]', 'data-camera'), 'side');
+    await tap('.views-open');
+    await tap('[data-camera=focus]');
     await tap('[data-tab=run]');
     await tap('.g-play .g-primary');
     await p.fill('#g-rpm', '3000');
     await tap('.seg-gear [data-v="3"]');
-    await tap('.g-options');
-    await tap('.g-settings [data-v=fr]');
+    await tap('.top-menu');
+    await tap('.dlg[open] [data-v=fr]');
     await p.waitForSelector('html[lang=fr] .g-play');
     assert.equal(await p.inputValue('#g-rpm'), '3000');
     assert.equal(await p.getAttribute('.seg-gear [aria-pressed=true]', 'data-v'), '3');
     assert.equal(await p.getAttribute('.g-play .g-primary', 'aria-pressed'), 'true');
-    await tap('.g-options');
-    await tap('.g-settings [data-v=en]');
+    await tap('.top-menu');
+    await tap('.dlg[open] [data-v=en]');
     await p.waitForSelector('html[lang=en] .g-play');
     assert.equal(await p.locator('.g-play .g-primary').getAttribute('aria-pressed'), 'true');
     await shot('running');
@@ -110,8 +113,8 @@ try {
     const oil = pack.jobs.find((j) => j.id === service);
     await tap('[data-job=' + service + ']');
     await tap('[data-fk=start]');
-    assert.equal(await p.locator('.g-bar button').count(), 1);
-    assert.equal(await p.locator('.g-options').isVisible(), true);
+    assert.equal(await p.locator('.top button:visible').count(), 1);
+    assert.equal(await p.locator('.top-menu').isVisible(), true);
     await miss();
     await p.locator('#stage').press('Escape');
     assert.equal(await p.locator('[data-fk=next]').count(), 1);
@@ -120,6 +123,7 @@ try {
       assert.equal(await p.getAttribute('[data-lift]', 'data-lift'), part);
       await fits();
     }
+    await tap('.ws-back');
     await tap('[data-tab=service]');
     const miles = p.locator('.g-service input[type=number]').first();
     await miles.fill('54321');
@@ -140,27 +144,29 @@ try {
     await tap('[data-tab=parts]');
     await tap('[data-part=oil-filter]');
     await tap('[data-lift=oil-filter]');
-    await tap('.g-options');
-    await tap('.g-settings [data-v=lbft]');
-    await tap('.g-settings .dlg-close');
+    await tap('.top-menu');
+    await tap('.dlg[open] [data-v=lbft]');
+    await tap('.dlg[open] .dlg-close');
     assert.equal(await p.getAttribute('[data-lift]', 'aria-pressed'), 'true');
     await shot('filter');
     await tap('[data-lift=oil-filter]');
     assert.equal(await p.getAttribute('[data-lift]', 'aria-pressed'), 'false');
-    await tap('.g-options');
-    await tap('.g-settings [data-v=fr]');
-    await p.waitForSelector('html[lang=fr] .g-options');
-    await tap('.g-options');
-    await tap('.g-settings [data-v=dark]');
-    await p.locator('.g-settings .dlg-close').tap();
+    await tap('.top-menu');
+    await tap('.dlg[open] [data-v=fr]');
+    await p.waitForSelector('html[lang=fr] .top-menu');
+    await tap('.top-menu');
+    await tap('.dlg[open] [data-v=dark]');
+    await p.locator('.dlg[open] .dlg-close').tap();
     await shot('dark');
-    await tap('.g-options');
-    await tap('.g-settings .btn');
+    await tap('.top-menu');
+    await tap('.menu-garage');
     await p.waitForSelector('html.garage');
-    for (const [width, height] of [[320, 640], [640, 360], [667, 375], [1190, 760]]) {
+    for (const [width, height] of [[320, 640], [640, 360], [667, 375], [820, 1180], [1190, 760]]) {
       await p.setViewportSize({width, height});
       await fits();
       for (const tab of ['run', 'specs', 'list', 'jobs', 'tutorials', 'diagnose', 'service']) {
+        const parent = {specs: 'parts', list: 'service', tutorials: 'jobs'}[tab];
+        if (parent) await tap('[data-tab=' + parent + ']');
         await tap('[data-tab=' + tab + ']');
         await fits();
         if (tab === 'specs') {
@@ -180,7 +186,9 @@ try {
         if (width === 320) await shot(tab + '-large');
       }
       if (width <= 640) await shot('large-' + width);
+      await tap('[data-tab=parts]');
       await tap('.g-expand');
+      assert.ok(await p.locator('.dock').isHidden());
       assert.ok(await p.locator('#stage').evaluate((el) => el.offsetHeight >= innerHeight * 0.52));
       await tap('.g-expand');
     }

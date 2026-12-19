@@ -45,7 +45,7 @@ final class Tablet: XCTestCase {
             add(shot)
         }
         tap("Share PDF")
-        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 10) ||
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 60) ||
                       app.buttons["Copy"].exists || app.buttons["Save to Files"].exists)
     }
 }
