@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the site that stands behind the apps, into dist-site/ or the folder named: the home, privacy and help pages in
+// Builds the site that stands behind the apps, into dist-site/ or the folder named: the signed Android APK and pages in
 // both languages, and the feedback server (worker/_worker.js and _routes.json). The workshop itself is not on the site.
 // tools/deploy.mjs publishes this folder.
 //
@@ -12,11 +12,14 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {french} from './french.mjs';
 import {writePages} from './pages.mjs';
+import {writeApk} from './android-download.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] ?? path.join(ROOT, 'dist-site'));
 
 fs.mkdirSync(OUT, {recursive: true});
+await writeApk(OUT);
+for (const image of ['xk8-0.webp', 'xk8-1.webp']) fs.copyFileSync(path.join(ROOT, 'tools/site', image), path.join(OUT, image));
 const written = writePages(OUT, french());
 for (const f of ['_worker.js', '_routes.json']) fs.copyFileSync(path.join(ROOT, 'worker', f), path.join(OUT, f));
 const RETIRE = `self.addEventListener('install',()=>self.skipWaiting());

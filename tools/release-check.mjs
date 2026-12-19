@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {packs as garage} from './garage-data.mjs';
 import {partsFor} from '../src/garage/catalogue.js';
+import {apk, verifyApk} from './android-download.mjs';
 import {APP_NAME} from '../src/brand.js';
 
 const root = new URL('../', import.meta.url);
@@ -71,6 +72,14 @@ for (const file of ['privacy.html', 'support.html', 'confidentialite.html', 'ass
   assert.ok(site.includes(file) && bytes('dist-site/' + file).length, 'Missing site file: ' + file);
 }
 for (const name of assets.filter((n) => n !== 'index.html')) assert.ok(!site.includes(name), 'App asset in site: ' + name);
+verifyApk(bytes('dist-site/' + apk.file));
+for (const page of ['index', 'accueil']) {
+  const html = text('dist-site/' + page + '.html');
+  assert.ok(html.includes(`href="/${apk.file}" download`), 'Missing Android download on ' + page);
+  for (const [, asset] of html.matchAll(/<img [^>]*src="\/([^"]+)"/g)) {
+    assert.ok(site.includes(asset), 'Missing workshop image: ' + asset);
+  }
+}
 assert.ok(!text('dist-site/index.html').includes('workshop.js'), 'Workshop in site home page');
 const data = json('dist/workshop.json');
 const codes = new Set(data.dtc.items.map((r) => r.code)).size;
