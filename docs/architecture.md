@@ -1,9 +1,9 @@
 # XK8 Workshop architecture
 
-A phone app in the teardown method: real numbers from one source, one input drives the
+A mobile app in the teardown method: real numbers from one source, one input drives the
 machine, geometry from code, nothing keyframed by hand. Vanilla ES modules, three.js
 0.186.1, esbuild. No framework. `node tools/build.mjs` writes `dist/`, and Capacitor wraps
-it as the Android and iPhone apps. Everything it needs is inside the app.
+it for Android, iPhone and iPad. Everything it needs is inside the app.
 
 ## Coordinates
 

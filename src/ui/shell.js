@@ -801,7 +801,11 @@ export function mount(el, app) {
     if (ch.has('view') || ch.has('job') || ch.has('mode')) paintViews(s);
     if (ch.has('mode') || (ch.has('selected') && s.selected)) openViews(false); // a new place, or a part to read about: the views fold away
     if (ch.has('view') && s.view && s.view !== 'hero') dismiss();
-    if (ch.has('garage')) applyGarage(s.garage, true);
+    if (ch.has('garage')) {
+      applyGarage(s.garage, true);
+      // The label widths cached on the first frame belong to the old font.
+      if (introOn) { buildHots(); placeHots(); }
+    }
     if (ch.has('theme') || ch.has('garage')) applyTheme();
     if (ch.has('selected') || ch.has('mode')) {
       if (s.selected) {

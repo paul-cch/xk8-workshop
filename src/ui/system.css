@@ -173,12 +173,14 @@ html.touch-nav .menu-feedback { display: block; margin-top: 12px; } /* a phone's
   .layout-rail .run-hud { top: calc(var(--work-top) + 10px + var(--banner-h, 0px)); }
   .layout-rail #ui > .tut-over { top: calc(var(--work-top) + var(--banner-h, 0px)); }
   html.layout-rail #ui > .views { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; pointer-events: auto; bottom: calc(10px + var(--safe-b)); }
+  html.layout-rail.garage .views:not(:has(.part-bar:not([hidden]))) { display: none; }
   .layout-rail .view { min-height: 44px; min-width: 44px; }
   .layout-rail .move-hint { bottom: calc(70px + var(--safe-b)); }
   html.layout-rail.job-step .views { display: none; }
   html.layout-stacked { --rail: 0px; --inspector: 47%; --pad: clamp(24px, 5vw, 64px); }
   html.layout-stacked .dock { top: auto; height: var(--inspector); width: 100%; border-left: none; border-top: 1px solid var(--line); }
   html.layout-stacked #ui > .views { bottom: calc(var(--inspector) + 8px); left: 50%; transform: translateX(-50%); right: auto; }
+  html.layout-stacked .picked { bottom: calc(var(--inspector) + 70px); }
   html.layout-stacked .move-hint { bottom: calc(var(--inspector) + 68px); }
   html.layout-stacked .intro { display: none; }
   html.layout-stacked #ui > .tut-over { max-height: calc(100% - var(--inspector) - var(--work-top) - var(--banner-h, 0px)); }
