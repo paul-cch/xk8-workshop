@@ -1,5 +1,5 @@
 /* The vehicle switcher is shared with the X100 variant picker. */
-.car-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 8px; margin: 0 0 18px; }
+.car-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 8px; margin: 0 0 18px; }
 .car-choices button { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 7px 4px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--sheet); text-align: center; line-height: 1.24; overflow-wrap: anywhere; }
 .car-choices button[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--fill); opacity: 1; cursor: default; }
 .car-choices svg { display: block; width: min(110px, 95%); margin-bottom: 5px; }
@@ -12,17 +12,22 @@
 .g-frame { position: absolute; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 35vw, 490px); padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
 .g-studio { min-width: 0; min-height: 0; position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-block: var(--safe-t) var(--safe-b); }
 .g-picture { position: relative; min-height: 0; }
+.g-studio > .tut-dock { position: absolute; inset: var(--safe-t) 0 var(--safe-b); z-index: 2; max-height: none; }
+.g-studio .tut-frame { flex: 1; }
+.g-studio .tut-bar { flex-wrap: wrap; }
+.g-flat .g-studio:has(.tut-dock) { height: min(52dvh, 480px); }
+#ui .g-studio .tut-bar > * { white-space: normal; }
 .g-bar, .g-controls, .g-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .g-bar { padding: 10px 18px 0; }
 .g-guided .g-bar { justify-content: flex-end; }
 .g-guided:not(.g-flat) .g-bar { position: absolute; top: var(--safe-t); right: 0; z-index: 1; }
 .g-guided:not(.g-flat) .g-picture { grid-row: 1 / -1; }
 .g-guided .g-controls { display: none; }
-.g-car { border: 0; background: none; text-align: left; padding: 2px 0; min-height: var(--tap); line-height: 1.22; }
+.g-bar .g-car { border: 0; background: none; text-align: left; padding: 2px 0; min-height: var(--tap); line-height: 1.22; }
 .g-car strong { display: block; font-size: 1.15rem; font-weight: 680; letter-spacing: -.02em; }
 .g-car small { color: var(--ink-2); font-weight: 500; font-size: .86rem; }
 .g-controls { padding: 6px 14px 12px; justify-content: center; gap: 5px; }
-.g-options, .g-controls > *, .g-action { display: flex; align-items: center; justify-content: center; min-height: var(--tap); border: 0; padding: 0 12px; background: var(--sheet); border-radius: var(--r); box-shadow: var(--lift); font-size: .93rem; font-weight: 580; }
+.g-bar .g-options, .g-controls > *, .g-action { display: flex; align-items: center; justify-content: center; min-height: var(--tap); border: 0; padding: 0 12px; background: var(--sheet); border-radius: var(--r); box-shadow: var(--lift); font-size: .93rem; font-weight: 580; }
 .g-controls .g-reset { padding: 0; min-width: var(--tap); font: 1.55rem var(--sans); }
 .g-cut[aria-pressed=true] { background: var(--ink); color: var(--paper); }
 .g-explode { display: grid; line-height: 1; justify-items: center; padding: 0 8px; align-content: center; min-width: 50px; gap: 2px; }
@@ -82,7 +87,7 @@ html.garage .g-frame button, html.garage .g-controls > * { outline: 1px solid va
   .g-frame .g-options { font-size: .86rem; padding-inline: 8px; }
 }
 @media (max-width: 490px) {
-  .car-choices { gap: 5px; }
+  .car-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
   .car-choices strong { font-size: min(.83rem, 3.1vw); }
   .car-choices span { font-size: min(.76rem, 3vw); }
   .g-switch .dlg-body { padding-inline: 10px; }
@@ -106,8 +111,8 @@ html.garage .g-frame button, html.garage .g-controls > * { outline: 1px solid va
 .g-flat .g-controls { display: block; padding: 8px 16px; }
 .g-flat .g-controls p { display: block; padding: 0; box-shadow: none; border: 0; font-weight: 400; background: none; min-height: 0; }
 .g-flat .g-sheet { padding-top: 0; }
-.g-car { margin-right: auto; }
-.g-expand, .g-options { display: grid; place-items: center; min-width: var(--tap); min-height: var(--tap); border: 0; border-radius: var(--r); background: var(--sheet); box-shadow: var(--lift); }
+.g-bar .g-car { margin-right: auto; }
+.g-expand, .g-bar .g-options { display: grid; place-items: center; min-width: var(--tap); min-height: var(--tap); border: 0; border-radius: var(--r); background: var(--sheet); box-shadow: var(--lift); }
 .g-expand span { position: relative; width: 16px; height: 16px; }
 .g-expand span::before, .g-expand span::after { content: ""; position: absolute; width: 6px; height: 6px; border: solid currentColor; }
 .g-expand span::before { top: 0; right: 0; border-width: 2px 2px 0 0; }
@@ -168,15 +173,47 @@ html.garage .g-frame button, html.garage .g-controls > * { outline: 1px solid va
 .g-cycle { margin-block: 16px; }
 .g-cycle > div:first-child, .g-axis { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .g-cycle > div:nth-of-type(2) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
-.g-cycle .btn[aria-pressed=true] { color: var(--paper); background: var(--ink); }
+.g-cycle .btn[aria-pressed=true], .g-actions [data-isolate][aria-pressed=true] { color: var(--paper); background: var(--ink); }
 .g-cycle input, .g-chassis input { width: 100%; margin: 0; height: var(--tap); accent-color: var(--ink); }
 .g-cycle p { min-height: 5em; padding-top: 8px; }
 .g-axis { margin-bottom: 20px; color: var(--ink-2); font-size: .88rem; }
 .g-chassis .g-hint { padding-top: 14px; }
-.g-open-search { display: grid; place-items: center; flex: 0 0 var(--tap); min-height: var(--tap); border: 0; border-radius: var(--r); font-size: 1.15rem; background: var(--sheet); box-shadow: var(--lift); }
+.g-bar .g-open-search { display: grid; place-items: center; flex: 0 0 var(--tap); min-height: var(--tap); border: 0; border-radius: var(--r); font-size: 1.15rem; background: var(--sheet); box-shadow: var(--lift); }
 .g-find .g-hits { overflow-wrap: anywhere; }
 .g-find .g-search { position: sticky; top: 0; }
 @media (max-width: 400px) {
   .g-bar { gap: 4px; padding-inline: 8px; }
   .g-car strong { font-size: min(1.15rem, 4.6vw); }
 }
+
+/* Share the X100 dock and mode bar. The Classic renderer measures its own viewport. */
+.classic-studio { position: absolute; inset: 0 var(--rail) 0 0; }
+.classic-studio .g-picture { height: 100%; }
+.classic-studio > .tut-dock { position: absolute; inset: var(--film-top) 0 var(--film-bottom); z-index: 2; max-height: none; }
+.classic-studio .tut-frame { flex: 1; }
+.classic-studio .tut-bar { flex-wrap: wrap; }
+#ui .classic-studio .tut-bar > * { white-space: normal; }
+.classic .g-scroll { box-sizing: border-box; }
+.classic .classic-tabs { margin-bottom: 14px; }
+.classic.g-flat .dock:not(.is-sheet) { width: min(100%, 760px); left: 0; margin: 0 auto; }
+.classic.g-flat:has(.tut-dock) .dock:not(.is-sheet) { width: var(--rail); left: auto; }
+html.layout-rail .classic .car-btn { min-width: 0; }
+html.layout-rail .classic .car-btn b { overflow: hidden; text-overflow: ellipsis; }
+
+.classic .ex-show { padding-inline: 0; }
+.classic .ex-tools { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.classic .ex-tool-row { justify-content: space-between; }
+.classic .ex-tool-row .toggle { min-height: var(--tap); }
+html.garage .classic .views > .view { display: inline-flex; align-items: center; }
+html.garage.layout-sheet .classic .views:not(.open) > .view:not(.views-open),
+html.garage.layout-rail .classic .views > .views-open { display: none; }
+html.job-step .classic .panel { padding: 0; }
+.classic .ws-stephead .g-back { white-space: nowrap; }
+.classic .ws-actions .btn { display: inline-flex; gap: 6px; align-items: center; justify-content: center; }
+.classic .ws-tick input { width: 22px; }
+.classic .ws-tick:has(input:checked) { background: var(--ws-safe-bg); color: var(--ws-safe); }
+.classic .part-head > *, .classic .back { margin-inline: 0; }
+.classic .part-head .part-title { font-size: 2rem; line-height: 1.08; }
+.classic .part-lead { font-size: 1.06rem; }
+.classic .part-bar { pointer-events: auto; }
+html.layout-sheet .classic .views.open > .part-bar { display: none; }

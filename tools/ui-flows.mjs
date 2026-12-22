@@ -199,7 +199,8 @@ const sheetSettled = (p) => p.waitForFunction(() => !document.querySelector('.do
   const p = await open({viewport: {width: 1280, height: 800}}, '?orbit=1');
   await p.waitForTimeout(1200);
   const a = await p.evaluate(() => window.__xk8.rig.pose.az);
-  await p.waitForTimeout(1200);
+  // A software renderer can need several seconds to deliver the first few frames.
+  await p.waitForFunction((start) => window.__xk8.rig.pose.az > start + 2, a, {timeout: 8000});
   const b = await p.evaluate(() => window.__xk8.rig.pose.az);
   check('idle orbit turns the car', b > a + 2, `${a.toFixed(1)} -> ${b.toFixed(1)}`);
   await p.mouse.click(40, 500);
@@ -1056,7 +1057,7 @@ await wk.close();
     check('every target in the form is at least 44 px', !shown.tall.length, shown.tall.join());
     check('the honeypot cannot be seen or tabbed to', shown.trap);
     check('Send is in view without scrolling', shown.sendOn);
-    check('it says what is sent', /your message, the screen you were on and which car/.test(await p.textContent('.fb-note')) && /do not keep your IP address/.test(await p.textContent('.fb-note')));
+    check('it says what is sent', /your message, the screen you were on and which vehicle/.test(await p.textContent('.fb-note')) && /do not keep your IP address/.test(await p.textContent('.fb-note')));
     await p.click('.fb-send');
     check('Send without a choice asks for one, and sends nothing', /Choose one/.test(await p.textContent('.fb-problem')) && net.posts.length === 0);
     await p.locator('.fb-choice', {hasText: 'I have an idea'}).tap();

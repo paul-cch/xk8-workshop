@@ -1,0 +1,837 @@
+{
+  "sources": {
+    "book": {
+      "title": "Royal Enfield · Classic 500 BS III · p. 38",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=39"
+    },
+    "chart": {
+      "title": "Royal Enfield · Classic 500 & 350 · §§ 05, 06, 08 · Scribd",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf"
+    },
+    "check": {
+      "title": "Royal Enfield · Classic 500 BS III · p. 16",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=17"
+    },
+    "care": {
+      "title": "Royal Enfield · Classic 500 BS III · pp. 26–34",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=27"
+    },
+    "ems": {
+      "title": "Royal Enfield · Classic 500 EFI · §§ 06-6 – 06-15",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf"
+    },
+    "wear": {
+      "title": "Royal Enfield · Classic 500 BS III · p. 40",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=41"
+    },
+    "start": {
+      "title": "Royal Enfield · Classic 500 BS III · p. 19",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=20"
+    },
+    "service": {
+      "title": "Royal Enfield · Classic 500 BS III · pp. 22–24",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=23"
+    },
+    "fuel": {
+      "title": "Royal Enfield · Classic 500 BS III · pp. 14–15",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=16"
+    }
+  },
+  "codes": {
+    "P0120": {
+      "group": "run",
+      "part": "c5-tps",
+      "blink": "06",
+      "title": [
+        "Throttle position sensor circuit · 0 long / 6 short",
+        "Circuit électrique · Capteur de position du papillon · 0 long / 6 courts"
+      ],
+      "job": "throttle",
+      "meaning": [
+        "The throttle position signal helps the ECU set injection and ignition timing.",
+        "Le signal de position du papillon aide le calculateur à régler l’injection et l’allumage."
+      ],
+      "check": [
+        "With the ignition off, check that the twistgrip returns freely. Have the workshop check the sensor connector and signal before any adjustment.",
+        "Contact coupé, vérifiez que la poignée de gaz revient librement. Avant tout réglage, faites vérifier la prise et le signal du capteur."
+      ],
+      "src": [
+        "ems",
+        "book"
+      ],
+      "conf": "official"
+    },
+    "P0105": {
+      "group": "run",
+      "part": "c5-map",
+      "blink": "09",
+      "title": [
+        "Intake pressure sensor circuit · 0 long / 9 short",
+        "Circuit électrique · Capteur de pression d’admission · 0 long / 9 courts"
+      ],
+      "job": "intake-hoses",
+      "meaning": [
+        "The ECU uses inlet pressure to calculate how much fuel to inject.",
+        "Le calculateur utilise la pression d’admission pour doser l’essence."
+      ],
+      "check": [
+        "With the engine cold and off, look for a loose inlet rubber. Ask the workshop to check the pressure sensor wiring and the intake for leaks.",
+        "Moteur froid et arrêté, regardez si un manchon d’admission est desserré. Faites contrôler le câblage du capteur de pression et l’étanchéité de l’admission."
+      ],
+      "src": [
+        "ems",
+        "book"
+      ],
+      "conf": "official"
+    },
+    "P0195": {
+      "group": "run",
+      "part": "c5-oil-temp",
+      "blink": "11",
+      "title": [
+        "Oil temperature sensor circuit · 1 long / 1 short",
+        "Circuit électrique · Sonde de température d’huile · 1 long / 1 court"
+      ],
+      "job": "misfire",
+      "meaning": [
+        "This sensor measures oil temperature at the cylinder head. The ECU uses the reading to adjust fuelling.",
+        "Cette sonde mesure la température de l’huile dans la culasse. Le calculateur adapte le dosage de l’essence à cette mesure."
+      ],
+      "check": [
+        "Let the engine cool with the ignition off. Check for a loose lead below the inlet manifold. Have the temperature signal tested.",
+        "Contact coupé, laissez refroidir le moteur. Repérez tout fil débranché sous la pipe d’admission. Faites contrôler le signal de température."
+      ],
+      "src": [
+        "ems",
+        "book"
+      ],
+      "conf": "official"
+    },
+    "P1630": {
+      "group": "start",
+      "part": "c5-rollover",
+      "blink": "15",
+      "title": [
+        "Rollover sensor circuit · 1 long / 5 short",
+        "Circuit électrique · Capteur de chute · 1 long / 5 courts"
+      ],
+      "job": "no-start",
+      "meaning": [
+        "The rollover sensor can cut fuel and ignition if the motorcycle falls.",
+        "Le capteur de chute peut couper l’alimentation en essence et l’allumage si la moto tombe."
+      ],
+      "check": [
+        "If the motorcycle fell, leave the ignition off and look for leaks. Have the sensor under the seat and its connector checked. Never bypass it.",
+        "En cas de chute, gardez le contact coupé et recherchez une fuite. Faites contrôler le capteur sous la selle et sa prise. Ne le shuntez jamais."
+      ],
+      "src": [
+        "ems",
+        "book"
+      ],
+      "conf": "official"
+    },
+    "P0201": {
+      "group": "start",
+      "part": "c5-injector",
+      "blink": "33",
+      "title": [
+        "Injector circuit · 3 long / 3 short",
+        "Circuit électrique · Injecteur · 3 longs / 3 courts"
+      ],
+      "job": "injector",
+      "meaning": [
+        "The injector opens on a signal from the ECU. A fault in this circuit can prevent fuel delivery.",
+        "Le calculateur commande l’ouverture de l’injecteur. Une panne sur ce circuit peut interrompre l’arrivée d’essence."
+      ],
+      "check": [
+        "Leave the pressurised fuel line connected. With the ignition off, look for a loose injector plug. Have the wiring and injector tested.",
+        "Laissez la durite d’essence sous pression en place. Contact coupé, vérifiez visuellement la prise de l’injecteur. Faites contrôler le faisceau et l’injecteur."
+      ],
+      "src": [
+        "ems",
+        "book"
+      ],
+      "conf": "official"
+    },
+    "P0351": {
+      "group": "start",
+      "part": "c5-coil",
+      "blink": "37",
+      "title": [
+        "Ignition coil circuit · 3 long / 7 short",
+        "Circuit électrique · Bobine d’allumage · 3 longs / 7 courts"
+      ],
+      "job": "ignition-leads",
+      "meaning": [
+        "The coil provides the high voltage needed to fire the plugs. The fault may lie in its power supply or wiring.",
+        "La bobine fournit la haute tension nécessaire aux bougies. La panne peut venir de son alimentation ou du câblage."
+      ],
+      "check": [
+        "Switch off and let the engine cool before looking for detached leads. Ask the workshop to check the power relay and coil circuit.",
+        "Coupez le contact et laissez refroidir le moteur avant de rechercher un fil débranché. Faites contrôler le relais d’alimentation et le circuit de la bobine."
+      ],
+      "src": [
+        "ems",
+        "book"
+      ],
+      "conf": "official"
+    },
+    "P0230": {
+      "group": "start",
+      "part": "c5-fuel-pump",
+      "blink": "41",
+      "title": [
+        "Fuel pump circuit · 4 long / 1 short",
+        "Circuit électrique · Pompe à essence · 4 longs / 1 court"
+      ],
+      "job": "fuel-hose",
+      "meaning": [
+        "The pump in the tank supplies fuel to the injector. A relay or wiring fault can interrupt the supply.",
+        "La pompe du réservoir alimente l’injecteur. Une panne du relais ou du faisceau peut interrompre l’alimentation."
+      ],
+      "check": [
+        "Leave the ignition off and check for fuel leaks without disconnecting any hoses. Have the relay, connectors and pump circuit tested.",
+        "Contact coupé, recherchez une fuite d’essence sans débrancher les durites. Faites contrôler le relais, les prises et le circuit de pompe."
+      ],
+      "src": [
+        "ems",
+        "book"
+      ],
+      "conf": "official"
+    },
+    "P0335": {
+      "group": "start",
+      "part": "c5-crank-sensor",
+      "blink": "66",
+      "title": [
+        "Crankshaft position sensor circuit · 6 long / 6 short",
+        "Circuit électrique · Capteur de position du vilebrequin · 6 longs / 6 courts"
+      ],
+      "job": "no-start",
+      "meaning": [
+        "The crank sensor reads the alternator rotor. The ECU needs this signal for engine speed and ignition timing.",
+        "Le capteur de vilebrequin lit le rotor de l’alternateur. Le calculateur se sert de ce signal pour connaître le régime et caler l’allumage."
+      ],
+      "check": [
+        "With the ignition off, inspect the visible sensor lead at the right engine cover. Have the connection and crank signal tested.",
+        "Contact coupé, examinez la partie visible du fil du capteur au carter droit. Faites contrôler la connexion et le signal du vilebrequin."
+      ],
+      "src": [
+        "ems",
+        "book"
+      ],
+      "conf": "official"
+    }
+  },
+  "symptoms": [
+    {
+      "id": "starting",
+      "keywords": "engine bike will not start wont démarrage démarre pas démarreur en panne moto ne part plus won't doesn't can't crank battery flat dead clicking kick starter won't turn over no spark essence démarre impossible demarrer demarrage batterie plat vide morte claque étincelle ne veut démarrer",
+      "title": [
+        "Engine won’t start",
+        "Le moteur ne démarre pas"
+      ],
+      "question": [
+        "What happens with the ignition on?",
+        "Que se passe-t-il à la mise du contact ?"
+      ],
+      "src": [
+        "book",
+        "check",
+        "service",
+        "ems",
+        "start"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Weak lights or horn",
+            "Feux ou klaxon faibles"
+          ],
+          "action": [
+            "Check the battery and its connections first.",
+            "Contrôlez la batterie et ses connexions en premier."
+          ],
+          "part": "c5-battery",
+          "job": "battery",
+          "cause": [
+            "Low battery charge or poor contact",
+            "Batterie faible ou mauvais contact"
+          ]
+        },
+        {
+          "title": [
+            "Nothing works",
+            "Rien ne fonctionne"
+          ],
+          "action": [
+            "Check battery power and fuses. If a replacement blows again, stop and book a repair.",
+            "Vérifiez la batterie et les fusibles. Si le fusible neuf saute, arrêtez les essais et faites réparer."
+          ],
+          "part": "c5-fuse",
+          "job": "fuse",
+          "cause": [
+            "Battery or main fuse",
+            "Batterie ou fusible principal"
+          ]
+        },
+        {
+          "title": [
+            "The starter is silent",
+            "Le démarreur reste muet"
+          ],
+          "action": [
+            "Check the engine stop switch, neutral and the side stand position.",
+            "Vérifiez le coupe-circuit, le point mort et la position de la béquille latérale."
+          ],
+          "part": "c5-kill-switch",
+          "job": "electric-start",
+          "cause": [
+            "Starting interlock or stop switch",
+            "Sécurité de démarrage ou coupe-circuit"
+          ]
+        },
+        {
+          "title": [
+            "It turns but won’t fire",
+            "Le moteur tourne sans partir"
+          ],
+          "action": [
+            "Check the fuel level. With ignition off and engine cold, inspect the plug caps. A persistent engine light needs diagnosis.",
+            "Vérifiez le niveau d’essence. Contact coupé et moteur froid, examinez les antiparasites. Faites diagnostiquer tout voyant moteur persistant."
+          ],
+          "part": "c5-plug-cap",
+          "job": "no-start",
+          "cause": [
+            "Fuel supply or plug connection",
+            "Arrivée d’essence ou branchement des bougies"
+          ],
+          "codes": [
+            "P1630",
+            "P0201",
+            "P0351",
+            "P0230",
+            "P0335"
+          ]
+        }
+      ],
+      "urgency": "soon",
+      "risk": [
+        "Check for fuel leaks before trying again. If the engine light stays on, leave the ignition off and call the workshop.",
+        "Recherchez toute fuite d’essence avant de réessayer. Si le voyant moteur reste allumé, coupez le contact et appelez l’atelier."
+      ],
+      "conf": "official"
+    },
+    {
+      "id": "mil",
+      "keywords": "warning lamp injection check engine light MIL clignote allumé voyant rouge orange warning dashboard lamp glow remains lit stays on comes blinking flashing light voyant témoin moteur injection reste allume allumé panne tableau bord",
+      "title": [
+        "Warning light stays on",
+        "Un voyant reste allumé"
+      ],
+      "question": [
+        "Which warning do you see?",
+        "Quel voyant voyez-vous ?"
+      ],
+      "src": [
+        "book",
+        "check",
+        "service",
+        "ems",
+        "start",
+        "fuel"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Engine light after the self-test",
+            "Voyant moteur après le test initial"
+          ],
+          "action": [
+            "Leave the engine off. Note any code already read and contact a Royal Enfield workshop.",
+            "Gardez le moteur arrêté. Notez tout code déjà relevé et contactez un atelier Royal Enfield."
+          ],
+          "part": "c5-warning-lights",
+          "job": "no-start",
+          "cause": [
+            "Injection system fault",
+            "Défaut du système d’injection"
+          ],
+          "codes": [
+            "P0120",
+            "P0105",
+            "P0195",
+            "P1630",
+            "P0201",
+            "P0351",
+            "P0230",
+            "P0335"
+          ]
+        },
+        {
+          "title": [
+            "Low fuel",
+            "Niveau d’essence faible"
+          ],
+          "action": [
+            "Refuel at the next safe opportunity. The lamp cannot predict your remaining range.",
+            "Faites le plein dès que possible en sécurité. Le voyant ne permet pas de prévoir l’autonomie restante."
+          ],
+          "part": "c5-tank",
+          "job": "low-fuel",
+          "cause": [
+            "Low fuel level",
+            "Niveau d’essence bas"
+          ]
+        }
+      ],
+      "urgency": "soon",
+      "risk": [
+        "Identify the lamp first. A steady engine warning after the self-test needs a workshop check.",
+        "Identifiez d’abord le voyant. Si le voyant moteur reste allumé après le test initial, faites contrôler la moto."
+      ],
+      "conf": "official"
+    },
+    {
+      "id": "running",
+      "keywords": "stops stalls at idle misfires surchauffe cale ratés broute ralenti idle irregular rough hot engine cuts out stalling runs badly miss fire chauffe chaud trous moteur tourne mal s'arrête coupe ralenti",
+      "title": [
+        "Engine cuts out or misfires",
+        "Coupures ou ratés du moteur"
+      ],
+      "question": [
+        "When does it cut out?",
+        "Quand le moteur coupe-t-il ?"
+      ],
+      "src": [
+        "book",
+        "check",
+        "service",
+        "ems"
+      ],
+      "answers": [
+        {
+          "title": [
+            "As the throttle closes",
+            "En relâchant les gaz"
+          ],
+          "action": [
+            "Have the idle setting checked. Leave the throttle stop alone.",
+            "Faites contrôler le ralenti. Ne touchez pas à la butée du papillon."
+          ],
+          "part": "c5-throttle",
+          "job": "misfire",
+          "cause": [
+            "Idle speed setting",
+            "Réglage du ralenti"
+          ]
+        },
+        {
+          "title": [
+            "After prolonged slow traffic",
+            "Après de longs embouteillages"
+          ],
+          "action": [
+            "Stop somewhere safe, switch off and let the engine cool. Have repeated misfires checked.",
+            "Garez-vous en sécurité, coupez le moteur et laissez-le refroidir. Faites vérifier les ratés répétés."
+          ],
+          "part": "c5-barrel",
+          "job": "misfire",
+          "cause": [
+            "Excess engine heat",
+            "Surchauffe du moteur"
+          ]
+        }
+      ],
+      "urgency": "stop",
+      "risk": [
+        "The engine may stall again in traffic. Pull over safely and switch off.",
+        "Le moteur risque de caler à nouveau dans la circulation. Garez-vous en sécurité et coupez le contact."
+      ],
+      "conf": "official"
+    },
+    {
+      "id": "drive",
+      "keywords": "poor pickup acceleration clutch slipping chain loose patine perte puissance accélère mal loss power slow sluggish lack picks up badly revs go up noise noisy manque puissance moteur s'emballe avance accélération embrayage chaîne bruit claque",
+      "title": [
+        "Poor acceleration",
+        "La moto accélère mal"
+      ],
+      "question": [
+        "What do you notice?",
+        "Que remarquez-vous ?"
+      ],
+      "src": [
+        "book",
+        "care",
+        "check",
+        "service"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Revs rise faster than speed",
+            "Le régime monte sans prise de vitesse"
+          ],
+          "action": [
+            "A slipping clutch is possible. Stop and check lever play with the engine off.",
+            "L’embrayage peut patiner. Arrêtez-vous et vérifiez la garde du levier moteur coupé."
+          ],
+          "part": "c5-clutch",
+          "job": "clutch",
+          "cause": [
+            "Clutch slip",
+            "Patinage de l’embrayage"
+          ]
+        },
+        {
+          "title": [
+            "Chain jumps or slaps",
+            "La chaîne saute ou claque"
+          ],
+          "action": [
+            "Stop riding. Check slack and have the sprockets and chain inspected.",
+            "Ne roulez plus. Contrôlez la flèche et faites examiner la chaîne, le pignon et la couronne."
+          ],
+          "part": "c5-chain",
+          "job": "chain-slack",
+          "cause": [
+            "Excess drive chain slack",
+            "Chaîne de transmission trop détendue"
+          ]
+        }
+      ],
+      "urgency": "stop",
+      "risk": [
+        "A slipping clutch or jumping chain can interrupt drive. Pull over safely before checking.",
+        "Un embrayage qui patine ou une chaîne qui saute peut interrompre la transmission. Garez-vous en sécurité avant tout contrôle."
+      ],
+      "conf": "official"
+    },
+    {
+      "id": "braking",
+      "keywords": "brake weak soft pedal squeal frein mou freine mal brakes spongy lever weak soft stopping grinding freins grince levier molle pédale spongieux freinage",
+      "title": [
+        "Braking feels different",
+        "Le freinage a changé"
+      ],
+      "question": [
+        "Which control feels wrong?",
+        "Quelle commande réagit mal ?"
+      ],
+      "src": [
+        "check",
+        "care",
+        "service"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Front lever",
+            "Levier avant"
+          ],
+          "action": [
+            "Do not ride with a soft lever or a leak. Have the hydraulic circuit checked.",
+            "Ne roulez pas si le levier est mou ou en cas de fuite. Faites contrôler le circuit hydraulique."
+          ],
+          "part": "c5-master-cylinder",
+          "job": "front-brake",
+          "cause": [
+            "Hydraulic circuit or front pads",
+            "Circuit hydraulique ou plaquettes avant"
+          ]
+        },
+        {
+          "title": [
+            "Rear pedal",
+            "Pédale arrière"
+          ],
+          "action": [
+            "Stop riding and check pedal play and linkage. Have the drum inspected before riding again.",
+            "Ne roulez plus. Vérifiez la garde et la tringlerie. Faites examiner le tambour avant de repartir."
+          ],
+          "part": "c5-brake-rod",
+          "job": "brake-pedal",
+          "cause": [
+            "Rear linkage or drum",
+            "Tringlerie ou tambour arrière"
+          ]
+        }
+      ],
+      "urgency": "stop",
+      "risk": [
+        "Reduced braking can increase stopping distance. Do not ride until both brakes work correctly.",
+        "Un freinage insuffisant allonge la distance d’arrêt. Ne roulez pas avant le rétablissement des deux freins."
+      ],
+      "conf": "official"
+    },
+    {
+      "id": "lights",
+      "keywords": "headlight tail lamp fuse bulb phare éclairage ampoule ne marche plus bulb no light brake stop lamp blown fuse feu stop panne saute fusible",
+      "title": [
+        "A lamp is out",
+        "Un feu ne fonctionne plus"
+      ],
+      "question": [
+        "Which lamps are affected?",
+        "Quels feux sont touchés ?"
+      ],
+      "src": [
+        "book",
+        "care",
+        "check",
+        "service"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Headlamp only",
+            "Phare seul"
+          ],
+          "action": [
+            "With the ignition off, check the lamp connection, bulb and its fuse.",
+            "Contact coupé, vérifiez le connecteur du phare, l’ampoule et son fusible."
+          ],
+          "part": "c5-headlight-bulb",
+          "job": "headlight",
+          "cause": [
+            "Bulb, plug or fuse",
+            "Ampoule, prise ou fusible"
+          ]
+        },
+        {
+          "title": [
+            "Tail or stop light",
+            "Feu arrière ou stop"
+          ],
+          "action": [
+            "Check both filaments and the holder. Test both brake controls before riding.",
+            "Vérifiez les deux filaments et la douille. Testez les deux commandes de frein avant de rouler."
+          ],
+          "part": "c5-tail-bulb",
+          "job": "rear-bulb",
+          "cause": [
+            "Dual-filament bulb or holder",
+            "Ampoule à deux filaments ou douille"
+          ]
+        },
+        {
+          "title": [
+            "Several lights",
+            "Plusieurs feux"
+          ],
+          "action": [
+            "Check the fuse carrier in the left box. Use the specified rating only.",
+            "Examinez le porte-fusibles du coffret gauche. Respectez le calibre prescrit."
+          ],
+          "part": "c5-fuse-box",
+          "job": "fuse",
+          "cause": [
+            "Fuse or shared supply",
+            "Fusible ou alimentation commune"
+          ]
+        }
+      ],
+      "urgency": "stop",
+      "risk": [
+        "Other road users may not see you or know you are braking. Check all the lights before riding.",
+        "Les autres usagers risquent de ne pas vous voir ni de remarquer votre freinage. Contrôlez tous les feux avant de rouler."
+      ],
+      "conf": "official"
+    },
+    {
+      "id": "handling",
+      "keywords": "wobble shake tyre steering vibration tremble guidonne roue pneu bike wobbles shakes handlebars unstable guidon vibre vibration direction instable",
+      "title": [
+        "Unsteady steering",
+        "La direction est instable"
+      ],
+      "question": [
+        "What can you see with the bike parked?",
+        "Que constatez-vous à l’arrêt ?"
+      ],
+      "src": [
+        "check",
+        "care",
+        "service"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Low or damaged tyre",
+            "Pneu dégonflé ou abîmé"
+          ],
+          "action": [
+            "Do not ride on a damaged tyre. Check cold pressures and have any air loss investigated.",
+            "Ne roulez pas avec un pneu endommagé. Vérifiez les pressions à froid et faites rechercher toute fuite."
+          ],
+          "part": "c5-front-tyre",
+          "job": "tyre-wear",
+          "cause": [
+            "Tyre damage or pressure loss",
+            "Pneu endommagé ou perte de pression"
+          ]
+        },
+        {
+          "title": [
+            "Loose spoke or bent rim",
+            "Rayon détendu ou jante voilée"
+          ],
+          "action": [
+            "Leave the bike parked until the wheel has been inspected and repaired.",
+            "Laissez la moto à l’arrêt jusqu’au contrôle et à la réparation de la roue."
+          ],
+          "part": "c5-front-spokes",
+          "job": "spokes",
+          "cause": [
+            "Wheel damage",
+            "Roue endommagée"
+          ]
+        },
+        {
+          "title": [
+            "No visible damage",
+            "Aucun dommage visible"
+          ],
+          "action": [
+            "Have steering play, wheels and suspension checked before riding.",
+            "Faites contrôler le jeu de direction, les roues et la suspension avant de repartir."
+          ],
+          "part": "c5-steering-bearing",
+          "job": "steering",
+          "cause": [
+            "Steering bearings or suspension",
+            "Roulements de direction ou suspension"
+          ]
+        }
+      ],
+      "urgency": "stop",
+      "risk": [
+        "A tyre, wheel or steering fault can cause loss of control. Stop safely and arrange an inspection.",
+        "Un défaut de pneu, de roue ou de direction peut faire perdre le contrôle de la moto. Arrêtez-vous en sécurité et faites-la contrôler."
+      ],
+      "conf": "official"
+    },
+    {
+      "id": "leak",
+      "keywords": "petrol oil fuel leaking fuite essence huile sol smell smells petrol leaks drips dripping puddle pool odeur sent essence fuit coule gouttes",
+      "title": [
+        "Fluid under the bike",
+        "Une flaque sous la moto"
+      ],
+      "question": [
+        "Where is it wet?",
+        "Où voyez-vous du liquide ?"
+      ],
+      "src": [
+        "check",
+        "care",
+        "service",
+        "ems"
+      ],
+      "answers": [
+        {
+          "title": [
+            "Tank or fuel hose",
+            "Réservoir ou durite d’essence"
+          ],
+          "action": [
+            "Keep ignition off and flames away. Do not start the engine. Arrange recovery.",
+            "Laissez le contact coupé et éloignez toute flamme. Ne démarrez pas. Faites remorquer la moto."
+          ],
+          "part": "c5-fuel-hose",
+          "job": "fuel-hose",
+          "cause": [
+            "Fuel leak",
+            "Fuite d’essence"
+          ]
+        },
+        {
+          "title": [
+            "Crankcase",
+            "Carter moteur"
+          ],
+          "action": [
+            "Stop and identify the leak. Check the oil level and arrange repair before riding.",
+            "Arrêtez-vous et localisez la fuite. Vérifiez le niveau d’huile et faites réparer avant de rouler."
+          ],
+          "part": "c5-oil-window",
+          "job": "oil-level",
+          "cause": [
+            "Engine oil leak",
+            "Fuite d’huile moteur"
+          ]
+        },
+        {
+          "title": [
+            "Fork or front brake",
+            "Fourche ou frein avant"
+          ],
+          "action": [
+            "Fluid may reach the brake or tyre. Do not ride. Arrange a professional inspection.",
+            "Le liquide peut atteindre le frein ou le pneu. Ne roulez plus. Faites contrôler la moto."
+          ],
+          "part": "c5-fork-seal",
+          "job": "fork",
+          "cause": [
+            "Fork seal or front brake leak",
+            "Fuite au joint de fourche ou au frein avant"
+          ]
+        }
+      ],
+      "urgency": "stop",
+      "risk": [
+        "Petrol can ignite. Oil or brake fluid can affect grip and braking. Leave the engine off until the leak is identified.",
+        "L’essence peut s’enflammer. L’huile ou le liquide de frein peut réduire l’adhérence et le freinage. Gardez le moteur arrêté jusqu’à identification de la fuite."
+      ],
+      "conf": "official"
+    }
+  ],
+  "groups": {
+    "run": {
+      "route": "mil",
+      "job": "misfire",
+      "advice": [
+        "The engine may run poorly. Stop safely and have the circuit tested before replacing a sensor.",
+        "Le moteur peut mal tourner. Arrêtez-vous en sécurité et faites contrôler le circuit avant de remplacer un capteur."
+      ]
+    },
+    "start": {
+      "route": "starting",
+      "job": "no-start",
+      "advice": [
+        "The starter may turn without the engine firing. Record the code and have the circuit checked. Leave all connectors in place with the ignition on.",
+        "Le démarreur peut tourner sans que le moteur parte. Notez le code et faites vérifier le circuit. Ne débranchez rien sous contact."
+      ]
+    }
+  },
+  "reading": {
+    "text": [
+      "A brief engine light at switch-on is the self-test. If it stays on, leave the engine off and contact a workshop. Enter the code a technician read, or a recorded flash pattern, long flashes first. A steady light alone gives no code.",
+      "Le voyant moteur s’allume brièvement à la mise du contact pour le test initial. S’il reste allumé, gardez le moteur arrêté et contactez un atelier. Saisissez le code relevé par le technicien ou les clignotements observés, les longs en premier. Un voyant fixe ne donne aucun code."
+    ],
+    "src": [
+      "ems",
+      "start",
+      "book"
+    ],
+    "conf": "official"
+  },
+  "wear": {
+    "src": [
+      "wear"
+    ],
+    "conf": "official",
+    "parts": [
+      "c5-brake-pad",
+      "c5-brake-shoes",
+      "c5-clutch-cable",
+      "c5-throttle-cable",
+      "c5-chain",
+      "c5-steering-bearing",
+      "c5-air-filter",
+      "c5-oil-filter",
+      "c5-fuel-filter"
+    ]
+  }
+}

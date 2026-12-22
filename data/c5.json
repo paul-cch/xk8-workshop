@@ -1,0 +1,1119 @@
+{
+  "id": "c5",
+  "name": "Royal Enfield Classic 500",
+  "series": "C5 EFI",
+  "years": "2016",
+  "referenceYear": 2016,
+  "manualPublisher": "Royal Enfield",
+  "sources": {
+    "uce": {
+      "title": "Royal Enfield · Bullet Classic EFI C5 · UCE · 597451 · 2009",
+      "url": "https://royalenfieldlesite.fr/spip/IMG/pdf/manualefi.pdf"
+    },
+    "manual": {
+      "title": "Royal Enfield · Classic 500 BS III · 591822/C · 2016",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf"
+    },
+    "service-book": {
+      "title": "Royal Enfield · Classic 500 BS III · pp. 22–24",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=23&view=FitH"
+    },
+    "workshop": {
+      "title": "Royal Enfield · Classic 500 & 350 · §§ 05, 06, 08 · Scribd",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf"
+    },
+    "vin": {
+      "title": "Team-BHP · Enfield Bullets · p. 33",
+      "url": "https://www.team-bhp.com/forum/attachments/buying-car/1624523d1490871442-article-find-your-cars-date-manufacture-vin-vin.pdf#page=33"
+    }
+  },
+  "engineMotion": {
+    "boreMm": 84,
+    "strokeMm": 90,
+    "idleRpm": 1050,
+    "ratedRpm": 5250,
+    "src": "c5-handbook-5",
+    "conf": "official"
+  },
+  "transmission": {
+    "name": "UCE",
+    "ratios": [
+      3.06,
+      2.01,
+      1.52,
+      1.21,
+      1
+    ],
+    "primary": 2.15,
+    "finalDrive": 2.11,
+    "links": 102,
+    "frontTeeth": 18,
+    "src": "c5-handbook-5",
+    "conf": "official"
+  },
+  "drivenTyre": {
+    "widthMm": 120,
+    "aspect": 80,
+    "rimIn": 18,
+    "src": "c5-handbook-6",
+    "conf": "official"
+  },
+  "frontTyre": {
+    "widthMm": 90,
+    "aspect": 90,
+    "rimIn": 19,
+    "src": "c5-handbook-6",
+    "conf": "official"
+  },
+  "specs": [
+    {
+      "key": "layout",
+      "value": [
+        "Air-cooled single · Five speeds · Chain drive",
+        "Monocylindre refroidi par air · Cinq rapports · Transmission par chaîne"
+      ],
+      "src": "c5-handbook-5",
+      "conf": "official"
+    },
+    {
+      "key": "displacement",
+      "value": 499,
+      "src": "c5-handbook-5",
+      "conf": "official"
+    },
+    {
+      "key": "cylinders",
+      "value": 1,
+      "src": "c5-handbook-5",
+      "conf": "official"
+    },
+    {
+      "key": "power",
+      "value": [
+        "27.2 bhp at 5,250 rpm",
+        "27,2 bhp à 5 250 tr/min"
+      ],
+      "src": "c5-handbook-5",
+      "conf": "official"
+    },
+    {
+      "key": "torque",
+      "value": [
+        "41.3 Nm at 4,000 rpm",
+        "41,3 Nm à 4 000 tr/min"
+      ],
+      "src": "c5-handbook-5",
+      "conf": "official"
+    },
+    {
+      "key": "tyres",
+      "value": [
+        "Front 90/90-19 52P · Rear 120/80-18 62P",
+        "Avant 90/90-19 52P · Arrière 120/80-18 62P"
+      ],
+      "src": "c5-handbook-6",
+      "conf": "official"
+    },
+    {
+      "key": "pressure",
+      "value": [
+        "Solo 20 / 30 psi · With passenger 22 / 32 psi",
+        "En solo 20 / 30 psi · En duo 22 / 32 psi"
+      ],
+      "src": "c5-handbook-6",
+      "conf": "official"
+    },
+    {
+      "key": "brakes",
+      "value": [
+        "280 mm front disc · 153 mm rear drum",
+        "Disque avant de 280 mm · Tambour arrière de 153 mm"
+      ],
+      "src": "c5-handbook-6",
+      "conf": "official"
+    },
+    {
+      "key": "battery",
+      "value": [
+        "12 V · 14 Ah · Maintenance-free",
+        "12 V · 14 Ah · Sans entretien"
+      ],
+      "src": "c5-handbook-6",
+      "conf": "official"
+    },
+    {
+      "key": "chain",
+      "value": [
+        "25–30 mm slack",
+        "Flèche de 25 à 30 mm"
+      ],
+      "src": "c5-handbook-31",
+      "conf": "official"
+    },
+    {
+      "key": "links",
+      "value": [
+        "102 links",
+        "102 maillons"
+      ],
+      "src": "c5-handbook-5",
+      "conf": "official"
+    },
+    {
+      "key": "wheelbase",
+      "value": 1.36,
+      "src": "c5-handbook-7",
+      "conf": "official"
+    },
+    {
+      "key": "length",
+      "value": 2.14,
+      "src": "c5-handbook-7",
+      "conf": "official"
+    },
+    {
+      "key": "width",
+      "value": 0.79,
+      "src": "c5-handbook-7",
+      "conf": "official"
+    },
+    {
+      "key": "height",
+      "value": 1.09,
+      "src": "c5-handbook-7",
+      "conf": "official"
+    },
+    {
+      "key": "saddle",
+      "value": 0.8,
+      "src": "c5-handbook-7",
+      "conf": "official"
+    },
+    {
+      "key": "clearance",
+      "value": 0.135,
+      "src": "c5-handbook-7",
+      "conf": "official"
+    }
+  ],
+  "manuals": [
+    {
+      "id": "book-manual",
+      "title": [
+        "Classic 500 owner’s manual",
+        "Manuel du propriétaire de la Classic 500"
+      ],
+      "year": 2016,
+      "part": "c5-engine",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf",
+      "src": "manual",
+      "conf": "official"
+    },
+    {
+      "id": "book-5",
+      "title": [
+        "Engine and transmission figures",
+        "Caractéristiques du moteur et de la transmission"
+      ],
+      "year": 2016,
+      "part": "c5-engine",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=6",
+      "src": "c5-handbook-5",
+      "conf": "official"
+    },
+    {
+      "id": "book-6",
+      "title": [
+        "Tyres, suspension and electrics",
+        "Pneus, suspension et électricité"
+      ],
+      "year": 2016,
+      "part": "c5-frame",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=7",
+      "src": "c5-handbook-6",
+      "conf": "official"
+    },
+    {
+      "id": "book-7",
+      "title": [
+        "Dimensions and weights",
+        "Dimensions et masses"
+      ],
+      "year": 2016,
+      "part": "c5-frame",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=8",
+      "src": "c5-handbook-7",
+      "conf": "official"
+    },
+    {
+      "id": "book-8",
+      "title": [
+        "Fluids and capacities",
+        "Fluides et contenances"
+      ],
+      "year": 2016,
+      "part": "c5-oil-filter",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=9",
+      "src": "c5-handbook-8",
+      "conf": "official"
+    },
+    {
+      "id": "book-10",
+      "title": [
+        "Frame and engine markings",
+        "Numéros de cadre et de moteur"
+      ],
+      "year": 2016,
+      "part": "c5-head-stock",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=11",
+      "src": "c5-handbook-10",
+      "conf": "official"
+    },
+    {
+      "id": "book-11",
+      "title": [
+        "Controls seen from above",
+        "Commandes vues de dessus"
+      ],
+      "year": 2016,
+      "part": "c5-handlebar",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=12",
+      "src": "c5-handbook-11",
+      "conf": "official"
+    },
+    {
+      "id": "book-12",
+      "title": [
+        "Right side landmarks",
+        "Repères du côté droit"
+      ],
+      "year": 2016,
+      "part": "c5-air-box",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=13",
+      "src": "c5-handbook-12",
+      "conf": "official"
+    },
+    {
+      "id": "book-13",
+      "title": [
+        "Left side landmarks",
+        "Repères du côté gauche"
+      ],
+      "year": 2016,
+      "part": "c5-battery",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=14",
+      "src": "c5-handbook-13",
+      "conf": "official"
+    },
+    {
+      "id": "book-14",
+      "title": [
+        "Locks and switches",
+        "Serrures et contacteurs"
+      ],
+      "year": 2016,
+      "part": "c5-tank",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=15",
+      "src": "c5-handbook-14",
+      "conf": "official"
+    },
+    {
+      "id": "book-15",
+      "title": [
+        "Lighting controls",
+        "Commandes d’éclairage"
+      ],
+      "year": 2016,
+      "part": "c5-headlight",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=16",
+      "src": "c5-handbook-15",
+      "conf": "official"
+    },
+    {
+      "id": "book-22",
+      "title": [
+        "Engine maintenance chart",
+        "Tableau d’entretien du moteur"
+      ],
+      "year": 2016,
+      "part": "c5-oil-strainer",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=23",
+      "src": "c5-handbook-22",
+      "conf": "official"
+    },
+    {
+      "id": "book-23",
+      "title": [
+        "Cable and chain intervals",
+        "Périodicité pour les câbles et la chaîne"
+      ],
+      "year": 2016,
+      "part": "c5-chain",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=24",
+      "src": "c5-handbook-23",
+      "conf": "official"
+    },
+    {
+      "id": "book-24",
+      "title": [
+        "Wheel and brake intervals",
+        "Périodicité pour les roues et les freins"
+      ],
+      "year": 2016,
+      "part": "c5-swingarm",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=25",
+      "src": "c5-handbook-24",
+      "conf": "official"
+    },
+    {
+      "id": "book-25",
+      "title": [
+        "Contents of the tool kit",
+        "Contenu de la trousse à outils"
+      ],
+      "year": 2016,
+      "part": "c5-tool-box",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=26",
+      "src": "c5-handbook-25",
+      "conf": "official"
+    },
+    {
+      "id": "book-29",
+      "title": [
+        "Front wheel refitting",
+        "Remontage de la roue avant"
+      ],
+      "year": 2016,
+      "part": "c5-front-wheel",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=30",
+      "src": "c5-handbook-29",
+      "conf": "official"
+    },
+    {
+      "id": "book-34",
+      "title": [
+        "Fuse ratings and positions",
+        "Calibres et emplacement des fusibles"
+      ],
+      "year": 2016,
+      "part": "c5-fuse-box",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=35",
+      "src": "c5-handbook-34",
+      "conf": "official"
+    },
+    {
+      "id": "book-38",
+      "title": [
+        "Troubleshooting chart",
+        "Tableau de dépannage"
+      ],
+      "year": 2016,
+      "part": "c5-ecu",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=39",
+      "src": "c5-handbook-38",
+      "conf": "official"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "P0120",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf",
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "code": "P0105",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf",
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "code": "P0195",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf",
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "code": "P1630",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf",
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "code": "P0201",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf",
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "code": "P0351",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf",
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "code": "P0230",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf",
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "code": "P0335",
+      "url": "https://www.scribd.com/document/338445252/Service-Manual-CLASSIC-500-350-pdf",
+      "src": "workshop",
+      "conf": "official"
+    }
+  ],
+  "service": [
+    {
+      "id": "oil",
+      "part": "c5-oil-filter",
+      "title": [
+        "Change oil and filter, clean the strainer and drain plugs",
+        "Vidanger, changer le filtre et nettoyer la crépine et les bouchons"
+      ],
+      "interval": [
+        "At 500 km or 1.5 months, then every 6,000 km or 6 months",
+        "À 500 km ou 1,5 mois, puis tous les 6 000 km ou 6 mois"
+      ],
+      "src": "c5-handbook-22",
+      "conf": "official"
+    },
+    {
+      "id": "oil-level",
+      "part": "c5-oil-window",
+      "title": [
+        "Check the oil level",
+        "Contrôler le niveau d’huile"
+      ],
+      "interval": [
+        "Every 1,000 km",
+        "Tous les 1 000 km"
+      ],
+      "src": "c5-handbook-22",
+      "conf": "official"
+    },
+    {
+      "id": "drive",
+      "part": "c5-chain",
+      "title": [
+        "Lubricate the chain and check slack",
+        "Graisser la chaîne et contrôler sa flèche"
+      ],
+      "interval": [
+        "Every 1,000 km",
+        "Tous les 1 000 km"
+      ],
+      "src": "c5-handbook-23",
+      "conf": "official"
+    },
+    {
+      "id": "controls",
+      "part": "c5-clutch-cable",
+      "title": [
+        "Check clutch and rear brake play",
+        "Contrôler la garde de l’embrayage et du frein arrière"
+      ],
+      "interval": [
+        "Every 1,000 km",
+        "Tous les 1 000 km"
+      ],
+      "src": "c5-handbook-23",
+      "conf": "official"
+    },
+    {
+      "id": "pivots",
+      "part": "c5-kickstart",
+      "title": [
+        "Lubricate lever and kickstart pivots",
+        "Graisser les axes des leviers et du kick"
+      ],
+      "interval": [
+        "Every 1,000 km",
+        "Tous les 1 000 km"
+      ],
+      "src": "c5-handbook-24",
+      "conf": "official"
+    },
+    {
+      "id": "chain-clean",
+      "part": "c5-chain",
+      "title": [
+        "Clean and lubricate the drive chain",
+        "Nettoyer et graisser la chaîne secondaire"
+      ],
+      "interval": [
+        "Every 3,000 km",
+        "Tous les 3 000 km"
+      ],
+      "src": "c5-handbook-23",
+      "conf": "official"
+    },
+    {
+      "id": "plugs",
+      "part": "c5-spark-plug",
+      "title": [
+        "Replace both spark plugs",
+        "Remplacer les deux bougies"
+      ],
+      "interval": [
+        "Every 15,000 km or 15 months",
+        "Tous les 15 000 km ou 15 mois"
+      ],
+      "src": "c5-handbook-22",
+      "conf": "official"
+    },
+    {
+      "id": "ignition",
+      "part": "c5-ht-lead",
+      "title": [
+        "Inspect the plug leads and check plug gaps",
+        "Vérifier les fils de bougie et l’écartement des électrodes"
+      ],
+      "interval": [
+        "At 500 km or 1.5 months, then every 3,000 km or 3 months",
+        "À 500 km ou 1,5 mois, puis tous les 3 000 km ou 3 mois"
+      ],
+      "src": "c5-handbook-22",
+      "conf": "official"
+    },
+    {
+      "id": "fuel",
+      "part": "c5-fuel-hose",
+      "title": [
+        "Replace the fuel hose, clip and injector seals",
+        "Remplacer la durite d’essence, le collier et les joints d’injecteur"
+      ],
+      "interval": [
+        "Every 12,000 km or 12 months",
+        "Tous les 12 000 km ou 12 mois"
+      ],
+      "src": "c5-handbook-22",
+      "conf": "official"
+    },
+    {
+      "id": "air",
+      "part": "c5-air-filter",
+      "title": [
+        "Replace the air filter and intake hoses",
+        "Remplacer le filtre à air et les manchons d’admission"
+      ],
+      "interval": [
+        "Every 12,000 km or 12 months",
+        "Tous les 12 000 km ou 12 mois"
+      ],
+      "src": "c5-handbook-23",
+      "conf": "official"
+    },
+    {
+      "id": "injection",
+      "part": "c5-throttle",
+      "title": [
+        "Service the throttle body and injector",
+        "Entretenir le boîtier papillon et l’injecteur"
+      ],
+      "interval": [
+        "Every 6,000 km or 6 months",
+        "Tous les 6 000 km ou 6 mois"
+      ],
+      "src": "c5-handbook-24",
+      "conf": "official"
+    },
+    {
+      "id": "fuel-filter",
+      "part": "c5-fuel-filter",
+      "title": [
+        "Renew the pump filter",
+        "Remplacer le filtre de la pompe"
+      ],
+      "interval": [
+        "Every 15,000 km or 15 months",
+        "Tous les 15 000 km ou 15 mois"
+      ],
+      "src": "c5-handbook-24",
+      "conf": "official"
+    },
+    {
+      "id": "fork",
+      "part": "c5-fork",
+      "title": [
+        "Change the fork oil",
+        "Remplacer l’huile de fourche"
+      ],
+      "interval": [
+        "Every 9,000 km or 9 months",
+        "Tous les 9 000 km ou 9 mois"
+      ],
+      "src": "c5-handbook-23",
+      "conf": "official"
+    },
+    {
+      "id": "wheels",
+      "part": "c5-front-spokes",
+      "title": [
+        "Check spoke tension and rim runout",
+        "Contrôler la tension des rayons et le voile des jantes"
+      ],
+      "interval": [
+        "At 500 km or 1.5 months, then every 6,000 km or 6 months",
+        "À 500 km ou 1,5 mois, puis tous les 6 000 km ou 6 mois"
+      ],
+      "src": "c5-handbook-24",
+      "conf": "official"
+    },
+    {
+      "id": "tyres",
+      "part": "c5-rear-tyre",
+      "title": [
+        "Inspect both tyres for uneven wear",
+        "Vérifier l’usure des deux pneus"
+      ],
+      "interval": [
+        "At 500 km or 1.5 months, then every 3,000 km or 3 months",
+        "À 500 km ou 1,5 mois, puis tous les 3 000 km ou 3 mois"
+      ],
+      "src": "c5-handbook-24",
+      "conf": "official"
+    },
+    {
+      "id": "brake-fluid",
+      "part": "c5-brake-fluid",
+      "title": [
+        "Renew the front brake fluid",
+        "Renouveler le liquide de frein avant"
+      ],
+      "interval": [
+        "Every 15,000 km or 15 months",
+        "Tous les 15 000 km ou 15 mois"
+      ],
+      "src": "c5-handbook-24",
+      "conf": "official"
+    },
+    {
+      "id": "brake-hose",
+      "part": "c5-brake-hose",
+      "title": [
+        "Replace the front brake hose and banjo bolt",
+        "Remplacer le flexible de frein avant et la vis banjo"
+      ],
+      "interval": [
+        "Every 30,000 km or 30 months",
+        "Tous les 30 000 km ou 30 mois"
+      ],
+      "src": "c5-handbook-24",
+      "conf": "official"
+    },
+    {
+      "id": "battery",
+      "part": "c5-battery",
+      "title": [
+        "Clean the battery terminals",
+        "Nettoyer les bornes de la batterie"
+      ],
+      "interval": [
+        "At 500 km or 1.5 months, then every 3,000 km or 3 months",
+        "À 500 km ou 1,5 mois, puis tous les 3 000 km ou 3 mois"
+      ],
+      "src": "c5-handbook-23",
+      "conf": "official"
+    },
+    {
+      "id": "cush",
+      "part": "c5-cush-drive",
+      "title": [
+        "Inspect the rear hub cush rubbers",
+        "Examiner les amortisseurs de couple du moyeu arrière"
+      ],
+      "interval": [
+        "Every 12,000 km or 12 months",
+        "Tous les 12 000 km ou 12 mois"
+      ],
+      "src": "c5-handbook-24",
+      "conf": "official"
+    },
+    {
+      "id": "steering",
+      "part": "c5-steering-bearing",
+      "title": [
+        "Renew the steering races",
+        "Remplacer les cuvettes de direction"
+      ],
+      "interval": [
+        "Every 24,000 km or 24 months",
+        "Tous les 24 000 km ou 24 mois"
+      ],
+      "src": "c5-handbook-24",
+      "conf": "official"
+    }
+  ],
+  "jobs": [],
+  "tutorials": [],
+  "gaps": [
+    "Only the Indian 2016 BS III handbook edition is covered. No ABS, carburettor, 350 or export specifications are implied.",
+    "Individual fasteners and internal routing are representative. The frame number helper reads the year only."
+  ],
+  "plan": {
+    "sources": {},
+    "vin": {
+      "prefix": "ME3",
+      "src": "vin",
+      "years": [
+        2016
+      ],
+      "conf": "community",
+      "yearOnly": true
+    },
+    "vinRules": {
+      "years": {
+        "G": 2016
+      }
+    },
+    "coverage": {
+      "markets": [
+        "in"
+      ],
+      "years": [
+        2016
+      ]
+    },
+    "rules": {
+      "oil": {
+        "km": 6000,
+        "months": 6,
+        "src": "c5-handbook-22",
+        "conf": "official",
+        "firstKm": 500
+      },
+      "oil-level": {
+        "km": 1000,
+        "months": null,
+        "src": "c5-handbook-22",
+        "conf": "official"
+      },
+      "drive": {
+        "km": 1000,
+        "months": null,
+        "src": "c5-handbook-23",
+        "conf": "official"
+      },
+      "controls": {
+        "km": 1000,
+        "months": null,
+        "src": "c5-handbook-23",
+        "conf": "official"
+      },
+      "pivots": {
+        "km": 1000,
+        "months": null,
+        "src": "c5-handbook-24",
+        "conf": "official"
+      },
+      "chain-clean": {
+        "km": 3000,
+        "months": null,
+        "src": "c5-handbook-23",
+        "conf": "official"
+      },
+      "plugs": {
+        "km": 15000,
+        "months": 15,
+        "src": "c5-handbook-22",
+        "conf": "official"
+      },
+      "ignition": {
+        "km": 3000,
+        "months": 3,
+        "src": "c5-handbook-22",
+        "conf": "official",
+        "firstKm": 500
+      },
+      "fuel": {
+        "km": 12000,
+        "months": 12,
+        "src": "c5-handbook-22",
+        "conf": "official"
+      },
+      "air": {
+        "km": 12000,
+        "months": 12,
+        "src": "c5-handbook-23",
+        "conf": "official"
+      },
+      "injection": {
+        "km": 6000,
+        "months": 6,
+        "src": "c5-handbook-24",
+        "conf": "official"
+      },
+      "fuel-filter": {
+        "km": 15000,
+        "months": 15,
+        "src": "c5-handbook-24",
+        "conf": "official"
+      },
+      "fork": {
+        "km": 9000,
+        "months": 9,
+        "src": "c5-handbook-23",
+        "conf": "official"
+      },
+      "wheels": {
+        "km": 6000,
+        "months": 6,
+        "src": "c5-handbook-24",
+        "conf": "official",
+        "firstKm": 500
+      },
+      "tyres": {
+        "km": 3000,
+        "months": 3,
+        "src": "c5-handbook-24",
+        "conf": "official",
+        "firstKm": 500
+      },
+      "brake-fluid": {
+        "km": 15000,
+        "months": 15,
+        "src": "c5-handbook-24",
+        "conf": "official"
+      },
+      "brake-hose": {
+        "km": 30000,
+        "months": 30,
+        "src": "c5-handbook-24",
+        "conf": "official"
+      },
+      "battery": {
+        "km": 3000,
+        "months": 3,
+        "src": "c5-handbook-23",
+        "conf": "official",
+        "firstKm": 500
+      },
+      "cush": {
+        "km": 12000,
+        "months": 12,
+        "src": "c5-handbook-24",
+        "conf": "official"
+      },
+      "steering": {
+        "km": 24000,
+        "months": 24,
+        "src": "c5-handbook-24",
+        "conf": "official"
+      }
+    },
+    "inspection": [
+      {
+        "id": "identity",
+        "title": [
+          "Check the steering head and crankcase numbers against the papers.",
+          "Comparer les numéros de la colonne et du carter aux papiers de la moto."
+        ],
+        "src": "c5-handbook-10",
+        "conf": "official"
+      },
+      {
+        "id": "service",
+        "title": [
+          "Match the oil and filter invoices to the odometer.",
+          "Comparer les factures de vidange et de filtre au kilométrage."
+        ],
+        "src": "c5-handbook-22",
+        "conf": "official"
+      },
+      {
+        "id": "tank",
+        "title": [
+          "Check the tank and fuel hose for leaks.",
+          "Chercher des fuites au réservoir et à la durite d’essence."
+        ],
+        "src": "c5-handbook-16",
+        "conf": "official"
+      },
+      {
+        "id": "oil",
+        "title": [
+          "Check oil level and look for seepage around the cases.",
+          "Vérifier le niveau d’huile et rechercher des suintements aux carters."
+        ],
+        "src": "c5-handbook-26",
+        "conf": "official"
+      },
+      {
+        "id": "chain",
+        "title": [
+          "Inspect chain slack and sprocket engagement.",
+          "Contrôler la flèche de chaîne et son engrènement."
+        ],
+        "src": "c5-handbook-31",
+        "conf": "official"
+      },
+      {
+        "id": "tyres",
+        "title": [
+          "Inspect tyre tread, sidewalls and matching sizes.",
+          "Examiner la bande de roulement, les flancs et les dimensions des pneus."
+        ],
+        "src": "c5-handbook-27",
+        "conf": "official"
+      },
+      {
+        "id": "wheels",
+        "title": [
+          "Look for loose spokes and bent rims.",
+          "Rechercher les rayons desserrés et les jantes voilées."
+        ],
+        "src": "c5-handbook-24",
+        "conf": "official"
+      },
+      {
+        "id": "head",
+        "title": [
+          "Check the steering for play or binding.",
+          "Vérifier le jeu et les points durs de la direction."
+        ],
+        "src": "c5-handbook-24",
+        "conf": "official"
+      },
+      {
+        "id": "fork",
+        "title": [
+          "Look for oil at the fork seals.",
+          "Chercher des traces d’huile aux joints de fourche."
+        ],
+        "src": "c5-handbook-23",
+        "conf": "official"
+      },
+      {
+        "id": "controls",
+        "title": [
+          "Check that throttle and clutch move freely.",
+          "Vérifier la liberté de mouvement des gaz et de l’embrayage."
+        ],
+        "src": "c5-handbook-16",
+        "conf": "official"
+      },
+      {
+        "id": "brakes",
+        "title": [
+          "Check front and rear brake operation separately.",
+          "Vérifier séparément les freins avant et arrière."
+        ],
+        "src": "c5-handbook-16",
+        "conf": "official"
+      },
+      {
+        "id": "lights",
+        "title": [
+          "Check lights, brake light, horn and indicators.",
+          "Vérifier l’éclairage, le feu stop, le klaxon et les clignotants."
+        ],
+        "src": "c5-handbook-16",
+        "conf": "official"
+      },
+      {
+        "id": "battery",
+        "title": [
+          "Inspect battery security and terminal corrosion.",
+          "Examiner la fixation de la batterie et la corrosion des bornes."
+        ],
+        "src": "c5-handbook-32",
+        "conf": "official"
+      },
+      {
+        "id": "stand",
+        "title": [
+          "Check both stands and their return springs.",
+          "Vérifier les deux béquilles et leurs ressorts de rappel."
+        ],
+        "src": "c5-handbook-21",
+        "conf": "official"
+      },
+      {
+        "id": "start",
+        "title": [
+          "Check cold starting, warning lamp and idle.",
+          "Contrôler le démarrage à froid, le voyant moteur et le ralenti."
+        ],
+        "src": "c5-handbook-38",
+        "conf": "official"
+      }
+    ],
+    "jobs": {
+      "oil": [
+        "oil-filter",
+        "oil-level"
+      ],
+      "oil-level": [
+        "oil-level"
+      ],
+      "drive": [
+        "chain-lube",
+        "chain-slack"
+      ],
+      "controls": [
+        "clutch",
+        "brake-pedal"
+      ],
+      "pivots": [
+        "pivots"
+      ],
+      "chain-clean": [
+        "chain-lube"
+      ],
+      "plugs": [
+        "spark-plugs"
+      ],
+      "ignition": [
+        "ignition-leads",
+        "spark-plugs"
+      ],
+      "fuel": [
+        "fuel-hose",
+        "injector"
+      ],
+      "air": [
+        "air-filter",
+        "intake-hoses"
+      ],
+      "injection": [
+        "throttle",
+        "injector"
+      ],
+      "fuel-filter": [
+        "fuel-hose"
+      ],
+      "fork": [
+        "fork"
+      ],
+      "wheels": [
+        "spokes"
+      ],
+      "tyres": [
+        "tyre-wear",
+        "tyre-pressure"
+      ],
+      "brake-fluid": [
+        "brake-fluid"
+      ],
+      "brake-hose": [
+        "front-brake"
+      ],
+      "battery": [
+        "terminals"
+      ],
+      "cush": [
+        "cush-drive"
+      ],
+      "steering": [
+        "steering"
+      ]
+    },
+    "distanceUnit": "km"
+  },
+  "serviceScope": [
+    "India · 2016 Classic 500 BS III. Follow the first limit reached. Shorten intervals for dust or severe use. After 30,000 km, agree the repeat schedule with Royal Enfield.",
+    "Inde · Classic 500 BS III de 2016. Retenez la première échéance atteinte. Rapprochez les visites en cas de poussière ou d’usage intensif. Après 30 000 km, confirmez la suite du programme avec Royal Enfield."
+  ]
+}

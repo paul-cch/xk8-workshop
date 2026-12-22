@@ -159,7 +159,7 @@ function openForm(app, here) {
     h('label.fb-label', {for: 'fb-contact'}, t('Your email, if you would like a reply (optional)')),
     contact,
     h('label.vh', {'aria-hidden': 'true'}, [t('Leave this empty'), trap]),
-    h('p.fb-note', t('We receive your message, the screen you were on and which car you chose. Your email is used only to reply. We do not keep your IP address: a scrambled tag that stops spam is wiped within an hour.')),
+    h('p.fb-note', t('We receive your message, the screen you were on and which vehicle you chose. Your email is used only to reply. We do not keep your IP address: a scrambled tag that stops spam is wiped within an hour.')),
     problem,
   ]);
   const form = h('form.fb-form', {noValidate: true}, [fields, h('div.fb-actions', send)]);
@@ -206,10 +206,17 @@ function openForm(app, here) {
 
 // ---- the button and the link --------------------------------------------------------------------------------------------
 
-export function mount(app, {top, before, dock}) {
-  const {store} = app;
+export function feedbackButton(app) {
   const button = h('button.toggle.fb-btn', {type: 'button', onclick: () => app.ui.feedback()});
   button.innerHTML = BUBBLE;
+  button.title = t('Send feedback');
+  button.setAttribute('aria-label', button.title);
+  return button;
+}
+
+export function mount(app, {top, before, dock}) {
+  const {store} = app;
+  const button = feedbackButton(app);
   top.insertBefore(button, before);
 
   const link = h('button.link.fb-here', {type: 'button', onclick: () => app.ui.feedback(hereNow(store.get()))});

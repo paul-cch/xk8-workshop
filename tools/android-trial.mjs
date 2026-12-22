@@ -148,6 +148,16 @@ try {
 
   // Leave MINI history behind the Carrera's first page. Android still reports canGoBack.
   await tap('.car-btn');
+  await tap('[data-car=c5]');
+  await p.waitForSelector('[data-part=c5-engine]');
+  assert.equal(await p.locator('.g-flat').count(), 0, 'motorcycle needs WebGL');
+  await tap('[data-part=c5-piston]');
+  await tap('[data-lift=c5-piston]');
+  await p.waitForSelector('[data-lift=c5-piston][aria-pressed=true]');
+  await tap('[data-tab=run]');
+  await tap('.g-play .g-primary');
+  await p.waitForSelector('.g-play .g-primary[aria-pressed=true]');
+  await tap('.g-car');
   await tap('[data-car=r50]');
   await p.waitForSelector('.g-car');
   await tap('[data-tab=jobs]');

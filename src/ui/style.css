@@ -27,7 +27,7 @@ html.garage { --paper: #fff; --sheet: #fff; --ink: #000; --ink-2: #111; --ink-3:
 
 #ui { font: 400 1rem/1.45 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; }
 #ui > .top, #ui > .modes, #ui > .dock { pointer-events: auto; }
-#ui > .intro, #ui > .hots, #ui > .views, #ui > .picked { pointer-events: none; }
+#ui > .toast, #ui > .intro, #ui > .hots, #ui > .views, #ui > .picked { pointer-events: none; }
 :where(#ui) button, :where(#ui) select, :where(#ui) input { font: inherit; color: inherit; }
 :where(#ui) button { cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 :where(#ui) summary, .dock-grip, .modes, .top, .views, .seg, .ws-tabs { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

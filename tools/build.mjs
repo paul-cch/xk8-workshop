@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds dist/: the files both apps carry. index.html with the look and a small loader, workshop.js (the code),
-// workshop.json, r50.json and 996.json (one per car), French dictionaries and licenses.txt. Capacitor copies the folder into the Android and iPhone
+// workshop.json, r50.json, 996.json and c5.json (one per vehicle), French dictionaries and licenses.txt. Capacitor copies the folder into the Android and iPhone
 // projects (npm run mobile:sync), and the browser checks in tools/ open the same files. Prints the sizes.
 //
 //   node tools/build.mjs             normal build

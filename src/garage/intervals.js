@@ -11,6 +11,17 @@ function anniversary(day, years) {
   return validDay(next) ? next : year + '-02-28';
 }
 
+// Months on the C5 chart are calendar months. A month-end service may land in a shorter month.
+function monthsAfter(day, count) {
+  const date = new Date(day);
+  const d = date.getUTCDate();
+  date.setUTCMonth(date.getUTCMonth() + count, 1);
+  const month = date.getUTCMonth();
+  date.setUTCDate(d);
+  if (date.getUTCMonth() !== month) date.setUTCDate(0);
+  return date.toISOString().slice(0, 10);
+}
+
 function checkDigit(vin, rules) {
   const sum = [...vin].reduce((s, c, i) => s + (rules.letters[c] ?? Number(c)) * rules.weights[i], 0);
   return String(sum % 11 === 10 ? 'X' : sum % 11);
@@ -22,6 +33,7 @@ export function readVin({id, plan}, raw, market) {
   const {vin: spec, vinRules: rules} = plan;
   if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(v)) return {error: 'format'};
   if (!v.startsWith(spec.prefix)) return {error: 'type'};
+  if (spec.yearOnly && !plan.coverage.markets.includes(market)) return {error: 'market'};
   if (id === '996' && v.slice(6, 8) + v[11] !== spec.type) return {error: 'type'};
   if (market === 'us') {
     if (!/^\d{5}$/.test(v.slice(-5)) || checkDigit(v, rules) !== v[8]) return {error: 'digit'};
@@ -62,8 +74,17 @@ export function dueFor(task, record = {}, profile = {}, now, records = {}) {
   const major = task.id === 'low-mileage-oil' && records.major?.date;
   const day = validDay(major) && (!validDay(record.date) || major > record.date) ? major : record.date;
   if (rule?.years && validDay(day)) dates.push(anniversary(day, rule.years));
-  const noHistory = !!rule?.miles && !mileage(record.miles) && mileage(profile.miles);
-  if (noHistory) {
+  // The saved odometer keys predate metric workshops. Each vehicle keeps its own
+  // readings and uses one unit throughout, including manual reminders and PDFs.
+  const noHistory = !!(rule?.miles || rule?.km) && !mileage(record.miles) && mileage(profile.miles);
+  if (rule?.months && validDay(day)) dates.push(monthsAfter(day, rule.months));
+  if (rule?.km && (noHistory || mileage(record.miles))) {
+    // The running-in visit is additional. Subsequent milestones are multiples of
+    // the published interval from zero, not from the running-in visit.
+    const reading = noHistory ? profile.miles : record.miles;
+    const next = noHistory ? Math.ceil(reading / rule.km) : Math.floor(reading / rule.km) + 1;
+    distances.push(noHistory && reading <= rule.firstKm ? rule.firstKm : Math.max(1, next) * rule.km);
+  } else if (noHistory) {
     const first = rule.first ?? rule.miles;
     const jump = Math.max(0, Math.ceil((profile.miles - first) / rule.miles));
     distances.push(first + jump * rule.miles);

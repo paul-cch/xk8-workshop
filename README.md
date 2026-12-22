@@ -1,6 +1,6 @@
 # Cutaway Garage
 
-A 3D workshop for iPhone and Android. Tap the car at the top to switch vehicles. Each saves its own progress.
+A 3D workshop for iPhone and Android. Tap the vehicle name at the top to switch vehicles. Each saves its own progress.
 The models, checklists and English and French text work offline. External films and guides need a connection.
 
 | Vehicle | In the app |
@@ -8,11 +8,20 @@ The models, checklists and English and French text work offline. External films 
 | Jaguar XK8 and XKR (X100) | 397 modelled parts, 43 repair jobs, diagnostics, service planning and torque tables |
 | MINI Cooper (R50, 2002–2006) | 1.6 hatch, 433 selectable parts and assemblies, 46 jobs, 41 videos and 28 guides |
 | Porsche 911 Carrera (996.1, 1998–2001) | 3.4 rear-wheel-drive coupé, 443 selectable parts and assemblies, 50 jobs, 33 videos and 19 guides |
+| Royal Enfield Bullet Classic 500 (C5 EFI, 2016) | Indian BS III twin-spark single, rear drum, 315 selectable parts and assemblies, 46 jobs, 37 videos and 27 guides |
 
-In the MINI or 911, choose **Run it** to follow a piston through all four strokes, select a gear or move
+In the MINI, 911 or Classic 500, choose **Run it** to follow a piston through all four strokes, select a gear or move
 the steering and suspension. Search by fault code, part number or symptom. Open a job to follow its steps in
-3D, listen hands-free, collect the tools and share a PDF. Enter the car’s year, market and odometer in
+3D, listen hands-free, collect the tools and share a PDF. Enter the model year, market and odometer in
 **Service** for applicable maintenance reminders. A buying inspection keeps a candidate’s details separate.
+
+The Classic 500 uses the Jaguar’s five modes. On a phone, drag the panel up for the full list or down for the model.
+
+- In **The bike**, open **Assembly visibility** to fade the fuel tank or hide the frame. Select a part to isolate it or share its sheet.
+- In **Run it**, open the cylinder, follow the valve gear, then switch to **Drivetrain**. Start the engine and select first gear to watch both chains.
+- **Fix it** includes the jobs, tutorials and shopping list. Where a film matches the step, tap **Watch this step** to jump to it. A bookmark on **The bike** takes you back to an unfinished job.
+- In **What’s wrong**, search for `P0335` or the flash counts `66` to find the crankshaft sensor.
+- **Upkeep** includes **Service**, the buying inspection and **Specs**. Distances are in kilometres. Check your handbook if you have an export model, ABS or a different engine.
 
 [Vehicle coverage and sources](docs/app-store/garage.md) explains the editions and limitations.
 
@@ -37,8 +46,8 @@ English or French, and works without a connection.
 
 ## How far to trust it
 
-This is an unofficial owner resource created with AI assistance. It is independent of Jaguar, MINI and Porsche. Check safety-critical values against a
-factory source before relying on them. You work on your car at your own risk.
+This is an unofficial owner resource created with AI assistance. It is independent of Jaguar, MINI, Porsche and Royal Enfield. Check safety-critical values against a
+factory source before relying on them. You work on your vehicle at your own risk.
 
 The reference tables identify their sources. Nearly all Jaguar torques come from Jaguar's own technical data.
 Check the edition, applicability and full procedure before using a figure. See the Jaguar research gaps in
