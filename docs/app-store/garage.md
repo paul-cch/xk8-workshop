@@ -53,8 +53,8 @@ Use **Assembly visibility** to fade or hide a group. Select **Just this part** t
 on its own in its original materials. Reset restores every group. Search for the two flash
 counts in **What’s wrong**, for example `66`, or enter the corresponding code, `P0335`.
 
-**Fix it** groups the jobs, tutorials and shopping list. **Upkeep** groups service, buying inspections and
-specifications. The **How it works** choice starts the single with the cylinder cut open at 1/40 speed.
+**Fix it** groups jobs and tutorials. **Upkeep** groups service, buying inspections and the shopping list.
+**The bike** includes specifications. The **How it works** choice starts the single with the cylinder cut open at 1/40 speed.
 The throttle returns to its set point on release. In gear the road speed control adjusts the revs, and
 shifts preserve the road speed within the engine speed range. The two suspension sliders operate independently.
 

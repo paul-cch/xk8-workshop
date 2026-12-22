@@ -21,8 +21,8 @@ Other rules on the page:
 
 - One to ten screenshots per size, as `.jpeg`, `.jpg` or `.png`. "Images can't include alpha channels or transparencies."
 - Smaller iPhone sizes are filled in by scaling these down.
-- iPad: "iPad (if your app supports iPadOS): At least one screenshot for iPad 13-inch display." The first release is
-  iPhone only, so none are owed. If iPad is added later the sizes are 2064 x 2752 or 2048 x 2732.
+- iPad: "iPad (if your app supports iPadOS): At least one screenshot for iPad 13-inch display." From build 10,
+  capture the iPad layout at 2064 x 2752 or 2048 x 2732, or the landscape equivalent.
 - "iPhone Duo": the page says its screenshots (1398 x 2034 and 2007 x 2853) "will be required for any app using the iOS
   27.1 SDK or later" from April 2027. The release archive built on 1 December 2026 uses the iOS 27.2 SDK, so a build
   submitted from April 2027 will owe them.

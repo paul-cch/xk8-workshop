@@ -4,7 +4,7 @@
    The accent means the part in work, so it marks focus-part chips and nothing else. Red, amber and green are for
    safety and urgency only. */
 
-.ws, .tut, .ex-peek {
+.ws, .tut, .ex-peek, .g-scroll {
   --ws-stop: #a31d17;
   --ws-stop-bg: #fbeae8;
   --ws-soon: #7a4a00;
@@ -363,3 +363,8 @@ ol.ws-steplines li::marker { font-size: .78em; font-weight: 700; color: var(--in
 /* What's wrong: the plain words first, and the rescue job. */
 .ws-said { display: flex; flex-wrap: wrap; gap: 6px; }
 #ui .ws-rescue { min-height: 56px; padding: 9px 12px; border: 1px solid var(--line); background: var(--sheet); }
+
+@container (max-width: 390px) {
+  #ui .ws-nextprev .ws-big .ws-i { display: none; }
+  #ui .ws-nextprev .ws-big { font-size: 1.06em; padding-inline: 4px; }
+}

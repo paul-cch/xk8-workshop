@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Cutaway Garage, a 3D workshop for the Jaguar XK8/XKR, MINI Cooper R50, Porsche 911 Carrera 996.1 and Royal Enfield Classic 500 on iPhone and Android.",
+  "description": "Cutaway Garage, a 3D workshop for the Jaguar XK8/XKR, MINI Cooper R50, Porsche 911 Carrera 996.1 and Royal Enfield Classic 500 on iPhone, iPad and Android.",
   "license": "MIT",
   "scripts": {
     "build": "node tools/build.mjs",

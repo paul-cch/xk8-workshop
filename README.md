@@ -1,6 +1,6 @@
 # Cutaway Garage
 
-A 3D workshop for iPhone and Android. Tap the vehicle name at the top to switch vehicles. Each saves its own progress.
+A 3D workshop for iPhone, iPad and Android. Tap the vehicle name at the top to switch vehicles. Each saves its own progress.
 The models, checklists and English and French text work offline. External films and guides need a connection.
 
 | Vehicle | In the app |
@@ -15,13 +15,20 @@ the steering and suspension. Search by fault code, part number or symptom. Open 
 3D, listen hands-free, collect the tools and share a PDF. Enter the model year, market and odometer in
 **Service** for applicable maintenance reminders. A buying inspection keeps a candidate’s details separate.
 
+## Royal Enfield Bullet Classic 500
+
+<p>
+  <img src="docs/media/classic-500.png" alt="The Classic 500 and its four starting choices in French" width="260">
+  <img src="docs/media/classic-500-job.png" alt="The crankcase highlighted at the first step of an oil change" width="260">
+</p>
+
 The Classic 500 uses the Jaguar’s five modes. On a phone, drag the panel up for the full list or down for the model.
 
 - In **The bike**, open **Assembly visibility** to fade the fuel tank or hide the frame. Select a part to isolate it or share its sheet.
 - In **Run it**, open the cylinder, follow the valve gear, then switch to **Drivetrain**. Start the engine and select first gear to watch both chains.
-- **Fix it** includes the jobs, tutorials and shopping list. Where a film matches the step, tap **Watch this step** to jump to it. A bookmark on **The bike** takes you back to an unfinished job.
+- **Fix it** includes jobs and tutorials. Where a film matches the step, tap **Watch this step** to jump to it. A bookmark on **The bike** takes you back to an unfinished job.
 - In **What’s wrong**, search for `P0335` or the flash counts `66` to find the crankshaft sensor.
-- **Upkeep** includes **Service**, the buying inspection and **Specs**. Distances are in kilometres. Check your handbook if you have an export model, ABS or a different engine.
+- **Upkeep** includes **Service**, the buying inspection and the shopping list. Find **Specs** in **The bike**. Distances are in kilometres. Check your handbook if you have an export model, ABS or a different engine.
 
 [Vehicle coverage and sources](docs/app-store/garage.md) explains the editions and limitations.
 
@@ -77,8 +84,8 @@ the network. Your car, service mileage and job progress are saved on the phone.
 
 - **Android** — Open `android/` in Android Studio and run **app** on a device or emulator. With JDK 21 and the Android SDK
   configured, `cd android && ./gradlew assembleDebug` builds `app/build/outputs/apk/debug/app-debug.apk`.
-- **iPhone** — On a Mac, open `ios/App/App.xcodeproj` in Xcode 26 or later. Choose the **App** scheme and an iPhone
-  simulator. For a physical phone, select your development team in Signing & Capabilities, then select the phone and run.
+- **iPhone and iPad** — On a Mac, open `ios/App/App.xcodeproj` in Xcode 26 or later. Choose the **App** scheme and an iPhone or iPad
+  simulator. For hardware, select your development team in Signing & Capabilities, then select your device and run.
 
 For a garage trial, install the app and turn on airplane mode before opening it. Switch languages, turn the car with a
 finger and open **Fix it → Engine oil and filter**. Start the job, mark the first step done and advance. Close the app
@@ -108,10 +115,13 @@ privacy text, and turning and tapping the car. Each expects a fresh install, so 
   xcodebuild test -project GarageTrial.xcodeproj -scheme GarageTrial -destination 'platform=iOS Simulator,name=<simulator>'
   ```
 
+For the [iPad layout](docs/ipad.md), run `node tools/ui-tablet.mjs` after building. On a fresh English
+iPad simulator, use the Xcode command above with `-only-testing:GarageTests/Tablet` to check the installed app.
+
 ### Store builds
 
-This candidate keeps version 1.0.0 on both platforms. The last recorded TestFlight build was 8. The Xcode project
-now uses 9. Android uses `versionCode` 1 for the first Play upload. Check both consoles before signing and increase
+This candidate keeps version 1.0.0 on both platforms. Build 9 ran as an iPhone app. The Xcode project
+now targets both iPhone and iPad from build 10. Android uses `versionCode` 1 for the first Play upload. Check both consoles before signing and increase
 any build number already used. Change the public version only for a new version.
 
 - **Google Play** — Make an upload key once and keep it, and its password, outside the repository:

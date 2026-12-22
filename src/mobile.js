@@ -8,7 +8,7 @@ export async function connectAndroidBack() {
   const {App} = await import('@capacitor/app');
   await App.addListener('backButton', async ({canGoBack}) => {
     const dialog = [...document.querySelectorAll('dialog[open]')].at(-1);
-    const closeVideo = document.querySelector('.g-studio .tut-close, .classic-studio .tut-close');
+    const closeVideo = document.querySelector('.classic .tut-close');
     if (dialog?.getAttribute('closedby') === 'none') await App.minimizeApp();
     else if (dialog) dialog.close();
     else if (closeVideo) closeVideo.click();

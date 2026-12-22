@@ -1,18 +1,19 @@
-import {N, STAGE_LABEL, fold, pct, t} from '../i18n.js';
+import {N, STAGE_LABEL, pct, fold, t} from '../i18n.js';
 import {converted} from './reference.js';
-import {classicFrame} from './classic.js';
+import {angles, classicTools} from './classic.js';
 import {shareCard} from '../mobile.js';
-import {maintenance} from './maintenance.js';
 import {icon} from '../ui/jobs.js';
+import {videoDock} from '../ui/tutorials.js';
+import {maintenance} from './maintenance.js';
+import {cameraMenu, createFrame, createSheet, TITLES} from '../ui/frame.js';
 import {searchWorkshop} from './search.js';
 import {diagnostics} from './diagnosis.js';
 import {runPanel} from './run.js';
 import {handsFree} from '../ui/handsfree.js';
-import {videoDock} from '../ui/tutorials.js';
 import {APP_NAME} from '../brand.js';
-import {connectFeedback} from '../ui/feedback.js';
-import {firstNotice, openPrivacy} from '../ui/pages.js';
-import {GEAR, dialog, fill, h, range, seg, toast, toggle} from '../ui/widgets.js';
+import {mount as feedback} from '../ui/feedback.js';
+import {firstNotice} from '../ui/pages.js';
+import {dialog, fill, h, range, seg, toggle, toast} from '../ui/widgets.js';
 import {garagePath} from './routes.js';
 import {edition, groupsFor, partsFor, partLabel, systemLabel, parentPart, partQuery, vehicleSpec, words} from './catalogue.js';
 import {chooser} from './chooser.js';
@@ -21,28 +22,9 @@ import {createViewer} from './viewer.js';
 
 const tabs = {parts: N('Parts'), run: N('Run it'), jobs: N('Jobs|garage tab'), diagnose: N('Diagnose'),
   tutorials: N('Tutorials'), specs: N('Specs'), service: N('Service'), list: N('List')};
-const views = {hero: N('Overview'), front: N('Front'), side: N('Side'), rear: N('Rear'), top: N('Above'), under: N('Below')};
+const sections = {explore: ['parts', 'specs'], run: ['run'], jobs: ['jobs', 'tutorials'], diagnose: ['diagnose'], plan: ['service', 'list']};
+const views = {hero: N('Whole car'), side: N('Side'), front: N('Front'), rear: N('Rear'), top: N('Top'), under: N('Under')};
 const notice = N('Independent owner guide. The 3D model is illustrative. Check the manufacturer’s instructions for your exact vehicle before working on it. Stop if a task is unsafe or unfamiliar.');
-
-function settings(app) {
-  const {store} = app;
-  const current = store.get();
-  const d = dialog({title: t('Settings'), className: 'g-settings', body: [
-    seg({label: t('Language'), value: current.lang, className: 'seg-wide', options: [
-      {value: 'en', label: 'English'}, {value: 'fr', label: 'Français'},
-    ], onChange: async (lang) => { await app.setLang(lang); d.close(); }}),
-    seg({label: t('Torque units'), value: current.units, className: 'seg-wide', options: [
-      {value: 'nm', label: 'Nm'}, {value: 'lbft', label: 'lb ft'},
-    ], onChange: (units) => store.set({units})}),
-    seg({label: t('Appearance'), value: current.theme, className: 'seg-wide', options: [
-      {value: 'auto', label: t('Auto|appearance')}, {value: 'light', label: t('Light|appearance')}, {value: 'dark', label: t('Dark|appearance')},
-    ], onChange: (theme) => store.set({theme})}),
-    button(current.garage ? t('Turn large text off') : t('Turn large text on'), () => { store.set({garage: !current.garage}); d.close(); }, 'btn'),
-    button(t('Privacy'), () => { d.close(); openPrivacy(app); }, 'btn'),
-    button(t('Send feedback'), () => { d.close(); app.ui.feedback(); }, 'btn'),
-    h('p.g-hint', t(notice)),
-  ]});
-}
 
 export async function mountGarage(app) {
   const {pack, store} = app;
@@ -59,14 +41,24 @@ export async function mountGarage(app) {
   const groups = groupsFor(pack), partIds = partsFor(pack);
   const root = document.getElementById('ui');
   const stage = document.getElementById('stage');
-  const bar = h('header.g-bar'), tools = h('div.g-controls'), nav = h('nav.g-tabs');
-  const panel = h('section.g-scroll', {tabIndex: -1});
-  const picture = h('div.g-picture', stage);
-  const sheet = h('div.g-sheet', [nav, panel]);
-  const studio = h('div.g-studio', [bar, picture, tools]);
-  const frame = bike ? root : h('main.g-frame', [studio, sheet]);
-  if (!bike) root.append(frame);
-  else root.append(studio);
+  app.ui.openCar = choose;
+  app.ui.openSearch = () => searchWorkshop(pack, go);
+  const frame = createFrame(app, (mode) => go(sections[mode][0]), () => go('parts'));
+  const {top, modes, modeBtn, menuBtn, carBtn, dock, dockBody, dockTitle, grip, wide} = frame;
+  const panel = h('section.panel.g-scroll', {tabIndex: -1});
+  dockBody.append(panel);
+  const viewBar = h('div.views', {role: 'group'});
+  const openViews = cameraMenu(viewBar);
+  const expand = button(h('span', {'aria-hidden': 'true'}), () => {
+    dock.hidden = !dock.hidden;
+    layout();
+  }, 'g-expand');
+  const strip = button(null, () => sheet.to(sheet.snap === 'peek' ? 'half' : 'peek'), 'strip-btn');
+  root.classList.add('g-frame');
+  root.classList.toggle('classic', bike);
+  root.append(top, dock, viewBar, expand, strip);
+  const sheet = createSheet(dock, grip, dockBody, {onSnap: report});
+  for (const [mode, [first]] of Object.entries(sections)) modeBtn[mode].dataset.tab = first;
   let viewer = null, cut = false, amount = 0, camera = 'hero';
   const layers = new Map();
   function layerControls() {
@@ -95,8 +87,10 @@ export async function mountGarage(app) {
     if (!player) return;
     player.remove();
     player = null;
-    classic?.film(false);
-    bar.inert = picture.inert = tools.inert = false;
+    classic.film(false);
+    top.inert = stage.inert = viewBar.inert = false;
+    layout();
+    if (!wide.matches) sheet.to(entryHeight());
   }
   function playFilm(event, film, at = 0) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -110,9 +104,12 @@ export async function mountGarage(app) {
     }, at);
     player = dock;
     player.follow = (step) => seek(step?.cues?.[film.id]);
-    bar.inert = picture.inert = tools.inert = true;
-    studio.append(dock);
-    classic?.film(true);
+    top.inert = stage.inert = viewBar.inert = true;
+    dock.classList.add('tut-over');
+    root.append(dock);
+    classic.film(true);
+    layout();
+    if (!wide.matches) sheet.to('full');
     if (from.matches(':focus-visible')) close.focus({preventScroll: true});
   }
   function inspect(id) {
@@ -120,9 +117,7 @@ export async function mountGarage(app) {
     function focus() {
       viewer.select(id, page.lifted, page.isolated);
       camera = 'focus';
-      classic?.mark(camera);
-      const view = tools.querySelector('.g-view');
-      if (view) view.value = camera;
+      markCamera();
     }
     const label = () => page.lifted ? t('Return part') : t('Separate part');
     const btn = button(label(), () => {
@@ -163,76 +158,99 @@ export async function mountGarage(app) {
     dialog({title: t('Your vehicle'), className: 'g-switch', body: [chooser(app), h('p.g-hint',
       t('Each vehicle keeps its own progress, shopping list and service records.'))]});
   }
-  const search = () => searchWorkshop(pack, go);
-  app.ui.openSearch = search;
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && player && !document.querySelector('dialog[open]')) player.querySelector('.tut-close').click();
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !document.querySelector('dialog[open]')) {
       e.preventDefault();
-      search();
+      app.ui.openSearch();
     }
   });
+  function report() {
+    document.documentElement.classList.toggle('has-intro', !!classic?.welcome && sheet.snap === 'peek' && !wide.matches);
+    const see = bike ? t('See the bike') : t('See the car');
+    strip.textContent = sheet.snap === 'peek' ? t('Back to the text') : see;
+    if (!viewer) return;
+    if (step) dockTitle.textContent = !wide.matches && sheet.snap === 'full' && store.get().garage ? see : t(TITLES.jobs);
+    const stacked = document.documentElement.classList.contains('layout-stacked');
+    const side = wide.matches && !stacked && !dock.hidden;
+    const under = dock.hidden ? 0 : wide.matches ? (stacked ? dock.offsetHeight : 0) : Math.min(sheet.h, sheet.half);
+    const insets = {top: top.offsetHeight, right: side ? dock.offsetWidth : 0, left: 0,
+      bottom: under + (wide.matches ? 0 : modes.offsetHeight) + (viewBar.offsetHeight ? viewBar.offsetHeight + 14 : 0)};
+    viewer.setInsets(insets);
+  }
+  function entryHeight() {
+    if (!viewer || player) return 'full';
+    if (bike && tab === 'parts' && !item) return 'peek';
+    return step || tab === 'parts' || tab === 'run' || (tab === 'jobs' && item) ? 'half' : 'full';
+  }
+  function layout() {
+    const html = document.documentElement, rail = wide.matches;
+    const enteringSheet = !rail && html.classList.contains('layout-rail');
+    frame.place(rail, !!viewer);
+    html.classList.toggle('job-step', !!step);
+    html.classList.toggle('in-step', !rail && !!step);
+    classic?.markers(rail);
+    viewBar.hidden = !viewer || (bike && (tab === 'run' || !!step || !!player));
+    strip.hidden = !viewer || rail || !step || !!player;
+    expand.hidden = !viewer || !!step || !!classic?.welcome || !!player;
+    expand.setAttribute('aria-expanded', String(dock.hidden));
+    expand.setAttribute('aria-label', dock.hidden ? t('Show workshop') : t('Enlarge model'));
+    root.classList.toggle('g-big', dock.hidden);
+    if (!rail) {
+      const row = (classic?.welcome && panel.querySelector('.choices')) || panel.querySelector('[data-peek]');
+      const reach = bike && row ? (step ? row.offsetHeight : row.getBoundingClientRect().bottom - panel.getBoundingClientRect().top + panel.scrollTop + 1) : 76;
+      const movie = player ? Math.min(innerHeight * .42, innerWidth * .5625 + 52) : 0;
+      sheet.measure(modes.offsetHeight, top.offsetHeight + movie, grip.offsetHeight + reach,
+        step && !player ? Math.max(120, innerHeight * 0.25) : null);
+    }
+    if (player) {
+      const bottom = rail ? (html.classList.contains('layout-stacked') ? dock.offsetHeight : 0) : modes.offsetHeight + sheet.full;
+      player.style.setProperty('--film-bottom', bottom + 'px');
+    }
+    if (enteringSheet) sheet.to(entryHeight());
+    else report();
+  }
+  function cameras() {
+    viewBar.querySelectorAll('[data-camera]').forEach((node) => node.remove());
+    const all = bike ? angles : views;
+    const options = item && (tab === 'parts' || tab === 'jobs') ? {...all, focus: N('Close-up')} : all;
+    viewBar.setAttribute('aria-label', t('Camera views'));
+    openViews(false);
+    for (const [id, label] of Object.entries(options)) {
+      viewBar.append(button(t(label), () => fly(id), 'view', {dataset: {camera: id}}));
+    }
+    markCamera();
+  }
+  function fly(id) {
+    if (page.isolated && id !== 'focus') isolate.click();
+    camera = id;
+    viewer.view(id);
+    markCamera();
+    openViews(false);
+  }
+  function markCamera() {
+    classic?.mark(camera);
+    for (const b of viewBar.querySelectorAll('[data-camera]')) b.setAttribute('aria-pressed', String(b.dataset.camera === camera));
+  }
   function controls() {
-    const title = [pack.name, pack.series].join(' · ');
-    document.title = title + ' — ' + APP_NAME;
-    stage.setAttribute('aria-label', t(STAGE_LABEL));
-    if (bike) return;
-    const options = button(null, () => settings(app), 'g-options', {'aria-label': t('Settings'), title: t('Settings')});
-    options.innerHTML = GEAR;
-    frame.classList.toggle('g-guided', !!step);
-    if (step) {
-      fill(bar, options);
-      fill(tools);
-      return;
-    }
-    const expand = viewer && button(h('span', {'aria-hidden': 'true'}), () => {
-      sheet.hidden = !sheet.hidden;
-      frame.classList.toggle('g-big', sheet.hidden);
-      controls();
-      bar.querySelector('.g-expand').focus({preventScroll: true});
-    }, 'g-expand', {'aria-label': sheet.hidden ? t('Show workshop') : t('Enlarge model'), 'aria-expanded': String(sheet.hidden)});
-    fill(bar, button([h('strong', pack.name + ' ▾'), h('small', [pack.series, ' · ', pack.years])], choose, 'g-car',
-      {'aria-label': t('Your vehicle') + ' · ' + title}),
-      button(icon('search'), search, 'g-open-search', {'aria-label': t('Search this vehicle')}), expand, options);
-    if (!viewer) {
-      fill(tools, h('p.g-hint', t('3D is unavailable on this device. You can still use all the lists and checklists.')));
-      return;
-    }
-    const cameras = item && (tab === 'parts' || tab === 'jobs') ? {...views, focus: N('Close-up')} : views;
-    const view = h('select.g-view', {'aria-label': t('Camera view'), onchange: (e) => {
-      camera = e.target.value;
+    if (!viewer) return h('p.g-hint', t('3D is unavailable on this device. You can still use all the lists and checklists.'));
+    if (step || !['parts', 'jobs'].includes(tab)) return null;
+    const reset = h('button.link.ex-reset.g-reset', {type: 'button', onclick: () => {
+      amount = 0;
+      cut = false;
+      camera = 'hero';
+      viewer.explode(0);
+      viewer.cutaway(false);
       viewer.view(camera);
-    }}, Object.entries(cameras).map(([id, name]) => h('option', {value: id, selected: camera === id}, t(name))));
-    const toggle = button(t('Cutaway'), (e) => {
-      cut = !cut;
-      viewer.cutaway(cut);
-      e.currentTarget.setAttribute('aria-pressed', String(cut));
-    }, 'g-cut', {'aria-pressed': String(cut)});
-    const slider = h('input', {type: 'range', min: 0, max: 100, value: amount, oninput: (e) => {
-      amount = Number(e.target.value);
-      viewer.explode(amount / 100);
-    }});
-    fill(tools, view, toggle, h('label.g-explode', [t('Explode'), slider]),
-      button('↺', () => {
-        cut = false;
-        amount = 0;
-        camera = 'hero';
-        if (page.isolated) {
-          page.isolated = false;
-          viewer.select(item, page.lifted);
-          panel.querySelector('[data-isolate]').setAttribute('aria-pressed', 'false');
-        }
-        if (layers.size) {
-          layers.clear();
-          viewer.layers(layers);
-          panel.querySelectorAll('.g-layers .seg').forEach((el) => el.set('show'));
-        }
-        viewer.explode(0);
-        viewer.cutaway(false);
-        viewer.view(camera);
-        controls();
-        tools.querySelector('.g-reset').focus({preventScroll: true});
-      }, 'g-reset', {'aria-label': t('Reset view'), title: t('Reset view')}));
+      slider.set(0);
+      xray.setAttribute('aria-pressed', 'false');
+      markCamera();
+    }}, t('Reset'));
+    const slider = range({label: t('Take it apart'), name: 'explode', min: 0, max: 100, value: amount, format: pct,
+      onInput: (v) => { amount = v; viewer.explode(v / 100); }});
+    const xray = toggle({label: t('See through it'), className: 'tool-xray', on: cut,
+      onChange: (on) => { cut = on; viewer.cutaway(on); }});
+    return h('div.ex-tools', [slider, h('div.ex-tool-row', [xray, reset])]);
   }
   function carryOn(saved) {
     const job = saved && pack.jobs.find((j) => j.id === saved.id);
@@ -271,7 +289,7 @@ export async function mountGarage(app) {
       panel.querySelectorAll('.g-layers .seg').forEach((el, i) => el.set(layers.get(groups[i]) ?? 'show'));
       camera = key === 'motor' ? 'motor' : 'hero';
       viewer.view(camera);
-      classic.mark(camera);
+      markCamera();
     }
     const preset = seg({label: t('How much of the bike to show'), value: current, className: 'seg-wide', onChange: show, options: [
       {value: 'all', label: t('Whole bike')}, {value: 'bare', label: t('No body')},
@@ -333,19 +351,36 @@ export async function mountGarage(app) {
       : t('Pick a part to see related jobs and tutorials.')), layerControls(), results];
   }
   function paint(navigate = true) {
-    controls();
-    if (!bike) fill(nav, Object.entries(tabs).map(([id, name]) => button(t(name), () => go(id), '',
-      {'aria-current': tab === id ? 'page' : null, dataset: {tab: id}})));
+    isolate = null;
+    const mode = Object.keys(sections).find((key) => sections[key].includes(tab));
+    frame.paint();
+    frame.langs.set(store.get().lang);
+    document.title = [pack.name, pack.series].join(' · ') + ' — ' + APP_NAME;
+    stage.setAttribute('aria-label', t(STAGE_LABEL));
+    fill(carBtn, h('b', pack.name), h('span', pack.series + ' · ' + pack.years));
+    for (const [key, b] of Object.entries(modeBtn)) b.setAttribute('aria-current', key === mode ? 'page' : 'false');
+    const title = bike && mode === 'explore' ? t('The bike') : t(TITLES[mode]);
+    dockTitle.textContent = title;
+    sheet.say();
     panel.setAttribute('aria-label', t(tabs[tab]));
-    fill(panel, lookup && item && tab !== 'jobs' && carryOn(lookup), list());
+    const links = sections[mode];
+    const nav = !step && links.length > 1 && h('div.seg.seg-wide.g-sections', {role: 'group', 'aria-label': title},
+      links.map((id, i) => button(t(tabs[id]), () => go(id), '',
+        {'aria-pressed': String(tab === id), dataset: i ? {tab: id} : {}})));
+    cameras();
+    const body = list();
+    if (bike && tab === 'parts' && !item) body.splice(1, 0, nav);
+    fill(panel, !bike && controls(), !(bike && tab === 'parts' && !item) && nav,
+      lookup && item && tab !== 'jobs' && carryOn(lookup), body);
+    classic?.paint(mode, item, navigate, isolate);
+    layout();
     panel.scrollTop = 0;
-    classic?.paint(tab, item, step, tabs, camera, navigate, isolate);
   }
   // Changing settings is not navigation. Keep the rig, history and active page intact.
   function repaint(_, changed) {
     if (changed.has('lang')) closeFilm();
     if (!changed.has('lang') && !['specs', 'parts', 'jobs'].includes(tab)) return;
-    const top = (panel.querySelector('.ws-scroll') ?? panel).scrollTop;
+    const top = panel.scrollTop;
     const filter = panel.querySelector('.g-filters [aria-pressed=true], .g-diag-filters [aria-pressed=true]')?.dataset.v;
     const search = panel.querySelector('.g-search');
     const expanded = [...panel.querySelectorAll('details.g-box')].map((el) => el.open);
@@ -357,14 +392,13 @@ export async function mountGarage(app) {
       input.dispatchEvent(new Event('input'));
     }
     panel.querySelectorAll('details.g-box').forEach((el, i) => { el.open = !!expanded[i]; });
-    (panel.querySelector('.ws-scroll') ?? panel).scrollTop = top;
+    panel.scrollTop = top;
   }
   function go(next, id = null, push = true, stepNumber = 0, initial = {}) {
     if (next !== 'jobs' || tab !== 'jobs' || item !== id) closeFilm();
     if (tab === 'run') viewer?.run(0);
     if (handsFree.on && (!stepNumber || next !== 'jobs' || item !== id)) handsFree.toggle(false);
-    sheet.hidden = false;
-    frame.classList.remove('g-big');
+    dock.hidden = false;
     if (bike && step && next !== 'jobs') lookup = {id: item, step};
     if (next === 'jobs' || !id) lookup = null;
     page = initial;
@@ -396,6 +430,7 @@ export async function mountGarage(app) {
     page.lifted = !!current?.lift;
     viewer?.select(current?.part ?? job?.part ?? part, page.lifted);
     paint();
+    if (!wide.matches) sheet.to(entryHeight());
     if (push) panel.focus({preventScroll: true});
   }
   function restore() {
@@ -412,23 +447,26 @@ export async function mountGarage(app) {
     }
     catch (error) { console.error(error); }
   }
-  if (bike) classic = classicFrame({app, root, studio, picture, panel, bar, nav, tools, viewer, go, choose, search,
-    settings: () => settings(app), setCamera(name) {
-      if (page.isolated && name !== 'focus') isolate.click();
-      camera = name;
-      viewer.view(name);
-    }});
-  frame.classList.toggle('g-flat', !viewer);
-  picture.hidden = !viewer;
+  if (bike) classic = classicTools({app, root, stage, panel, viewer, go, openViews, fly, viewBar, layout});
+  root.classList.toggle('g-flat', !viewer);
+  viewBar.hidden = !viewer;
   stage.hidden = !viewer;
   theme();
   deviceDark.addEventListener('change', theme);
   store.subscribe(theme, ['theme', 'garage']);
+  store.subscribe(() => layout(), ['garage']);
   store.subscribe(repaint, ['lang', 'units']);
-  window.addEventListener('pagehide', () => { closeFilm(); if (handsFree.on) handsFree.toggle(false); });
+  window.addEventListener('pagehide', () => { if (handsFree.on) handsFree.toggle(false); });
   store.subscribe((s) => { if (s.notice) toast(s.notice); }, ['notice']);
   window.addEventListener('hashchange', restore);
-  connectFeedback(app);
+  feedback(app, {top, before: menuBtn, dock: dockBody});
+  const observer = new ResizeObserver(layout);
+  observer.observe(root);
+  observer.observe(top, {box: 'border-box'});
+  observer.observe(viewBar);
+  panel.addEventListener('focusin', (e) => {
+    if (!wide.matches && e.target.matches('input[type=search], textarea')) sheet.to('full');
+  });
   restore();
   firstNotice(app);
 }

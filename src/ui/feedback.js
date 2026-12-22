@@ -206,17 +206,10 @@ function openForm(app, here) {
 
 // ---- the button and the link --------------------------------------------------------------------------------------------
 
-export function feedbackButton(app) {
-  const button = h('button.toggle.fb-btn', {type: 'button', onclick: () => app.ui.feedback()});
-  button.innerHTML = BUBBLE;
-  button.title = t('Send feedback');
-  button.setAttribute('aria-label', button.title);
-  return button;
-}
-
 export function mount(app, {top, before, dock}) {
   const {store} = app;
-  const button = feedbackButton(app);
+  const button = h('button.toggle.fb-btn', {type: 'button', onclick: () => app.ui.feedback()});
+  button.innerHTML = BUBBLE;
   top.insertBefore(button, before);
 
   const link = h('button.link.fb-here', {type: 'button', onclick: () => app.ui.feedback(hereNow(store.get()))});
@@ -228,6 +221,7 @@ export function mount(app, {top, before, dock}) {
 
   /** The end of the step or part on screen, or null. */
   const home = () => {
+    if (app.pack) return null;
     const s = store.get();
     if (!hereNow(s)) return null;
     if (s.mode === 'jobs') {

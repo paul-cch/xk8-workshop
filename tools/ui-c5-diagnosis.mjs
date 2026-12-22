@@ -67,7 +67,7 @@ try {
       assert.equal(await p.locator('.ws-cause').count(), s.answers.length);
       assert.equal(await p.locator('.g-scroll').evaluate((el) => el.scrollWidth <= el.clientWidth), true, s.id);
     }
-    await p.click('.g-open-search');
+    await p.click('.search-btn');
     await p.fill('.g-find input', '33');
     await p.keyboard.press('Enter');
     assert.equal(await card.getAttribute('data-code'), 'P0201');

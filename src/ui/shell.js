@@ -2,7 +2,6 @@
 // camera views, the first screen, idle orbit with handback, garage mode, global keys, and app.ui, which every panel uses
 // to move between records. Panels own what is inside the dock. What the dock covers is reported to the stage.
 import * as THREE from 'three';
-import {TITLES, MODE_ICON, RAIL, SNAPS, createSheet, screenLock, placeHots} from './frame.js';
 import {data, partName} from '../data.js';
 import {APP_NAME} from '../brand.js';
 import {N, STAGE_LABEL, t} from '../i18n.js';
@@ -13,13 +12,14 @@ import * as jobs from './jobs.js';
 import * as diagnose from './diagnose.js';
 import * as plan from './plan.js';
 import * as feedback from './feedback.js';
-import {icon, nav} from './jobs.js';
-import {firstNotice, openPrivacy} from './pages.js';
+import {createFrame, cameraMenu, createSheet, SNAPS, TITLES, screenLock, placeHots} from './frame.js';
+import {nav} from './jobs.js';
+import {firstNotice} from './pages.js';
 import {openPicker} from './picker.js';
 import {openSearch, recordBody} from './search.js';
 import {explain} from './terms.js';
 import {showBasics} from './tutorials.js';
-import {GEAR, badge, carName, carTag, carYear, dialog, fill, h, lessons, proneTo, seg, toast} from './widgets.js';
+import {badge, carName, carTag, carYear, dialog, fill, h, lessons, proneTo, toast} from './widgets.js';
 
 const PANELS = {explore, run, jobs, diagnose, plan};
 const KEEP = new Set(['explore', 'run']); // these hold their own state across visits; the others mount on each visit
@@ -60,8 +60,6 @@ export function mount(el, app) {
   const {store, stage, rig, registry} = app;
   const root = document.documentElement;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const wide = matchMedia(RAIL);
-  const shortTouch = matchMedia('(pointer: coarse) and (orientation: landscape) and (max-height: 520px) and (max-width: 999px)');
   // Automated screenshots must hold still: every other builder's shots read a settled frame.
   const automated = navigator.webdriver && !location.search.includes('orbit');
 
@@ -200,53 +198,13 @@ export function mount(el, app) {
   lessons.open = ui.lesson;
 
   // ---- frame ----------------------------------------------------------------------------------
-  const modes = h('nav.modes');
-  const modeBtn = {};
-  for (const m of MODES) {
-    modeBtn[m] = h('button.mode', {type: 'button', dataset: {mode: m}, onclick: () => {
-      const now = store.get();
-      if (now.mode === m && m === 'jobs' && now.job) store.set({job: null});
-      else if (m === 'jobs' && ui.lookupFrom) backToJob();
-      else store.set({mode: m});
-    }});
-    modes.append(modeBtn[m]);
-  }
-  const brandName = h('span.brand-name');
-  const brand = h('button.brand', {type: 'button', onclick: () => { store.set({mode: 'explore', selected: null, view: 'hero'}); }}, brandName);
-  const searchWords = h('span');
-  const searchBtn = h('button.search-btn', {type: 'button', onclick: () => ui.openSearch()}, [icon('search'), searchWords, h('kbd', /Mac|iP/.test(navigator.platform) ? 'Cmd K' : 'Ctrl K')]);
-  const carBtn = h('button.car-btn', {type: 'button', onclick: () => ui.openCar()});
-  // Each language names itself, so a reader who cannot read the page can still find their own. A phone has no room for it
-  // in the top bar: there it is the first thing in Settings, behind the gear, which needs no words.
-  const langs = seg({options: [{value: 'en', label: 'EN', aria: 'English'}, {value: 'fr', label: 'FR', aria: 'Français'}], value: store.get().lang, onChange: async (v) => { await app.setLang(v); langs.set(store.get().lang); }, className: 'seg-lang'});
-  const spacer = h('div.top-space');
-  // Units and large text are set once and left: one quiet button holds them, on every screen.
-  const menuBtn = h('button.toggle.top-menu', {type: 'button', onclick: () => {
-    const phone = document.documentElement.classList.contains('touch-nav');
-    const langPick = seg({label: t('Language'), options: [{value: 'en', label: 'English'}, {value: 'fr', label: 'Français'}], value: store.get().lang, onChange: async (v) => { d.close(); await app.setLang(v); }, className: 'seg-wide'});
-    langPick.classList.add('menu-lang');
-    const d = dialog({title: t('Settings'), body: [
-      phone && h('h3.lab', t('Language')),
-      phone && langPick,
-      h('h3.lab', t('Appearance')),
-      seg({label: t('Appearance'), options: [{value: 'auto', label: t('Auto|appearance')}, {value: 'light', label: t('Light|appearance')}, {value: 'dark', label: t('Dark|appearance')}], value: store.get().theme, onChange: (v) => store.set({theme: v}), className: 'seg-wide'}),
-      h('h3.lab', t('Tightening units')),
-      seg({label: t('Tightening units'), options: [{value: 'nm', label: 'Nm'}, {value: 'lbft', label: 'lb ft'}], value: store.get().units, onChange: (v) => store.set({units: v}), className: 'seg-wide'}),
-      h('h3.lab', t('Large text')),
-      h('button.btn.menu-garage', {type: 'button', onclick: () => { store.set({garage: !store.get().garage}); d.close(); }}, store.get().garage ? t('Turn large text off') : t('Turn large text on')),
-      h('button.btn.menu-feedback', {type: 'button', onclick: () => { d.close(); ui.feedback(); }}, t('Send feedback')),
-      h('button.link.menu-privacy', {type: 'button', onclick: () => { d.close(); openPrivacy(app); }}, t('Privacy')),
-    ]});
-  }});
-  const heading = h('h1.vh');
-  menuBtn.innerHTML = GEAR;
-  const top = h('header.top', [heading, brand, spacer, searchBtn, carBtn, langs, menuBtn]);
-
-  const dockTitle = h('span.dock-title');
-  const grip = h('button.dock-grip', {type: 'button'}, [h('i.grip-bar'), dockTitle]);
-  const dockBody = h('div.dock-body', {role: 'main'});
-  const dock = h('aside.dock', [grip, dockBody]);
-
+  const frame = createFrame(app, (m) => {
+    const now = store.get();
+    if (now.mode === m && m === 'jobs' && now.job) store.set({job: null});
+    else if (m === 'jobs' && ui.lookupFrom) backToJob();
+    else store.set({mode: m});
+  }, () => { store.set({mode: 'explore', selected: null, view: 'hero'}); });
+  const {wide, tablet, shortTouch, modes, modeBtn, top, menuBtn, carBtn, langs, dock, dockBody, grip, dockTitle} = frame;
   const viewBar = h('div.views', {role: 'group'});
   const viewBtn = {};
   for (const [name] of VIEWS) {
@@ -257,15 +215,7 @@ export function mount(el, app) {
     if (orbiting) { userOff = true; setOrbit(false); } else { userOff = false; asleep = false; setOrbit(true); }
   }});
   viewBar.append(orbitBtn);
-  // A phone has no room for ten camera buttons beside the car: one button opens them. system.css shows it on a sheet layout only.
-  const viewsBtn = h('button.view.views-open', {type: 'button', 'aria-expanded': 'false', onclick: () => openViews(!viewBar.classList.contains('open'))});
-  const openViews = (on) => {
-    viewBar.classList.toggle('open', on);
-    viewsBtn.setAttribute('aria-expanded', String(on));
-    viewsBtn.replaceChildren(on ? icon('x') : t('Views'));
-    viewsBtn.setAttribute('aria-label', on ? t('Close the camera views') : t('Camera views'));
-  };
-  viewBar.prepend(viewsBtn);
+  const openViews = cameraMenu(viewBar);
 
   const skip = h('button.skip', {type: 'button', onclick: () => { store.set({mode: 'explore', selected: null}); requestAnimationFrame(() => { const list = document.getElementById('part-list'); const fold = list?.closest('details'); if (fold) fold.open = true; list?.querySelector('button')?.focus(); }); }});
   const live = h('div.vh', {'aria-live': 'polite'});
@@ -294,21 +244,8 @@ export function mount(el, app) {
   }
   /** Every fixed word in the frame. Runs once at the start and again on a change of language. */
   function paintWords() {
-    modes.setAttribute('aria-label', t('Modes'));
-    for (const m of MODES) {
-      modeBtn[m].replaceChildren(icon(MODE_ICON[m]), h('span.mode-label', t(TITLES[m])));
-      panelEl[m].setAttribute('aria-label', t(TITLES[m]));
-    }
-    searchBtn.setAttribute('aria-label', t('Search everything'));
-    heading.textContent = brandName.textContent = APP_NAME;
-    brand.title = t('Back to the whole car');
-    searchWords.textContent = t('Search everything');
-    searchWords.dataset.short = t('Find'); // the narrow top bar shows this one
-    carBtn.setAttribute('aria-label', t('Your car. Change it'));
-    langs.setAttribute('aria-label', t('Language'));
-    menuBtn.setAttribute('aria-label', t('Settings'));
-    menuBtn.title = t('Settings');
-    dock.setAttribute('aria-label', t('Panel'));
+    frame.paint();
+    for (const m of MODES) panelEl[m].setAttribute('aria-label', t(TITLES[m]));
     viewBar.setAttribute('aria-label', t('Camera views'));
     for (const [name, label] of VIEWS) viewBtn[name].textContent = t(label);
     openViews(viewBar.classList.contains('open'));
@@ -347,8 +284,11 @@ export function mount(el, app) {
     document.documentElement.style.setProperty('--banner-h', `${banner.hidden ? 0 : banner.offsetHeight}px`);
     if (isRail) {
       if (app.noGL) dock.style.setProperty('--banner-bottom', `${banner.offsetTop + banner.offsetHeight}px`);
+      const stacked = root.classList.contains('layout-stacked');
       const low = introOn && introEl && window.innerHeight < SHORT_H ? introEl.offsetHeight + 8 : 0; // no room beside the car: the heading goes above it
-      stage.setInsets({top: above + overlay() + low, right: dock.offsetWidth, bottom: 0, left: 0});
+      const under = stacked ? dock.offsetHeight : 0;
+      const controls = tablet.matches && viewBar.offsetHeight ? innerHeight - viewBar.getBoundingClientRect().top - under + 6 : 0;
+      stage.setInsets({top: above + overlay() + low, right: stacked ? 0 : dock.offsetWidth, bottom: under + controls, left: 0});
       return;
     }
     // On a phone the heading sits above the car, not on it, and the camera buttons sit below it.
@@ -383,24 +323,9 @@ export function mount(el, app) {
   function layout() {
     const next = wide.matches;
     const changed = next !== rail;
-    if (changed) {
-      rail = next;
-      dock.classList.toggle('is-sheet', !rail);
-      root.classList.toggle('layout-rail', rail);
-      root.classList.toggle('layout-sheet', !rail);
-      rig.views.hero.fill = rail ? HERO_FILL.rail : HERO_FILL.sheet;
-      if (rail) { dock.style.height = ''; dock.style.transform = ''; dockBody.style.height = ''; }
-      grip.tabIndex = rail ? -1 : 0;
-    }
-    const tabs = !rail || shortTouch.matches;
-    root.classList.toggle('touch-nav', tabs);
-    if (tabs && modes.parentElement !== el) {
-      el.insertBefore(modes, dock.nextSibling);
-      langs.after(searchBtn);
-    } else if (!tabs && modes.parentElement !== top) {
-      top.insertBefore(modes, spacer);
-      top.insertBefore(searchBtn, carBtn);
-    }
+    rail = next;
+    frame.place(rail, !app.noGL);
+    if (changed) rig.views.hero.fill = rail ? HERO_FILL.rail : HERO_FILL.sheet;
     paintStep(store.get());
     if (!rail) { sheetFor(); if (film && changed) sheet.to('full'); }
     report();
@@ -411,7 +336,16 @@ export function mount(el, app) {
     if (stepOn) { paintStrip(); setTimeout(() => ui.reframe?.(), SHEET_MS); }
   }});
   paintWords();
-  new ResizeObserver(() => layout()).observe(el);
+  const frameSize = new ResizeObserver(() => {
+    layout();
+    // A job has a close-up instead of a named camera view. Refit it to the
+    // newly available space after rotation or a window resize.
+    if (store.get().mode === 'jobs' && store.get().job?.step != null) ui.reframe?.();
+  });
+  frameSize.observe(el);
+  const controlsSize = new ResizeObserver(() => { if (rail && tablet.matches) report(); });
+  controlsSize.observe(top, {box: 'border-box'});
+  controlsSize.observe(viewBar);
   wide.addEventListener('change', layout);
   shortTouch.addEventListener('change', layout);
   layout();
@@ -629,7 +563,11 @@ export function mount(el, app) {
     if (ch.has('view') || ch.has('job') || ch.has('mode')) paintViews(s);
     if (ch.has('mode') || (ch.has('selected') && s.selected)) openViews(false); // a new place, or a part to read about: the views fold away
     if (ch.has('view') && s.view && s.view !== 'hero') dismiss();
-    if (ch.has('garage')) applyGarage(s.garage, true);
+    if (ch.has('garage')) {
+      applyGarage(s.garage, true);
+      // The label widths cached on the first frame belong to the old font.
+      if (introOn) { buildHots(); placeHots(); }
+    }
     if (ch.has('theme') || ch.has('garage')) applyTheme();
     if (ch.has('selected') || ch.has('mode')) {
       if (s.selected) {

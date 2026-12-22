@@ -505,7 +505,6 @@ export function createViewer(canvas, spec, onPick, onOrbitStop) {
 
   return {
     select, run, angle, chassis, enableSound, orbit,
-    setInsets: stage.setInsets,
     trackParts(spots, place) {
       for (const spot of spots) spot.at = registry.partBox(spot.id).getCenter(new THREE.Vector3());
       return stage.onFrame(() => place(stage, spots));
@@ -524,6 +523,9 @@ export function createViewer(canvas, spec, onPick, onOrbitStop) {
     },
     cutaway(on) { stopOrbit(); if (cut !== on) { cut = on; paint(); } },
     setDark: stage.setDark,
+    setInsets(insets) {
+      if (Object.keys(insets).some((key) => stage.insets[key] !== insets[key])) stage.setInsets(insets);
+    },
     resize: stage.resize,
   };
 }

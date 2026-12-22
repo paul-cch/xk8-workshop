@@ -1,9 +1,9 @@
 # XK8 Workshop architecture
 
-A phone app in the teardown method: real numbers from one source, one input drives the
+A mobile app in the teardown method: real numbers from one source, one input drives the
 machine, geometry from code, nothing keyframed by hand. Vanilla ES modules, three.js
 0.186.1, esbuild. No framework. `node tools/build.mjs` writes `dist/`, and Capacitor wraps
-it as the Android and iPhone apps. Everything it needs is inside the app.
+it for Android, iPhone and iPad. Everything it needs is inside the app.
 
 ## Coordinates
 
@@ -48,6 +48,8 @@ src/stage/camera.js       orbit rig, named views, fly-to-part
 src/stage/pick.js         tap and hover picking, highlight, leader labels
 src/stage/pose.js         pure function from state to every part's transform and visibility
 src/stage/tunnel.js       thins what sits between the camera and the part in work
+src/ui/frame.js           shared toolbar, five modes, settings, camera menu and sliding panel
+src/garage/workshop.js    MINI and Porsche content, camera framing and routes in the shared interface
 src/ui/*.js               shell and panels, one file per mode, plus search, picker, terms, tutorials, feedback, sound
 src/ui/*.css              styles
 ```
@@ -124,15 +126,15 @@ away, workshop words in running text that explain themselves on a tap, a loud wa
 
 ## The apps
 
-Capacitor wraps the files in `dist/` for Android and iPhone. The build writes `index.html`, `workshop.js`,
+Capacitor wraps the files in `dist/` for Android, iPhone and iPad. The build writes `index.html`, `workshop.js`,
 `licenses.txt`, two French dictionaries and four catalogues. The loader carries only the names, series and years
 for the vehicle picker. Once the app resolves the link or saved vehicle, it opens `workshop.json` for the Jaguar,
 `r50.json` for the MINI, `996.json` for the Porsche or `c5.json` for the Royal Enfield. All nine files ship in each app.
 
-The Classic 500 uses the Jaguar's five modes with the garage catalogue and URLs. `src/ui/frame.js` shares
-the drag and keyboard handling, sheet measurements, layout breakpoint and screen lock between both
-workshops. `src/garage/classic.js` groups the eight garage routes into the five modes and reports the
-visible viewport to the camera. The Jaguar and Classic share the guided job footer and video player.
+All four vehicles share the five modes, settings and responsive layout in `src/ui/frame.js`.
+`src/garage/workshop.js` maps the eight garage routes to those modes and reports the visible viewport
+to the camera. `src/garage/classic.js` adds motorcycle views, part isolation and wear markers.
+The Jaguar and Classic share the guided job footer, screen lock and video player.
 `src/garage/c5-run.js` maps throttle and gear changes to the single-cylinder simulation.
 
 `tools/garage-data.mjs` combines the C5

@@ -19,8 +19,8 @@ const ICON = {
   right: '<path d="m9.5 5 7 7-7 7"/>',
   share: '<path d="M12 15V3m-4 4 4-4 4 4M6 11H4v10h16V11h-2"/>',
   cart: '<path d="M3 4.5h2.5L8 16h10l2-8.5H6.5"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="16.5" cy="19.5" r="1.2"/>',
-  motorcycle: '<circle cx="5" cy="16" r="3.5"/><circle cx="19" cy="16" r="3.5"/><path d="M5 16l4-6h7l-4 6H5m14 0-4-10h-3M5 9h3l4 7"/>',
   car: '<path d="M3 16.5v-3.5l2.4-1.2L7.6 7.5h8.8l2.2 4.3L21 13v3.5"/><path d="M3 16.5h2M9 16.5h6M19 16.5h2"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/>',
+  motorcycle: '<circle cx="5" cy="16" r="3.5"/><circle cx="19" cy="16" r="3.5"/><path d="M5 16l4-6h7l-4 6H5m14 0-4-10h-3M5 9h3l4 7"/>',
   x: '<path d="m6 6 12 12M18 6 6 18"/>',
   copy: '<path d="M9 9h11v11H9z"/><path d="M15 9V4H4v11h5"/>',
   play: '<path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/>',
@@ -30,12 +30,6 @@ const ICON = {
   search: '<circle cx="10" cy="10" r="6.5"/><path d="m15 15 5.5 5.5"/>',
   out: '<path d="M10 5H5v14h14v-5"/><path d="M14 4.5h5.5V10M19.5 4.5 11 13"/>',
 };
-export function stepFooter({tick, first, last, back, next}) {
-  return h('div.ws-foot', {dataset: {peek: ''}}, h('div.ws-nextprev', tick,
-    h('button.ws-big', {type: 'button', 'data-fk': 'prev', 'aria-label': first ? t('Back to the job overview') : t('Previous step'), onclick: back}, [icon('left'), t('Back')]),
-    h('button.ws-big.ws-big--go', {type: 'button', 'data-fk': 'next', 'aria-label': last ? t('Check it worked') : t('Next step'), onclick: next}, [last ? t('Finish') : t('Next'), icon('right')])));
-}
-
 export function icon(name) {
   const s = document.createElement('span');
   s.className = 'ws-i';
@@ -564,6 +558,17 @@ function standIn(missing) {
   return shown.length ? t('Not in the 3D car: {parts}. It lights {shown} instead.', {parts, shown: shown.join(', ')}) : t('Not in the 3D car: {parts}.', {parts});
 }
 
+export function stepHeader(title, i, total, back) {
+  return h('div.ws-stephead', h('button.ws-back', {type: 'button', onclick: back}, icon('left'), h('span', title)), h('p.ws-stepcount', {'aria-live': 'polite'}, t('Step {n} of {total}', {n: i + 1, total})));
+}
+
+export function stepFooter({i, last, done, disabled = false, toggle, previous, next, finishLabel = t('Check it worked')}) {
+  return h('div.ws-foot', {dataset: {peek: ''}}, h('div.ws-nextprev',
+    h('button.ws-tick', {type: 'button', role: 'checkbox', 'aria-checked': String(done), 'aria-label': t('Step done'), 'data-fk': 'tick', disabled, onclick: toggle}, [h('span.ws-box', done ? icon('check') : null), h('span', t('Done'))]),
+    h('button.ws-big', {type: 'button', 'data-fk': 'prev', 'aria-label': i === 0 ? t('Back to the job overview') : t('Previous step'), onclick: previous}, [icon('left'), t('Back')]),
+    h('button.ws-big.ws-big--go', {type: 'button', 'data-fk': 'next', 'aria-label': last ? finishLabel : t('Next step'), onclick: next}, [last ? t('Finish') : t('Next'), icon('right')])));
+}
+
 function renderStep(app, job, s, i, root) {
   const v = s.variant;
   const steps = jobSteps(job, v);
@@ -582,7 +587,7 @@ function renderStep(app, job, s, i, root) {
   const tip = st.tip && gloss(T(st.tip), seen);
   const warning = stepWarn(st, v) && stepWarning(T(stepWarn(st, v)), seen);
   const body = [
-    h('div.ws-stephead', h('button.ws-back', {type: 'button', onclick: () => go(app, job, null)}, icon('left'), h('span', job.title)), h('p.ws-stepcount', {'aria-live': 'polite'}, t('Step {n} of {total}', {n: i + 1, total: steps.length}))),
+    stepHeader(job.title, i, steps.length, () => go(app, job, null)),
     pinned && h('div.ws-pin', blocks),
     h('h2.ws-steptitle', st.title),
     vinTag(st, v),
@@ -604,10 +609,8 @@ function renderStep(app, job, s, i, root) {
     h('div.ws-actions', h('button.ws-btn.ws-btn--quiet.ws-handsfree', {type: 'button', 'aria-pressed': String(handsFree.on), 'data-fk': 'handsfree', onclick: () => handsFree.toggle()}, icon('mic'), t('Hands-free')), h('button.ws-btn.ws-btn--quiet', {type: 'button', onclick: () => app.ui.openSearch()}, t('Look something up')), cardButton('button.ws-btn.ws-btn--quiet')),
   ];
   const last = i === steps.length - 1;
-  const foot = stepFooter({
-    tick: h('button.ws-tick', {type: 'button', role: 'checkbox', 'aria-checked': String(done), 'aria-label': t('Step done'), 'data-fk': 'tick', onclick: () => stepDoneToggle(app, job, st)}, [h('span.ws-box', done ? icon('check') : null), h('span', t('Done'))]),
-    first: i === 0, last, back: () => go(app, job, i === 0 ? null : i - 1), next: () => go(app, job, i + 1),
-  });
+  const foot = stepFooter({i, last, done, toggle: () => stepDoneToggle(app, job, st),
+    previous: () => go(app, job, i === 0 ? null : i - 1), next: () => go(app, job, i + 1)});
   setPrintable(() => jobCard(job, s));
   paintView(root, `step-${job.id}-${i}`, body, foot);
   // Hands-free: the same buttons, by voice, and the step read out once when it opens.

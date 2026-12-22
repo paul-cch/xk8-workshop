@@ -1,11 +1,18 @@
+// Shared workshop navigation, settings and touch gestures. Vehicle modules supply the content.
+import {APP_NAME} from '../brand.js';
 import {N, t} from '../i18n.js';
+import {MODES} from '../state.js';
+import {icon} from './jobs.js';
+import {openPrivacy} from './pages.js';
+import {GEAR, dialog, h, seg} from './widgets.js';
 
 export const TITLES = {explore: N('The car'), run: N('Run it'), jobs: N('Fix it'), diagnose: N('What\'s wrong'), plan: N('Upkeep')};
-export const MODE_ICON = {explore: 'car', run: 'play', jobs: 'wrench', diagnose: 'pulse', plan: 'clipboard'};
-export const RAIL = '(min-width: 1000px), (orientation: landscape) and (min-width: 640px)';
-export const SNAPS = ['peek', 'half', 'full'];
+const MODE_ICON = {explore: 'car', run: 'play', jobs: 'wrench', diagnose: 'pulse', plan: 'clipboard'};
 const SNAP_WORD = {peek: N('peek'), half: N('half'), full: N('full')};
-
+// A persistent workspace can put the inspector beside the model or below it.
+// Keep the short landscape layout for phones and the sheet for narrow windows.
+const RAIL = '(min-width: 700px), (orientation: landscape) and (min-width: 640px) and (max-height: 540px)';
+export const SNAPS = ['peek', 'half', 'full'];
 // ---- the bottom sheet ----------------------------------------------------------------------------
 
 export function createSheet(dock, grip, body, {onSnap}) {
@@ -126,6 +133,108 @@ export function createSheet(dock, grip, body, {onSnap}) {
   });
   body.addEventListener('touchcancel', () => { if (pull?.on) cancel(); pull = null; });
   return sheet;
+}
+
+export function createFrame(app, onMode, onHome) {
+  const {store, ui} = app;
+  const bike = app.pack?.id === 'c5';
+  const wide = matchMedia(RAIL);
+  const tablet = matchMedia('(min-width: 700px) and (min-height: 541px)');
+  const shortTouch = matchMedia('(pointer: coarse) and (orientation: landscape) and (max-height: 520px) and (max-width: 999px)');
+  const modes = h('nav.modes');
+  const modeBtn = {};
+  for (const m of MODES) {
+    modeBtn[m] = h('button.mode', {type: 'button', dataset: {mode: m}, onclick: () => {
+      onMode(m);
+    }});
+    modes.append(modeBtn[m]);
+  }
+  const brandName = h('span.brand-name');
+  const brand = h('button.brand', {type: 'button', onclick: onHome}, brandName);
+  const searchWords = h('span');
+  const searchBtn = h('button.search-btn', {type: 'button', onclick: () => ui.openSearch()}, [icon('search'), searchWords, h('kbd', /Mac|iP/.test(navigator.platform) ? 'Cmd K' : 'Ctrl K')]);
+  const carBtn = h('button.car-btn', {type: 'button', onclick: () => ui.openCar()});
+  // Each language names itself, so a reader who cannot read the page can still find their own. A phone has no room for it
+  // in the top bar: there it is the first thing in Settings, behind the gear, which needs no words.
+  const langs = seg({options: [{value: 'en', label: 'EN', aria: 'English'}, {value: 'fr', label: 'FR', aria: 'Français'}], value: store.get().lang, onChange: async (v) => { await app.setLang(v); langs.set(store.get().lang); }, className: 'seg-lang'});
+  const spacer = h('div.top-space');
+  // Units and large text are set once and left: one quiet button holds them, on every screen.
+  const menuBtn = h('button.toggle.top-menu', {type: 'button', onclick: () => {
+    const phone = document.documentElement.classList.contains('touch-nav');
+    const langPick = seg({label: t('Language'), options: [{value: 'en', label: 'English'}, {value: 'fr', label: 'Français'}], value: store.get().lang, onChange: async (v) => { d.close(); await app.setLang(v); }, className: 'seg-wide'});
+    langPick.classList.add('menu-lang');
+    const d = dialog({title: t('Settings'), body: [
+      phone && h('h3.lab', t('Language')),
+      phone && langPick,
+      h('h3.lab', t('Appearance')),
+      seg({label: t('Appearance'), options: [{value: 'auto', label: t('Auto|appearance')}, {value: 'light', label: t('Light|appearance')}, {value: 'dark', label: t('Dark|appearance')}], value: store.get().theme, onChange: (v) => store.set({theme: v}), className: 'seg-wide'}),
+      h('h3.lab', t('Tightening units')),
+      seg({label: t('Tightening units'), options: [{value: 'nm', label: 'Nm'}, {value: 'lbft', label: 'lb ft'}], value: store.get().units, onChange: (v) => store.set({units: v}), className: 'seg-wide'}),
+      h('h3.lab', t('Large text')),
+      h('button.btn.menu-garage', {type: 'button', onclick: () => { store.set({garage: !store.get().garage}); d.close(); }}, store.get().garage ? t('Turn large text off') : t('Turn large text on')),
+      h('button.btn.menu-feedback', {type: 'button', onclick: () => { d.close(); ui.feedback(); }}, t('Send feedback')),
+      h('button.link.menu-privacy', {type: 'button', onclick: () => { d.close(); openPrivacy(app); }}, t('Privacy')),
+    ]});
+  }});
+  const heading = h('h1.vh');
+  menuBtn.innerHTML = GEAR;
+  const top = h('header.top', [heading, brand, spacer, searchBtn, carBtn, langs, menuBtn]);
+
+  const dockTitle = h('span.dock-title');
+  const grip = h('button.dock-grip', {type: 'button'}, [h('i.grip-bar'), dockTitle]);
+  const dockBody = h('div.dock-body', {role: 'main'});
+  const dock = h('aside.dock', [grip, dockBody]);
+
+  function paint() {
+    modes.setAttribute('aria-label', t('Modes'));
+    for (const m of MODES) {
+      const motorcycle = bike && m === 'explore';
+      modeBtn[m].replaceChildren(icon(motorcycle ? 'motorcycle' : MODE_ICON[m]), h('span.mode-label', motorcycle ? t('The bike') : t(TITLES[m])));
+    }
+    searchBtn.setAttribute('aria-label', t('Search everything'));
+    heading.textContent = brandName.textContent = APP_NAME;
+    brand.title = bike ? t('Whole bike') : t('Back to the whole car');
+    searchWords.textContent = t('Search everything');
+    searchWords.dataset.short = t('Find'); // the narrow top bar shows this one
+    carBtn.setAttribute('aria-label', bike ? t('Your vehicle') + ' · ' + app.pack.name : t('Your car. Change it'));
+    langs.setAttribute('aria-label', t('Language'));
+    menuBtn.setAttribute('aria-label', t('Settings'));
+    menuBtn.title = t('Settings');
+    dock.setAttribute('aria-label', t('Panel'));
+  }
+  function place(rail, hasModel) {
+    const root = document.documentElement, el = dock.parentElement;
+    root.classList.toggle('layout-stacked', tablet.matches && innerHeight >= innerWidth && hasModel);
+    dock.classList.toggle('is-sheet', !rail);
+    root.classList.toggle('layout-rail', rail);
+    root.classList.toggle('layout-sheet', !rail);
+    if (rail) { dock.style.height = ''; dock.style.transform = ''; dockBody.style.height = ''; }
+    grip.tabIndex = rail ? -1 : 0;
+    const tabs = !rail || shortTouch.matches;
+    root.classList.toggle('touch-nav', tabs);
+    if (tabs && modes.parentElement !== el) {
+      el.insertBefore(modes, dock.nextSibling);
+      langs.after(searchBtn);
+    } else if (!tabs && modes.parentElement !== top) {
+      top.insertBefore(modes, spacer);
+      top.insertBefore(searchBtn, carBtn);
+    }
+  }
+  return {wide, tablet, shortTouch, modes, modeBtn, top, menuBtn, carBtn, langs, dock, dockBody, grip, dockTitle, paint, place};
+}
+
+export function cameraMenu(viewBar) {
+  // A phone has no room for ten camera buttons beside the car: one button opens them. system.css shows it on a sheet layout only.
+  const viewsBtn = h('button.view.views-open', {type: 'button', 'aria-expanded': 'false', onclick: () => openViews(!viewBar.classList.contains('open'))});
+  const openViews = (on) => {
+    viewBar.classList.toggle('open', on);
+    viewsBtn.setAttribute('aria-expanded', String(on));
+    viewsBtn.replaceChildren(on ? icon('x') : t('Views'));
+    viewsBtn.setAttribute('aria-label', on ? t('Close the camera views') : t('Camera views'));
+  };
+  viewBar.prepend(viewsBtn);
+
+  return openViews;
 }
 
 export function screenLock(store) {
