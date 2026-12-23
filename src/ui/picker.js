@@ -155,7 +155,7 @@ export function openPicker(app) {
     h('div.pick-field', [h('span', t('Wheels')), wheels]),
   ]);
 
-  const d = dialog({title: t('Your car'), className: 'dlg-car', body: [chooser(app), h('div.pick-cols', [left, h('div.pick-right', [sheet])]), h('div.pick-foot', useCar)]});
+  const d = dialog({title: t('Your vehicle'), className: 'dlg-car', body: [chooser(app), h('div.pick-cols', [left, h('div.pick-right', [sheet])]), h('div.pick-foot', useCar)]});
   if (draft.serial) { result = decodeVin(draft.serial); renderVin(); }
   refresh();
 }

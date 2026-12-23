@@ -1,15 +1,15 @@
 {
  "ui": {
-  "strings": 1747,
-  "chars": 45263
+  "strings": 1779,
+  "chars": 46595
  },
  "jobs": {
   "strings": 1415,
   "chars": 126795
  },
  "parts": {
-  "strings": 2906,
-  "chars": 111126
+  "strings": 2905,
+  "chars": 111121
  },
  "dtc": {
   "strings": 1246,
@@ -32,7 +32,7 @@
   "chars": 6656
  },
  "total": {
-  "strings": 10818,
-  "chars": 590891
+  "strings": 10849,
+  "chars": 592218
  }
 }

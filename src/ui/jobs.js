@@ -20,6 +20,7 @@ const ICON = {
   share: '<path d="M12 15V3m-4 4 4-4 4 4M6 11H4v10h16V11h-2"/>',
   cart: '<path d="M3 4.5h2.5L8 16h10l2-8.5H6.5"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="16.5" cy="19.5" r="1.2"/>',
   car: '<path d="M3 16.5v-3.5l2.4-1.2L7.6 7.5h8.8l2.2 4.3L21 13v3.5"/><path d="M3 16.5h2M9 16.5h6M19 16.5h2"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/>',
+  motorcycle: '<circle cx="5" cy="16" r="3.5"/><circle cx="19" cy="16" r="3.5"/><path d="M5 16l4-6h7l-4 6H5m14 0-4-10h-3M5 9h3l4 7"/>',
   x: '<path d="m6 6 12 12M18 6 6 18"/>',
   copy: '<path d="M9 9h11v11H9z"/><path d="M15 9V4H4v11h5"/>',
   play: '<path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/>',

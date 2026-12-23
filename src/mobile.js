@@ -8,8 +8,10 @@ export async function connectAndroidBack() {
   const {App} = await import('@capacitor/app');
   await App.addListener('backButton', async ({canGoBack}) => {
     const dialog = [...document.querySelectorAll('dialog[open]')].at(-1);
+    const closeVideo = document.querySelector('.classic .tut-close');
     if (dialog?.getAttribute('closedby') === 'none') await App.minimizeApp();
     else if (dialog) dialog.close();
+    else if (closeVideo) closeVideo.click();
     // location.replace switches cars but Android can still see the previous document.
     // Only a page pushed inside this workshop has a safe predecessor.
     else if (canGoBack && history.state?.withinWorkshop) history.back();

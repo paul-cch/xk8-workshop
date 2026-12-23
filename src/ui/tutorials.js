@@ -18,13 +18,13 @@ const isVideo = (r) => r.kind === 'video';
 const embeds = (r) => r.embeddable !== false;
 const videoId = (r) => r.id.slice(3);
 const watchUrl = (r, at) => `https://www.youtube.com/watch?v=${videoId(r)}${at ? `&t=${at}s` : ''}`;
-const embedUrl = (r, at) => `https://www.youtube-nocookie.com/embed/${videoId(r)}?autoplay=1&playsinline=1&rel=0${at ? `&start=${at}` : ''}${isFrench() ? '&hl=fr&cc_lang_pref=fr' : ''}`;
+const embedUrl = (id, at) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0${at ? `&start=${at}` : ''}${isFrench() ? '&hl=fr&cc_lang_pref=fr' : ''}`;
 const thumbUrl = (r) => `https://i.ytimg.com/vi/${videoId(r)}/hqdefault.jpg`;
 const away = (href) => ({href, target: '_blank', rel: 'noopener noreferrer'});
 
 const fitWord = (r) => t(FIT[r.fit]);
 const clock = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-function length(sec) {
+export function filmLength(sec) {
   const n = Math.max(1, Math.round(sec / 60));
   return n < 60 ? t('{n} min', {n}) : t('{h} h {n} min', {h: Math.floor(n / 60), n: n % 60});
 }
@@ -59,13 +59,37 @@ const placeOf = (s) => [s.mode, s.job?.id, s.mode === 'explore' ? s.selected : n
 
 /** A new step, with this film open: on to that step's moment, if one is recorded. Otherwise the film stays where it is. */
 function follow(s) {
-  const {rec, job, frame} = player;
+  const {rec, job, seek} = player;
   const shown = s.job?.step == null ? null : jobSteps(job, s.variant)[s.job.step];
   const n = shown ? job.steps.indexOf(shown) : -1;
   const at = rec.steps?.find((x) => x.job === job.id && x.step === n)?.atSec;
-  if (at == null || at === player.at) return;
-  player.at = at;
-  frame.src = embedUrl(rec, at);
+  seek(at);
+}
+
+export function videoUrlAt(url, at) {
+  const link = new URL(url);
+  if (at) link.searchParams.set('t', at + 's');
+  else link.searchParams.delete('t');
+  return link.href;
+}
+
+// Both workshops create the privacy-enhanced player only in response to a tap.
+export function videoDock(url, title, onClose, at = 0) {
+  const id = new URL(url).searchParams.get('v');
+  const close = h('button.tut-close', {type: 'button', onclick: onClose}, [icon('x'), t('Close video')]);
+  const frame = h('iframe', {title, allow: ALLOW, allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin', src: embedUrl(id, at)});
+  const external = h('a.tut-out', away(videoUrlAt(url, at)), [icon('out'), t('Open on YouTube')]);
+  function seek(next) {
+    if (!Number.isInteger(next) || next < 0 || at === next) return;
+    at = next;
+    frame.src = embedUrl(id, at);
+    external.href = videoUrlAt(url, at);
+  }
+  const dock = h('div.tut-dock', {role: 'region', 'aria-label': t('Video player')}, [
+    h('div.tut-frame', frame),
+    h('div.tut-bar', [external, close]),
+  ]);
+  return {dock, frame, close, seek};
 }
 
 function play(app, r, at, from) {
@@ -73,17 +97,12 @@ function play(app, r, at, from) {
   stop();
   const keyboard = from.matches(':focus-visible');
   const root = from.closest('.ws') ?? from.closest('.panel');
-  const close = h('button.tut-close', {type: 'button', onclick: closePlayer}, [icon('x'), t('Close video')]);
-  const frame = h('iframe', {title: r.title, allow: ALLOW, allowfullscreen: true, referrerpolicy: 'strict-origin-when-cross-origin', src: embedUrl(r, at)});
-  const dock = h('div.tut-dock', {role: 'region', 'aria-label': t('Video player')}, [
-    h('div.tut-frame', frame),
-    h('div.tut-bar', [h('a.tut-out', away(watchUrl(r, at)), [icon('out'), t('Open on YouTube')]), close]),
-  ]);
+  const {dock, seek, close} = videoDock(watchUrl(r), r.title, closePlayer, at);
   // On a phone the film goes over the car, where it costs the text nothing, and the sheet sits under it. On a wide screen it heads the panel.
   const over = app.ui.filmOver?.(dock);
   if (!over) root.prepend(dock);
   const s = app.store.get(), place = placeOf(s);
-  player = {app, dock, from, root, keyboard, rec: r, job: data.jobs.byId.get(s.job?.id), frame, at, off: app.store.subscribe((n) => { if (placeOf(n) !== place) stop(); else if (player.job) follow(n); }, ['mode', 'job', 'selected', 'lang'])};
+  player = {app, dock, from, root, keyboard, rec: r, job: data.jobs.byId.get(s.job?.id), seek, off: app.store.subscribe((n) => { if (placeOf(n) !== place) stop(); else if (player.job) follow(n); }, ['mode', 'job', 'selected', 'lang'])};
   if (from.classList.contains('tut-thumb')) from.hidden = true; // the same picture and play button under a playing film is one more thing to tap
   if (keyboard) close.focus({preventScroll: true});
   if (!over) app.ui.reveal(s.job?.step != null ? dock : root);
@@ -126,7 +145,7 @@ function card(app, s, r) {
     thumb(app, r),
     h('div.tut-body', [
       h('h4.tut-title', {lang: r.lang}, r.title),
-      h('p.tut-meta', t('{source}, {length}', {source: r.source, length: length(r.seconds)})),
+      h('p.tut-meta', t('{source}, {length}', {source: r.source, length: filmLength(r.seconds)})),
       tags(r),
       caution(r, s),
       h('p.tut-why', convertTorqueText(r.why, s.units)),
@@ -155,6 +174,11 @@ export function watchSection(app, s, job) {
   return list.length ? h('section.tut-sec', [h('h3.tut-head', t('Watch it being done')), cards(app, s, list, JOB_SHOWN)]) : null;
 }
 
+export function stepVideoLabel(source, at, embedded = true) {
+  return [icon('play'), h('span.tut-go-text', [h('strong', t('Watch this step')),
+    h('span', embedded ? t('{source}, from {time}', {source, time: clock(at)}) : t('Opens on YouTube'))])];
+}
+
 /** "Watch this step", for a step with a real timestamp on this car, or null. */
 export function stepWatch(app, s, job, st) {
   const hit = stepTutorial(job, st, s.variant);
@@ -163,7 +187,7 @@ export function stepWatch(app, s, job, st) {
   // The caution belongs to the film, so it shows in full at the first step the film is on, and one tap away after that.
   const first = (r.steps ?? []).filter((x) => x.job === job.id).map((x) => job.steps[x.step]).find((x) => x && jobSteps(job, s.variant).includes(x)) === st;
   const warned = caution(r, s);
-  const face = [icon('play'), h('span.tut-go-text', [h('strong', t('Watch this step')), h('span', embeds(r) ? t('{source}, from {time}', {source: r.source, time: clock(atSec)}) : t('Opens on YouTube'))])];
+  const face = stepVideoLabel(r.source, atSec, embeds(r));
   return h('div.tut-step', [
     embeds(r) ? h('button.tut-go', {type: 'button', 'data-fk': 'watch-step', onclick: (e) => play(app, r, atSec, e.currentTarget)}, face) : h('a.tut-go', away(watchUrl(r, atSec)), face),
     // In a step only what differs from what you would assume is said: a film for another car, or in another language.

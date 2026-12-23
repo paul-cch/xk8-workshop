@@ -164,10 +164,10 @@ export function createEngineSound(ctx, spec, destination = ctx.destination) {
     }
     // Slow motion: the crank is crawling, so each firing is heard on its own, at the crank angle it happens.
     if (on && slow && sim.crank != null) {
-      const tick = Math.floor(sim.crank / 90);
+      const tick = Math.floor(sim.crank / (720 / table.length));
       if (tick !== lastTick) {
         lastTick = tick;
-        const cyl = table[((tick % 8) + 8) % 8];
+        const cyl = table[((tick % table.length) + table.length) % table.length];
         const src = ctx.createBufferSource();
         src.buffer = shots[cyl.bank];
         src.connect(bankOut[cyl.bank]);

@@ -126,16 +126,30 @@ away, workshop words in running text that explain themselves on a tap, a loud wa
 
 ## The apps
 
-Capacitor wraps the files in `dist/` for Android and iPhone. The build writes `index.html`, `workshop.js`,
-`licenses.txt`, two French dictionaries and three catalogues. The loader carries only the names, series and years
-for the car picker. Once the app resolves the link or saved car, it opens `workshop.json` for the Jaguar,
-`r50.json` for the MINI or `996.json` for the Porsche. All eight files ship in each app.
+Capacitor wraps the files in `dist/` for Android, iPhone and iPad. The build writes `index.html`, `workshop.js`,
+`licenses.txt`, two French dictionaries and four catalogues. The loader carries only the names, series and years
+for the vehicle picker. Once the app resolves the link or saved vehicle, it opens `workshop.json` for the Jaguar,
+`r50.json` for the MINI, `996.json` for the Porsche or `c5.json` for the Royal Enfield. All nine files ship in each app.
+
+All four vehicles share the five modes, settings and responsive layout in `src/ui/frame.js`.
+`src/garage/workshop.js` maps the eight garage routes to those modes and reports the visible viewport
+to the camera. `src/garage/classic.js` adds motorcycle views, part isolation and wear markers.
+The Jaguar and Classic share the guided job footer, screen lock and video player.
+`src/garage/c5-run.js` maps throttle and gear changes to the single-cylinder simulation.
+
+`tools/garage-data.mjs` combines the C5
+engine, chassis and electrical catalogues with their bilingual descriptions, job steps and reference data.
+Each entry names its parent assembly and supplies a displacement in metres for the exploded view.
+The engine, chassis and electrical builders under `src/garage/` register the corresponding meshes. Their shared pose function receives
+crank and wheel angles, steering input and suspension travel. The two tyre sizes set the front and rear radii.
+The service planner stores readings in the selected vehicle’s native unit, kilometres on the C5 and miles
+on the MINI and Porsche. Each vehicle has its own preference keys.
 
 `src/mobile.js` is the only module that knows about the app shell, and the rest of the code asks it three things:
 
 - `workshopStorage()` gives the store the phone's preferences store, not the web view's `localStorage`, which a phone
   may clear. Writes queue, so a tick always lands after the edit before it.
-- `connectAndroidBack()` closes an open dialog first. Back follows entries marked `withinWorkshop` and minimises
+- `connectAndroidBack()` closes an open dialog first. It closes the Classic video player before navigating. Back follows entries marked `withinWorkshop` and minimises
   the app at the first page of the selected car, even if the WebView still has history from another car.
 - `shareCard(card)` turns a job card, inspection report or shopping list into a PDF and opens the share sheet. The
   card's look is `src/ui/print.css`.

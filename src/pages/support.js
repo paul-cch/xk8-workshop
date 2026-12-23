@@ -7,12 +7,12 @@ import {DISCLAIMER} from './site.js';
 export const SUPPORT = {
   title: N('Help and contact'),
   blocks: [
-    ['p', N('{app} is a free 3D workshop guide for your phone. Tap the car at the top to switch between the Jaguar XK8 or XKR, MINI Cooper R50 and Porsche 911 Carrera 996.1. Select a part, work through a job or check service dates. The available procedures and specifications depend on the car.')],
+    ['p', N('{app} is a free 3D workshop guide for your phone. Tap the vehicle name at the top to switch between the Jaguar XK8 or XKR, MINI Cooper R50, Porsche 911 Carrera 996.1 and Royal Enfield Classic 500. Select a part, work through a job or check service dates. The available procedures and specifications depend on the vehicle.')],
 
     ['h', N('Common questions')],
     ['ul', [
       N('It works without a connection. Only the repair films, links to other sites and sending feedback need the internet.'),
-      N('Your car, settings and progress are saved on your device. Nothing needs an account.'),
+      N('Your vehicle, settings and progress are saved on your device. Nothing needs an account.'),
       N('The language, units, appearance and large text are in Settings, behind the gear.'),
       N('A job card can be shared as a PDF.'),
       N('To report a problem, open the relevant part or job and choose Send feedback. On the Jaguar you can also use Something wrong here?'),

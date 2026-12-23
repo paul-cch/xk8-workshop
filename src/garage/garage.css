@@ -1,5 +1,5 @@
 /* The vehicle switcher is shared with the X100 variant picker. */
-.car-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 8px; margin: 0 0 18px; }
+.car-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 8px; margin: 0 0 18px; }
 .car-choices button { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 7px 4px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--sheet); text-align: center; line-height: 1.24; overflow-wrap: anywhere; }
 .car-choices button[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--fill); opacity: 1; cursor: default; }
 .car-choices svg { display: block; width: min(110px, 95%); margin-bottom: 5px; }
@@ -44,7 +44,7 @@ html.touch-nav #ui.g-big > .views { bottom: calc(72px + var(--safe-b)); }
   .g-row:hover, .g-tutorial:hover, .car-choices button:enabled:hover { background: var(--fill); }
 }
 @media (max-width: 490px) {
-  .car-choices { gap: 5px; }
+  .car-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
   .car-choices strong { font-size: min(.83rem, 3.1vw); }
   .car-choices span { font-size: min(.76rem, 3vw); }
   .g-switch .dlg-body { padding-inline: 10px; }
@@ -120,3 +120,24 @@ html.touch-nav #ui.g-big > .views { bottom: calc(72px + var(--safe-b)); }
 .g-instruction { margin: 8px 0 16px; }
 .g-scroll:has(> .ws-foot) { padding-bottom: 0; }
 .g-scroll > .ws-foot { overflow-wrap: normal; margin: 16px calc(-1 * var(--pad)) 0; }
+
+#ui.classic > .tut-over { bottom: var(--film-bottom); }
+.classic .tut-over .tut-frame { flex: 1; }
+.classic .tut-bar { flex-wrap: wrap; }
+#ui.classic .tut-bar > * { white-space: normal; }
+.classic.g-flat:has(.tut-dock) .dock:not(.is-sheet) { width: var(--rail); left: auto; }
+html.layout-rail .classic .car-btn { min-width: 0; }
+html.layout-rail .classic .car-btn b { overflow: hidden; text-overflow: ellipsis; }
+
+.classic .ex-show { padding-inline: 0; }
+.classic .ex-tools { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.classic .ex-tool-row { justify-content: space-between; }
+.classic .ex-tool-row .toggle { min-height: var(--tap); }
+html.garage .classic .views > .view { display: inline-flex; align-items: center; }
+html.garage.layout-sheet .classic .views:not(.open) > .view:not(.views-open),
+html.garage.layout-rail .classic .views > .views-open { display: none; }
+.classic .part-head > *, .classic .back { margin-inline: 0; }
+.classic .part-head .part-title { font-size: 2rem; line-height: 1.08; }
+.classic .part-lead { font-size: 1.06rem; }
+.classic .part-bar { pointer-events: auto; }
+html.layout-sheet .classic .views.open > .part-bar { display: none; }

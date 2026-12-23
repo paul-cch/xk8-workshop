@@ -4,7 +4,7 @@ Paste into App Store Connect. Paul chose the name, Cutaway Garage, on 1 December
 is my pick and is his to change. Limits, from the App Store Connect reference pages "App information" and "Platform version
 information": name 30 characters, subtitle 30, promotional text 170, description 4,000, keywords 100 bytes.
 
-Checked against the bundled data on 13 December 2026. The Jaguar has 43 jobs, 363 torque figures and 411 distinct
+Checked against the bundled data on 19 December 2026. The Jaguar has 43 jobs, 363 torque figures and 411 distinct
 fault codes across 564 records. The model includes 397 of the 399 catalogue parts and all 139 referenced in job steps.
 Recheck with `npm run release:check` and `node tools/coverage.mjs` after data or model changes.
 
@@ -25,24 +25,26 @@ Recheck with `npm run release:check` and `node tools/coverage.mjs` after data or
 
 **Name:** `Cutaway Garage` (14)
 
-**Subtitle:** `3D repair guides for your car` (29). Two others that fit: `Take your car apart in 3D` (25),
+**Subtitle:** `3D repair guides` (16). Two others that fit: `Take your car apart in 3D` (25),
 `A 3D workshop for home garages` (30).
 
 **Promotional text**
 
 ```
-Explore three cars in 3D. See what’s under the bodywork, follow offline checklists and find a guide for your model.
+Explore three cars and a motorcycle in 3D. See what’s under the bodywork, follow offline checklists and find a guide for your model.
 ```
 
 **Description:**
 
 ```
-Cutaway Garage puts a working 3D car on your phone, so you can see how it goes together before you pick up a spanner.
+Cutaway Garage puts a 3D workshop on your phone, so you can see how it goes together before you pick up a spanner.
 
-MINI AND PORSCHE
+MINI, PORSCHE AND ROYAL ENFIELD
 Explore the 2002–2006 MINI Cooper R50 1.6 hatch with 433 selectable parts and assemblies, or the 1998–2001 Porsche 911 Carrera 996.1 3.4 rear-wheel-drive coupé with 443 selectable parts and assemblies. Follow a piston through four strokes, change gear and move the steering and suspension. Each model has a cutaway and an exploded view.
 
-Together they include 96 offline checklists and 121 tutorial links, including 74 videos. Search fault codes and symptoms, look up torques and fluids, or add tools and parts to your list. Set the year and market to see available service intervals. Save a separate buying inspection.
+The Royal Enfield Bullet Classic 500 has 315 selectable parts and assemblies. Follow the primary chain from the crankshaft to the clutch, listen to the single-cylinder engine or trace a warning light to its sensor. The model covers the 2016 Indian C5 EFI with twin spark plugs and a rear drum brake.
+
+These three workshops include 142 offline checklists and 185 tutorial links, including 111 videos. Search fault codes and symptoms, look up torques and fluids, or add tools and parts to your list. Set the year and market to see available service intervals. Save a separate buying inspection.
 
 JAGUAR WORKSHOP
 The following repair, simulation, fault-finding and upkeep features cover the Jaguar XK8 and XKR (X100), built from 1996 to 2006. Choose the engine, body and year to see the details for your car.
@@ -73,7 +75,7 @@ MADE FOR THE GARAGE
 HOW FAR TO TRUST IT
 Every figure shows where it comes from and how sure it is. A value that could not be found is left blank, never guessed. Check anything that matters for safety against the maker's own documents before you rely on it.
 
-Cutaway Garage is an unofficial owner resource. It is not connected with or endorsed by Jaguar, MINI or Porsche. You work on your car at your own risk.
+Cutaway Garage is an unofficial owner resource. It is not connected with or endorsed by Jaguar, MINI, Porsche or Royal Enfield. You work on your vehicle at your own risk.
 ```
 
 **Keywords** (two sets, each under 100 bytes; pick one):
@@ -94,7 +96,7 @@ The first set focuses on Jaguar-specific repair terms. Use the broader second se
 
 **Marketing URL** (optional): `https://xk8.paulcouach.com`
 
-The bundled support and privacy copy changed on 13 December. Publish and recheck both languages before submission.
+The bundled support and privacy copy changed on 20 December. Publish and recheck both languages before submission.
 
 ## French
 
@@ -106,18 +108,20 @@ The bundled support and privacy copy changed on 13 December. Publish and recheck
 **Promotional text**
 
 ```
-Explorez trois voitures en 3D. Regardez sous la carrosserie, suivez les fiches hors ligne et trouvez un tutoriel pour votre modèle.
+Explorez trois voitures et une moto en 3D. Regardez sous la carrosserie, suivez les fiches hors ligne et trouvez un tutoriel pour votre modèle.
 ```
 
 **Description:**
 
 ```
-Avec Cutaway Garage, explorez votre voiture en 3D sur votre téléphone avant de sortir les outils.
+Avec Cutaway Garage, explorez votre véhicule en 3D sur votre téléphone avant de sortir les outils.
 
-MINI ET PORSCHE
+MINI, PORSCHE ET ROYAL ENFIELD
 Explorez la MINI Cooper R50 1,6 l de 2002 à 2006 et ses 433 éléments sélectionnables, ou la Porsche 911 Carrera 996.1 3,4 l, coupé à propulsion de 1998 à 2001, et ses 443 éléments sélectionnables. Suivez un piston pendant les quatre temps, changez de rapport et actionnez la direction et les suspensions. Chaque modèle propose une vue en coupe et un éclaté.
 
-Ces deux voitures disposent de 96 listes de contrôle hors ligne et de 121 liens vers des tutoriels, dont 74 vidéos. Recherchez un code défaut ou un symptôme, vérifiez les couples et les fluides ou ajoutez des pièces et des outils à votre liste. Sélectionnez le millésime et le marché pour afficher les échéances disponibles. Enregistrez un contrôle avant achat séparément.
+La Royal Enfield Bullet Classic 500 compte 315 éléments sélectionnables. Suivez la chaîne primaire du vilebrequin à l’embrayage, écoutez le monocylindre ou remontez du voyant moteur au capteur concerné. Le modèle représente la C5 EFI indienne de 2016 à double allumage et frein arrière à tambour.
+
+Ces trois ateliers proposent 142 listes de contrôle hors ligne et 185 liens vers des tutoriels, dont 111 vidéos. Recherchez un code défaut ou un symptôme, vérifiez les couples et les fluides ou ajoutez des pièces et des outils à votre liste. Sélectionnez le millésime et le marché pour afficher les échéances disponibles. Enregistrez un contrôle avant achat séparément.
 
 ATELIER JAGUAR
 Les fonctions de réparation, simulation, diagnostic et entretien ci-dessous concernent les Jaguar XK8 et XKR (X100) produites de 1996 à 2006. Choisissez la motorisation, la carrosserie et l’année pour afficher les informations correspondant à votre modèle.
@@ -148,7 +152,7 @@ FAITE POUR LE GARAGE
 JUSQU'OÙ S'Y FIER
 Chaque valeur indique d'où elle vient et son degré de certitude. Une valeur introuvable reste vide, jamais devinée. Vérifiez dans les documents du constructeur tout ce qui touche à la sécurité avant de vous y fier.
 
-Cutaway Garage est un guide indépendant destiné aux propriétaires. Jaguar, MINI et Porsche ne participent pas au projet et ne l’ont pas approuvé. Vous travaillez sur votre voiture à vos risques et périls.
+Cutaway Garage est un guide indépendant destiné aux propriétaires. Jaguar, MINI, Porsche et Royal Enfield ne participent pas au projet et ne l’ont pas approuvé. Vous travaillez sur votre véhicule à vos risques et périls.
 ```
 
 **Keywords:**
@@ -167,8 +171,8 @@ Have a native French reader review both the listing and the app before submissio
 
 Use the same title, long descriptions and privacy links as above. Short descriptions for review follow.
 
-- English (UK) — Explore Jaguar, MINI and Porsche in 3D with offline checklists.
-- French — Jaguar, MINI et Porsche en 3D avec des fiches hors ligne.
+- English (UK) — Explore Jaguar, MINI, Porsche and Royal Enfield in 3D with offline checklists.
+- French — Jaguar, MINI, Porsche et Royal Enfield en 3D avec des fiches hors ligne.
 
 Check the final Android build against the Play Console forms. Review optional feedback, the contact address,
 third-party video requests and speech availability separately from the Apple privacy draft.

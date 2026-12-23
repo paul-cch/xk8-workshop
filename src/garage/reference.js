@@ -15,10 +15,12 @@ export function reference({pack, store}, go, source, shopping) {
   const label = (id) => partLabel(pack, id);
   const title = (key) => t(sections[key]);
   const value = (row, key) => key === 'torques' ? converted(words(row.value), store.get().units) : words(row.value);
-  const scope = () => h('p.g-hint', pack.id === '996'
+  const scope = () => h('p.g-hint', pack.id === 'c5'
+    ? t('Check the frame number, part number and manual for your motorcycle. The earlier Classic workshop tables may differ from your model. Confirm the fastener and tightening sequence before use.')
+    : pack.id === '996'
     ? t('Check your VIN and gearbox. The archived figures cover the 1999 Carrera 3.4. Confirm superseded numbers, new fasteners and the full tightening sequence before use.')
     : t('Check your VIN and gearbox. The archived figures cover the 2004 Cooper W10. Confirm superseded numbers, new fasteners and the full tightening sequence before use.'));
-  const matched = (rows, id) => rows.filter((r) => r.part === id || parentPart(r.part) === id);
+  const matched = (rows, id) => rows.filter((r) => r.part === id || parentPart(r.part, pack) === id);
   const entry = (row, key) => h('div.g-spec', {dataset: {ref: row.id}}, [
     h('h3', words(row.title)), h('strong', value(row, key)), row.note && h('p', words(row.note)),
     source(row), h('div.g-inline', [

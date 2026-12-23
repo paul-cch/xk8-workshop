@@ -42,7 +42,10 @@ try {
           await click('[data-fk=next]');
         }
         check(one('.g-progress')?.textContent === '0 / ' + job.steps.length, 'progress');
-        await click('[data-tab=jobs]');
+        if (location.hash.startsWith('#/garage/c5/')) {
+          check(location.hash.endsWith('/finish'), 'final checks');
+          await click('[data-fk=finish]');
+        } else await click('[data-tab=jobs]');
       }
       return count;
     }, {jobs: pack.jobs, lang});

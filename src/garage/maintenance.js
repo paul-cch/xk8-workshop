@@ -5,9 +5,10 @@ import {words} from './catalogue.js';
 import {serviceKey} from './routes.js';
 import {dueFor, mileage, readVin, reference, serviceTasks, validDay} from './intervals.js';
 
-const markets = {us: N('United States'), ca: N('Canada|market'), uk: N('United Kingdom'), other: N('Other market')};
+const markets = {in: N('India'), us: N('United States'), ca: N('Canada|market'), uk: N('United Kingdom'), other: N('Other market')};
 const vinErrors = {
-  type: N('This VIN does not match the supported model. Check the car and the selected workshop.'),
+  type: N('This VIN does not match the supported model. Check the vehicle and the selected workshop.'),
+  market: N('The frame number year lookup covers the Indian market only.'),
   format: N('Enter all 17 characters. VINs do not use I, O or Q.'),
   digit: N('The US check digit or serial number does not match. Check the VIN and market.'),
   manual: N('For this MINI market, select the model year from the car’s paperwork.'),
@@ -18,7 +19,8 @@ const action = (label, onclick, opts = {}) => h('button.btn', {type: 'button', o
 const hint = (...content) => h('p.g-hint', content);
 const field = (label, input) => h('label', [label, input]);
 const numeric = (input) => input.value === '' ? null : Number(input.value);
-const distance = (value) => t('{n} miles', {n: num(value)});
+const distance = (value, pack) => pack?.plan.distanceUnit === 'km' ? num(value) + ' km' : t('{n} miles', {n: num(value)});
+const odometer = (pack) => pack.plan.distanceUnit === 'km' ? t('Odometer in kilometres') : t('Odometer in miles');
 const object = (x) => x && typeof x === 'object' && !Array.isArray(x);
 
 function source(pack, key) {
@@ -35,14 +37,14 @@ function mileInput(value, disabled, oninput) {
     value: mileage(value) ? String(value) : '', disabled, oninput});
 }
 
-function summary(due) {
+function summary(due, pack) {
   const lines = [];
   if (due.noHistory) lines.push(t('Check first'));
   if (due.date) lines.push(t('Due by {date}', {date: fmtDate(dayOf(due.date))}));
-  if (mileage(due.miles)) lines.push(t('Check at {miles}', {miles: distance(due.miles)}));
+  if (mileage(due.miles)) lines.push(t('Check at {miles}', {miles: distance(due.miles, pack)}));
   if (due.invalid) lines.push(t('Update the current mileage. It is below this service reading.'));
-  if (due.remaining > 0) lines.push(t('{miles} left', {miles: distance(due.remaining)}));
-  if (due.remaining < 0) lines.push(t('{miles} past the checkpoint', {miles: distance(-due.remaining)}));
+  if (due.remaining > 0) lines.push(t('{miles} left', {miles: distance(due.remaining, pack)}));
+  if (due.remaining < 0) lines.push(t('{miles} past the checkpoint', {miles: distance(-due.remaining, pack)}));
   return [due.due && t('Due now'), ...lines].filter(Boolean).join(' · ');
 }
 
@@ -70,7 +72,8 @@ function vehicleFields(pack, data, disabled) {
   const year = h('select', {name: 'year', disabled, onchange: () => fill(result)}, [
     h('option', {value: ''}, t('Unknown')), spec.years.map((y) => h('option', {value: String(y), selected: y === data.year}, String(y)))]);
   const market = h('select', {name: 'market', disabled, onchange: () => fill(result)}, [
-    h('option', {value: ''}, t('Unknown')), Object.entries(markets).map(([id, label]) =>
+    h('option', {value: ''}, t('Unknown')), Object.entries(markets).filter(([key]) =>
+      pack.id === 'c5' ? ['in', 'other'].includes(key) : key !== 'in').map(([id, label]) =>
       h('option', {value: id, selected: id === data.market}, t(label)))]);
   const lookup = action(t('Check VIN'), () => {
     if (!market.value) { fill(result, hint(t('Choose the original market first.'))); return; }
@@ -80,9 +83,10 @@ function vehicleFields(pack, data, disabled) {
     const details = [t('Model year {year}', {year: v.year})];
     if (v.plant) details.push(v.plant);
     fill(result, h('strong', details.join(' · ')),
-      v.engine ? hint(t('The standard rear-drive coupé catalogue lists {code}. Confirm the fitted engine, body and drive.', {code: v.engine}))
+      spec.yearOnly ? hint(t('Only the year code was checked. Confirm the Classic 500 EFI model and rear drum brake on the motorcycle.'))
+        : v.engine ? hint(t('The standard rear-drive coupé catalogue lists {code}. Confirm the fitted engine, body and drive.', {code: v.engine}))
         : hint(t('Confirm the Cooper hatch and fitted engine in the vehicle documents.')),
-      source(pack, v.src), v.engine && source(pack, spec.engineSource), source(pack, 'vin'));
+      source(pack, v.src), v.engine && source(pack, spec.engineSource), v.src !== 'vin' && source(pack, 'vin'));
     vin.value = '';
   }, {disabled, dataset: {vin: 'check'}});
   return {market, year, nodes: [field(t('Original market'), market), field(t('Model year'), year),
@@ -96,9 +100,9 @@ async function pdf(pack, title, rows) {
   } catch { toast(t('Could not share the job card.')); }
 }
 
-function identity(profile) {
+function identity(profile, pack) {
   return [profile.year, Object.hasOwn(markets, profile.market) && t(markets[profile.market]),
-    mileage(profile.miles) && distance(profile.miles)].filter(Boolean).join(' · ');
+    mileage(profile.miles) && distance(profile.miles, pack)].filter(Boolean).join(' · ');
 }
 
 function schedule({pack, read, write, disabled, go, page}) {
@@ -108,7 +112,7 @@ function schedule({pack, read, write, disabled, go, page}) {
   const annual = mileInput(initial.annual, disabled);
   const early = h('input', {type: 'checkbox', checked: !!initial.early, disabled});
   const earlyLabel = h('div.g-wide', [h('label.g-check', [early,
-    t('My handbook matches the 1999 schedule with a 12,000-mile first service.')]), source(pack, 'p-early')]);
+    t('My handbook matches the 1999 schedule with a 12,000-mile first service.')]), pack.id === '996' && source(pack, 'p-early')]);
   const annualLabel = field(t('Miles per year'), annual);
   function options() {
     earlyLabel.hidden = fields.market.value !== 'uk';
@@ -131,19 +135,19 @@ function schedule({pack, read, write, disabled, go, page}) {
       toast(t('Saved'));
     }
     save.disabled = false;
-  }}, [fields.nodes, field(t('Odometer in miles'), miles), pack.id === '996' && [annualLabel, earlyLabel], save])]);
+  }}, [fields.nodes, field(odometer(pack), miles), pack.id === '996' && [annualLabel, earlyLabel], save])]);
 
   function draw() {
     const profile = read().profile ?? {};
     const tasks = serviceTasks(pack, profile);
     const projections = new Map();
-    fill(display, t('Vehicle profile'), identity(profile) && h('small', identity(profile)));
+    fill(display, t('Vehicle profile'), identity(profile, pack) && h('small', identity(profile, pack)));
     function refresh() {
       const due = [];
       for (const task of tasks) {
         const next = dueFor(task, read()[task.id], profile, today(), read());
         const {when, form} = projections.get(task.id);
-        fill(when, summary(next));
+        fill(when, summary(next, pack));
         when.hidden = next.unknown && !next.invalid;
         when.classList.toggle('is-due', next.due);
         if (next.due) due.push(action(words(task.title), () => {
@@ -154,17 +158,17 @@ function schedule({pack, read, write, disabled, go, page}) {
       fill(notices, due.length > 0 && [h('h3', t('Due now')), due]);
     }
     function report() {
-      return pdf(pack, t('Service record'), [h('p', identity(profile)), tasks.map((task) => {
+      return pdf(pack, t('Service record'), [h('p', identity(profile, pack)), tasks.map((task) => {
         const entry = read()[task.id] ?? {};
-        const saved = [validDay(entry.date) && fmtDate(dayOf(entry.date)), mileage(entry.miles) && distance(entry.miles)].filter(Boolean);
+        const saved = [validDay(entry.date) && fmtDate(dayOf(entry.date)), mileage(entry.miles) && distance(entry.miles, pack)].filter(Boolean);
         return [h('h2', words(task.title)), h('p', saved.length ? saved.join(' · ') : t('No service recorded')),
-          h('p', interval(task)), h('p', summary(dueFor(task, entry, profile, today(), read()))),
+          h('p', interval(task)), h('p', summary(dueFor(task, entry, profile, today(), read()), pack)),
           (task.rule || task.preview) && h('p', reference(pack, task.src).title)];
       })]);
     }
     const scope = tasks.some((task) => task.reason === 'scope');
     fill(tasksRoot, !profile.year || !profile.market ? [hint(t('Set the year and original market for automatic reminders.')), hint(words(pack.serviceScope))] :
-      scope ? hint(t('Some intervals are missing for this car. Add deadlines from its handbook below.')) : hint(words(pack.serviceScope)),
+      scope ? hint(t('Some intervals are missing for this vehicle. Add deadlines from its handbook below.')) : hint(words(pack.serviceScope)),
     hint(t('Mileage checkpoints follow the published schedule. Check the service history for work completed early.')),
     notices, action(t('Share service record'), report, {dataset: {report: 'service'}}),
     tasks.map((task) => {
@@ -195,7 +199,7 @@ function schedule({pack, read, write, disabled, go, page}) {
         }
         submit.disabled = false;
       }}, [h('h3', words(task.title)), h('p', interval(task)), when,
-        field(t('Last completed'), date), field(t('Odometer in miles'), reading), edit, submit, status,
+        field(t('Last completed'), date), field(odometer(pack), reading), edit, submit, status,
         (task.rule || task.preview) && source(pack, task.src),
         (pack.plan.jobs[task.id] ?? []).map((id) => {
           const job = pack.jobs.find((j) => j.id === id);
@@ -241,7 +245,7 @@ function inspection({pack, read, write, disabled, page}) {
   page.captureInspection = () => { page.inspection = draft(); };
   function report() {
     const car = draft();
-    return pdf(pack, t('Buying inspection'), [h('p', identity(car)), h('p', status.textContent),
+    return pdf(pack, t('Buying inspection'), [h('p', identity(car, pack)), h('p', status.textContent),
       h('ol', checks.map((check) => h('li', [h('b', t(stateNames[car.items[check.id]])), ' · ', words(check.title)]))),
       car.notes && h('p', car.notes), h('h2', t('Sources')),
       [...new Set(checks.map((check) => check.src))].map((key) => h('p', reference(pack, key).title))]);
@@ -255,8 +259,8 @@ function inspection({pack, read, write, disabled, page}) {
     edited.notes = edited.notes.trim();
     if (await write((prev) => ({...prev, inspection: edited}))) fill(saved, t('Saved'));
     save.disabled = false;
-  }}, [hint(t('This report is separate from your own car. Save it before leaving or starting another inspection.')),
-    h('div.g-fields', [fields.nodes, field(t('Odometer in miles'), miles)]), status, details, field(t('Inspection notes'), notes),
+  }}, [hint(t('This report is separate from your own vehicle. Save it before leaving or starting another inspection.')),
+    h('div.g-fields', [fields.nodes, field(odometer(pack), miles)]), status, details, field(t('Inspection notes'), notes),
     saved, save, action(t('Share inspection'), report, {dataset: {report: 'inspection'}}),
     action(t('New inspection'), () => {
       const d = dialog({title: t('Clear this inspection?'), body: [hint(t('This removes only the current buying report.')),
@@ -292,7 +296,10 @@ export async function maintenance({pack, storage}, go) {
   }
   const current = () => records.profile ?? {};
   function scope() {
-    const {year} = current();
+    const {year, market} = current();
+    if (pack.id === 'c5' && market && !pack.plan.coverage.markets.includes(market)) {
+      return t('This guide covers the Indian Classic 500 EFI with a rear drum brake. Check your local handbook before starting.');
+    }
     if (!pack.plan.vin.years.includes(year) || year === pack.referenceYear) return '';
     return t('Your car is a {year} model. The workshop reference is for {edition}. Confirm the procedure and parts before starting.',
       {year, edition: pack.referenceYear});
@@ -314,5 +321,6 @@ export async function maintenance({pack, storage}, go) {
     disabled && h('p', {role: 'status'}, t('Could not load service records. Reopen the app to edit them.')),
     record, report];
   }
-  return {show, scope};
+  const due = () => serviceTasks(pack, current()).filter((task) => dueFor(task, records[task.id], current(), today(), records).due);
+  return {show, scope, due};
 }

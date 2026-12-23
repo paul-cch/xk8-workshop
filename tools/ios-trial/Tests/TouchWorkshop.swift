@@ -58,5 +58,23 @@ final class TouchWorkshop: XCTestCase {
         XCTAssertTrue(labelled("English").waitForExistence(timeout:10)); labelled("English").tap()
         button("The car").tap()
         let next=button("Fix it");XCTAssertTrue(next.exists)
+        button("Your car. Change it").tap()
+        let classic = workshop.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Royal Enfield Classic 500")).firstMatch
+        XCTAssertTrue(classic.waitForExistence(timeout: 10))
+        classic.tap()
+        let run = button("Run it")
+        XCTAssertTrue(run.waitForExistence(timeout: 60))
+        run.tap()
+        let startEngine = button("Start")
+        XCTAssertTrue(startEngine.waitForExistence(timeout: 10))
+        startEngine.tap()
+        XCTAssertTrue(button("Stop").waitForExistence(timeout: 10))
+        button("Stop").tap()
+        button("The bike").tap()
+        classic.tap()
+        let jaguar = workshop.buttons.matching(NSPredicate(format: "label CONTAINS %@", "XK8/XKR")).firstMatch
+        XCTAssertTrue(jaguar.waitForExistence(timeout: 10))
+        jaguar.tap()
+        XCTAssertTrue(next.waitForExistence(timeout: 60))
     }
 }

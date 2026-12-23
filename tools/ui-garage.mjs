@@ -40,6 +40,8 @@ try {
   await p.waitForFunction(() => window.__xk8);
   assert.deepEqual(files.splice(0), ['workshop.json']);
   for (const pack of packs) {
+    const bike = pack.id === 'c5';
+    const prefix = bike ? 'c5-' : '';
     files.length = 0;
     await select(pack.id);
     assert.deepEqual(files, [pack.id + '.json'], 'only the active workshop is loaded');
@@ -48,9 +50,9 @@ try {
     assert.equal(await p.locator('[data-part=ims-bearing]').count(), pack.id === '996' ? 1 : 0);
     assert.equal(await p.locator('[data-part=tmap-sensor]').count(), pack.id === 'r50' ? 1 : 0);
     await tap('.search-btn');
-    await p.fill('.g-find input', 'P-0301');
+    await p.fill('.g-find input', bike ? 'P-0120' : 'P-0301');
     await p.keyboard.press('Enter');
-    assert.equal(await p.getAttribute('.g-dtc[open]', 'data-code'), 'P0301');
+    assert.equal(await p.getAttribute('.g-dtc[open]', 'data-code'), bike ? 'P0120' : 'P0301');
     await p.reload();
     await p.locator('.g-dtc[open]').waitFor();
     await p.keyboard.press('Control+k');
@@ -59,15 +61,20 @@ try {
     assert.ok(await p.locator('[data-ref="' + pack.numbers[0].id + '"]').count());
     await tap('[data-tab=parts]');
     await p.fill('.g-scroll .g-search', 'spark plug');
-    assert.equal(await p.locator('[data-part=spark-plug]').count(), 1);
+    assert.equal(await p.locator('[data-part=' + prefix + 'spark-plug]').count(), 1);
     const number = pack.numbers[0].value[0].replace(/[.\s-]/g, '');
     await p.fill('.g-scroll .g-search', number);
     assert.ok(await p.locator('[data-part="' + pack.numbers[0].part + '"]').count());
     await p.fill('.g-scroll .g-search', '');
     assert.ok((await p.innerText('.g-frame .car-btn')).includes(pack.name));
     assert.equal(await p.locator('.g-flat .g-row').count(), partsFor(pack).length);
-    await tap('[data-part=engine]');
+    await tap('[data-part=' + prefix + 'engine]');
     assert.ok(await p.locator('.g-tutorial').count());
+    if (bike) {
+      assert.equal(await p.locator('.mode').count(), 5);
+      const sheet = await sharedPdf(p);
+      assert.ok(sheet.includes(pack.name) && sheet.includes(pack.parts['c5-engine'].note.text[0]));
+    }
     await tap('[data-tab=jobs]');
     assert.equal(await p.evaluate(() => history.state?.withinWorkshop), true);
     assert.equal(await p.locator('[data-job]').count(), pack.jobs.length);
@@ -95,6 +102,16 @@ try {
     await p.locator('.ws-tick').waitFor();
     assert.ok(p.url().endsWith('/3'));
     assert.equal(await p.getAttribute('.ws-tick', 'aria-checked'), 'false');
+    if (bike) {
+      await tap('.g-scroll [data-part]');
+      await tap('.ex-carry');
+      assert.ok(p.url().endsWith('/3'));
+      await tap('.ws-back');
+      await tap('[data-tab=parts]');
+      await p.reload();
+      await tap('.ex-carry');
+      assert.ok(p.url().endsWith('/3'));
+    }
     await tap('.g-scroll .ws-back');
     assert.ok(await p.locator('.car-btn').isVisible() && await p.locator('.search-btn').isVisible());
     await tap('[data-tab=tutorials]');
@@ -129,11 +146,48 @@ try {
     await tap('[data-tab=run]');
     await p.fill('#g-rpm', '3000');
     await tap('.seg-gear [data-v="3"]');
-    assert.ok((await p.innerText('.g-gauges')).includes(pack.id === 'r50' ? '65.5 km/h' : '68.8 km/h'));
+    assert.ok((await p.innerText('.g-gauges')).includes(bike ? '53.2 km/h' : pack.id === 'r50' ? '65.5 km/h' : '68.8 km/h'));
     await tap('[data-tab=parts]');
     await tap('[data-tab=specs]');
     assert.ok(!(await p.innerText('.g-frame')).match(/Jaguar|XK8|undefined/));
   }
+  await tap('[data-tab=diagnose]');
+  await p.fill('.g-search', '66');
+  assert.equal(await p.getAttribute('.g-dtc[open]', 'data-code'), 'P0335');
+  await tap('.g-dtc[open] [data-part=c5-crank-sensor]');
+  assert.ok(p.url().includes('/parts/c5-crank-sensor'));
+  const bike = packs.find((x) => x.id === 'c5');
+  assert.ok((await p.innerText('.g-scroll')).includes(bike.parts['c5-crank-sensor'].note.text[0]));
+  // Stub just the player. Even a list of all available films makes no external request.
+  const frames = [];
+  await p.route('https://www.youtube-nocookie.com/embed/**', (r) => {
+    const url = new URL(r.request().url());
+    frames.push([url.pathname, url.searchParams.get('start')]);
+    return r.fulfill({contentType: 'text/html', body: '<p>Video</p>'});
+  });
+  await tap('[data-tab=jobs]');
+  await tap('[data-job=oil-filter]');
+  await tap('[data-fk=start]');
+  for (let i = 1; i < 4; i++) await tap('[data-fk=next]');
+  const video = bike.tutorials.find((x) => x.id === 'c5-video-oil');
+  const path = '/embed/' + new URL(video.url).searchParams.get('v');
+  assert.equal(await p.locator('.g-tutorial').first().getAttribute('href'), video.url);
+  assert.equal(await p.getAttribute('[data-fk=watch-step]', 'href'), video.url + '&t=185s');
+  assert.equal(frames.length, 0);
+  await tap('[data-fk=watch-step]');
+  await p.frameLocator('.tut-frame iframe').locator('p').waitFor();
+  assert.equal(await p.getAttribute('.tut-out', 'href'), video.url + '&t=185s');
+  await tap('[data-fk=next]');
+  await p.frameLocator('.tut-frame iframe[src*="start=215"]').locator('p').waitFor();
+  assert.deepEqual(frames, [[path, '185'], [path, '215']]);
+  assert.equal(await p.getAttribute('.tut-out', 'href'), video.url + '&t=215s');
+  await tap('.tut-close');
+  assert.equal(await p.locator('.tut-frame').count(), 0);
+  assert.equal(await p.locator('.classic .top').evaluate((el) => el.inert), false);
+  await tap('.g-scroll .ws-back');
+  await tap('[data-tab=parts]');
+  await select('996');
+  await tap('[data-tab=specs]');
   await tap('.top-menu');
   await tap('.menu-feedback');
   await tap('.fb-choice input[value=idea]');

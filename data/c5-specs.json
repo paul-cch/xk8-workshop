@@ -1,0 +1,1853 @@
+{
+  "sources": {
+    "parts-book": {
+      "title": "Royal Enfield · Classic 500 EFI / 350 · 500 EFI · Scribd",
+      "url": "https://www.scribd.com/document/503596255/Classic-500-350-Parts-Catalogue-pdf-Final"
+    }
+  },
+  "numbers": [
+    {
+      "id": "ref-spark-plug",
+      "part": "c5-spark-plug",
+      "title": [
+        "Main spark plug",
+        "Bougie principale"
+      ],
+      "value": [
+        "Bosch WR8DP M14",
+        "Bosch WR8DP M14"
+      ],
+      "src": "c5-handbook-5",
+      "conf": "official"
+    },
+    {
+      "id": "ref-spark-plug-right",
+      "part": "c5-spark-plug-right",
+      "title": [
+        "Secondary spark plug",
+        "Bougie secondaire"
+      ],
+      "value": [
+        "Bosch UR6DC M10",
+        "Bosch UR6DC M10"
+      ],
+      "src": "c5-handbook-5",
+      "conf": "official"
+    },
+    {
+      "id": "ref-oil-filter",
+      "part": "c5-oil-filter",
+      "title": [
+        "Oil filter element",
+        "Cartouche de filtre à huile"
+      ],
+      "value": [
+        "500613/a",
+        "500613/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-oil-filter-cover",
+      "part": "c5-oil-filter-cover",
+      "title": [
+        "Oil filter cap",
+        "Couvercle du filtre à huile"
+      ],
+      "value": [
+        "572005/b",
+        "572005/b"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-oil-filter-seal",
+      "part": "c5-oil-filter-seal",
+      "title": [
+        "Cap O-ring",
+        "Joint torique du couvercle"
+      ],
+      "value": [
+        "572014/a",
+        "572014/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-oil-filter-spring",
+      "part": "c5-oil-filter-spring",
+      "title": [
+        "Filter spring",
+        "Ressort du filtre"
+      ],
+      "value": [
+        "500637/b",
+        "500637/b"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-oil-filter-plate",
+      "part": "c5-oil-filter-plate",
+      "title": [
+        "Spring seat",
+        "Coupelle du ressort"
+      ],
+      "value": [
+        "500616/a",
+        "500616/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-air-filter",
+      "part": "c5-air-filter",
+      "title": [
+        "Air filter element",
+        "Élément de filtre à air"
+      ],
+      "value": [
+        "581007/a",
+        "581007/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-air-retainer",
+      "part": "c5-air-retainer",
+      "title": [
+        "Air element cover",
+        "Couvercle de la cartouche d’air"
+      ],
+      "value": [
+        "581008/a",
+        "581008/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-intake-hose",
+      "part": "c5-intake-hose",
+      "title": [
+        "Intake bellows",
+        "Soufflet d’admission"
+      ],
+      "value": [
+        "591492/a",
+        "591492/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-plug-cap-right",
+      "part": "c5-plug-cap-right",
+      "title": [
+        "Small plug cap",
+        "Antiparasite de la petite bougie"
+      ],
+      "value": [
+        "580397/a",
+        "580397/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-plug-cap",
+      "part": "c5-plug-cap",
+      "title": [
+        "Main plug cap",
+        "Antiparasite principal"
+      ],
+      "value": [
+        "500905/e",
+        "500905/e"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-coil",
+      "part": "c5-coil",
+      "title": [
+        "Dual coil with leads",
+        "Bobine double avec fils"
+      ],
+      "value": [
+        "591837/b",
+        "591837/b"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-regulator",
+      "part": "c5-regulator",
+      "title": [
+        "Three-phase regulator",
+        "Régulateur triphasé"
+      ],
+      "value": [
+        "581024/c",
+        "581024/c"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-ecu",
+      "part": "c5-ecu",
+      "title": [
+        "Injection control unit",
+        "Calculateur d’injection"
+      ],
+      "value": [
+        "571056/a",
+        "571056/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-rollover",
+      "part": "c5-rollover",
+      "title": [
+        "Bank angle sensor",
+        "Capteur d’inclinaison"
+      ],
+      "value": [
+        "581054/b",
+        "581054/b"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-brake-shoes",
+      "part": "c5-brake-shoes",
+      "title": [
+        "Rear brake shoe",
+        "Mâchoire arrière"
+      ],
+      "value": [
+        "144570/d",
+        "144570/d"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-brake-cam",
+      "part": "c5-brake-cam",
+      "title": [
+        "Rear brake cam",
+        "Came de frein arrière"
+      ],
+      "value": [
+        "147151/a",
+        "147151/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-shoe-springs",
+      "part": "c5-shoe-springs",
+      "title": [
+        "Shoe return spring",
+        "Ressort de rappel de mâchoire"
+      ],
+      "value": [
+        "147150/a",
+        "147150/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "ref-brake-arm",
+      "part": "c5-brake-arm",
+      "title": [
+        "Drum operating lever",
+        "Levier de commande du tambour"
+      ],
+      "value": [
+        "591451/a",
+        "591451/a"
+      ],
+      "src": "parts-book",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570431",
+      "part": "c5-oil-filter-screw",
+      "title": [
+        "Filter cap bolt",
+        "Vis de couvercle du filtre"
+      ],
+      "value": [
+        "570431",
+        "570431"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570013",
+      "part": "c5-strainer-screw",
+      "title": [
+        "Suction strainer plate screw",
+        "Vis de plaque de crépine"
+      ],
+      "value": [
+        "570013",
+        "570013"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570276",
+      "part": "c5-oil-plug",
+      "title": [
+        "Magnetic crankcase drain plug",
+        "Bouchon magnétique de vidange du carter"
+      ],
+      "value": [
+        "570276",
+        "570276"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570016",
+      "part": "c5-starter",
+      "title": [
+        "Starter housing screw M5 × 45",
+        "Vis du carter de démarreur M5 × 45"
+      ],
+      "value": [
+        "570016",
+        "570016"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570094",
+      "part": "c5-starter",
+      "title": [
+        "Starter housing screw M5 × 25",
+        "Vis du carter de démarreur M5 × 25"
+      ],
+      "value": [
+        "570094",
+        "570094"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570463",
+      "part": "c5-starter",
+      "title": [
+        "Starter motor mounting screw",
+        "Vis de fixation du démarreur"
+      ],
+      "value": [
+        "570463",
+        "570463"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570020",
+      "part": "c5-engine",
+      "title": [
+        "Crankcase flange bolt",
+        "Vis à embase du carter moteur"
+      ],
+      "value": [
+        "570020",
+        "570020"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570024",
+      "part": "c5-engine",
+      "title": [
+        "Crankcase screw M6 × 50",
+        "Vis de carter M6 × 50"
+      ],
+      "value": [
+        "570024",
+        "570024"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570025",
+      "part": "c5-engine",
+      "title": [
+        "Crankcase screw M6 × 90",
+        "Vis de carter M6 × 90"
+      ],
+      "value": [
+        "570025",
+        "570025"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-145866",
+      "part": "c5-engine",
+      "title": [
+        "Crankcase flange nut",
+        "Écrou à embase du carter"
+      ],
+      "value": [
+        "145866",
+        "145866"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570030",
+      "part": "c5-chain-tensioner",
+      "title": [
+        "Primary tensioner screw",
+        "Vis du tendeur de chaîne primaire"
+      ],
+      "value": [
+        "570030",
+        "570030"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570095",
+      "part": "c5-chain-tensioner",
+      "title": [
+        "Primary tensioner stud",
+        "Goujon du tendeur primaire"
+      ],
+      "value": [
+        "570095",
+        "570095"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570100",
+      "part": "c5-cam-spindle",
+      "title": [
+        "Cam spindle sleeve nut",
+        "Écrou de bague d’axe de came"
+      ],
+      "value": [
+        "570100",
+        "570100"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570421",
+      "part": "c5-cam-spindle",
+      "title": [
+        "Cam plate screw M6 × 30",
+        "Vis de plaque des cames M6 × 30"
+      ],
+      "value": [
+        "570421",
+        "570421"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570132",
+      "part": "c5-cam-spindle",
+      "title": [
+        "Cam plate screw M6 × 25",
+        "Vis de plaque des cames M6 × 25"
+      ],
+      "value": [
+        "570132",
+        "570132"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570198",
+      "part": "c5-tappet-cover",
+      "title": [
+        "Tappet inspection cover screw",
+        "Vis de trappe des poussoirs"
+      ],
+      "value": [
+        "570198",
+        "570198"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570051",
+      "part": "c5-oil-pump",
+      "title": [
+        "Oil pump housing screw",
+        "Vis du corps de pompe à huile"
+      ],
+      "value": [
+        "570051",
+        "570051"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570215",
+      "part": "c5-gearbox",
+      "title": [
+        "Gear index pawl bolt",
+        "Vis de cliquet de sélection"
+      ],
+      "value": [
+        "570215",
+        "570215"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570233",
+      "part": "c5-rocker-bearing",
+      "title": [
+        "Lower rocker pivot screw",
+        "Vis inférieure de pivot de culbuteur"
+      ],
+      "value": [
+        "570233",
+        "570233"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-550138",
+      "part": "c5-kick-shaft",
+      "title": [
+        "Kick shaft cover screw",
+        "Vis du cache d’axe de kick"
+      ],
+      "value": [
+        "550138",
+        "550138"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-145090",
+      "part": "c5-kick-spring",
+      "title": [
+        "Kickstart spring screw",
+        "Vis de ressort de kick"
+      ],
+      "value": [
+        "145090",
+        "145090"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570240",
+      "part": "c5-kick-gear",
+      "title": [
+        "Kick gear cover screw",
+        "Vis du couvercle de pignon de kick"
+      ],
+      "value": [
+        "570240",
+        "570240"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-111914",
+      "part": "c5-kickstart",
+      "title": [
+        "Kick lever bolt",
+        "Vis du levier de kick"
+      ],
+      "value": [
+        "111914",
+        "111914"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-143498",
+      "part": "c5-gear-lever",
+      "title": [
+        "Gear pedal screw",
+        "Vis du sélecteur"
+      ],
+      "value": [
+        "143498",
+        "143498"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-141060",
+      "part": "c5-gear-lever",
+      "title": [
+        "Gear pedal nut",
+        "Écrou du sélecteur"
+      ],
+      "value": [
+        "141060",
+        "141060"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570246",
+      "part": "c5-sprocket-nut",
+      "title": [
+        "Output sprocket nut",
+        "Écrou du pignon de sortie de boîte"
+      ],
+      "value": [
+        "570246",
+        "570246"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570440",
+      "part": "c5-clutch",
+      "title": [
+        "Clutch screw M6 × 35",
+        "Vis d’embrayage M6 × 35"
+      ],
+      "value": [
+        "570440",
+        "570440"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-560525",
+      "part": "c5-mainshaft",
+      "title": [
+        "Clutch end mainshaft nut",
+        "Écrou d’arbre primaire côté embrayage"
+      ],
+      "value": [
+        "560525",
+        "560525"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570444",
+      "part": "c5-breather",
+      "title": [
+        "Breather bolt",
+        "Vis du reniflard"
+      ],
+      "value": [
+        "570444",
+        "570444"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570422",
+      "part": "c5-cover-screw",
+      "title": [
+        "Right cover screw M6 × 100",
+        "Vis de carter droit M6 × 100"
+      ],
+      "value": [
+        "570422",
+        "570422"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570130",
+      "part": "c5-cover-screw",
+      "title": [
+        "Right cover screw M6 × 85",
+        "Vis de carter droit M6 × 85"
+      ],
+      "value": [
+        "570130",
+        "570130"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570423",
+      "part": "c5-cover-screw",
+      "title": [
+        "Right cover screw M6 × 40",
+        "Vis de carter droit M6 × 40"
+      ],
+      "value": [
+        "570423",
+        "570423"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570021",
+      "part": "c5-cover-screw",
+      "title": [
+        "Right cover screw M6 × 80",
+        "Vis de carter droit M6 × 80"
+      ],
+      "value": [
+        "570021",
+        "570021"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570131",
+      "part": "c5-rocker-bearing",
+      "title": [
+        "Rocker bearing screw",
+        "Vis de palier de culbuteur"
+      ],
+      "value": [
+        "570131",
+        "570131"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570129",
+      "part": "c5-rocker-screw",
+      "title": [
+        "Rocker cover screw",
+        "Vis de cache-culbuteurs"
+      ],
+      "value": [
+        "570129",
+        "570129"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-570175",
+      "part": "c5-head-stay",
+      "title": [
+        "Head stay bolt",
+        "Vis de patte de culasse"
+      ],
+      "value": [
+        "570175",
+        "570175"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-550095",
+      "part": "c5-alternator",
+      "title": [
+        "Stator screw",
+        "Vis du stator"
+      ],
+      "value": [
+        "550095",
+        "550095"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-500339",
+      "part": "c5-exhaust-stud",
+      "title": [
+        "Exhaust pipe stud",
+        "Goujon de coude d’échappement"
+      ],
+      "value": [
+        "500339",
+        "500339"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-146032",
+      "part": "c5-handlebar-clamp",
+      "title": [
+        "Handlebar clamp bolt",
+        "Vis de pontet du guidon"
+      ],
+      "value": [
+        "146032",
+        "146032"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-560609",
+      "part": "c5-front-brake-lever",
+      "title": [
+        "Brake lever pivot bolt",
+        "Vis de pivot de levier de frein"
+      ],
+      "value": [
+        "560609",
+        "560609"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-560579",
+      "part": "c5-front-brake-lever",
+      "title": [
+        "Brake lever pivot locknut",
+        "Contre-écrou de pivot de levier de frein"
+      ],
+      "value": [
+        "560579",
+        "560579"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-580335",
+      "part": "c5-tank-bolt",
+      "title": [
+        "Front tank bolt",
+        "Vis avant du réservoir"
+      ],
+      "value": [
+        "580335",
+        "580335"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-580337",
+      "part": "c5-tank-bolt",
+      "title": [
+        "Rear tank bolt",
+        "Vis arrière du réservoir"
+      ],
+      "value": [
+        "580337",
+        "580337"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-580343",
+      "part": "c5-swingarm-pivot",
+      "title": [
+        "Swingarm mounting nut",
+        "Écrou de fixation du bras oscillant"
+      ],
+      "value": [
+        "580343",
+        "580343"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-580349",
+      "part": "c5-brake-pedal",
+      "title": [
+        "Brake pedal bolt",
+        "Vis de pédale de frein"
+      ],
+      "value": [
+        "580349",
+        "580349"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-580366",
+      "part": "c5-brake-arm",
+      "title": [
+        "Rear brake lever nut",
+        "Écrou du levier de frein arrière"
+      ],
+      "value": [
+        "580366",
+        "580366"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-141051",
+      "part": "c5-seat-bracket",
+      "title": [
+        "Rear saddle nut",
+        "Écrou arrière de selle"
+      ],
+      "value": [
+        "141051",
+        "141051"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-145862",
+      "part": "c5-front-stay",
+      "title": [
+        "Lower front mudguard stay bolt",
+        "Vis inférieure de tringle du garde-boue avant"
+      ],
+      "value": [
+        "145862",
+        "145862"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-560546",
+      "part": "c5-disc-bolts",
+      "title": [
+        "Front disc bolt",
+        "Vis du disque avant"
+      ],
+      "value": [
+        "560546",
+        "560546"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-560591",
+      "part": "c5-bleed-screw",
+      "title": [
+        "Front calliper bleed screw",
+        "Vis de purge de l’étrier avant"
+      ],
+      "value": [
+        "560591",
+        "560591"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-560594",
+      "part": "c5-caliper",
+      "title": [
+        "Calliper pin bolt",
+        "Vis d’axe d’étrier"
+      ],
+      "value": [
+        "560594",
+        "560594"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "bolt-560534",
+      "part": "c5-brake-hose",
+      "title": [
+        "Brake hose banjo bolt",
+        "Vis banjo du flexible de frein"
+      ],
+      "value": [
+        "560534",
+        "560534"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    }
+  ],
+  "fluids": [
+    {
+      "id": "refill",
+      "part": "c5-oil-cap",
+      "title": [
+        "Engine oil with filter change",
+        "Huile moteur avec changement du filtre"
+      ],
+      "value": [
+        "15W50 API SL JASO MA · 2.30–2.50 L",
+        "15W50 API SL JASO MA · 2,30–2,50 L"
+      ],
+      "src": "c5-handbook-8",
+      "conf": "official",
+      "note": [
+        "Check the final level at the sight glass.",
+        "Vérifiez le niveau final au hublot."
+      ]
+    },
+    {
+      "id": "first-fill",
+      "part": "c5-engine",
+      "title": [
+        "First engine fill only",
+        "Premier remplissage du moteur uniquement"
+      ],
+      "value": [
+        "2.75 L",
+        "2,75 L"
+      ],
+      "src": "c5-handbook-5",
+      "conf": "official",
+      "note": [
+        "For a routine change use the refill figure.",
+        "Pour une vidange courante, consultez la quantité avec changement du filtre."
+      ]
+    },
+    {
+      "id": "fork-oil",
+      "part": "c5-fork",
+      "title": [
+        "Oil per fork leg",
+        "Huile par bras de fourche"
+      ],
+      "value": [
+        "Royal Enfield / Endurance 1F · 195 ml",
+        "Royal Enfield / Endurance 1F · 195 ml"
+      ],
+      "src": "c5-handbook-8",
+      "conf": "official"
+    },
+    {
+      "id": "brake",
+      "part": "c5-brake-fluid",
+      "title": [
+        "Front brake fluid",
+        "Liquide de frein avant"
+      ],
+      "value": [
+        "DOT 3 or DOT 4 · 60 ml",
+        "DOT 3 ou DOT 4 · 60 ml"
+      ],
+      "src": "c5-handbook-8",
+      "conf": "official",
+      "note": [
+        "The handbook warns against mixing these grades. Check which one is fitted.",
+        "Le manuel interdit de mélanger ces grades. Vérifiez celui du circuit."
+      ]
+    },
+    {
+      "id": "petrol",
+      "part": "c5-tank",
+      "title": [
+        "Fuel tank capacity",
+        "Capacité du réservoir"
+      ],
+      "value": [
+        "≈ 13.5 L",
+        "≈ 13,5 L"
+      ],
+      "src": "c5-handbook-6",
+      "conf": "official"
+    },
+    {
+      "id": "low-level",
+      "part": "c5-tank",
+      "title": [
+        "Fuel remaining at warning",
+        "Essence restante à l’alerte"
+      ],
+      "value": [
+        "≈ 2.5 L",
+        "≈ 2,5 L"
+      ],
+      "src": "c5-handbook-6",
+      "conf": "official",
+      "note": [
+        "About 0.75 L in the tank is unusable.",
+        "Environ 0,75 L du réservoir reste inutilisable."
+      ]
+    }
+  ],
+  "torques": [
+    {
+      "id": "tighten-570431",
+      "part": "c5-oil-filter-screw",
+      "title": [
+        "Filter cap bolt · 570431",
+        "Vis de couvercle du filtre · 570431"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570013",
+      "part": "c5-strainer-screw",
+      "title": [
+        "Suction strainer plate screw · 570013",
+        "Vis de plaque de crépine · 570013"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570276",
+      "part": "c5-oil-plug",
+      "title": [
+        "Magnetic crankcase drain plug · 570276",
+        "Bouchon magnétique de vidange du carter · 570276"
+      ],
+      "value": [
+        "20 Nm",
+        "20 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570016",
+      "part": "c5-starter",
+      "title": [
+        "Starter housing screw M5 × 45 · 570016",
+        "Vis du carter de démarreur M5 × 45 · 570016"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570094",
+      "part": "c5-starter",
+      "title": [
+        "Starter housing screw M5 × 25 · 570094",
+        "Vis du carter de démarreur M5 × 25 · 570094"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570463",
+      "part": "c5-starter",
+      "title": [
+        "Starter motor mounting screw · 570463",
+        "Vis de fixation du démarreur · 570463"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570020",
+      "part": "c5-engine",
+      "title": [
+        "Crankcase flange bolt · 570020",
+        "Vis à embase du carter moteur · 570020"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570024",
+      "part": "c5-engine",
+      "title": [
+        "Crankcase screw M6 × 50 · 570024",
+        "Vis de carter M6 × 50 · 570024"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570025",
+      "part": "c5-engine",
+      "title": [
+        "Crankcase screw M6 × 90 · 570025",
+        "Vis de carter M6 × 90 · 570025"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-145866",
+      "part": "c5-engine",
+      "title": [
+        "Crankcase flange nut · 145866",
+        "Écrou à embase du carter · 145866"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570030",
+      "part": "c5-chain-tensioner",
+      "title": [
+        "Primary tensioner screw · 570030",
+        "Vis du tendeur de chaîne primaire · 570030"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570095",
+      "part": "c5-chain-tensioner",
+      "title": [
+        "Primary tensioner stud · 570095",
+        "Goujon du tendeur primaire · 570095"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570100",
+      "part": "c5-cam-spindle",
+      "title": [
+        "Cam spindle sleeve nut · 570100",
+        "Écrou de bague d’axe de came · 570100"
+      ],
+      "value": [
+        "20 Nm",
+        "20 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570421",
+      "part": "c5-cam-spindle",
+      "title": [
+        "Cam plate screw M6 × 30 · 570421",
+        "Vis de plaque des cames M6 × 30 · 570421"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570132",
+      "part": "c5-cam-spindle",
+      "title": [
+        "Cam plate screw M6 × 25 · 570132",
+        "Vis de plaque des cames M6 × 25 · 570132"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570198",
+      "part": "c5-tappet-cover",
+      "title": [
+        "Tappet inspection cover screw · 570198",
+        "Vis de trappe des poussoirs · 570198"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570051",
+      "part": "c5-oil-pump",
+      "title": [
+        "Oil pump housing screw · 570051",
+        "Vis du corps de pompe à huile · 570051"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570215",
+      "part": "c5-gearbox",
+      "title": [
+        "Gear index pawl bolt · 570215",
+        "Vis de cliquet de sélection · 570215"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570233",
+      "part": "c5-rocker-bearing",
+      "title": [
+        "Lower rocker pivot screw · 570233",
+        "Vis inférieure de pivot de culbuteur · 570233"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-550138",
+      "part": "c5-kick-shaft",
+      "title": [
+        "Kick shaft cover screw · 550138",
+        "Vis du cache d’axe de kick · 550138"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-145090",
+      "part": "c5-kick-spring",
+      "title": [
+        "Kickstart spring screw · 145090",
+        "Vis de ressort de kick · 145090"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570240",
+      "part": "c5-kick-gear",
+      "title": [
+        "Kick gear cover screw · 570240",
+        "Vis du couvercle de pignon de kick · 570240"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-111914",
+      "part": "c5-kickstart",
+      "title": [
+        "Kick lever bolt · 111914",
+        "Vis du levier de kick · 111914"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-143498",
+      "part": "c5-gear-lever",
+      "title": [
+        "Gear pedal screw · 143498",
+        "Vis du sélecteur · 143498"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-141060",
+      "part": "c5-gear-lever",
+      "title": [
+        "Gear pedal nut · 141060",
+        "Écrou du sélecteur · 141060"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570246",
+      "part": "c5-sprocket-nut",
+      "title": [
+        "Output sprocket nut · 570246",
+        "Écrou du pignon de sortie de boîte · 570246"
+      ],
+      "value": [
+        "80 Nm",
+        "80 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570440",
+      "part": "c5-clutch",
+      "title": [
+        "Clutch screw M6 × 35 · 570440",
+        "Vis d’embrayage M6 × 35 · 570440"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-560525",
+      "part": "c5-mainshaft",
+      "title": [
+        "Clutch end mainshaft nut · 560525",
+        "Écrou d’arbre primaire côté embrayage · 560525"
+      ],
+      "value": [
+        "48 Nm",
+        "48 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570444",
+      "part": "c5-breather",
+      "title": [
+        "Breather bolt · 570444",
+        "Vis du reniflard · 570444"
+      ],
+      "value": [
+        "20 Nm",
+        "20 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570422",
+      "part": "c5-cover-screw",
+      "title": [
+        "Right cover screw M6 × 100 · 570422",
+        "Vis de carter droit M6 × 100 · 570422"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570130",
+      "part": "c5-cover-screw",
+      "title": [
+        "Right cover screw M6 × 85 · 570130",
+        "Vis de carter droit M6 × 85 · 570130"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570423",
+      "part": "c5-cover-screw",
+      "title": [
+        "Right cover screw M6 × 40 · 570423",
+        "Vis de carter droit M6 × 40 · 570423"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570021",
+      "part": "c5-cover-screw",
+      "title": [
+        "Right cover screw M6 × 80 · 570021",
+        "Vis de carter droit M6 × 80 · 570021"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570131",
+      "part": "c5-rocker-bearing",
+      "title": [
+        "Rocker bearing screw · 570131",
+        "Vis de palier de culbuteur · 570131"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570129",
+      "part": "c5-rocker-screw",
+      "title": [
+        "Rocker cover screw · 570129",
+        "Vis de cache-culbuteurs · 570129"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-570175",
+      "part": "c5-head-stay",
+      "title": [
+        "Head stay bolt · 570175",
+        "Vis de patte de culasse · 570175"
+      ],
+      "value": [
+        "25 Nm",
+        "25 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-550095",
+      "part": "c5-alternator",
+      "title": [
+        "Stator screw · 550095",
+        "Vis du stator · 550095"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-500339",
+      "part": "c5-exhaust-stud",
+      "title": [
+        "Exhaust pipe stud · 500339",
+        "Goujon de coude d’échappement · 500339"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-146032",
+      "part": "c5-handlebar-clamp",
+      "title": [
+        "Handlebar clamp bolt · 146032",
+        "Vis de pontet du guidon · 146032"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-560609",
+      "part": "c5-front-brake-lever",
+      "title": [
+        "Brake lever pivot bolt · 560609",
+        "Vis de pivot de levier de frein · 560609"
+      ],
+      "value": [
+        "12 Nm",
+        "12 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-560579",
+      "part": "c5-front-brake-lever",
+      "title": [
+        "Brake lever pivot locknut · 560579",
+        "Contre-écrou de pivot de levier de frein · 560579"
+      ],
+      "value": [
+        "10 Nm",
+        "10 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-580335",
+      "part": "c5-tank-bolt",
+      "title": [
+        "Front tank bolt · 580335",
+        "Vis avant du réservoir · 580335"
+      ],
+      "value": [
+        "50 Nm",
+        "50 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-580337",
+      "part": "c5-tank-bolt",
+      "title": [
+        "Rear tank bolt · 580337",
+        "Vis arrière du réservoir · 580337"
+      ],
+      "value": [
+        "50 Nm",
+        "50 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-580343",
+      "part": "c5-swingarm-pivot",
+      "title": [
+        "Swingarm mounting nut · 580343",
+        "Écrou de fixation du bras oscillant · 580343"
+      ],
+      "value": [
+        "70 Nm",
+        "70 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-580349",
+      "part": "c5-brake-pedal",
+      "title": [
+        "Brake pedal bolt · 580349",
+        "Vis de pédale de frein · 580349"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-580366",
+      "part": "c5-brake-arm",
+      "title": [
+        "Rear brake lever nut · 580366",
+        "Écrou du levier de frein arrière · 580366"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-141051",
+      "part": "c5-seat-bracket",
+      "title": [
+        "Rear saddle nut · 141051",
+        "Écrou arrière de selle · 141051"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-145862",
+      "part": "c5-front-stay",
+      "title": [
+        "Lower front mudguard stay bolt · 145862",
+        "Vis inférieure de tringle du garde-boue avant · 145862"
+      ],
+      "value": [
+        "30 Nm",
+        "30 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-560546",
+      "part": "c5-disc-bolts",
+      "title": [
+        "Front disc bolt · 560546",
+        "Vis du disque avant · 560546"
+      ],
+      "value": [
+        "15 Nm",
+        "15 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-560591",
+      "part": "c5-bleed-screw",
+      "title": [
+        "Front calliper bleed screw · 560591",
+        "Vis de purge de l’étrier avant · 560591"
+      ],
+      "value": [
+        "6 Nm",
+        "6 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-560594",
+      "part": "c5-caliper",
+      "title": [
+        "Calliper pin bolt · 560594",
+        "Vis d’axe d’étrier · 560594"
+      ],
+      "value": [
+        "23 Nm",
+        "23 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    },
+    {
+      "id": "tighten-560534",
+      "part": "c5-brake-hose",
+      "title": [
+        "Brake hose banjo bolt · 560534",
+        "Vis banjo du flexible de frein · 560534"
+      ],
+      "value": [
+        "35 Nm",
+        "35 Nm"
+      ],
+      "src": "workshop",
+      "conf": "official"
+    }
+  ],
+  "gaps": [
+    "Fastener numbers and torques refer to the older Classic workshop tables, not confirmed for every 2016 machine. Conflicting steering, head, axle and shock figures and ambiguous spark plug torques omitted."
+  ]
+}

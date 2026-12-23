@@ -12,7 +12,7 @@ import * as jobs from './jobs.js';
 import * as diagnose from './diagnose.js';
 import * as plan from './plan.js';
 import * as feedback from './feedback.js';
-import {createFrame, cameraMenu, createSheet, SNAPS, TITLES} from './frame.js';
+import {createFrame, cameraMenu, createSheet, SNAPS, TITLES, screenLock, placeHots} from './frame.js';
 import {nav} from './jobs.js';
 import {firstNotice} from './pages.js';
 import {openPicker} from './picker.js';
@@ -444,26 +444,6 @@ export function mount(el, app) {
       if (spots.length >= HOT_SPOTS) break;
     }
   }
-  function placeHots() {
-    const {w, h: H} = stage.size, {top: above, right: r, bottom: b} = stage.insets;
-    const blocked = introEl?.getBoundingClientRect();
-    const taken = [];
-    for (const s of spots) {
-      const p = stage.project(s.at);
-      s.node.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
-      s.width ??= s.node.querySelector('.hot-text').offsetWidth + 30;
-      const flip = p.x > w - r - s.width;
-      s.node.classList.toggle('flip', flip);
-      // A label that would land on the heading, or off the free area, stays a plain dot. No room for a dot, no spot.
-      const x0 = flip ? p.x - s.width : p.x, x1 = flip ? p.x : p.x + s.width;
-      const onIntro = blocked && x0 < blocked.right && x1 > blocked.left && p.y - 16 < blocked.bottom && p.y + 16 > blocked.top;
-      const onLabel = taken.some((o) => x0 < o.x1 && x1 > o.x0 && Math.abs(p.y - o.y) < 32);
-      const dot = onIntro || onLabel || x0 < 4 || x1 > w - r - 4;
-      s.node.classList.toggle('dot-only', dot);
-      if (!dot) taken.push({x0, x1, y: p.y});
-      s.node.hidden = p.y < above || p.y > H - b;
-    }
-  }
   // The hint goes the first time the car is touched, with a tap on Got it, on any change of screen, or after a few seconds. It
   // is saved as shown when it appears, so it comes once, whatever happens next.
   let hintTimer = 0;
@@ -526,22 +506,12 @@ export function mount(el, app) {
       const {az, dist} = rig.pose;
       rig.fly({az: az + ORBIT_DEG_S * dt, dist: orbitDist ? dist + (orbitDist - dist) * (1 - Math.exp(-dt * 1.5)) : dist}, 0);
     }
-    if (spots.length) placeHots();
+    if (spots.length) placeHots(stage, spots, introEl);
     return orbiting;
   });
 
   // ---- garage mode ------------------------------------------------------------------------------
-  let lock = null;
-  async function keepAwake(on) {
-    if (!on) { lock?.release().catch(() => {}); lock = null; return false; }
-    if (lock || !navigator.wakeLock) return !!lock;
-    try {
-      lock = await navigator.wakeLock.request('screen');
-      lock.addEventListener('release', () => { lock = null; });
-      return true;
-    } catch { return false; }
-  }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && store.get().garage) keepAwake(true); });
+  const keepAwake = screenLock(store);
 
   // ---- state to screen --------------------------------------------------------------------------
   const paintCar = (s) => {
@@ -572,7 +542,7 @@ export function mount(el, app) {
       paintPicked(s);
       langs.set(s.lang);
       live.textContent = s.selected ? t('Selected {part}', {part: partName(s.selected)}) : '';
-      if (introOn && introEl) { introEl.paint(s.variant); buildHots(); placeHots(); }
+      if (introOn && introEl) { introEl.paint(s.variant); buildHots(); placeHots(stage, spots, introEl); }
       requestAnimationFrame(layout); // longer words can change what the bars need
     }
     if (ch.has('warned')) offerHint();
@@ -657,7 +627,7 @@ export function mount(el, app) {
   root.classList.toggle('no-gl', !!app.noGL);
   if (!introOn && introEl) { introEl.remove(); introEl = null; }
   buildHots();
-  placeHots();
+  placeHots(stage, spots, introEl);
   if (s.selected || s.linked || s.mode !== 'explore' || location.hash.length > 2 && /p=|view=|sys=|x=/.test(location.hash)) dismiss();
   if (s.selected && s.mode === 'explore' && data.parts.byId.has(s.selected)) ui.select(s.selected);
   paintBanner(s);

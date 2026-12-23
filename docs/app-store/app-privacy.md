@@ -49,8 +49,8 @@ Why these two:
    Declaring the two types is accurate and costs nothing.
 2. **The embedded YouTube player.** Apple says "data collected via web traffic must be declared, unless you are enabling
    the user to navigate the open web", and that the label covers "third-party partners whose code you integrate". Its
-   page does not say how an embedded player counts. The app loads film thumbnails from YouTube when a panel listing
-   films opens, and the player after a tap, in privacy-enhanced mode (`youtube-nocookie.com`). I have left YouTube out of
+   page does not say how an embedded player counts. The Jaguar loads thumbnails from YouTube when a film list
+   opens. The Jaguar and Royal Enfield load the player after a tap, in privacy-enhanced mode (`youtube-nocookie.com`). I have left YouTube out of
    the label, as the app adds no YouTube code and passes it no identifier, and described it in the privacy policy. If
    Paul wants no room for argument, the change is to open films in the YouTube app or Safari and never embed them
    (`embeds()` in `src/ui/tutorials.js`); thumbnails would then need to go too.

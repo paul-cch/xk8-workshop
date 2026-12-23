@@ -11,6 +11,8 @@ const browser = await launch(useWebKit ? webkit : chromium, useWebKit ? {} : {ar
 try {
   for (const pack of packs) {
     const p = await browser.newPage({viewport: {width: 393, height: 852}, isMobile: true, hasTouch: true, reducedMotion: 'reduce'});
+    const bike = pack.id === 'c5';
+    const prefix = bike ? 'c5-' : '';
     const errors = [];
     p.on('pageerror', (error) => errors.push(error.message));
     const tap = (q) => p.locator(q).first().tap();
@@ -40,6 +42,44 @@ try {
     assert.equal(await p.locator('.g-flat').count(), 0, 'WebGL required');
     await fits();
     await shot('phone');
+    if (bike) {
+      assert.equal(await p.locator('.modes .mode').count(), 5);
+      assert.equal(await p.locator('.choice:visible').count(), 4);
+      assert.equal(await p.locator('.views-open').isVisible(), false);
+      await p.setViewportSize({width: 1280, height: 800});
+      await p.waitForSelector('.hot');
+      assert.equal(await p.locator('.hot').count(), 3);
+      await p.setViewportSize({width: 393, height: 852});
+      await p.waitForSelector('html.layout-sheet .choice');
+      await tap('.choice[data-what=how]');
+      assert.equal(await p.getAttribute('.g-play .g-primary', 'aria-pressed'), 'true');
+      await tap('[data-tab=parts]');
+      await tap('.views-open');
+      await tap('[data-camera=motor]');
+      assert.equal(await p.getAttribute('[data-camera=motor]', 'aria-pressed'), 'true');
+      await tap('.views-open');
+      await tap('[data-camera=hero]');
+      await tap('.views-open');
+      await tap('.view-orbit');
+      assert.equal(await p.getAttribute('.view-orbit', 'aria-pressed'), 'true');
+      await miss();
+      assert.equal(await p.getAttribute('.view-orbit', 'aria-pressed'), 'false');
+      await tap('.dock-grip');
+      await tap('.ex-presets [data-v=motor]');
+      await tap('.g-layers summary');
+      assert.equal(await p.locator('.g-layers .seg').count(), 20);
+      await tap('.g-layers [data-v=hide]');
+      await tap('.g-reset');
+      assert.equal(await p.locator('.g-layers [data-v=show][aria-pressed=true]').count(), 20);
+      await tap('[data-part=c5-piston]');
+      await tap('[data-isolate=c5-piston]');
+      await shot('isolated');
+      await tap('[data-lift=c5-piston]');
+      assert.equal(await p.getAttribute('[data-isolate]', 'aria-pressed'), 'true');
+      await tap('[data-isolate=c5-piston]');
+      assert.equal(await p.getAttribute('[data-isolate]', 'aria-pressed'), 'false');
+      await tap('[data-tab=parts]');
+    }
     if (pack.id === 'r50') {
       // The manual view has no name. Sliding must still wake the renderer without
       // starting a camera flight. Compare this run's own frames, not a golden image.
@@ -62,15 +102,15 @@ try {
     await tap('.tool-xray');
     assert.equal(await p.getAttribute('.tool-xray', 'aria-pressed'), 'true');
     await shot('cutaway');
-    await p.locator('[data-name=explode] input').fill('68');
+    await p.locator('[data-name=explode] input').fill(bike ? '0.68' : '68');
     await shot('exploded');
     await tap('.g-reset');
-    await tap('[data-part=engine]');
+    await tap('[data-part=' + prefix + 'engine]');
     assert.equal(await p.getAttribute('[data-camera][aria-pressed=true]', 'data-camera'), 'focus');
     await shot('engine');
     await tap('[data-job]');
     const url = p.url();
-    await tap('.g-reset');
+    if (!bike) await tap('.g-reset');
     assert.equal(p.url(), url, 'reset must leave the checklist open');
     await tap('.views-open');
     await tap('[data-camera=side]');
@@ -92,6 +132,13 @@ try {
     await p.waitForSelector('html[lang=en] .g-play');
     assert.equal(await p.locator('.g-play .g-primary').getAttribute('aria-pressed'), 'true');
     await shot('running');
+    if (bike) {
+      await tap('.seg-gear [data-v="4"]');
+      assert.equal(await p.inputValue('#g-rpm'), '2388');
+      assert.match(await p.innerText('.g-gauges'), /53\.2 km\/h/);
+      await tap('.run-btns .toggle');
+      assert.equal(await p.getAttribute('.run-btns .toggle', 'aria-pressed'), 'true');
+    }
     await tap('.g-play [data-v=drive]');
     await shot('drive');
     await tap('.g-play .g-primary');
@@ -109,7 +156,7 @@ try {
     await tap('.g-chassis button');
     assert.equal(await p.inputValue('.g-chassis input:first-of-type'), '0');
     await tap('[data-tab=jobs]');
-    const service = pack.id === 'r50' ? 'oil-filter' : 'oil-and-filter';
+    const service = pack.id === '996' ? 'oil-and-filter' : 'oil-filter';
     const oil = pack.jobs.find((j) => j.id === service);
     await tap('[data-job=' + service + ']');
     await tap('[data-fk=start]');
@@ -119,7 +166,7 @@ try {
     await tap('.menu-garage');
     await tap('.dock-grip');
     await p.waitForSelector('html.sheet-full.garage .dock-title');
-    assert.equal(await p.innerText('.dock-title'), 'See the car');
+    assert.equal(await p.innerText('.dock-title'), bike ? 'See the bike' : 'See the car');
     assert.ok(await p.locator('.strip-btn').isHidden());
     await tap('.dock-grip');
     await p.waitForSelector('.strip-btn:visible');
@@ -142,25 +189,25 @@ try {
     assert.equal(await miles.inputValue(), '54321');
     await tap('.g-profile > summary');
     await tap('.g-profile details summary');
-    await p.selectOption('.g-profile [name=market]', 'us');
+    await p.selectOption('.g-profile [name=market]', bike ? 'in' : 'us');
     const vin = p.locator('.g-profile input[type=text]');
-    await vin.fill(pack.id === 'r50' ? 'WMWRC33494T000000' : 'WP0AA2999YS600000');
+    await vin.fill(bike ? 'ME3U3S5C1GA000000' : pack.id === 'r50' ? 'WMWRC33494T000000' : 'WP0AA2999YS600000');
     await vin.press('Enter');
     assert.equal(await vin.isVisible(), true);
     assert.equal(await vin.inputValue(), '');
-    assert.equal(await p.inputValue('.g-profile [name=year]'), pack.id === 'r50' ? '2004' : '2000');
+    assert.equal(await p.inputValue('.g-profile [name=year]'), bike ? '2016' : pack.id === 'r50' ? '2004' : '2000');
     await tap('.g-profile [type=submit]');
     await p.locator('.g-profile:not([open])').waitFor();
     assert.equal(await miles.inputValue(), '54321', 'saving the profile keeps task drafts');
     await tap('[data-tab=parts]');
-    await tap('[data-part=oil-filter]');
-    await tap('[data-lift=oil-filter]');
+    await tap('[data-part=' + prefix + 'oil-filter]');
+    await tap('[data-lift=' + prefix + 'oil-filter]');
     await tap('.top-menu');
     await tap('.dlg[open] [data-v=lbft]');
     await tap('.dlg[open] .dlg-close');
     assert.equal(await p.getAttribute('[data-lift]', 'aria-pressed'), 'true');
     await shot('filter');
-    await tap('[data-lift=oil-filter]');
+    await tap('[data-lift=' + prefix + 'oil-filter]');
     assert.equal(await p.getAttribute('[data-lift]', 'aria-pressed'), 'false');
     await tap('.top-menu');
     await tap('.dlg[open] [data-v=fr]');

@@ -137,6 +137,7 @@ export function createSheet(dock, grip, body, {onSnap}) {
 
 export function createFrame(app, onMode, onHome) {
   const {store, ui} = app;
+  const bike = app.pack?.id === 'c5';
   const wide = matchMedia(RAIL);
   const tablet = matchMedia('(min-width: 700px) and (min-height: 541px)');
   const shortTouch = matchMedia('(pointer: coarse) and (orientation: landscape) and (max-height: 520px) and (max-width: 999px)');
@@ -187,14 +188,15 @@ export function createFrame(app, onMode, onHome) {
   function paint() {
     modes.setAttribute('aria-label', t('Modes'));
     for (const m of MODES) {
-      modeBtn[m].replaceChildren(icon(MODE_ICON[m]), h('span.mode-label', t(TITLES[m])));
+      const motorcycle = bike && m === 'explore';
+      modeBtn[m].replaceChildren(icon(motorcycle ? 'motorcycle' : MODE_ICON[m]), h('span.mode-label', motorcycle ? t('The bike') : t(TITLES[m])));
     }
     searchBtn.setAttribute('aria-label', t('Search everything'));
     heading.textContent = brandName.textContent = APP_NAME;
-    brand.title = t('Back to the whole car');
+    brand.title = bike ? t('Whole bike') : t('Back to the whole car');
     searchWords.textContent = t('Search everything');
     searchWords.dataset.short = t('Find'); // the narrow top bar shows this one
-    carBtn.setAttribute('aria-label', t('Your car. Change it'));
+    carBtn.setAttribute('aria-label', bike ? t('Your vehicle') + ' · ' + app.pack.name : t('Your car. Change it'));
     langs.setAttribute('aria-label', t('Language'));
     menuBtn.setAttribute('aria-label', t('Settings'));
     menuBtn.title = t('Settings');
@@ -233,4 +235,40 @@ export function cameraMenu(viewBar) {
   viewBar.prepend(viewsBtn);
 
   return openViews;
+}
+
+export function screenLock(store) {
+  let lock = null;
+  async function keepAwake(on) {
+    if (!on) { lock?.release().catch(() => {}); lock = null; return false; }
+    if (lock || !navigator.wakeLock) return !!lock;
+    try {
+      lock = await navigator.wakeLock.request('screen');
+      lock.addEventListener('release', () => { lock = null; });
+      return true;
+    } catch { return false; }
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && store.get().garage) keepAwake(true); });
+  return keepAwake;
+}
+
+export function placeHots(stage, spots, introEl) {
+  const {w, h: H} = stage.size, {top: above, right: r, bottom: b} = stage.insets;
+  const blocked = introEl?.getBoundingClientRect();
+  const taken = [];
+  for (const s of spots) {
+    const p = stage.project(s.at);
+    s.node.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+    s.width ??= s.node.querySelector('.hot-text').offsetWidth + 30;
+    const flip = p.x > w - r - s.width;
+    s.node.classList.toggle('flip', flip);
+    // A label that would land on the heading, or off the free area, stays a plain dot. No room for a dot, no spot.
+    const x0 = flip ? p.x - s.width : p.x, x1 = flip ? p.x : p.x + s.width;
+    const onIntro = blocked && x0 < blocked.right && x1 > blocked.left && p.y - 16 < blocked.bottom && p.y + 16 > blocked.top;
+    const onLabel = taken.some((o) => x0 < o.x1 && x1 > o.x0 && Math.abs(p.y - o.y) < 32);
+    const dot = onIntro || onLabel || x0 < 4 || x1 > w - r - 4;
+    s.node.classList.toggle('dot-only', dot);
+    if (!dot) taken.push({x0, x1, y: p.y});
+    s.node.hidden = p.y < above || p.y > H - b;
+  }
 }

@@ -49,10 +49,10 @@ try {
   const labels = () => page.locator('.modes .mode-label').allTextContents();
   const common = await labels();
   assert.equal(common.length, 5);
-  for (const [car, oil] of [['r50', 'oil-filter'], ['996', 'oil-and-filter']]) {
+  for (const [car, oil] of [['r50', 'oil-filter'], ['996', 'oil-and-filter'], ['c5', 'oil-filter']]) {
     await page.goto(APP + 'index.html?car=' + car);
     await page.locator('.layout-stacked .car-btn').waitFor();
-    assert.deepEqual(await labels(), common);
+    assert.deepEqual(await labels(), car === 'c5' ? ['The bike', ...common.slice(1)] : common);
     await page.locator('.mode[data-mode=jobs]').tap();
     await page.locator('[data-job=' + oil + ']').tap();
     await page.locator('[data-fk=start]').tap();
