@@ -19,7 +19,7 @@ Recheck with `npm run release:check` and `node tools/coverage.mjs` after data or
 | Secondary category | Lifestyle, or none |
 | Price | Free, no in-app purchases |
 | Copyright | `2026 Paul Couach` |
-| Version | `1.0.0`, build 10 for iPhone and iPad |
+| Version | `1.0.0`, build 11 for iPhone and iPad |
 
 ## English (U.K.)
 
