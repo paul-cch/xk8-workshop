@@ -10,7 +10,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const API = 'https://api.cloudflare.com/client/v4/pages/assets';
-const MIME = {'.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json'};
+const MIME = {'.apk': 'application/vnd.android.package-archive', '.webp': 'image/webp','.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json'};
 // The server files are deployment fields, not assets. Uploaded as assets they would be public and the server would stay off.
 export const SERVER = ['_worker.js', '_routes.json'];
 
