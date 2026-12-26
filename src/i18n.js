@@ -13,10 +13,10 @@ import {APP_NAME} from './brand.js';
 export const N = (s) => s;
 
 export const DOC_TITLE = APP_NAME;
-export const DOC_DESC = N('Explore the Jaguar XK8 and XKR, MINI Cooper R50 and Porsche 911 Carrera 996.1 in 3D. Follow offline checklists on your phone and find tutorials for your car.');
+export const DOC_DESC = N('Explore the Jaguar XK8 and XKR, MINI Cooper R50, Porsche 911 Carrera 996.1 and Royal Enfield Classic 500 in 3D. Follow offline checklists on your phone and find tutorials for your vehicle.');
 export const LANGS = ['en', 'fr'];
 /** The words in index.html itself. tools/build.mjs writes these in, in French when i18n/fr has them. */
-export const STAGE_LABEL = N('3D model of the car. Arrow keys orbit, plus and minus zoom, Escape clears the selection. The same parts are listed in the panels.');
+export const STAGE_LABEL = N('3D model of the vehicle. Arrow keys orbit, plus and minus zoom, Escape clears the selection. The same parts are listed in the panels.');
 export const BOOT_TEXT = {open: N('Opening the workshop'), unpack: N('The workshop\'s data could not be read.')};
 
 let lang = 'en';

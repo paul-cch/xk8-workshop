@@ -1,6 +1,6 @@
 # App Store submission
 
-The last recorded TestFlight upload is 1.0.0 (8). The [candidate checklist](../release-1.0.0.md) covers build 9 and
+Build 10 adds native iPad support. The [candidate checklist](../release-1.0.0.md) covers build 9 and
 the first Android bundle. The listing and declarations are drafts. Recheck them against the submitted build and the
 current store forms. The privacy and support pages in English and French matched the live site on 12 December 2026.
 
@@ -47,7 +47,7 @@ second later. The record was there: the upload that followed found it.
 ## Still to do, in order
 
 1. Complete the hardware and content checks in the [candidate checklist](../release-1.0.0.md).
-2. Confirm build 9 is available. Archive on the Mac, review its privacy report and test the signed candidate via TestFlight.
+2. Review the archive’s privacy report and test the signed candidate on iPhone and iPad via TestFlight.
 3. Capture both languages again with [StoreShots](screenshots.md). Review the text, price, rights, privacy and age
    rating in App Store Connect before submitting the selected build.
 
@@ -61,4 +61,4 @@ second later. The record was there: the upload that followed found it.
 | 2.1 completeness | medium | Simulator trials pass. A real iPhone run is still owed |
 | 4.2 more than a website | low | There is no web version. Works with no connection, saves to the phone, shares a job card as a PDF. Review notes point at each |
 | 1.4 physical harm | low | A notice on first launch, the same words under every job, loud warnings on safety-critical torques |
-| 2.4.1 iPhone apps should run on iPad | low | The first release is iPhone only by choice. It has not been tried in iPad compatibility mode |
+| 2.4.1 iPhone apps should run on iPad | low | Build 10 targets iPad directly. Check portrait, landscape and window resizing on hardware |

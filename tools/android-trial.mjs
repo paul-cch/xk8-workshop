@@ -148,12 +148,22 @@ try {
 
   // Leave MINI history behind the Carrera's first page. Android still reports canGoBack.
   await tap('.car-btn');
+  await tap('[data-car=c5]');
+  await p.waitForSelector('[data-part=c5-engine]');
+  assert.equal(await p.locator('.g-flat').count(), 0, 'motorcycle needs WebGL');
+  await tap('[data-part=c5-piston]');
+  await tap('[data-lift=c5-piston]');
+  await p.waitForSelector('[data-lift=c5-piston][aria-pressed=true]');
+  await tap('[data-tab=run]');
+  await tap('.g-play .g-primary');
+  await p.waitForSelector('.g-play .g-primary[aria-pressed=true]');
+  await tap('.car-btn');
   await tap('[data-car=r50]');
-  await p.waitForSelector('.g-car');
+  await p.waitForSelector('.g-frame .car-btn');
   await tap('[data-tab=jobs]');
-  await tap('.g-car');
+  await tap('.g-frame .car-btn');
   await tap('[data-car="996"]');
-  await p.waitForFunction(() => document.querySelector('.g-car')?.innerText.includes('911'));
+  await p.waitForFunction(() => document.querySelector('.g-frame .car-btn')?.innerText.includes('911'));
   await tap('[data-tab=jobs]');
   await device.shell('input keyevent KEYCODE_BACK');
   await p.waitForSelector('.g-scroll [data-part=engine]');
@@ -169,7 +179,7 @@ try {
   assert.ok(foreground && !foreground.includes(APP), 'Back at the first page must minimise the app');
   await device.shell(`am start -W -n ${APP}/.MainActivity`);
   await p.waitForFunction(() => !document.hidden);
-  assert.match(await p.innerText('.g-car'), /911/, 'Back must not reopen the previous car');
+  assert.match(await p.innerText('.g-frame .car-btn'), /911/, 'Back must not reopen the previous car');
   console.log('ok    Back stays within the selected car, then minimises the app');
 } finally {
   await device.close();

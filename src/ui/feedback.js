@@ -159,7 +159,7 @@ function openForm(app, here) {
     h('label.fb-label', {for: 'fb-contact'}, t('Your email, if you would like a reply (optional)')),
     contact,
     h('label.vh', {'aria-hidden': 'true'}, [t('Leave this empty'), trap]),
-    h('p.fb-note', t('We receive your message, the screen you were on and which car you chose. Your email is used only to reply. We do not keep your IP address: a scrambled tag that stops spam is wiped within an hour.')),
+    h('p.fb-note', t('We receive your message, the screen you were on and which vehicle you chose. Your email is used only to reply. We do not keep your IP address: a scrambled tag that stops spam is wiped within an hour.')),
     problem,
   ]);
   const form = h('form.fb-form', {noValidate: true}, [fields, h('div.fb-actions', send)]);
@@ -221,6 +221,7 @@ export function mount(app, {top, before, dock}) {
 
   /** The end of the step or part on screen, or null. */
   const home = () => {
+    if (app.pack) return null;
     const s = store.get();
     if (!hereNow(s)) return null;
     if (s.mode === 'jobs') {

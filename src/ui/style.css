@@ -20,14 +20,14 @@ html.dark:not(.garage) {
   --lift: 0 0 0 1px rgba(255, 255, 255, .07); --float: 0 14px 44px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .08);
   --warn: #f0b35c; --warn-bg: #352710;
 }
-html.dark:not(.garage) .ws, html.dark:not(.garage) .tut, html.dark:not(.garage) .ex-peek { --ws-stop: #d9463b; --ws-stop-bg: #3a1714; --ws-soon: #f0b35c; --ws-soon-bg: #352710; --ws-safe: #5cc98b; --ws-safe-bg: #12301f; --ws-tip-bg: #1a2731; }
+html.dark:not(.garage) .ws, html.dark:not(.garage) .tut, html.dark:not(.garage) .ex-peek, html.dark:not(.garage) .g-scroll { --ws-stop: #d9463b; --ws-stop-bg: #3a1714; --ws-soon: #f0b35c; --ws-soon-bg: #352710; --ws-safe: #5cc98b; --ws-safe-bg: #12301f; --ws-tip-bg: #1a2731; }
 input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; }
 @media (pointer: coarse) { :root { font-size: 16px; --row: 44px; } }
 html.garage { --paper: #fff; --sheet: #fff; --ink: #000; --ink-2: #111; --ink-3: #333; --line: #000; --line-soft: #555; --rail: clamp(420px, 46vw, 760px); --row: 56px; --tap: 56px; font-size: 20px; }
 
 #ui { font: 400 1rem/1.45 var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; }
 #ui > .top, #ui > .modes, #ui > .dock { pointer-events: auto; }
-#ui > .intro, #ui > .hots, #ui > .views, #ui > .picked { pointer-events: none; }
+#ui > .intro, #ui > .hots, #ui > .views, #ui > .toast, #ui > .picked { pointer-events: none; }
 :where(#ui) button, :where(#ui) select, :where(#ui) input { font: inherit; color: inherit; }
 :where(#ui) button { cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 :where(#ui) summary, .dock-grip, .modes, .top, .views, .seg, .ws-tabs { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -421,8 +421,9 @@ html.layout-sheet.sheet-full:not(.garage, .in-step) .top > :is(.car-btn, .search
 html.layout-sheet.sheet-full:not(.garage, .in-step) .dock.is-sheet { border-radius: 0; box-shadow: none; }
 /* In a step the picture and the step have the screen. Only the gear stays, for large text and units: the car cannot change
    mid-job, and the step has its own way to look something up. */
-html.in-step:not(.garage) .top > :is(.car-btn, .search-btn) { visibility: hidden; }
+html.in-step .top > :is(.car-btn, .search-btn) { visibility: hidden; }
 html.in-step.sheet-full:not(.garage) .strip-btn { right: auto; left: 10px; } /* raised, the strip is one line high: See the car moves clear of the gear */
+html.in-step.sheet-full.garage .strip-btn { display: none; } /* The full-height panel already has a labelled grip. */
 html.layout-sheet .banner { top: calc(56px + var(--safe-t)); }
 html.layout-sheet .chain-tag { left: 8px; right: 8px; top: calc(56px + var(--safe-t) + 8px); max-width: none; font-size: .9rem; }
 html.layout-sheet .dock-body { background: var(--paper); }

@@ -31,6 +31,13 @@ const iosValue = (key) => {
 };
 assert.equal(iosValue('PRODUCT_BUNDLE_IDENTIFIER'), id);
 assert.equal(iosValue('MARKETING_VERSION'), version);
+assert.equal(iosValue('TARGETED_DEVICE_FAMILY'), '"1,2"', 'Build for both iPhone and iPad');
+const info = text(ios + '/Info.plist');
+const ipad = info.match(/<key>UISupportedInterfaceOrientations~ipad<\/key>\s*<array>([\s\S]*?)<\/array>/)?.[1] ?? '';
+for (const orientation of ['Portrait', 'PortraitUpsideDown', 'LandscapeLeft', 'LandscapeRight']) {
+  assert.ok(ipad.includes('UIInterfaceOrientation' + orientation + '</string>'), 'Missing iPad orientation ' + orientation);
+}
+assert.doesNotMatch(info, /<key>UIRequiresFullScreen<\/key>\s*<true/);
 assert.equal(gradle.match(/applicationId\s+"([^"]+)"/)?.[1], id);
 assert.equal(gradle.match(/versionName\s+"([^"]+)"/)?.[1], version);
 const build = iosValue('CURRENT_PROJECT_VERSION');

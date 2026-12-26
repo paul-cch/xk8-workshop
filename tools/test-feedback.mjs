@@ -345,7 +345,7 @@ const signIn = async (env, ip = IP) => (await postForm(env, '/inbox', {password:
   const written = writePages(out, JSON.parse(fs.readFileSync(path.join(ROOT, 'i18n/fr/ui.json'), 'utf8')));
   check('the site has a home, a privacy and a help page in both languages', written.sort().join() === 'accueil.html,assistance.html,confidentialite.html,index.html,privacy.html,support.html', written.join());
   const home = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
-  check('the home page links to help and privacy, and not to a workshop', home.includes('href="support.html"') && home.includes('href="privacy.html"') && !/workshop\.js|<canvas/.test(home));
+  check('the home page links to help and privacy, and not to a workshop', home.includes('href="/support"') && home.includes('href="/privacy"') && !/workshop\.js|<canvas/.test(home));
   const help = fs.readFileSync(path.join(out, 'support.html'), 'utf8');
   check('the help page posts to the feedback address', help.includes(`fetch('${SITE}/api/feedback'`));
   const fields = /JSON\.stringify\(\{([^}]*)\}\)\}\)/.exec(help)?.[1].split(',').map((x) => x.split(':')[0].trim()) ?? [];
@@ -353,7 +353,7 @@ const signIn = async (env, ip = IP) => (await postForm(env, '/inbox', {password:
   const r = await send(fresh(), Object.fromEntries(fields.map((k) => [k, {kind: 'idea', message: 'Could the list be sorted by price?'}[k] ?? ''])));
   check('a message shaped like the form\'s is taken', r.status === 200, r.status);
   const fr = fs.readFileSync(path.join(out, 'confidentialite.html'), 'utf8');
-  check('the French privacy page is in French and links to the English one', /<html lang="fr">/.test(fr) && fr.includes('Ce qui reste sur votre appareil') && fr.includes('href="privacy.html"'));
+  check('the French privacy page is in French and links to the English one', /<html lang="fr">/.test(fr) && fr.includes('Ce qui reste sur votre appareil') && fr.includes('href="/privacy"'));
   check('no page is left with an unfilled placeholder', written.every((f) => !/\{\w+\}/.test(fs.readFileSync(path.join(out, f), 'utf8').replace(/<script>[\s\S]*?<\/script>|<style>[\s\S]*?<\/style>/g, ''))));
   fs.rmSync(out, {recursive: true});
 }

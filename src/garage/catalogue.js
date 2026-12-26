@@ -157,7 +157,7 @@ for (const [id, [family, front, rear]] of Object.entries(axleNames)) {
   childrenOf[family].push('rear-' + id);
 }
 const parents = new Map(Object.entries(childrenOf).flatMap(([id, list]) => list.map((child) => [child, id])));
-export const parentPart = (id) => parents.get(id) ?? id;
+export const parentPart = (id, pack) => pack?.parts?.[id]?.parent ?? parents.get(id) ?? id;
 export const groups = [
   [N('Engine and drive'), ['engine', 'intake', 'cooling', 'belt', 'gearbox', 'shaft', 'exhaust', 'fuel']],
   [N('Running gear'), ['wheels', 'brakes', 'suspension', 'steering']],
@@ -166,19 +166,31 @@ export const groups = [
 // Model-only hardware must stay out of the other car's picker, search, links and guided steps.
 const exclusive = [fuelExclusive, transmissionExclusive, timingExclusive];
 const available = (pack, id) => !exclusive.some((scope) => scope[pack.id === 'r50' ? '996' : 'r50'].includes(id));
-export const groupsFor = (pack) => groups.map(([label, ids]) => [label, ids.filter((id) => available(pack, id))]);
+export const groupsFor = (pack) => pack.parts ? [
+  [N('Engine and drive'), 'engine'], [N('Frame and running gear'), 'chassis'], [N('Electrics'), 'electrics'],
+].map(([label, area]) => [label, Object.keys(pack.parts).filter((id) => pack.parts[id].area === area)]) : groups.map(([label, ids]) => [label, ids.filter((id) => available(pack, id))]);
 export const partsFor = (pack) => groupsFor(pack).flatMap(([, ids]) => ids);
-export const childrenFor = (pack, id) => (childrenOf[id] ?? []).filter((child) => available(pack, child));
+export const childrenFor = (pack, id) => pack.parts
+  ? Object.keys(pack.parts).filter((child) => child !== id && pack.parts[child].parent === id)
+  : (childrenOf[id] ?? []).filter((child) => available(pack, child));
 const carrera = {boot: N('Engine lid'), bonnet: N('Front luggage lid'), grille: N('Air vents')};
 const systemNames = {brakes: N('Brakes'), suspension: N('Suspension')};
 export const systemLabel = (pack, id) => systemNames[id] ? t(systemNames[id]) : partLabel(pack, id);
-export const partLabel = (pack, id) => t((pack.id === '996' ? carrera : cooper)[id] ?? names[id]);
+export const partLabel = (pack, id) => pack.parts ? words(pack.parts[id].name) : t((pack.id === '996' ? carrera : cooper)[id] ?? names[id]);
 export function edition(pack) {
+  if (pack.id === 'c5') return t('India · Twin spark · Rear drum brake');
   return pack.id === '996' ? t('Carrera 3.4 · Rear-wheel drive · Coupé') : t('1.6 hatchback · Naturally aspirated');
 }
 
 // Use catalogue dimensions. Paint, tyre radius and the rear wheel placement are illustrative.
 export function vehicleSpec(pack) {
+  if (pack.id === 'c5') {
+    const radius = (tyre) => (tyre.rimIn * 12.7 + tyre.widthMm * tyre.aspect / 100) / 1000;
+    return {id: pack.id, parts: pack.parts, color: '#23493b', track: 0, rearTrack: 0,
+      engineMotion: pack.engineMotion, transmission: pack.transmission,
+      radius: radius(pack.drivenTyre), frontRadius: radius(pack.frontTyre),
+      ...Object.fromEntries(pack.specs.filter((s) => typeof s.value === 'number').map((s) => [s.key, s.value]))};
+  }
   const shape = pack.id === '996' ? {color: '#36689c', rearTrack: 1.500, radius: 0.3184}
     : {color: '#bf1721', rearTrack: 1.466, radius: 0.30425};
   const dimensions = ['length', 'width', 'height', 'wheelbase', 'track'];

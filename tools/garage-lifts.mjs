@@ -40,16 +40,17 @@ for (const detail of [0.6, 1]) for (const pack of packs) {
   }
   // A covered lamp seal stays highlighted in cutaway. The obstruction fades throughout
   // its return, and the lamp becomes selectable again as soon as the animation settles.
-  const seal = pieces.filter((p) => p.id === 'headlight-seal');
-  const lamp = pieces.find((p) => p.id === 'headlight');
-  for (const p of pieces) p.goal = Number(p.id === 'headlight-seal');
-  paint('headlight-seal', null, true);
+  const covered = pack.id === 'c5' ? 'c5-headlight-bulb' : 'headlight-seal';
+  const seal = pieces.filter((p) => p.id === covered);
+  const lamp = pieces.find((p) => p.id === (pack.id === 'c5' ? 'c5-headlight-lens' : 'headlight'));
+  for (const p of pieces) p.goal = Number(p.id === covered);
+  paint(covered, null, true);
   assert.ok(seal.length && seal.every((p) => p.inst.meshes.every((m) => !m.layers.isEnabled(LAYER.GHOST))));
   for (const p of seal) { p.goal = 0; p.separated = .5; }
-  paint('headlight-seal', null, false);
+  paint(covered, null, false);
   assert.ok(lamp.inst.meshes.every((m) => m.layers.isEnabled(LAYER.GHOST)));
   for (const p of seal) p.separated = 0;
-  paint('headlight-seal', null, false);
+  paint(pack.id === 'c5' ? null : covered, null, false);
   assert.ok(lamp.inst.meshes.every((m) => !m.layers.isEnabled(LAYER.GHOST)));
   console.log(pack.id, detail, lifts, 'lifts,', ghost, 'cross translucent parts,', failures.length, 'solid crossings');
   if (failures.length) {

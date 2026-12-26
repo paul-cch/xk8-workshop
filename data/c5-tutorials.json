@@ -1,0 +1,1519 @@
+{
+  "sources": {
+    "c5-video-pads": {
+      "title": "singh5g · Front disc pads on an EFI G5",
+      "url": "https://www.youtube.com/watch?v=P4EL2-4EXHo"
+    },
+    "c5-video-identity": {
+      "title": "VEHICLE INSPECTION chassis number location · Finding the frame stamp",
+      "url": "https://www.youtube.com/watch?v=neRL-q235Cg"
+    },
+    "c5-video-kick": {
+      "title": "Kartik · Kick-starting a Desert Storm 500",
+      "url": "https://www.youtube.com/watch?v=7b-m2jngXDU"
+    },
+    "c5-video-relay": {
+      "title": "Fix It Again Phoney · An intermittent starter relay fault",
+      "url": "https://www.youtube.com/watch?v=wk6McCuLBX4"
+    },
+    "c5-video-mil": {
+      "title": "Mech Auto Clinic · Recognising the injection warning light",
+      "url": "https://www.youtube.com/watch?v=2oJyvBsK990"
+    },
+    "c5-video-level": {
+      "title": "Tanto Motoran · Reading the oil sight glass",
+      "url": "https://www.youtube.com/watch?v=MmDdhpYJ1uE"
+    },
+    "c5-video-oil": {
+      "title": "Hitchcocks Motorcycles · Changing the UCE oil and filter",
+      "url": "https://www.youtube.com/watch?v=H1Bia9DbgFA"
+    },
+    "c5-video-oil-fr": {
+      "title": "marcjmr · Bullet 500 EFI oil change in French",
+      "url": "https://www.youtube.com/watch?v=x744K69spAg"
+    },
+    "c5-video-service": {
+      "title": "Monu Sagar tips & tricks · Classic 500 EFI service in Hindi",
+      "url": "https://www.youtube.com/watch?v=ksBL9U5efoE"
+    },
+    "c5-video-plugs": {
+      "title": "Tanto Motoran · Spark plug access",
+      "url": "https://www.youtube.com/watch?v=KSXpe2VD_ck"
+    },
+    "c5-video-leads": {
+      "title": "Fix It Again Phoney · Ignition and oil service on a 2010 Classic",
+      "url": "https://www.youtube.com/watch?v=gz-iIHj-MjQ"
+    },
+    "c5-video-filter": {
+      "title": "Adam Speakman · Opening the air filter box",
+      "url": "https://www.youtube.com/watch?v=ZphdZ8ilZvA"
+    },
+    "c5-video-petrol": {
+      "title": "kajamo textures · A 500 fuel hose replacement",
+      "url": "https://www.youtube.com/watch?v=VL5-H6xYlGg"
+    },
+    "c5-video-injector": {
+      "title": "Bullet Master · Injector cleaning on a Classic 500",
+      "url": "https://www.youtube.com/watch?v=h7UGKbMzNrI"
+    },
+    "c5-video-throttle-body": {
+      "title": "Sanjay jangid · Throttle body and misfires",
+      "url": "https://www.youtube.com/watch?v=6Aw05uTwti8"
+    },
+    "c5-video-throttle": {
+      "title": "AK Rider 70 · Throttle cable routing",
+      "url": "https://www.youtube.com/watch?v=2LGzgP0VHtk"
+    },
+    "c5-video-clutch": {
+      "title": "Adam Speakman · Replacing a clutch cable",
+      "url": "https://www.youtube.com/watch?v=xUigvg_m36Q"
+    },
+    "c5-video-plates": {
+      "title": "AK Rider 70 · Inside the Classic 500 clutch",
+      "url": "https://www.youtube.com/watch?v=sd2PlzXG6dY"
+    },
+    "c5-video-chain": {
+      "title": "stuart fillingham · Cleaning and lubricating the final chain",
+      "url": "https://www.youtube.com/watch?v=x-MVfPS1_ZA"
+    },
+    "c5-video-adjust": {
+      "title": "Irving Chagollan · Chain adjustment on a 2017 Bullet or Classic",
+      "url": "https://www.youtube.com/watch?v=cBY5pD6havM"
+    },
+    "c5-video-pressure": {
+      "title": "Born free on two wheels · Checking tyre pressures",
+      "url": "https://www.youtube.com/watch?v=FBd0nHzBHOA"
+    },
+    "c5-video-spokes": {
+      "title": "REVHEAD · How a spoked wheel runs true",
+      "url": "https://www.youtube.com/watch?v=cmwJMFh6yw8"
+    },
+    "c5-video-wheels": {
+      "title": "MSR Robi Garage · Classic 500 wheels off for new tyres",
+      "url": "https://www.youtube.com/watch?v=HxPobLtAzgI"
+    },
+    "c5-video-front": {
+      "title": "Tanto Motoran · Removing the front disc wheel",
+      "url": "https://www.youtube.com/watch?v=nWSHn7SRSdM"
+    },
+    "c5-video-rear": {
+      "title": "Du-Rron · Rear wheel removal and refitting with a drum",
+      "url": "https://www.youtube.com/watch?v=t5_qvXPoQRY"
+    },
+    "c5-video-cush": {
+      "title": "Volcanic Brown's Motocycle world · Rear hub drive rubbers",
+      "url": "https://www.youtube.com/watch?v=n4-nyjNoF8s"
+    },
+    "c5-video-brake": {
+      "title": "MUNDODI VLOGS · Rear drum adjustment",
+      "url": "https://www.youtube.com/watch?v=SmF3cQOStHw"
+    },
+    "c5-video-drum": {
+      "title": "Waffle Riders Moto · Inside the rear brake drum",
+      "url": "https://www.youtube.com/watch?v=81CFOg6cb0Y"
+    },
+    "c5-video-fork": {
+      "title": "Ride with Warro · Classic and Trials 500 fork service",
+      "url": "https://www.youtube.com/watch?v=Zi8n_E7fnxM"
+    },
+    "c5-video-bearing": {
+      "title": "Fix It Again Phoney · Checking steering head bearings",
+      "url": "https://www.youtube.com/watch?v=ic_2sG7gddo"
+    },
+    "c5-video-battery": {
+      "title": "Tanto Motoran · Battery removal and replacement",
+      "url": "https://www.youtube.com/watch?v=W5R7ncs5Rrk"
+    },
+    "c5-video-fuse": {
+      "title": "Monu Sagar tips & tricks · Replacing a blown fuse on a Bullet",
+      "url": "https://www.youtube.com/watch?v=LRTR_Iqjgho"
+    },
+    "c5-video-lamp": {
+      "title": "Tanto Motoran · Removing the headlamp",
+      "url": "https://www.youtube.com/watch?v=Y8z_o6pdghc"
+    },
+    "c5-video-tail": {
+      "title": "AK Rider 70 · Rear light and indicators on a 500",
+      "url": "https://www.youtube.com/watch?v=s2gs9ARpC0c"
+    },
+    "c5-video-kit": {
+      "title": "Kartik · Unpacking the Classic 500 tool kit",
+      "url": "https://www.youtube.com/watch?v=W7jlrxP_qEQ"
+    },
+    "c5-video-wash": {
+      "title": "Arvind Gaud {AG Ki Rides} · Washing a Royal Enfield",
+      "url": "https://www.youtube.com/watch?v=LnwFN3Hyobw"
+    },
+    "c5-video-storage": {
+      "title": "Royal Enfield · Preparing for extended storage",
+      "url": "https://www.youtube.com/watch?v=AH4sjLn615U"
+    }
+  },
+  "tutorials": [
+    {
+      "id": "c5-guide-10",
+      "title": [
+        "The two stamped numbers",
+        "Les deux numéros frappés"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=11",
+      "kind": "guide",
+      "part": "c5-frame",
+      "note": [
+        "The pictures show which side of the steering head and crankcase to check.",
+        "Les photos montrent de quel côté examiner la colonne de direction et le carter moteur."
+      ],
+      "src": "c5-handbook-10",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-11",
+      "title": [
+        "Cockpit diagram",
+        "Schéma du poste de conduite"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=12",
+      "kind": "guide",
+      "part": "c5-handlebar",
+      "note": [
+        "Use the numbered top view and the side views on the following pages to identify the controls and boxes.",
+        "Repérez les commandes et les coffres sur la vue de dessus numérotée et les vues de côté des pages suivantes."
+      ],
+      "src": "c5-handbook-11",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-16",
+      "title": [
+        "Checks before setting off",
+        "Contrôles avant le départ"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=17",
+      "kind": "guide",
+      "part": "c5-frame",
+      "note": [
+        "The drawings show the brake fluid and engine oil marks.",
+        "Les schémas indiquent les repères de niveau du liquide de frein et de l’huile moteur."
+      ],
+      "src": "c5-handbook-16",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-19",
+      "title": [
+        "Cold start, kick lever and electric starter",
+        "Départ à froid, kick et démarreur"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=20",
+      "kind": "guide",
+      "part": "c5-kickstart",
+      "note": [
+        "Check the switch positions here. The next page covers a failed attempt.",
+        "Vérifiez ici la position des commandes. La page suivante traite d’un échec au démarrage."
+      ],
+      "src": "c5-handbook-19",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-20",
+      "title": [
+        "Fuel warning and starter use",
+        "Voyant de réserve et démarreur"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=21",
+      "kind": "guide",
+      "part": "c5-warning-lights",
+      "note": [
+        "Use the BS III indicator illustration. The warning threshold differs on later versions.",
+        "Consultez l’illustration du voyant BS III. Le seuil diffère sur les versions ultérieures."
+      ],
+      "src": "c5-handbook-20",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-21",
+      "title": [
+        "Using the two stands",
+        "Utilisation des deux béquilles"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=22",
+      "kind": "guide",
+      "part": "c5-centre-stand",
+      "note": [
+        "The photos show the centre stand lever and the bike leaning left on the side stand.",
+        "Les photos montrent le levier de béquille centrale et la moto inclinée à gauche sur la latérale."
+      ],
+      "src": "c5-handbook-21",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-22",
+      "title": [
+        "Oil, ignition and fuel service chart",
+        "Entretien de la lubrification, de l’allumage et de l’alimentation"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=23",
+      "kind": "guide",
+      "part": "c5-engine",
+      "note": [
+        "Check the rows for the filter, both drains and the strainer. The plug and fuel checks follow.",
+        "Consultez les lignes du filtre, des deux bouchons de vidange et de la crépine, puis celles des bougies et du circuit d’essence."
+      ],
+      "src": "c5-handbook-22",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-23",
+      "title": [
+        "Intake, cables and fork checks",
+        "Contrôles de l’admission, des câbles et de la fourche"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=24",
+      "kind": "guide",
+      "part": "c5-intake-hose",
+      "note": [
+        "Match the row to the service column. The next page explains the symbols.",
+        "Croisez la ligne de la pièce avec la colonne de révision. La légende figure à la page suivante."
+      ],
+      "src": "c5-handbook-23",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-24",
+      "title": [
+        "Running gear and injection service chart",
+        "Entretien de la partie-cycle et de l’injection"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=25",
+      "kind": "guide",
+      "part": "c5-swingarm",
+      "note": [
+        "Use the inspection, adjustment and replacement rows separately. The key is below the table.",
+        "Distinguez les contrôles, les réglages et les remplacements à l’aide de la légende sous le tableau."
+      ],
+      "src": "c5-handbook-24",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-25",
+      "title": [
+        "Original tool roll and first aid kit",
+        "Trousse à outils et nécessaire de secours d’origine"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=26",
+      "kind": "guide",
+      "part": "c5-tool-box",
+      "note": [
+        "Compare the numbered tools with the contents of your left side box.",
+        "Comparez les outils numérotés avec le contenu du coffre gauche."
+      ],
+      "src": "c5-handbook-25",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-26",
+      "title": [
+        "Oil level and lubrication points",
+        "Niveau d’huile et points de graissage"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=27",
+      "kind": "guide",
+      "part": "c5-oil-window",
+      "note": [
+        "Find the sight glass marks and the pivots that need oil after cleaning.",
+        "Repérez les marques du hublot et les articulations à huiler après nettoyage."
+      ],
+      "src": "c5-handbook-26",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-27",
+      "title": [
+        "Plug gap, tyres and spokes",
+        "Écartement des bougies, pneus et rayons"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=28",
+      "kind": "guide",
+      "part": "c5-spark-plug",
+      "note": [
+        "Use the gap diagram on the left and the load table on the right for the original tyre sizes.",
+        "Consultez à gauche le schéma des électrodes et à droite le tableau des charges pour les dimensions de pneus d’origine."
+      ],
+      "src": "c5-handbook-27",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-28",
+      "title": [
+        "Front wheel and speedometer drive",
+        "Roue avant et entraîneur de compteur"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=29",
+      "kind": "guide",
+      "part": "c5-front-wheel",
+      "note": [
+        "See the following page for the pad spacer, drive position and refitting checks.",
+        "Consultez la page suivante pour la cale des plaquettes, la position de l’entraîneur et les contrôles après repose."
+      ],
+      "src": "c5-handbook-28",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-30",
+      "title": [
+        "Rear wheel with drum brake",
+        "Roue arrière à tambour"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=31",
+      "kind": "guide",
+      "part": "c5-rear-wheel",
+      "note": [
+        "Follow the cam mark, spacer and cush drive drawings. Rear disc models differ.",
+        "Repérez la marque de la came, l’entretoise et les amortisseurs de couple sur les schémas. Le montage à disque arrière diffère."
+      ],
+      "src": "c5-handbook-30",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-31",
+      "title": [
+        "Rear brake and chain adjustment",
+        "Réglage du frein arrière et de la chaîne"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=32",
+      "kind": "guide",
+      "part": "c5-chain",
+      "note": [
+        "The left column covers pedal height and travel. The right shows the paired cam adjusters.",
+        "La colonne de gauche traite de la hauteur et de la course de pédale. Celle de droite montre les deux cames de tension."
+      ],
+      "src": "c5-handbook-31",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-32",
+      "title": [
+        "Battery cover and retaining strap",
+        "Cache et sangle de batterie"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=33",
+      "kind": "guide",
+      "part": "c5-battery",
+      "note": [
+        "Match the carrier to your bike. Only batteries with serviceable cells allow level checks.",
+        "Comparez le support à celui de votre moto. Seules les batteries à éléments accessibles permettent de contrôler le niveau."
+      ],
+      "src": "c5-handbook-32",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-33",
+      "title": [
+        "Halogen bulb and spring clip",
+        "Ampoule halogène et agrafe"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=34",
+      "kind": "guide",
+      "part": "c5-headlight-bulb",
+      "note": [
+        "Check how the clip engages before removing the old bulb.",
+        "Observez l’accrochage de l’agrafe avant de déposer l’ancienne ampoule."
+      ],
+      "src": "c5-handbook-33",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-34",
+      "title": [
+        "Fuse chart and rear lamp holder",
+        "Tableau des fusibles et douille du feu arrière"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=35",
+      "kind": "guide",
+      "part": "c5-fuse-box",
+      "note": [
+        "The diagram distinguishes the blade fuses from the glass fuse. The left column shows the rear lamp.",
+        "Le schéma distingue les fusibles à lame du fusible en verre. La colonne de gauche montre le feu arrière."
+      ],
+      "src": "c5-handbook-34",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-35",
+      "title": [
+        "Spares for a long journey",
+        "Pièces à emporter pour un long trajet"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=36",
+      "kind": "guide",
+      "part": "c5-tool-box",
+      "note": [
+        "Match spares to the brakes and cables actually fitted.",
+        "Choisissez les pièces en fonction des freins et des câbles montés sur votre moto."
+      ],
+      "src": "c5-handbook-35",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-36",
+      "title": [
+        "Washing and drying",
+        "Lavage et séchage"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=37",
+      "kind": "guide",
+      "part": "c5-silencer",
+      "note": [
+        "Check what to cover before washing and which parts to lubricate afterwards.",
+        "Repérez les éléments à protéger avant le lavage et ceux à lubrifier ensuite."
+      ],
+      "src": "c5-handbook-36",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-37",
+      "title": [
+        "Storage for a month or more",
+        "Remisage pour un mois ou plus"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=38",
+      "kind": "guide",
+      "part": "c5-tank",
+      "note": [
+        "Discuss fuel preservation with a workshop. The generic fuel tap advice does not match every injection system.",
+        "Demandez à l’atelier comment préserver le circuit d’essence. Les conseils sur le robinet ne conviennent pas à toutes les injections."
+      ],
+      "src": "c5-handbook-37",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-38",
+      "title": [
+        "Starting, misfires and loss of drive",
+        "Démarrage, ratés et perte de motricité"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/ownersManual/Classic500_EFI_Owners_Manual_Domestic.pdf#page=39",
+      "kind": "guide",
+      "part": "c5-starter",
+      "note": [
+        "Match the symptom to what the starter, instruments and engine actually do.",
+        "Comparez le symptôme au comportement du démarreur, des voyants et du moteur."
+      ],
+      "src": "c5-handbook-38",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-msf",
+      "title": [
+        "T-CLOCS inspection checklist",
+        "Liste de contrôles T-CLOCS"
+      ],
+      "by": "Motorcycle Safety Foundation",
+      "url": "https://msf-usa.org/documents/library/t-clocs-pre-ride-inspection-checklist/",
+      "kind": "guide",
+      "part": "c5-frame",
+      "note": [
+        "General motorcycle checks. Keep the Royal Enfield figures for pressures, wear and adjustments.",
+        "Contrôles généraux pour motos. Conservez les valeurs Royal Enfield de pression, d’usure et de réglage."
+      ],
+      "src": "c5-msf",
+      "conf": "specialist"
+    },
+    {
+      "id": "c5-guide-us-62",
+      "title": [
+        "Clutch cable adjuster",
+        "Tendeur du câble d’embrayage"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/usa/motorcycles/classic/classic-500/specifications/classic-500-specification.pdf#page=63",
+      "kind": "guide",
+      "part": "c5-clutch-cable",
+      "note": [
+        "US handbook. Use the left column for matching clutch hardware only. The chain adjusters on the right differ.",
+        "Manuel américain. Utilisez la colonne de gauche uniquement si la commande d’embrayage correspond. Les tendeurs de chaîne à droite diffèrent."
+      ],
+      "src": "c5-us-62",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-us-73",
+      "title": [
+        "Paper air filter access",
+        "Accès au filtre à air en papier"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/usa/motorcycles/classic/classic-500/specifications/classic-500-specification.pdf#page=74",
+      "kind": "guide",
+      "part": "c5-air-filter",
+      "note": [
+        "US handbook. Use only for the same lid, nut and metal plate. Keep the Indian service schedule.",
+        "Manuel américain. Vérifiez que le couvercle, l’écrou et la plaque sont identiques. Conservez le calendrier d’entretien indien."
+      ],
+      "src": "c5-us-73",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-us-58",
+      "title": [
+        "Oil and filter replacement",
+        "Vidange et remplacement du filtre"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/usa/motorcycles/classic/classic-500/specifications/classic-500-specification.pdf#page=59",
+      "kind": "guide",
+      "part": "c5-oil-filter",
+      "note": [
+        "US handbook for the filter and sight glass. Check the drains against the Indian maintenance chart.",
+        "Manuel américain pour le filtre et le hublot. Vérifiez les bouchons de vidange dans le tableau d’entretien indien."
+      ],
+      "src": "c5-us-58",
+      "conf": "official"
+    },
+    {
+      "id": "c5-guide-battery-order",
+      "title": [
+        "Battery cable order",
+        "Ordre de branchement de la batterie"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.royalenfield.com/content/dam/royal-enfield/india/support/owners-manual/pdf/classic-500.pdf#page=43",
+      "kind": "guide",
+      "part": "c5-negative",
+      "note": [
+        "Later ABS handbook. Use only the cable sequence for the same negative-earth system.",
+        "Manuel ABS ultérieur. Retenez uniquement l’ordre des câbles pour le même montage à masse négative."
+      ],
+      "src": "c5-battery-order",
+      "conf": "official"
+    },
+    {
+      "id": "c5-video-pads",
+      "title": [
+        "Front disc pads on an EFI G5",
+        "Plaquettes du disque avant sur une EFI G5"
+      ],
+      "by": "singh5g",
+      "url": "https://www.youtube.com/watch?v=P4EL2-4EXHo",
+      "kind": "video",
+      "part": "c5-brake-pad",
+      "note": [
+        "Shows the pads on a G5. Compare the calliper with the Classic before using this for identification. Leave brake repairs to a qualified mechanic.",
+        "Montre les plaquettes d’une G5. Comparez l’étrier à celui de la Classic avant de repérer les pièces. Confiez la réparation des freins à un mécanicien qualifié."
+      ],
+      "src": "c5-video-pads",
+      "conf": "community",
+      "seconds": 328
+    },
+    {
+      "id": "c5-video-identity",
+      "title": [
+        "Finding the frame stamp",
+        "Repérage du numéro de cadre"
+      ],
+      "by": "VEHICLE INSPECTION chassis number location",
+      "url": "https://www.youtube.com/watch?v=neRL-q235Cg",
+      "kind": "video",
+      "part": "c5-frame",
+      "note": [
+        "Check the right side of the steering head.",
+        "Regardez à droite de la colonne de direction."
+      ],
+      "src": "c5-video-identity",
+      "conf": "community",
+      "seconds": 60
+    },
+    {
+      "id": "c5-video-kick",
+      "title": [
+        "Kick-starting a Desert Storm 500",
+        "Démarrage au kick d’une Desert Storm 500"
+      ],
+      "by": "Kartik",
+      "url": "https://www.youtube.com/watch?v=7b-m2jngXDU",
+      "kind": "video",
+      "part": "c5-kickstart",
+      "note": [
+        "Use the illustrated starting sequence for your controls.",
+        "Suivez la procédure illustrée qui correspond à vos commandes."
+      ],
+      "src": "c5-video-kick",
+      "conf": "community",
+      "seconds": 100
+    },
+    {
+      "id": "c5-video-relay",
+      "title": [
+        "An intermittent starter relay fault",
+        "Panne intermittente du relais de démarreur"
+      ],
+      "by": "Fix It Again Phoney",
+      "url": "https://www.youtube.com/watch?v=wk6McCuLBX4",
+      "kind": "video",
+      "part": "c5-starter-relay",
+      "note": [
+        "One owner’s diagnosis. Have a workshop test the circuit before replacing the relay.",
+        "Diagnostic d’un propriétaire. Faites contrôler le circuit en atelier avant de remplacer le relais."
+      ],
+      "src": "c5-video-relay",
+      "conf": "community",
+      "seconds": 669
+    },
+    {
+      "id": "c5-video-mil",
+      "title": [
+        "Recognising the injection warning light",
+        "Reconnaître le voyant d’injection"
+      ],
+      "by": "Mech Auto Clinic",
+      "url": "https://www.youtube.com/watch?v=2oJyvBsK990",
+      "kind": "video",
+      "part": "c5-warning-lights",
+      "note": [
+        "Several EFI models. Confirm any code with the workshop for your ECU.",
+        "Plusieurs modèles à injection. Faites confirmer chaque code par l’atelier pour votre calculateur."
+      ],
+      "src": "c5-video-mil",
+      "conf": "community",
+      "seconds": 120
+    },
+    {
+      "id": "c5-video-level",
+      "title": [
+        "Reading the oil sight glass",
+        "Lecture du hublot d’huile"
+      ],
+      "by": "Tanto Motoran",
+      "url": "https://www.youtube.com/watch?v=MmDdhpYJ1uE",
+      "kind": "video",
+      "part": "c5-oil-window",
+      "note": [
+        "Use the centre stand and the procedure for the BS III.",
+        "Utilisez la béquille centrale et la méthode de la BS III."
+      ],
+      "src": "c5-video-level",
+      "conf": "community",
+      "seconds": 83
+    },
+    {
+      "id": "c5-video-oil",
+      "title": [
+        "Changing the UCE oil and filter",
+        "Vidange et filtre à huile du moteur UCE"
+      ],
+      "by": "Hitchcocks Motorcycles",
+      "url": "https://www.youtube.com/watch?v=H1Bia9DbgFA",
+      "kind": "video",
+      "part": "c5-oil-filter",
+      "note": [
+        "The workshop uses a related Bullet. Check the drain layout and filter housing on your engine.",
+        "L’atelier utilise une Bullet apparentée. Vérifiez les bouchons de vidange et le logement du filtre sur votre moteur."
+      ],
+      "src": "c5-video-oil",
+      "conf": "specialist",
+      "seconds": 827
+    },
+    {
+      "id": "c5-video-oil-fr",
+      "title": [
+        "Bullet 500 EFI oil change in French",
+        "Vidange de la Bullet 500 EFI en français"
+      ],
+      "by": "marcjmr",
+      "url": "https://www.youtube.com/watch?v=x744K69spAg",
+      "kind": "video",
+      "part": "c5-oil-plug",
+      "note": [
+        "Compare the engine cases before choosing seals or a refill quantity.",
+        "Comparez les carters avant de choisir les joints ou la quantité d’huile."
+      ],
+      "src": "c5-video-oil-fr",
+      "conf": "community",
+      "seconds": 969,
+      "lang": "fr"
+    },
+    {
+      "id": "c5-video-service",
+      "title": [
+        "Classic 500 EFI service in Hindi",
+        "Révision de la Classic 500 EFI en hindi"
+      ],
+      "by": "Monu Sagar tips & tricks",
+      "url": "https://www.youtube.com/watch?v=ksBL9U5efoE",
+      "kind": "video",
+      "part": "c5-engine",
+      "note": [
+        "Follow the Indian handbook for intervals and replacement parts.",
+        "Suivez le manuel indien pour les échéances et les pièces de rechange."
+      ],
+      "src": "c5-video-service",
+      "conf": "community",
+      "seconds": 1249
+    },
+    {
+      "id": "c5-video-plugs",
+      "title": [
+        "Spark plug access",
+        "Accès à la bougie"
+      ],
+      "by": "Tanto Motoran",
+      "url": "https://www.youtube.com/watch?v=KSXpe2VD_ck",
+      "kind": "video",
+      "part": "c5-spark-plug",
+      "note": [
+        "Check both plug sizes on the twin-spark engine.",
+        "Vérifiez les deux diamètres de bougie sur le moteur à double allumage."
+      ],
+      "src": "c5-video-plugs",
+      "conf": "community",
+      "seconds": 151
+    },
+    {
+      "id": "c5-video-leads",
+      "title": [
+        "Ignition and oil service on a 2010 Classic",
+        "Allumage et vidange sur une Classic de 2010"
+      ],
+      "by": "Fix It Again Phoney",
+      "url": "https://www.youtube.com/watch?v=gz-iIHj-MjQ",
+      "kind": "video",
+      "part": "c5-plug-cap",
+      "note": [
+        "Earlier version. Check which plug and cap you have on each side.",
+        "Version antérieure. Vérifiez la bougie et l’antiparasite montés de chaque côté."
+      ],
+      "src": "c5-video-leads",
+      "conf": "community",
+      "seconds": 716
+    },
+    {
+      "id": "c5-video-filter",
+      "title": [
+        "Opening the air filter box",
+        "Ouverture du boîtier de filtre à air"
+      ],
+      "by": "Adam Speakman",
+      "url": "https://www.youtube.com/watch?v=ZphdZ8ilZvA",
+      "kind": "video",
+      "part": "c5-air-box",
+      "note": [
+        "The owner switches to an aftermarket filter. The job here retains the paper element.",
+        "Le propriétaire monte un filtre adaptable. L’intervention décrite ici conserve le filtre en papier."
+      ],
+      "src": "c5-video-filter",
+      "conf": "community",
+      "seconds": 305
+    },
+    {
+      "id": "c5-video-petrol",
+      "title": [
+        "A 500 fuel hose replacement",
+        "Remplacement d’une durite d’essence sur une 500"
+      ],
+      "by": "kajamo textures",
+      "url": "https://www.youtube.com/watch?v=VL5-H6xYlGg",
+      "kind": "video",
+      "part": "c5-fuel-hose",
+      "note": [
+        "Check the injection fittings. Leave pressure release and replacement to a workshop.",
+        "Vérifiez les raccords de l’injection. Confiez la dépressurisation et le remplacement à un atelier."
+      ],
+      "src": "c5-video-petrol",
+      "conf": "community",
+      "seconds": 312
+    },
+    {
+      "id": "c5-video-injector",
+      "title": [
+        "Injector cleaning on a Classic 500",
+        "Nettoyage de l’injecteur sur une Classic 500"
+      ],
+      "by": "Bullet Master",
+      "url": "https://www.youtube.com/watch?v=h7UGKbMzNrI",
+      "kind": "video",
+      "part": "c5-injector",
+      "note": [
+        "Workshop reference for an injection service. Keep the fuel circuit closed at home.",
+        "Aperçu d’un entretien de l’injection en atelier. Chez vous, gardez le circuit d’essence fermé."
+      ],
+      "src": "c5-video-injector",
+      "conf": "community",
+      "seconds": 309
+    },
+    {
+      "id": "c5-video-throttle-body",
+      "title": [
+        "Throttle body and misfires",
+        "Boîtier papillon et ratés"
+      ],
+      "by": "Sanjay jangid",
+      "url": "https://www.youtube.com/watch?v=6Aw05uTwti8",
+      "kind": "video",
+      "part": "c5-throttle",
+      "note": [
+        "One repair for a running fault. Similar symptoms can have other causes.",
+        "Exemple de réparation. Des symptômes proches peuvent avoir d’autres causes."
+      ],
+      "src": "c5-video-throttle-body",
+      "conf": "community",
+      "seconds": 538
+    },
+    {
+      "id": "c5-video-throttle",
+      "title": [
+        "Throttle cable routing",
+        "Cheminement du câble de gaz"
+      ],
+      "by": "AK Rider 70",
+      "url": "https://www.youtube.com/watch?v=2LGzgP0VHtk",
+      "kind": "video",
+      "part": "c5-throttle-cable",
+      "note": [
+        "Compare the cable ends and routing with your EFI model.",
+        "Comparez les embouts et le cheminement du câble à ceux de votre version à injection."
+      ],
+      "src": "c5-video-throttle",
+      "conf": "community",
+      "seconds": 813
+    },
+    {
+      "id": "c5-video-clutch",
+      "title": [
+        "Replacing a clutch cable",
+        "Remplacement du câble d’embrayage"
+      ],
+      "by": "Adam Speakman",
+      "url": "https://www.youtube.com/watch?v=xUigvg_m36Q",
+      "kind": "video",
+      "part": "c5-clutch-cable",
+      "note": [
+        "Check the adjuster and routing before ordering a cable.",
+        "Vérifiez le tendeur et le cheminement avant de commander un câble."
+      ],
+      "src": "c5-video-clutch",
+      "conf": "community",
+      "seconds": 534
+    },
+    {
+      "id": "c5-video-plates",
+      "title": [
+        "Inside the Classic 500 clutch",
+        "L’intérieur de l’embrayage de la Classic 500"
+      ],
+      "by": "AK Rider 70",
+      "url": "https://www.youtube.com/watch?v=sd2PlzXG6dY",
+      "kind": "video",
+      "part": "c5-clutch",
+      "note": [
+        "For workshop context after cable and chain checks. Slipping alone does not prove plate wear.",
+        "Pour comprendre l’intervention en atelier après contrôle du câble et de la chaîne. Un patinage ne prouve pas à lui seul l’usure des disques."
+      ],
+      "src": "c5-video-plates",
+      "conf": "community",
+      "seconds": 1811
+    },
+    {
+      "id": "c5-video-chain",
+      "title": [
+        "Cleaning and lubricating the final chain",
+        "Nettoyage et graissage de la chaîne secondaire"
+      ],
+      "by": "stuart fillingham",
+      "url": "https://www.youtube.com/watch?v=x-MVfPS1_ZA",
+      "kind": "video",
+      "part": "c5-chain",
+      "note": [
+        "Compare the rear brake and adjusters before following any tension advice.",
+        "Comparez le frein arrière et les tendeurs avant de suivre les conseils de réglage."
+      ],
+      "src": "c5-video-chain",
+      "conf": "community",
+      "seconds": 1351
+    },
+    {
+      "id": "c5-video-adjust",
+      "title": [
+        "Chain adjustment on a 2017 Bullet or Classic",
+        "Tension de chaîne sur une Bullet ou Classic de 2017"
+      ],
+      "by": "Irving Chagollan",
+      "url": "https://www.youtube.com/watch?v=cBY5pD6havM",
+      "kind": "video",
+      "part": "c5-chain-adjuster",
+      "note": [
+        "In Spanish. Use the BS III cam positions and slack figure for this bike.",
+        "En espagnol. Pour cette moto, retenez les positions des cames et la flèche de la BS III."
+      ],
+      "src": "c5-video-adjust",
+      "conf": "community",
+      "seconds": 510
+    },
+    {
+      "id": "c5-video-pressure",
+      "title": [
+        "Checking tyre pressures",
+        "Contrôle de la pression des pneus"
+      ],
+      "by": "Born free on two wheels",
+      "url": "https://www.youtube.com/watch?v=FBd0nHzBHOA",
+      "kind": "video",
+      "part": "c5-front-valve",
+      "note": [
+        "Use the handbook table for your tyre sizes and load.",
+        "Utilisez le tableau du manuel correspondant à vos pneus et à la charge."
+      ],
+      "src": "c5-video-pressure",
+      "conf": "community",
+      "seconds": 15
+    },
+    {
+      "id": "c5-video-spokes",
+      "title": [
+        "How a spoked wheel runs true",
+        "Le dévoilage d’une roue à rayons"
+      ],
+      "by": "REVHEAD",
+      "url": "https://www.youtube.com/watch?v=cmwJMFh6yw8",
+      "kind": "video",
+      "part": "c5-front-spokes",
+      "note": [
+        "Shown on a Bullet. Leave truing and spoke tension to a wheel specialist.",
+        "Sur une Bullet. Confiez le dévoilage et la tension des rayons à un spécialiste."
+      ],
+      "src": "c5-video-spokes",
+      "conf": "community",
+      "seconds": 311
+    },
+    {
+      "id": "c5-video-wheels",
+      "title": [
+        "Classic 500 wheels off for new tyres",
+        "Dépose des roues de la Classic 500 pour changer les pneus"
+      ],
+      "by": "MSR Robi Garage",
+      "url": "https://www.youtube.com/watch?v=HxPobLtAzgI",
+      "kind": "video",
+      "part": "c5-front-wheel",
+      "note": [
+        "Compare the speedometer drive and brake layout before removing a wheel.",
+        "Comparez l’entraîneur de compteur et les freins avant de déposer une roue."
+      ],
+      "src": "c5-video-wheels",
+      "conf": "community",
+      "seconds": 202
+    },
+    {
+      "id": "c5-video-front",
+      "title": [
+        "Removing the front disc wheel",
+        "Dépose de la roue avant à disque"
+      ],
+      "by": "Tanto Motoran",
+      "url": "https://www.youtube.com/watch?v=nWSHn7SRSdM",
+      "kind": "video",
+      "part": "c5-front-axle",
+      "note": [
+        "Check the spacer order and speedometer drive against your fork.",
+        "Vérifiez la disposition des entretoises et de l’entraîneur de compteur sur votre fourche."
+      ],
+      "src": "c5-video-front",
+      "conf": "community",
+      "seconds": 207
+    },
+    {
+      "id": "c5-video-rear",
+      "title": [
+        "Rear wheel removal and refitting with a drum",
+        "Dépose et repose de la roue arrière à tambour"
+      ],
+      "by": "Du-Rron",
+      "url": "https://www.youtube.com/watch?v=t5_qvXPoQRY",
+      "kind": "video",
+      "part": "c5-rear-wheel",
+      "note": [
+        "For the drum and detachable hub arrangement. Check the adjuster marks before removal.",
+        "Montage à tambour et moyeu démontable. Repérez la position des tendeurs avant la dépose."
+      ],
+      "src": "c5-video-rear",
+      "conf": "community",
+      "seconds": 92
+    },
+    {
+      "id": "c5-video-cush",
+      "title": [
+        "Rear hub drive rubbers",
+        "Caoutchoucs amortisseurs du moyeu arrière"
+      ],
+      "by": "Volcanic Brown's Motocycle world",
+      "url": "https://www.youtube.com/watch?v=n4-nyjNoF8s",
+      "kind": "video",
+      "part": "c5-cush-drive",
+      "note": [
+        "Also covers the 350. Match the rubbers to the hub before ordering.",
+        "Couvre aussi la 350. Vérifiez les caoutchoucs selon le moyeu avant de commander."
+      ],
+      "src": "c5-video-cush",
+      "conf": "community",
+      "seconds": 1318
+    },
+    {
+      "id": "c5-video-brake",
+      "title": [
+        "Rear drum adjustment",
+        "Réglage du tambour arrière"
+      ],
+      "by": "MUNDODI VLOGS",
+      "url": "https://www.youtube.com/watch?v=SmF3cQOStHw",
+      "kind": "video",
+      "part": "c5-brake-rod",
+      "note": [
+        "Several Bullet and Classic models. Use the pedal travel for this 500.",
+        "Plusieurs Bullet et Classic. Respectez la course de pédale de cette 500."
+      ],
+      "src": "c5-video-brake",
+      "conf": "community",
+      "seconds": 425
+    },
+    {
+      "id": "c5-video-drum",
+      "title": [
+        "Inside the rear brake drum",
+        "L’intérieur du tambour arrière"
+      ],
+      "by": "Waffle Riders Moto",
+      "url": "https://www.youtube.com/watch?v=81CFOg6cb0Y",
+      "kind": "video",
+      "part": "c5-rear-drum",
+      "note": [
+        "For identifying the shoes and drum. Brake repairs require a competent mechanic.",
+        "Pour repérer les mâchoires et le tambour. Confiez la réparation des freins à un mécanicien compétent."
+      ],
+      "src": "c5-video-drum",
+      "conf": "community",
+      "seconds": 852
+    },
+    {
+      "id": "c5-video-fork",
+      "title": [
+        "Classic and Trials 500 fork service",
+        "Entretien de la fourche des Classic et Trials 500"
+      ],
+      "by": "Ride with Warro",
+      "url": "https://www.youtube.com/watch?v=Zi8n_E7fnxM",
+      "kind": "video",
+      "part": "c5-fork",
+      "note": [
+        "Later 2020 version. Check the fork type before choosing oil or parts.",
+        "Version ultérieure de 2020. Vérifiez le type de fourche avant de choisir l’huile ou les pièces."
+      ],
+      "src": "c5-video-fork",
+      "conf": "community",
+      "seconds": 868
+    },
+    {
+      "id": "c5-video-bearing",
+      "title": [
+        "Checking steering head bearings",
+        "Contrôle des roulements de direction"
+      ],
+      "by": "Fix It Again Phoney",
+      "url": "https://www.youtube.com/watch?v=ic_2sG7gddo",
+      "kind": "video",
+      "part": "c5-steering-bearing",
+      "note": [
+        "For recognising play or a tight spot. Have an experienced mechanic adjust the bearings.",
+        "Pour reconnaître du jeu ou un point dur. Faites régler les roulements par un mécanicien expérimenté."
+      ],
+      "src": "c5-video-bearing",
+      "conf": "community",
+      "seconds": 222
+    },
+    {
+      "id": "c5-video-battery",
+      "title": [
+        "Battery removal and replacement",
+        "Dépose et remplacement de la batterie"
+      ],
+      "by": "Tanto Motoran",
+      "url": "https://www.youtube.com/watch?v=W5R7ncs5Rrk",
+      "kind": "video",
+      "part": "c5-battery",
+      "note": [
+        "Check the terminal layout and retaining straps on your machine.",
+        "Vérifiez la position des bornes et les sangles de votre moto."
+      ],
+      "src": "c5-video-battery",
+      "conf": "community",
+      "seconds": 138
+    },
+    {
+      "id": "c5-video-fuse",
+      "title": [
+        "Replacing a blown fuse on a Bullet",
+        "Remplacement d’un fusible sur une Bullet"
+      ],
+      "by": "Monu Sagar tips & tricks",
+      "url": "https://www.youtube.com/watch?v=LRTR_Iqjgho",
+      "kind": "video",
+      "part": "c5-fuse",
+      "note": [
+        "This Hindi video shows a glass fuse inside the headlamp. The BS III uses blade fuses in a separate box. Follow the handbook for your machine.",
+        "Cette vidéo en hindi montre un fusible en verre dans le phare. La BS III utilise des fusibles à lame dans un boîtier séparé. Suivez le manuel de votre moto."
+      ],
+      "src": "c5-video-fuse",
+      "conf": "community",
+      "seconds": 614
+    },
+    {
+      "id": "c5-video-lamp",
+      "title": [
+        "Removing the headlamp",
+        "Dépose du phare"
+      ],
+      "by": "Tanto Motoran",
+      "url": "https://www.youtube.com/watch?v=Y8z_o6pdghc",
+      "kind": "video",
+      "part": "c5-headlight",
+      "note": [
+        "Check for the top rim screw and spring clip on the halogen unit.",
+        "Vérifiez la vis supérieure du cerclage et l’agrafe de l’ampoule halogène."
+      ],
+      "src": "c5-video-lamp",
+      "conf": "community",
+      "seconds": 140
+    },
+    {
+      "id": "c5-video-tail",
+      "title": [
+        "Rear light and indicators on a 500",
+        "Feu arrière et clignotants sur une 500"
+      ],
+      "by": "AK Rider 70",
+      "url": "https://www.youtube.com/watch?v=s2gs9ARpC0c",
+      "kind": "video",
+      "part": "c5-tail-light",
+      "note": [
+        "In Malayalam. Check the holder and bracket against the Classic diagram.",
+        "En malayalam. Comparez la douille et le support au schéma de la Classic."
+      ],
+      "src": "c5-video-tail",
+      "conf": "community",
+      "seconds": 809
+    },
+    {
+      "id": "c5-video-kit",
+      "title": [
+        "Unpacking the Classic 500 tool kit",
+        "Inventaire de la trousse à outils de la Classic 500"
+      ],
+      "by": "Kartik",
+      "url": "https://www.youtube.com/watch?v=W7jlrxP_qEQ",
+      "kind": "video",
+      "part": "c5-tool-box",
+      "note": [
+        "The kit can differ by market and previous owner.",
+        "Le contenu dépend du marché et des propriétaires précédents."
+      ],
+      "src": "c5-video-kit",
+      "conf": "community",
+      "seconds": 452
+    },
+    {
+      "id": "c5-video-wash",
+      "title": [
+        "Washing a Royal Enfield",
+        "Lavage d’une Royal Enfield"
+      ],
+      "by": "Arvind Gaud {AG Ki Rides}",
+      "url": "https://www.youtube.com/watch?v=LnwFN3Hyobw",
+      "kind": "video",
+      "part": "c5-silencer",
+      "note": [
+        "The film shows a pressure washer. Follow the handbook and use a gentle flow instead. Use plain water on Desert Storm paint.",
+        "Le film montre un nettoyeur haute pression. Suivez le manuel et utilisez un jet doux. Utilisez de l’eau claire sur la peinture Desert Storm."
+      ],
+      "src": "c5-video-wash",
+      "conf": "community",
+      "seconds": 291
+    },
+    {
+      "id": "c5-video-storage",
+      "title": [
+        "Preparing for extended storage",
+        "Préparation à un long remisage"
+      ],
+      "by": "Royal Enfield",
+      "url": "https://www.youtube.com/watch?v=AH4sjLn615U",
+      "kind": "video",
+      "part": "c5-battery",
+      "note": [
+        "General factory advice. Match the fuel system and battery type to the machine.",
+        "Conseils généraux du constructeur. Vérifiez le circuit d’essence et le type de batterie de votre moto."
+      ],
+      "src": "c5-video-storage",
+      "conf": "official",
+      "seconds": 127
+    }
+  ],
+  "links": {
+    "identify": [
+      "c5-video-identity"
+    ],
+    "kick-start": [
+      "c5-video-kick"
+    ],
+    "no-start": [
+      "c5-video-relay",
+      "c5-video-mil"
+    ],
+    "oil-level": [
+      "c5-video-level"
+    ],
+    "oil-filter": [
+      "c5-video-oil",
+      "c5-video-oil-fr",
+      "c5-video-level",
+      "c5-video-service"
+    ],
+    "spark-plugs": [
+      "c5-video-plugs"
+    ],
+    "ignition-leads": [
+      "c5-video-leads"
+    ],
+    "air-filter": [
+      "c5-video-filter"
+    ],
+    "fuel-hose": [
+      "c5-video-petrol"
+    ],
+    "injector": [
+      "c5-video-throttle-body",
+      "c5-video-injector"
+    ],
+    "throttle": [
+      "c5-video-throttle"
+    ],
+    "clutch": [
+      "c5-video-clutch"
+    ],
+    "chain-lube": [
+      "c5-video-chain"
+    ],
+    "chain-slack": [
+      "c5-video-adjust"
+    ],
+    "tyre-pressure": [
+      "c5-video-pressure"
+    ],
+    "spokes": [
+      "c5-video-spokes"
+    ],
+    "front-wheel": [
+      "c5-video-front",
+      "c5-video-wheels"
+    ],
+    "rear-wheel": [
+      "c5-video-rear"
+    ],
+    "cush-drive": [
+      "c5-video-cush"
+    ],
+    "front-brake": [
+      "c5-video-pads"
+    ],
+    "rear-brake": [
+      "c5-video-drum"
+    ],
+    "brake-pedal": [
+      "c5-video-brake"
+    ],
+    "fork": [
+      "c5-video-fork"
+    ],
+    "steering": [
+      "c5-video-bearing"
+    ],
+    "battery": [
+      "c5-video-battery"
+    ],
+    "terminals": [
+      "c5-video-battery"
+    ],
+    "fuse": [
+      "c5-video-fuse"
+    ],
+    "headlight": [
+      "c5-video-lamp"
+    ],
+    "rear-bulb": [
+      "c5-video-tail"
+    ],
+    "lights": [
+      "c5-video-tail"
+    ],
+    "misfire": [
+      "c5-video-leads",
+      "c5-video-mil",
+      "c5-video-throttle-body"
+    ],
+    "drive-loss": [
+      "c5-video-plates"
+    ],
+    "kit": [
+      "c5-video-kit"
+    ],
+    "wash": [
+      "c5-video-wash"
+    ],
+    "storage": [
+      "c5-video-storage"
+    ],
+    "tyre-wear": [
+      "c5-video-wheels"
+    ],
+    "trip": [
+      "c5-video-kit"
+    ]
+  },
+  "cueEvidence": {
+    "c5-video-identity": {
+      "previewIntervalSec": 1
+    },
+    "c5-video-kick": {
+      "previewIntervalSec": 1
+    },
+    "c5-video-relay": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-mil": {
+      "previewIntervalSec": 1
+    },
+    "c5-video-level": {
+      "youtubeChapters": [
+        24,
+        47
+      ],
+      "previewIntervalSec": 1
+    },
+    "c5-video-oil": {
+      "youtubeChapters": [
+        113,
+        285,
+        680,
+        767
+      ],
+      "previewIntervalSec": 5
+    },
+    "c5-video-oil-fr": {
+      "previewIntervalSec": 10
+    },
+    "c5-video-plugs": {
+      "previewIntervalSec": 2
+    },
+    "c5-video-leads": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-filter": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-petrol": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-injector": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-throttle": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-clutch": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-chain": {
+      "youtubeChapters": [
+        211,
+        1094
+      ]
+    },
+    "c5-video-adjust": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-spokes": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-front": {
+      "previewIntervalSec": 2
+    },
+    "c5-video-wheels": {
+      "publisherDescription": [
+        130
+      ]
+    },
+    "c5-video-rear": {
+      "previewIntervalSec": 1,
+      "publisherDescription": [
+        46
+      ]
+    },
+    "c5-video-cush": {
+      "youtubeChapters": [
+        573,
+        1058
+      ]
+    },
+    "c5-video-pads": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-brake": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-fork": {
+      "youtubeChapters": [
+        503
+      ]
+    },
+    "c5-video-bearing": {
+      "previewIntervalSec": 2
+    },
+    "c5-video-battery": {
+      "previewIntervalSec": 2
+    },
+    "c5-video-lamp": {
+      "previewIntervalSec": 2
+    },
+    "c5-video-tail": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-kit": {
+      "previewIntervalSec": 5
+    },
+    "c5-video-wash": {
+      "previewIntervalSec": 2
+    },
+    "c5-video-storage": {
+      "previewIntervalSec": 2
+    }
+  }
+}

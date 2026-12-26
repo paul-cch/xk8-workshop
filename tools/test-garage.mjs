@@ -4,13 +4,14 @@ import assert from 'node:assert/strict';
 import {converted} from '../src/garage/reference.js';
 import {driveFigures} from '../src/garage/drive.js';
 import {dueFor, serviceTasks, reference, readVin} from '../src/garage/intervals.js';
-import {Vector3} from 'three';
+import {Raycaster, Vector3} from 'three';
 import {createRegistry} from '../src/car/registry.js';
 import {setDetail} from '../src/car/kit.js';
 import {packs} from './garage-data.mjs';
 import {carKey, checkKey, currentPackId, partsFor, vehicleSpec} from '../src/garage/catalogue.js';
 import {buildBody as miniBody} from '../src/garage/mini.js';
 import {buildBody as porscheBody} from '../src/garage/porsche.js';
+import {createWorkshopModel} from '../src/garage/viewer.js';
 import {buildGear} from '../src/garage/running-gear.js';
 
 const sizeKeys = ['length', 'width', 'height', 'wheelbase', 'track'];
@@ -48,15 +49,17 @@ function catalogue(pack) {
     return url.href;
   });
   unique(urls, id + ' duplicate source URL');
-  assert.deepEqual(specs.map((s) => s.key).sort(), [...keys].sort(), id + ' expected one of each spec');
-  for (const entry of [...specs, ...jobs, ...tutorials, ...pack.manuals, ...pack.diagnostics, ...pack.service, ...pack.torques, ...pack.fluids, ...pack.numbers, pack.engineMotion, pack.transmission, pack.drivenTyre]) {
+  const expected = id === 'c5' ? [...keys.filter((k) => k !== 'track'), 'torque', 'pressure', 'brakes',
+    'battery', 'chain', 'links', 'saddle', 'clearance'] : [...keys];
+  assert.deepEqual(specs.map((s) => s.key).sort(), expected.sort(), id + ' expected one of each spec');
+  for (const entry of [...specs, ...jobs, ...tutorials, ...pack.manuals, ...pack.diagnostics, ...pack.service, ...pack.torques, ...pack.fluids, ...pack.numbers, pack.engineMotion, pack.transmission, pack.drivenTyre, ...(id === 'c5' ? [pack.frontTyre] : [])]) {
     const label = id + ' ' + (entry.key ?? entry.id);
     assert.ok(Object.hasOwn(sources, entry.src), label + ' source');
     assert.ok(['official', 'specialist', 'community'].includes(entry.conf), label + ' confidence');
   }
   for (const {key, value} of specs) {
-    if (key === 'layout' || key === 'tyres') translated(value, id + ' ' + key);
-    else if (key === 'cylinders') assert.equal(value, id === 'r50' ? 4 : 6, id + ' cylinders');
+    if (key === 'layout' || key === 'tyres' || (id === 'c5' && Array.isArray(value))) translated(value, id + ' ' + key);
+    else if (key === 'cylinders') assert.equal(value, {r50: 4, '996': 6, c5: 1}[id], id + ' cylinders');
     else positive(value, id + ' ' + key);
   }
   for (const group of [jobs, tutorials, pack.manuals, pack.service, pack.torques, pack.fluids, pack.numbers]) {
@@ -78,6 +81,11 @@ function catalogue(pack) {
   unique(pack.diagnostics.map((x) => x.code), id + ' diagnostic codes');
   for (const row of pack.diagnostics) {
     assert.match(row.code, /^[PBCU][0-9]{4}$/);
+    if (id === 'c5') {
+      assert.equal(row.url, sources.workshop.url);
+      assert.match(pack.diagnosis.codes[row.code].blink, /^\d{2}$/);
+      continue;
+    }
     assert.ok(row.url.startsWith(sources['diagnostic-index'].url));
     assert.ok(row.url.includes('/' + row.code + '/'));
   }
@@ -102,6 +110,7 @@ function catalogue(pack) {
     unique(job.steps.map((s) => s.id), job.id + ' duplicate step ID');
     for (const step of job.steps) {
       assert.match(step.id, slug);
+      if (step.tutorial) assert.ok(job.tutorials.includes(step.tutorial), job.id + ' step tutorial ' + step.tutorial);
       assert.ok(partIds.includes(step.part), job.id + ' step part ' + step.part);
       translated(step.text, job.id + ' step ' + step.id);
     }
@@ -123,7 +132,7 @@ function catalogue(pack) {
     assert.ok(pack.plan.rules[task], task);
     for (const key of ids) assert.ok(jobs.some((j) => j.id === key), task + ' ' + key);
   }
-  for (const year of pack.plan.vin.years) for (const market of ['us', 'uk', 'ca', 'other']) {
+  for (const year of pack.plan.vin.years) for (const market of ['us', 'uk', 'ca', 'in', 'other']) {
     for (const task of serviceTasks(pack, {year, market, annual: 4000, early: true})) {
       assert.ok(reference(pack, task.src)?.url.startsWith('https://'), task.src);
     }
@@ -161,6 +170,11 @@ function geometry(pack, buildBody, detail) {
     assert.ok(Math.abs(figures.wheelRpm * pack.transmission.finalDrive * ratio - 2600) < 1e-6);
   }
   pose(0, 0, 0, 0);
+  checkMeshes(pack, registry, detail);
+  checkCarSize(pack, registry, spec);
+}
+
+function checkMeshes(pack, registry, detail) {
   assert.deepEqual(registry.all().map((p) => p.id).sort(), partsFor(pack).sort(), pack.id + ' selectable assemblies');
   for (const part of registry.all()) {
     const label = pack.id + ' ' + part.id + ' detail ' + detail;
@@ -176,6 +190,9 @@ function geometry(pack, buildBody, detail) {
       for (const d of size.toArray()) positive(d, label + ' bounds');
     }
   }
+}
+
+function checkCarSize(pack, registry, spec) {
   // Metres, x positive towards the front. The engine and driven axle change ends between the two cars.
   const end = pack.id === 'r50' ? 1 : -1;
   for (const part of ['engine', 'shaft']) assert.ok(end * registry.partBox(part).getCenter(new Vector3()).x > 0, pack.id + ' ' + part);
@@ -224,7 +241,69 @@ assert.ok(!schedule.some((x) => x.id === 'plugs-early'));
 assert.equal(schedule.find((x) => x.id === 'plugs-late').rule.miles, 60000);
 assert.equal(dueFor(schedule.find((x) => x.id === 'minor'), {miles: 15000}, late, '2026-02-28').remaining, 0);
 
-for (const [id, build] of [['r50', miniBody], ['996', porscheBody]]) {
+function motorcycle(pack, detail) {
+  setDetail(detail);
+  const spec = vehicleSpec(pack);
+  const {registry, pose, paint} = createWorkshopModel(spec);
+  const piece = (id) => registry.get('c5-' + id).instances[0].object;
+  const centre = (id) => registry.partBox('c5-' + id).getCenter(new Vector3());
+  pose(0, 0);
+  checkMeshes(pack, registry, detail);
+  for (const [id, part] of Object.entries(pack.parts)) {
+    translated(part.name, id, true);
+    translated(part.note.text, id + ' description');
+    assert.ok(pack.sources[part.note.src] && part.note.conf, id + ' description source');
+    assert.ok(pack.parts[part.parent]?.parent === part.parent, id + ' parent');
+    assert.ok(part.travel.length === 3 && part.travel.every(Number.isFinite), id + ' travel');
+  }
+  for (const end of ['front', 'rear']) {
+    const tyre = registry.partBox('c5-' + end + '-tyre');
+    assert.ok(Math.abs(tyre.min.y) < .005, 'tyre contact ' + end);
+  }
+  const front = centre('front-tyre'), rear = centre('rear-tyre');
+  assert.ok(centre('fuel-pump').z < 0 && centre('throttle-pulley').z > 0);
+  const layers = new Map([['c5-engine', 'hide']]);
+  paint(null, null, false, 0, 0, layers);
+  assert.ok(!piece('piston').parent.visible && piece('frame').parent.visible);
+  paint('c5-piston', null, false, 0, 0, layers);
+  assert.ok(piece('piston').parent.visible, 'a selected part stays visible');
+  paint('c5-piston', null, true, 0, 0, layers, true);
+  for (const part of registry.all()) for (const inst of part.instances) {
+    assert.equal(inst.rig.visible, part.id === 'c5-piston', 'isolating the piston hides ' + part.id);
+    if (inst.rig.visible) assert.ok(inst.meshes.every((m) => m.material === m.userData.base));
+  }
+  paint(null, null, false);
+  assert.ok(piece('frame').parent.visible && piece('piston').parent.visible);
+  assert.ok(Math.abs(front.x - rear.x - 1.36) < .005);
+  const piston = piece('piston'), top = piston.position.y;
+  // A cutaway must have a real through-hole, including on the lighter phone mesh.
+  piston.updateWorldMatrix(true, true);
+  const ray = new Raycaster(piston.position.clone().add(new Vector3(0, 0, .1)), new Vector3(0, 0, -1));
+  assert.equal(ray.intersectObject(piston).length, 0, 'blocked gudgeon pin bore');
+  ray.ray.origin.x += .012;
+  assert.ok(ray.intersectObject(piston).length, 'missing gudgeon pin boss');
+  pose(Math.PI, .5, 1, .035);
+  assert.ok(Math.abs(top - piston.position.y - .09) < 1e-6);
+  assert.ok(Math.abs(front.applyMatrix4(piece('front-tyre').matrix).y - spec.frontRadius - .035) < .01);
+  assert.ok(Math.abs(rear.applyMatrix4(piece('rear-tyre').matrix).y - spec.radius - .035) < .001);
+  assert.ok(Math.abs(new Vector3(0,0,1).transformDirection(piece('front-tyre').matrix).x) > .1);
+  for (const [mode, id] of [['engine', 'piston'], ['chassis', 'fork'], ['drive', 'chain']]) {
+    paint(null, mode, false);
+    assert.ok(piece(id).parent.visible, mode + ' missing ' + id);
+  }
+  const profile = {market: 'in', year: 2016, miles: 500};
+  const oil = serviceTasks(pack, profile).find((task) => task.id === 'oil');
+  assert.equal(dueFor(oil, {}, profile, '2026-01-01').due, true);
+  const next = dueFor(oil, {miles: 500, date: '2025-08-31'}, profile, '2026-02-28');
+  assert.equal(next.miles, 6000);
+  assert.equal(next.date, '2026-02-28');
+  assert.ok(!serviceTasks(pack, {...profile, market: 'other'}).some((task) => task.rule));
+  assert.equal(readVin(pack, 'ME3U3S5C1GA000000', 'in').year, 2016);
+  assert.equal(readVin(pack, 'ME3U3S5C1GA000000', 'us').error, 'market');
+  assert.ok(Math.abs(driveFigures(pack, 3000, 3).kmh - 53.24) < .01);
+}
+
+for (const [id, build] of [['r50', miniBody], ['996', porscheBody], ['c5', null]]) {
   const pack = packs.find((p) => p.id === id);
   assert.equal(pack.id, id);
   const partIds = partsFor(pack);
@@ -243,6 +322,7 @@ for (const [id, build] of [['r50', miniBody], ['996', porscheBody]]) {
     if (flow.job) assert.ok(pack.jobs.some((x) => x.id === flow.job), flow.job);
     for (const answer of flow.answers) {
       assert.ok(!answer.part || partIds.includes(answer.part), answer.part);
+      if (answer.job) assert.ok(pack.jobs.some((job) => job.id === answer.job), answer.job);
       translated(answer.title, flow.id);
       translated(answer.action, flow.id);
     }
@@ -257,6 +337,11 @@ for (const [id, build] of [['r50', miniBody], ['996', porscheBody]]) {
   for (const probe of tests) {
     assert.ok(reference(pack, probe.src)?.url, probe.id);
     translated(probe.title, probe.id);
+  }
+  if (id === 'c5') {
+    for (const detail of [1, .6]) motorcycle(pack, detail);
+    console.log(id, pack.jobs.length, 'jobs,', pack.tutorials.length, 'tutorials,', partIds.length, 'assemblies at both detail levels');
+    continue;
   }
   const figures = driveFigures(pack, 3000, 3);
   assert.ok(Math.abs(figures.piston - (id === 'r50' ? 8.58 : 7.8)) < .01);

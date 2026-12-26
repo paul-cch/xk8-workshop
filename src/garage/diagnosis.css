@@ -9,3 +9,11 @@
 .g-dtc a, .g-symptoms a { display: flex; align-items: center; min-height: var(--tap); }
 .g-symptoms .g-back { margin-top: 0; }
 .g-symptoms [aria-pressed=true] { font-weight: 650; }
+
+/* Inherit the workshop's light and dark urgency colours without a second scrolling sheet. */
+.ws.g-bike-diagnosis { display: contents; }
+.g-bike-diagnosis .ws-band { margin: 8px 0 12px; line-height: 1.4; }
+.g-bike-diagnosis .ws-band-word { max-width: 34%; text-align: center; }
+.g-bike-diagnosis .ws-cause > summary { padding-block: 9px; }
+.g-bike-diagnosis .ws-urg { max-width: 100%; text-align: center; }
+.g-bike-diagnosis .g-box .g-source { display: flex; align-items: center; min-height: var(--tap); }

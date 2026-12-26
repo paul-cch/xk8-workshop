@@ -1,5 +1,5 @@
 // Keep route and preference names independent of the renderer and the Jaguar data loader.
-export const garageIds = ['r50', '996'];
+export const garageIds = ['r50', '996', 'c5'];
 export const carKey = 'xk8-workshop-car';
 export const checkKey = (id) => 'xk8-workshop-checks-' + id;
 
